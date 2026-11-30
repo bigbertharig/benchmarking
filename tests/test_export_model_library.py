@@ -26,6 +26,20 @@ class ModelExportContractTest(unittest.TestCase):
             for name, resolved in first["resolved_profiles"][mid].items():
                 self.assertEqual((resolved["model"], resolved["profile"]), (mid, name))
 
+    def test_active_profiles_do_not_exceed_promoted_loading_stage(self):
+        registry = exporter.read("model_registry.json")
+        for mid, entry in registry["models"].items():
+            if entry.get("status") != "active":
+                continue
+            stage = entry.get("loading_stage") or {}
+            limit = stage.get("context_limit")
+            if type(limit) is not int or stage.get("state") != "ready_for_benchmark":
+                continue
+            for name, profile in entry.get("profiles", {}).items():
+                size = (profile.get("runtime") or {}).get("ctx_size")
+                if type(size) is int:
+                    self.assertLessEqual(size, limit, f"{mid}/{name} exceeds loading stage")
+
     def test_published_file_matches_current_source(self):
         published = json.loads(exporter.OUTPUT.read_text(encoding="utf-8"))
         self.assertEqual(published, exporter.build())
