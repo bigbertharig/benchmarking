@@ -332,7 +332,7 @@ The lane claims its cards for its whole run, then for each model:
 |---|---|---|
 | 3 | `rigctl load-model <id> --gpus <group> --use benchmark --wait`: the manager fits it, the rig loads it and refuses a load not fully on the GPUs | lane log: profile, ctx, split, VRAM per card, the end of the chat template |
 | 4 | `litmus.py`: 15 x 37 (expect 555, no think tags), a JSON object, a Python function | lane log and `/mnt/shared/logs/benchmarks/phase3_<run>_litmus.txt` |
-| 5 | `runtime_char.py`: sustained decode with GPU sampling | `results/runtime_experiments/<slug>_runtime_characterization_<date>.json` |
+| 5 | `runtime_char.py`: sustained decode with Orchestration accelerator telemetry | `results/runtime_experiments/<slug>_runtime_characterization_<date>.json` |
 | 6 | `phase4.sh`: bench-pipeline (whole), bench-code (first 50 HumanEval), bench-reasoning limit 10 with raw samples | the records ledger; suite logs `/mnt/shared/logs/benchmarks/phase4_<run>_*.log` |
 | 6 (end) | `suggest_p45.py`: what Phase 6 showed and what might fix it; then the lane pauses: the model stays loaded and the lane ends | lane log (`PAUSED` line names the profile) |
 | 7 (only with `LANE_START_AT=7`) | the thinking on vs off A/B when the template has a thinking control | lane log; runs `<slug>_w_p45_off` / `_w_p45_think` in the ledger |

@@ -95,9 +95,12 @@ def characterization_rows(records: list[tuple[str, dict]]) -> list[str]:
            "|---|---|---|---|---|---|---|---|---|"]
     for name, d in sorted(records, key=lambda x: (x[1].get("model", ""), x[1].get("recorded_at", ""))):
         rt, dec = d.get("runtime") or {}, d.get("decode") or {}
-        gpus = [g.get("gpu") for g in d.get("gpu_envelope") or []]
+        envelope = d.get("gpu_envelope") or []
+        gpus = [g.get("gpu") for g in envelope]
+        labels = cards(gpus) if all(type(g) is int for g in gpus) else " + ".join(
+            str(g.get("device_id") or "?") for g in envelope)
         out.append("| {} | {} | {} | {} | {} | {} | {} | {} | `{}` |".format(
-            d.get("model"), str(d.get("recorded_at", ""))[:10], cards(gpus), rt.get("ctx_size", "-"),
+            d.get("model"), str(d.get("recorded_at", ""))[:10], labels, rt.get("ctx_size", "-"),
             num((d.get("first_load") or {}).get("seconds"), "{:.0f}"), num(dec.get("generation_tokens_per_second")),
             num(dec.get("prompt_tokens_per_second")), num(d.get("combined_avg_gpu_power_w"), "{:.0f}"), name))
     return out

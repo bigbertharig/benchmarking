@@ -14,6 +14,10 @@ evidence; they do not select accelerator drivers, map device indices, admit card
 or construct vendor-specific load commands. Older CUDA-specific rig probes are
 legacy hardware experiments pending migration to Orchestration-owned device and
 telemetry adapters.
+The active runtime characterization workload now reads vendor-qualified device
+telemetry from Orchestration's `accelerator-telemetry/1` command. Missing sensor
+measurements remain null in its result. The older CUDA survey and model-loading
+lane still need their execution paths migrated.
 
 The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exported artifact.
 
