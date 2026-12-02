@@ -1,0 +1,15 @@
+{
+  "schema": "benchmark-endpoint/1",
+  "endpoint": "http://127.0.0.1:11510/v1",
+  "model": {
+    "id": "qwen3:8b",
+    "route": "/models/Qwen3-8B-Q4_K_M.gguf",
+    "revision": "Q4_K_M-5027783488-bytes"
+  },
+  "max_tokens": 128,
+  "timeout_seconds": 180,
+  "generation": {
+    "temperature": 0
+  },
+  "runtime_trial": "reasoning-off, single Vulkan0"
+}

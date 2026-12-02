@@ -1,9 +1,9 @@
 # AMD extended and mixed-vendor trials (2026-12-01)
 
-Status: interrupted while the GPU host was unreachable. This is a provisional
-handoff, not a completed mixed-vendor acceptance result. Experiment files and
-runtime logs produced before the interruption are on the GPU host under the
-matching Benchmarking results directory; copy them here after the host returns.
+Status: interrupted by a full GPU-host outage; the host was physically
+restarted at 18:22 MST. This is a partial AMD experiment, not a completed
+acceptance result. The Qwen result JSON and runtime logs produced before the
+outage have now been copied from the GPU host to this directory.
 
 ## Completed Qwen3 8B single-Vega test
 
@@ -46,3 +46,13 @@ ICD manifest read-only did not fix it. Vulkan loader diagnostics reported
 The next step is to repair container NVIDIA Vulkan enumeration or use a
 reviewed combined CUDA+Vulkan llama.cpp build, then prove both devices in
 one process before testing layer placement.
+
+## Recovery and diagnosis
+
+The prior boot journal ended abruptly at 17:34:24 MST. No AMD reset, PCIe
+error, thermal trip, OOM, or panic appeared in its final minutes; the cause
+remains unknown. Both AMD cards reappeared after the physical restart, and
+Docker had no running containers. No Gemma endpoint result file was produced,
+so that run remains unscored. Orchestration now owns a Pi-side crash witness
+that records reachability and AMD telemetry independently of the rig; see
+`~/llm_orchestration/docs/AMD_RIG_CRASH_DIAGNOSTICS_20261201.md`.

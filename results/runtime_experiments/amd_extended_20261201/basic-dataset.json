@@ -1,0 +1,31 @@
+{
+  "schema": "benchmark-exact-match/1",
+  "id": "amd-extended-basic-v1",
+  "cases": [
+    {
+      "id": "add-2plus2",
+      "prompt": "What is 2 + 2? Answer with only the number.",
+      "expected": "4"
+    },
+    {
+      "id": "multiply-12x13",
+      "prompt": "What is 12 times 13? Answer with only the number.",
+      "expected": "156"
+    },
+    {
+      "id": "python-length",
+      "prompt": "What does Python len([1, 2, 3]) return? Answer with only the integer.",
+      "expected": "3"
+    },
+    {
+      "id": "initials",
+      "prompt": "Give the first letter of each word in red blue green, uppercase and with no spaces or punctuation.",
+      "expected": "RBG"
+    },
+    {
+      "id": "instruction",
+      "prompt": "Respond with exactly OK and nothing else.",
+      "expected": "OK"
+    }
+  ]
+}
