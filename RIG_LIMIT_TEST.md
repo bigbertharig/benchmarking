@@ -1,5 +1,7 @@
 # Rig limit test
 
+**Current scope:** This survey uses NVIDIA/CUDA-specific probes and does not measure the new AMD cards. Cross-vendor surveys should consume Orchestration-owned inventory, admission, and telemetry through a normalized contract; Benchmarking should define the workloads and record results. The AMD Vulkan loading smoke uses the hardware-neutral endpoint runner; see [its result](results/runtime_experiments/amd_vulkan_bringup_20261201/README.md).
+
 This is the general rig starting survey. It reuses the rig's `rig observe`
 map and the benchmark hardware-session schema, then runs the existing CUDA
 copy-path and guarded host-RAM probes. An optional bounded direct-I/O test measures

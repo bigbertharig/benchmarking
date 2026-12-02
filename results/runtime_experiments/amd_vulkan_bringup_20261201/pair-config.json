@@ -1,0 +1,14 @@
+{
+    "generation":  {
+                       "temperature":  0
+                   },
+    "timeout_seconds":  120,
+    "schema":  "benchmark-endpoint/1",
+    "max_tokens":  32,
+    "model":  {
+                  "revision":  "Q4_K_M-9053114816-bytes",
+                  "id":  "qwen2.5-coder:14b",
+                  "route":  "/models/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf"
+              },
+    "endpoint":  "http://127.0.0.1:11502/v1"
+}

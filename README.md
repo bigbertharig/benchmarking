@@ -8,8 +8,14 @@ Benchmarking owns evaluation tasks, comparative experiments and reproducible evi
 
 Benchmarking owns evaluation tasks, experiment definitions, comparative measurements and
 published evidence. Local models and provider endpoints are supplied through explicit
-adapters; managed hardware operations remain with their runtime owner. The
-[model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exported artifact.
+adapters; managed hardware operations remain with their runtime owner.
+Portable benchmark runners consume a ready endpoint and normalized runtime/environment
+evidence; they do not select accelerator drivers, map device indices, admit cards,
+or construct vendor-specific load commands. Older CUDA-specific rig probes are
+legacy hardware experiments pending migration to Orchestration-owned device and
+telemetry adapters.
+
+The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exported artifact.
 
 ## Read this repo
 

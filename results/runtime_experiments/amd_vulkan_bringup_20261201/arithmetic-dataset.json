@@ -1,0 +1,11 @@
+{
+    "cases":  [
+                  {
+                      "expected":  "156",
+                      "prompt":  "What is 12 times 13? Answer with only the number.",
+                      "id":  "multiply-12x13"
+                  }
+              ],
+    "schema":  "benchmark-exact-match/1",
+    "id":  "amd-vulkan-bringup-arithmetic"
+}

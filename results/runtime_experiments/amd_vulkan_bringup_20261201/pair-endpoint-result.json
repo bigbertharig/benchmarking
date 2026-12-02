@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "run_id": "f5361c2e4ddf40d08601dcb2a05037ed",
+  "run_at": "2026-12-01T23:59:00.491883+00:00",
+  "model": "qwen2.5-coder:14b",
+  "test_id": "amd-vulkan-bringup-arithmetic",
+  "status": "success",
+  "run_class": "smoke",
+  "sample_count": 1,
+  "score": 1.0,
+  "score_pct": 100.0,
+  "metric": "exact_match",
+  "runtime": {
+    "kind": "configured_endpoint",
+    "endpoint": "http://127.0.0.1:11502/v1"
+  },
+  "efficiency": {
+    "telemetry": null,
+    "telemetry_status": "not_collected_endpoint_only"
+  },
+  "failure": {},
+  "methodology": {
+    "id": "endpoint-exact-match",
+    "version": "1.0.0",
+    "comparison_group": "amd-vulkan-bringup-arithmetic:247ca0686f02c27c60d5bcdd1393f19add507e67aee366235351c9ed1bdff4d4"
+  },
+  "model_record": {
+    "revision": "Q4_K_M-9053114816-bytes",
+    "id": "qwen2.5-coder:14b",
+    "route": "/models/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf"
+  },
+  "config_sha256": "9486b94f890b053b8cf989ad615495753130ccc7101569a004e1e54cccb38737",
+  "dataset_sha256": "247ca0686f02c27c60d5bcdd1393f19add507e67aee366235351c9ed1bdff4d4",
+  "generation": {
+    "temperature": 0
+  },
+  "cases": [
+    {
+      "id": "multiply-12x13",
+      "passed": true,
+      "answer": "156",
+      "served_model": "/models/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 45,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 44
+        }
+      },
+      "provider_request_id": "chatcmpl-9Jyhx7cQ5EB0AHyTDpGo9M8h21ZhlaVU",
+      "duration_seconds": 0.264489
+    }
+  ],
+  "finished_at": "2026-12-01T23:59:00.756483+00:00"
+}

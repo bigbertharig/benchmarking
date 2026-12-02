@@ -1,0 +1,11 @@
+{
+    "cases":  [
+                  {
+                      "expected":  "4",
+                      "prompt":  "What is 2 + 2? Answer with only the number.",
+                      "id":  "add-2plus2"
+                  }
+              ],
+    "schema":  "benchmark-exact-match/1",
+    "id":  "amd-vulkan-bringup-arithmetic"
+}

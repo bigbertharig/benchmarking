@@ -1,0 +1,14 @@
+{
+    "generation":  {
+                       "temperature":  0
+                   },
+    "timeout_seconds":  120,
+    "schema":  "benchmark-endpoint/1",
+    "max_tokens":  256,
+    "model":  {
+                  "revision":  "Q4_K_M-1107409472-bytes",
+                  "id":  "qwen3:1.7b",
+                  "route":  "/models/Qwen3-1.7B-Q4_K_M.gguf"
+              },
+    "endpoint":  "http://127.0.0.1:11501/v1"
+}
