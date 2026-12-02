@@ -87,3 +87,18 @@ The registered `capacity` and `test_infrastructure` suites passed 32 tests. A re
 producer/consumer roundtrip verified existing and missing paths with separate environments.
 Update the runtime CLI before deploying these consumer helpers on a host; an older CLI
 fails explicitly rather than falling back to private script paths.
+
+
+## Managed model placement
+
+Use managed_model.py fit MODEL [--ctx N] [--gpu-ids ID,ID] to preview
+Orchestration's placement, load to obtain a ready profile and port, and
+unload PROFILE_ID after the endpoint test. Card IDs are optional: omit
+them for normal automatic placement. For a card experiment, use IDs from
+Orchestration's inventory. Benchmarking records the selected card IDs and
+measures the endpoint; Orchestration owns admission, backend, power policy,
+leases, and launch.
+
+Set BENCHMARK_ORCHESTRATION_CONTROL_COMMAND to a JSON argv array for the
+authenticated rig-control executable, or use the default ["rig-control"].
+The control command obtains its token from its existing environment.

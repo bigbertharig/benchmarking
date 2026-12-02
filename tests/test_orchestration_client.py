@@ -88,3 +88,27 @@ def test_registry_resolution_has_no_runtime_dependency(monkeypatch, capsys):
         assert resolve_model.main() == 0
     run.assert_not_called()
     assert "GGUF=/archive/model.gguf" in capsys.readouterr().out
+
+
+def test_managed_model_request_keeps_placement_optional(monkeypatch):
+    monkeypatch.setenv("BENCHMARK_ORCHESTRATION_CONTROL_COMMAND", '["site-control"]')
+    receipt = {"schema": "orchestration-control/1", "ok": True,
+               "result": {"gpus": [3816], "runtime_backend": "vulkan"}}
+    with patch.object(client.subprocess, "run",
+                      return_value=SimpleNamespace(returncode=0, stdout=json.dumps(receipt))) as run:
+        assert client.managed_model("fit", "example", ctx=8192) == receipt["result"]
+        args = json.loads(run.call_args.args[0][-1])
+        assert args == {"args": ["example"], "kwargs": {"use": "benchmark", "ctx": 8192}}
+        assert run.call_args.args[0][:3] == ["site-control", "request", "manager.fit_model"]
+        client.managed_model("fit", "example", gpu_ids=[3816], ctx=8192)
+        args = json.loads(run.call_args.args[0][-1])
+        assert args["kwargs"]["gpu_ids"] == [3816]
+
+
+def test_managed_model_rejects_invalid_placement_without_contacting_runtime():
+    with patch.object(client.subprocess, "run") as run:
+        with pytest.raises(ValueError, match="gpu_ids"):
+            client.managed_model("load", "example", gpu_ids=[3816, 3816])
+        with pytest.raises(ValueError, match="choose"):
+            client.managed_model("load", "example", gpu_ids=[3816], cards=1)
+    run.assert_not_called()
