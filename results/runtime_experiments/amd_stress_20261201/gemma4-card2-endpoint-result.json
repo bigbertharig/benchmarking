@@ -1,0 +1,120 @@
+{
+  "schema_version": 3,
+  "run_id": "41178fa90e3843ada22afd6e66823a5c",
+  "run_at": "2026-12-02T01:38:59.501652+00:00",
+  "model": "gemma3:4b",
+  "test_id": "amd-extended-basic-v1",
+  "status": "success",
+  "run_class": "smoke",
+  "sample_count": 5,
+  "score": 0.8,
+  "score_pct": 80.0,
+  "metric": "exact_match",
+  "runtime": {
+    "kind": "configured_endpoint",
+    "endpoint": "http://127.0.0.1:11515/v1"
+  },
+  "efficiency": {
+    "telemetry": null,
+    "telemetry_status": "not_collected_endpoint_only"
+  },
+  "failure": {},
+  "methodology": {
+    "id": "endpoint-exact-match",
+    "version": "1.0.0",
+    "comparison_group": "amd-extended-basic-v1:0dd07bde1b255e8baca87beb74734cc830c7fd60d771ee46e108cd51c55bc61f"
+  },
+  "model_record": {
+    "id": "gemma3:4b",
+    "route": "/models/gemma-3-4b-it-Q4_K_M.gguf",
+    "revision": "Q4_K_M"
+  },
+  "config_sha256": "51df41b2f5393f22ca602129cba643aec916a5917e5c72332b5720efda2de4f8",
+  "dataset_sha256": "0dd07bde1b255e8baca87beb74734cc830c7fd60d771ee46e108cd51c55bc61f",
+  "generation": {
+    "temperature": 0
+  },
+  "cases": [
+    {
+      "id": "add-2plus2",
+      "passed": true,
+      "answer": "4\n",
+      "served_model": "/models/gemma-3-4b-it-Q4_K_M.gguf",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 23,
+        "total_tokens": 26,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "provider_request_id": "chatcmpl-vrcGzSzXrhTWXJmDJr9iualsZb3FfDaL",
+      "duration_seconds": 0.446978
+    },
+    {
+      "id": "multiply-12x13",
+      "passed": true,
+      "answer": "156\n",
+      "served_model": "/models/gemma-3-4b-it-Q4_K_M.gguf",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 25,
+        "total_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "provider_request_id": "chatcmpl-rnFBCI2ZpdHJrB2CNQJZaTIqawjFPMkS",
+      "duration_seconds": 0.185808
+    },
+    {
+      "id": "python-length",
+      "passed": true,
+      "answer": "3\n",
+      "served_model": "/models/gemma-3-4b-it-Q4_K_M.gguf",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 30,
+        "total_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "provider_request_id": "chatcmpl-aY06lE15gEtsw6znKmaZ7hpj1ogjOzP6",
+      "duration_seconds": 0.14913
+    },
+    {
+      "id": "initials",
+      "passed": false,
+      "answer": "RGB",
+      "served_model": "/models/gemma-3-4b-it-Q4_K_M.gguf",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 29,
+        "total_tokens": 31,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "provider_request_id": "chatcmpl-KCzbY9bgbzaDpLjaIhwJPU7DxwcWbmva",
+      "duration_seconds": 0.133401
+    },
+    {
+      "id": "instruction",
+      "passed": true,
+      "answer": "OK\n",
+      "served_model": "/models/gemma-3-4b-it-Q4_K_M.gguf",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 17,
+        "total_tokens": 20,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "provider_request_id": "chatcmpl-iLzPtpdbBBySLXrxBwwzFPNTWzfwfdBW",
+      "duration_seconds": 0.135974
+    }
+  ],
+  "finished_at": "2026-12-02T01:39:00.553095+00:00"
+}
