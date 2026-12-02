@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen8_180w_r1",
+  "recorded_at": "2026-12-02T00:36:00-07:00",
+  "purpose": "NEW_MODEL_INTEGRATION Phase 3.5 runtime characterization (first load, sustained decode, accelerator envelope).",
+  "kind": "runtime_characterization",
+  "quality_ledger": false,
+  "methodology": {
+    "id": "llama-server/sustained-decode-envelope",
+    "version": "2.0.0",
+    "sampling_interval_seconds": 1,
+    "telemetry_schema": "accelerator-telemetry/1"
+  },
+  "model": "qwen3:8b",
+  "runtime": {
+    "image": "ghcr.io/ggml-org/llama.cpp:server-vulkan",
+    "ctx_size": "4096",
+    "power_cap_w": "180"
+  },
+  "first_load": {
+    "seconds": 0.0,
+    "source": "warm_server"
+  },
+  "decode": {
+    "completion_tokens": 768,
+    "prompt_tokens": 59,
+    "generation_tokens_per_second": 48.16,
+    "prompt_tokens_per_second": 355.52,
+    "wall_seconds": 16.2,
+    "finish_reason": "length"
+  },
+  "gpu_envelope": [
+    {
+      "device_id": "amd:0000:13:00.0",
+      "vendor": "amd",
+      "gpu": null,
+      "pci_bus": "0000:13:00.0",
+      "power_source": "power1_input",
+      "samples": 16,
+      "avg_power_w": 179.5,
+      "peak_power_w": 182.0,
+      "peak_temperature_c": 72.0,
+      "avg_utilization_pct": 95.9,
+      "avg_sm_clock_mhz": null,
+      "memory_total_bytes": 8573157376,
+      "peak_memory_used_bytes": 5404676096
+    }
+  ],
+  "combined_avg_gpu_power_w": 179.5,
+  "decode_energy_wh": 0.806
+}

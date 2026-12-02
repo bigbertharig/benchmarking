@@ -1,0 +1,48 @@
+{
+  "schema": "amd-vega-comparison/1",
+  "run_date": "2026-12-02",
+  "model": "qwen3:8b",
+  "concurrent_same_prompt": true,
+  "power_cap_w_each": 220,
+  "cards": {
+    "0000:0b:00.0": {
+      "decode_tok_s": 39.12200030022438,
+      "busy_samples": 39,
+      "avg_core_clock_mhz": 1524.54,
+      "avg_memory_clock_mhz": 945.0,
+      "avg_driver_power_w": 217.79,
+      "avg_gpu_busy_pct": 96.87,
+      "peak_edge_c": 71.0,
+      "peak_hotspot_c": 90.0,
+      "peak_memory_c": 82.0
+    },
+    "0000:13:00.0": {
+      "decode_tok_s": 49.17472690876319,
+      "busy_samples": 31,
+      "avg_core_clock_mhz": 1457.58,
+      "avg_memory_clock_mhz": 945.0,
+      "avg_driver_power_w": 219.19,
+      "avg_gpu_busy_pct": 97.16,
+      "peak_edge_c": 66.0,
+      "peak_hotspot_c": 89.0,
+      "peak_memory_c": 75.0
+    }
+  },
+  "kernel_aer_lines_current_boot": 0,
+  "pcie_upstream_observed": {
+    "0000:0b:00.0": {
+      "root_port": "0000:00:1b.6",
+      "speed_gt_s": 2.5,
+      "width": 1,
+      "target_speed_gt_s": 2.5,
+      "measurement": "during 512-token decode"
+    },
+    "0000:13:00.0": {
+      "root_port": "0000:00:1c.7",
+      "speed_gt_s": 5.0,
+      "width": 1,
+      "target_speed_gt_s": 5.0,
+      "measurement": "idle after test"
+    }
+  }
+}

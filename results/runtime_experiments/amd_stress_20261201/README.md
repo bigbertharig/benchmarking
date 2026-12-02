@@ -44,3 +44,5 @@ hardware diagnosis are in Orchestration's
 this directory are tracked; raw runtime logs are retained on the Pi and
 GPU host but are ignored by the repository's log rule. Do not resume stress
 tests until the PSU replacement and power wiring are verified.
+
+The PSU was replaced on 2026-12-02. Subsequent short single- and dual-card power-cap tests passed; see `../amd_power_cap_sweep_20261202/README.md`. The failed endurance round above remains unscored.
