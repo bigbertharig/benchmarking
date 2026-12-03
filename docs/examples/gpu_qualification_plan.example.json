@@ -1,0 +1,20 @@
+{
+  "schema": "gpu-qualification-plan/1",
+  "devices": ["amd:0000:13:00.0"],
+  "expected_power_caps_w": {"amd:0000:13:00.0": 180},
+  "targets": [
+    {
+      "url": "http://127.0.0.1:18100",
+      "devices": ["amd:0000:13:00.0"],
+      "model": "fixed-qualification-stimulus"
+    }
+  ],
+  "limits": {"max_temperature_c": 85, "max_junction_c": 100, "max_memory_temperature_c": 90, "max_power_w": 250},
+  "cases": [
+    {"name": "idle_baseline", "kind": "idle", "seconds": 15},
+    {"name": "short_decode", "kind": "decode", "prompt_chars": 500, "output_tokens": 256, "repetitions": 3},
+    {"name": "deep_prompt", "kind": "decode", "prompt_chars": 9000, "min_prompt_tokens": 1500, "output_tokens": 256, "repetitions": 3},
+    {"name": "sustained_decode", "kind": "sustain", "seconds": 300, "prompt_chars": 500, "output_tokens": 256},
+    {"name": "cooldown", "kind": "idle", "seconds": 30}
+  ]
+}

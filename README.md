@@ -52,6 +52,7 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 | [scripts/integration/README.md](scripts/integration/README.md) | the lane tools for Phases 3-4.5 |
 | [RIG_PERFORMANCE.md](RIG_PERFORMANCE.md) | how fast the rig runs models and why: card vs bus, splits, context capacity, PCIe; open questions; which tool measures what |
 | [RIG_LIMIT_TEST.md](RIG_LIMIT_TEST.md) | guarded small or deep rig survey and its starting-guidance report |
+| [docs/GPU_QUALIFICATION.md](docs/GPU_QUALIFICATION.md) | repeatable new GPU acceptance, thermal and power stress, and card pairing evidence |
 | [SYNTHETIC_WORK_SCAN.md](SYNTHETIC_WORK_SCAN.md) | model-free weight, expert, KV, lookup, and shared-bus work classes; run presets and limits |
 | [REPEATABLE_RIG_EXPERIMENTS.md](REPEATABLE_RIG_EXPERIMENTS.md) | repeatable runner contract for depth, placement, Strata, expert tensor, and transfer tests |
 | [TEST_RUNNER_GUIDE.md](TEST_RUNNER_GUIDE.md) | how to create a new experiment runner, when to use a direct loader, and how to reuse the managed sequence |

@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Qualify selected GPU hardware using an admitted local llama endpoint.
+
+The runtime owner must load and lease each endpoint first. This runner owns the
+repeatable stimulus, telemetry, safety stop, and durable qualification receipt.
+"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import json
+import os
+import shlex
+import subprocess
+from pathlib import Path
+import sys
+import threading
+import time
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+def snapshot(selection: str) -> dict:
+    """Read the Orchestration-owned accelerator-telemetry/1 command."""
+    configured = os.environ.get("ORCHESTRATION_TELEMETRY_COMMAND", "")
+    if configured:
+        command = shlex.split(configured)
+    else:
+        default = Path(__file__).resolve().parents[3] / "llm_orchestration/scripts/accelerator_telemetry.py"
+        command = [sys.executable, str(default)]
+    if not command:
+        raise ValueError("ORCHESTRATION_TELEMETRY_COMMAND must contain a command")
+    try:
+        result = subprocess.run([*command, "--selection", selection], capture_output=True,
+                                text=True, timeout=15, check=True)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError("Orchestration telemetry unavailable") from exc
+    receipt = json.loads(result.stdout)
+    if receipt.get("schema") != "accelerator-telemetry/1" or not isinstance(receipt.get("devices"), list):
+        raise RuntimeError("invalid Orchestration telemetry receipt")
+    return receipt
+
+SCHEMA = "gpu-qualification-plan/1"
+PROMPT = ("Explain how a B-tree index works: search, insertion, deletion, "
+          "storage locality, and failure cases. Give numbered details. ")
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def validate(plan: dict) -> None:
+    if not isinstance(plan, dict) or plan.get("schema") != SCHEMA:
+        raise ValueError("expected gpu-qualification-plan/1")
+    devices = plan.get("devices")
+    if not isinstance(devices, list) or not devices or any(not isinstance(d, str) for d in devices) or len(set(devices)) != len(devices):
+        raise ValueError("devices must be unique vendor-qualified IDs")
+    if any(not d.partition(":")[0] or not d.partition(":")[2] for d in devices):
+        raise ValueError("devices must be vendor-qualified IDs")
+    expected_caps = plan.get("expected_power_caps_w", {})
+    if not isinstance(expected_caps, dict) or any(
+            device_id not in devices or not isinstance(watts, (int, float)) or watts <= 0
+            for device_id, watts in expected_caps.items()):
+        raise ValueError("expected_power_caps_w must map selected device IDs to positive watts")
+    targets = plan.get("targets")
+    if not isinstance(targets, list) or not targets or len(targets) > 4:
+        raise ValueError("targets must contain 1-4 admitted local endpoints")
+    assigned = []
+    urls = []
+    for target in targets:
+        if not isinstance(target, dict):
+            raise ValueError("each target must be an object")
+        url = urlparse(target.get("url", ""))
+        if url.scheme != "http" or url.hostname not in ("127.0.0.1", "localhost") or not url.port:
+            raise ValueError("targets must use a local HTTP endpoint with an explicit port")
+        ids = target.get("devices")
+        if not isinstance(ids, list) or not ids or any(d not in devices for d in ids):
+            raise ValueError("every target needs selected device IDs")
+        assigned.extend(ids)
+        urls.append(target["url"])
+    if len(assigned) != len(set(assigned)) or set(assigned) != set(devices):
+        raise ValueError("each selected device must belong to exactly one target")
+    if len(urls) != len(set(urls)):
+        raise ValueError("target URLs must be distinct")
+    limits = plan.get("limits")
+    if not isinstance(limits, dict) or not isinstance(limits.get("max_temperature_c"), (int, float)):
+        raise ValueError("limits.max_temperature_c is required")
+    if not 40 <= limits["max_temperature_c"] <= 110:
+        raise ValueError("temperature stop must be between 40 and 110 C")
+    for key in ("max_junction_c", "max_memory_temperature_c"):
+        ceiling = limits.get(key)
+        if ceiling is not None and (not isinstance(ceiling, (int, float)) or not 40 <= ceiling <= 120):
+            raise ValueError(f"{key} must be between 40 and 120 C")
+    power = limits.get("max_power_w")
+    if power is not None and (not isinstance(power, (int, float)) or power <= 0):
+        raise ValueError("max_power_w must be positive")
+    cases = plan.get("cases")
+    if not isinstance(cases, list) or not cases or len(cases) > 20:
+        raise ValueError("cases must contain 1-20 phases")
+    names = set()
+    for case in cases:
+        if not isinstance(case, dict):
+            raise ValueError("each case must be an object")
+        name = case.get("name")
+        if not isinstance(name, str) or not name.isidentifier() or name in names:
+            raise ValueError("case names must be unique identifiers")
+        names.add(name)
+        kind = case.get("kind")
+        if kind not in ("idle", "decode", "sustain"):
+            raise ValueError("case kind must be idle, decode, or sustain")
+        if kind in ("idle", "sustain"):
+            seconds = case.get("seconds")
+            if type(seconds) not in (int, float) or not 1 <= seconds <= 900:
+                raise ValueError("phase seconds must be 1-900")
+        if kind != "idle":
+            minimum = case.get("min_prompt_tokens", 0)
+            if type(minimum) is not int or minimum < 0:
+                raise ValueError("min_prompt_tokens must be nonnegative")
+            tokens = case.get("output_tokens")
+            if type(tokens) is not int or not 32 <= tokens <= 1024:
+                raise ValueError("output_tokens must be 32-1024")
+            chars = case.get("prompt_chars", 512)
+            if type(chars) is not int or not 100 <= chars <= 30000:
+                raise ValueError("prompt_chars must be 100-30000")
+            if kind == "decode" and (type(case.get("repetitions")) is not int
+                                      or not 1 <= case["repetitions"] <= 10):
+                raise ValueError("decode repetitions must be 1-10")
+
+
+def write_json(path: Path, value: dict) -> None:
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    temp.replace(path)
+
+
+def request_completion(target: dict, case: dict) -> dict:
+    text = (PROMPT * (case.get("prompt_chars", 512) // len(PROMPT) + 1))[:case.get("prompt_chars", 512)]
+    body = {"messages": [{"role": "user", "content": text}], "temperature": 0,
+            "max_tokens": case["output_tokens"], "min_tokens": case["output_tokens"]}
+    url = target["url"].rstrip("/") + "/v1/chat/completions"
+    request = Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    start = time.monotonic()
+    with urlopen(request, timeout=180) as response:
+        result = json.load(response)
+    wall = round(time.monotonic() - start, 3)
+    usage, timings = result.get("usage", {}), result.get("timings", {})
+    generated = usage.get("completion_tokens")
+    if not isinstance(generated, int) or generated < case["output_tokens"] * 0.75:
+        raise RuntimeError(f"incomplete load stimulus: {generated} generated tokens")
+    prompt_tokens = usage.get("prompt_tokens")
+    minimum = case.get("min_prompt_tokens", 0)
+    if prompt_tokens is None or prompt_tokens < minimum:
+        raise RuntimeError(f"prompt depth below requested minimum: {prompt_tokens} < {minimum}")
+    return {"url": target["url"], "devices": target["devices"], "wall_s": wall,
+            "prompt_tokens": prompt_tokens, "generated_tokens": generated,
+            "decode_tok_s": timings.get("predicted_per_second"),
+            "prefill_tok_s": timings.get("prompt_per_second"),
+            "finish_reason": result.get("choices", [{}])[0].get("finish_reason")}
+
+
+class Sampler:
+    def __init__(self, devices: list[str], limits: dict, path: Path):
+        self.devices, self.limits, self.path = devices, limits, path
+        self.stop = threading.Event()
+        self.failure: str | None = None
+        self.samples: list[dict] = []
+        self.thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self) -> None:
+        with self.path.open("w") as stream:
+            while not self.stop.is_set():
+                try:
+                    sample = snapshot(",".join(self.devices))
+                    seen = {d["id"] for d in sample["devices"]}
+                    if seen != set(self.devices):
+                        raise RuntimeError(f"device identity changed: {sorted(seen)}")
+                    if self.samples:
+                        original = {d["id"]: d for d in self.samples[0]["devices"]}
+                        for device in sample["devices"]:
+                            previous = original[device["id"]].get("power_cap_w")
+                            current = device.get("power_cap_w")
+                            if previous is not None and current is not None and abs(current - previous) > 2:
+                                raise RuntimeError(f"{device['id']} power cap changed during qualification")
+                    self.samples.append(sample)
+                    stream.write(json.dumps(sample) + "\n")
+                    stream.flush()
+                    for device in sample["devices"]:
+                        temp = device.get("temperature_c")
+                        power = device.get("power_w")
+                        if temp is not None and temp >= self.limits["max_temperature_c"]:
+                            raise RuntimeError(f"{device['id']} reached temperature stop: {temp} C")
+                        temperatures = device.get("temperatures_c") or {}
+                        for label, key in (("junction", "max_junction_c"),
+                                           ("mem", "max_memory_temperature_c")):
+                            ceiling_temp = self.limits.get(key)
+                            reading = temperatures.get(label)
+                            if ceiling_temp is not None and reading is not None and reading >= ceiling_temp:
+                                raise RuntimeError(f"{device['id']} reached {label} stop: {reading} C")
+                        ceiling = self.limits.get("max_power_w")
+                        if ceiling is not None and power is not None and power >= ceiling:
+                            raise RuntimeError(f"{device['id']} reached power stop: {power} W")
+                except Exception as exc:
+                    self.failure = str(exc)
+                    self.stop.set()
+                    return
+                self.stop.wait(1.0)
+
+    def __enter__(self):
+        self.thread.start()
+        for _ in range(50):
+            if self.samples or self.failure:
+                break
+            time.sleep(0.1)
+        if self.failure or not self.samples:
+            self.close()
+            raise RuntimeError(self.failure or "telemetry did not start")
+        return self
+
+    def close(self):
+        self.stop.set()
+        self.thread.join(timeout=15)
+
+    def __exit__(self, *_):
+        self.close()
+
+    def envelope(self) -> list[dict]:
+        result = []
+        for device_id in self.devices:
+            rows = [next(d for d in sample["devices"] if d["id"] == device_id)
+                    for sample in self.samples]
+            def values(key):
+                return [row[key] for row in rows if row.get(key) is not None]
+            powers, temps, busy, memory, clocks, memory_clocks = (values(k) for k in
+                ("power_w", "temperature_c", "utilization_pct", "memory_used_bytes",
+                 "clock_mhz", "memory_clock_mhz"))
+            labeled = {}
+            for row in rows:
+                for label, value in (row.get("temperatures_c") or {}).items():
+                    if value is not None:
+                        labeled[label] = max(labeled.get(label, value), value)
+            result.append({"device_id": device_id, "samples": len(rows),
+                           "power_source": rows[0].get("power_source"),
+                           "observed_power_cap_w": rows[0].get("power_cap_w"),
+                           "peak_temperatures_c": labeled,
+                           "mean_power_w": round(sum(powers) / len(powers), 2) if powers else None,
+                           "peak_power_w": max(powers, default=None),
+                           "peak_temperature_c": max(temps, default=None),
+                           "mean_utilization_pct": round(sum(busy) / len(busy), 1) if busy else None,
+                           "peak_utilization_pct": max(busy, default=None),
+                           "peak_memory_used_bytes": max(memory, default=None),
+                           "mean_clock_mhz": round(sum(clocks) / len(clocks), 1) if clocks else None,
+                           "min_clock_mhz": min(clocks, default=None),
+                           "peak_clock_mhz": max(clocks, default=None),
+                           "mean_memory_clock_mhz": round(sum(memory_clocks) / len(memory_clocks), 1)
+                           if memory_clocks else None})
+        return result
+
+
+def run_case(plan: dict, case: dict, directory: Path) -> dict:
+    started = now()
+    results = []
+    error = None
+    with Sampler(plan["devices"], plan["limits"], directory / "samples.jsonl") as sampler:
+        try:
+            if case["kind"] == "idle":
+                until = time.monotonic() + case["seconds"]
+                while time.monotonic() < until and not sampler.failure:
+                    time.sleep(min(0.2, max(0, until - time.monotonic())))
+            else:
+                until = time.monotonic() + case.get("seconds", 0)
+                count = 0
+                while not sampler.failure and (count < case.get("repetitions", 0)
+                                               if case["kind"] == "decode"
+                                               else count == 0 or time.monotonic() < until):
+                    with ThreadPoolExecutor(max_workers=len(plan["targets"])) as pool:
+                        futures = [pool.submit(request_completion, target, case)
+                                   for target in plan["targets"]]
+                        results.extend(f.result() for f in futures)
+                    count += 1
+        except Exception as exc:
+            error = str(exc)
+        if sampler.failure:
+            error = sampler.failure
+        envelope = sampler.envelope()
+    if not error and case["kind"] != "idle":
+        active = [d for d in envelope if (d["peak_utilization_pct"] or 0) >= 5]
+        if not active:
+            error = "no selected device showed activity"
+    decode = [r["decode_tok_s"] for r in results if isinstance(r.get("decode_tok_s"), (int, float))]
+    prefill = [r["prefill_tok_s"] for r in results if isinstance(r.get("prefill_tok_s"), (int, float))]
+    request_stats = {"count": len(results),
+                     "generated_tokens": sum(r["generated_tokens"] for r in results),
+                     "mean_decode_tok_s": round(sum(decode) / len(decode), 2) if decode else None,
+                     "min_decode_tok_s": min(decode, default=None),
+                     "max_decode_tok_s": max(decode, default=None),
+                     "last_vs_first_decode_pct": round(100 * (decode[-1] / decode[0] - 1), 1)
+                     if len(decode) > 1 and decode[0] else None,
+                     "mean_prefill_tok_s": round(sum(prefill) / len(prefill), 2) if prefill else None}
+    receipt = {"schema": "gpu-qualification-case/1", "name": case["name"],
+               "kind": case["kind"], "started_at": started, "finished_at": now(),
+               "status": "failed" if error else "passed", "error": error,
+               "request_stats": request_stats, "requests": results, "devices": envelope}
+    write_json(directory / "receipt.json", receipt)
+    return receipt
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--execute", action="store_true", help="send load to the admitted local endpoints")
+    args = parser.parse_args()
+    try:
+        plan = json.loads(args.plan.read_text())
+        validate(plan)
+        if args.execute:
+            args.output.mkdir(parents=True, exist_ok=False)
+            write_json(args.output / "plan.json", plan)
+        try:
+            observed = snapshot(",".join(plan["devices"]))
+            if {d["id"] for d in observed["devices"]} != set(plan["devices"]):
+                raise RuntimeError("selected device missing at preflight")
+            for device in observed["devices"]:
+                expected = plan.get("expected_power_caps_w", {}).get(device["id"])
+                if expected is not None:
+                    actual = device.get("power_cap_w")
+                    if actual is None or abs(actual - expected) > max(2, expected * 0.02):
+                        raise RuntimeError(f"{device['id']} power cap mismatch: expected {expected} W, observed {actual} W")
+        except Exception as exc:
+            if args.execute:
+                write_json(args.output / "summary.json",
+                           {"schema": "gpu-qualification-run/1", "status": "failed",
+                            "stage": "preflight", "finished_at": now(), "error": str(exc), "cases": []})
+            raise
+        if not args.execute:
+            print(json.dumps({"valid": True, "devices": plan["devices"],
+                              "cases": [c["name"] for c in plan["cases"]],
+                              "preflight": observed}, indent=2))
+            return 0
+        write_json(args.output / "preflight.json", observed)
+        receipts = []
+        for case in plan["cases"]:
+            directory = args.output / case["name"]
+            directory.mkdir()
+            try:
+                receipt = run_case(plan, case, directory)
+            except Exception as exc:
+                receipt = {"schema": "gpu-qualification-case/1", "name": case["name"],
+                           "status": "failed", "error": str(exc), "finished_at": now()}
+                write_json(directory / "receipt.json", receipt)
+            receipts.append(receipt)
+            write_json(args.output / "summary.json",
+                       {"schema": "gpu-qualification-run/1", "finished_at": now(),
+                        "status": "failed" if any(r["status"] == "failed" for r in receipts) else "running",
+                        "cases": receipts})
+            if receipt["status"] == "failed":
+                break
+        status = "failed" if any(r["status"] == "failed" for r in receipts) else "passed"
+        write_json(args.output / "summary.json",
+                   {"schema": "gpu-qualification-run/1", "finished_at": now(),
+                    "status": status, "cases": receipts})
+        print(json.dumps({"status": status, "output": str(args.output)}))
+        return 0 if status == "passed" else 1
+    except (OSError, ValueError, RuntimeError) as exc:
+        parser.exit(2, f"qualification setup failed: {exc}\n")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
