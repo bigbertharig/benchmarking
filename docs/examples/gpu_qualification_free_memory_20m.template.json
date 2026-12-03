@@ -1,0 +1,34 @@
+{
+  "schema": "gpu-qualification-plan/1",
+  "devices": [
+    "amd:0000:13:00.0"
+  ],
+  "expected_power_caps_w": {
+    "amd:0000:13:00.0": 180
+  },
+  "targets": [],
+  "limits": {
+    "max_temperature_c": 85,
+    "max_junction_c": 100,
+    "max_memory_temperature_c": 90,
+    "max_power_w": 250
+  },
+  "cases": [
+    {
+      "name": "free_card_memory_diagnostic",
+      "kind": "external",
+      "seconds": 1200,
+      "bound_device": "amd:0000:13:00.0",
+      "command": [
+        "/path/to/verified-single-card-memory-test",
+        "--device",
+        "REPLACE_WITH_TOOL_DEVICE_ID",
+        "--seconds",
+        "1200",
+        "--memory-mb",
+        "REPLACE_WITH_SAFE_FREE_CARD_AMOUNT"
+      ],
+      "min_peak_utilization_pct": 0
+    }
+  ]
+}

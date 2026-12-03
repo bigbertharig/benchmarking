@@ -11,6 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import os
+import shutil
+import signal
 import shlex
 import subprocess
 from pathlib import Path
@@ -62,9 +64,14 @@ def validate(plan: dict) -> None:
             device_id not in devices or not isinstance(watts, (int, float)) or watts <= 0
             for device_id, watts in expected_caps.items()):
         raise ValueError("expected_power_caps_w must map selected device IDs to positive watts")
-    targets = plan.get("targets")
-    if not isinstance(targets, list) or not targets or len(targets) > 4:
-        raise ValueError("targets must contain 1-4 admitted local endpoints")
+    cases = plan.get("cases")
+    if not isinstance(cases, list) or not cases or len(cases) > 20:
+        raise ValueError("cases must contain 1-20 phases")
+    needs_endpoint = any(isinstance(c, dict) and c.get("kind") in
+                         ("decode", "sustain", "cycle") for c in cases)
+    targets = plan.get("targets", [])
+    if not isinstance(targets, list) or len(targets) > 4 or (needs_endpoint and not targets):
+        raise ValueError("LLM phases need 1-4 admitted local endpoints")
     assigned = []
     urls = []
     for target in targets:
@@ -78,7 +85,7 @@ def validate(plan: dict) -> None:
             raise ValueError("every target needs selected device IDs")
         assigned.extend(ids)
         urls.append(target["url"])
-    if len(assigned) != len(set(assigned)) or set(assigned) != set(devices):
+    if targets and (len(assigned) != len(set(assigned)) or set(assigned) != set(devices)):
         raise ValueError("each selected device must belong to exactly one target")
     if len(urls) != len(set(urls)):
         raise ValueError("target URLs must be distinct")
@@ -94,9 +101,6 @@ def validate(plan: dict) -> None:
     power = limits.get("max_power_w")
     if power is not None and (not isinstance(power, (int, float)) or power <= 0):
         raise ValueError("max_power_w must be positive")
-    cases = plan.get("cases")
-    if not isinstance(cases, list) or not cases or len(cases) > 20:
-        raise ValueError("cases must contain 1-20 phases")
     names = set()
     for case in cases:
         if not isinstance(case, dict):
@@ -106,13 +110,35 @@ def validate(plan: dict) -> None:
             raise ValueError("case names must be unique identifiers")
         names.add(name)
         kind = case.get("kind")
-        if kind not in ("idle", "decode", "sustain"):
-            raise ValueError("case kind must be idle, decode, or sustain")
-        if kind in ("idle", "sustain"):
+        minimum_peak = case.get("min_peak_utilization_pct", 5)
+        if type(minimum_peak) not in (int, float) or not 0 <= minimum_peak <= 100:
+            raise ValueError("min_peak_utilization_pct must be 0-100")
+        minimum_mean = case.get("min_mean_utilization_pct")
+        if minimum_mean is not None and (type(minimum_mean) not in (int, float) or
+                                         not 0 <= minimum_mean <= 100):
+            raise ValueError("min_mean_utilization_pct must be 0-100")
+        if kind not in ("idle", "decode", "sustain", "cycle", "external"):
+            raise ValueError("unsupported case kind")
+        if kind in ("idle", "sustain", "cycle", "external"):
             seconds = case.get("seconds")
-            if type(seconds) not in (int, float) or not 1 <= seconds <= 900:
-                raise ValueError("phase seconds must be 1-900")
-        if kind != "idle":
+            if type(seconds) not in (int, float) or not 1 <= seconds <= 7200:
+                raise ValueError("phase seconds must be 1-7200")
+        if kind == "external":
+            occupied = case.get("require_occupied_vram_fraction")
+            if occupied is not None and (type(occupied) not in (int, float) or not 0 < occupied < 1):
+                raise ValueError("require_occupied_vram_fraction must be between 0 and 1")
+            command = case.get("command")
+            if (not isinstance(command, list) or not command or
+                    any(not isinstance(v, str) or not v or "\x00" in v for v in command)):
+                raise ValueError("external command must be a nonempty argv array")
+            if len(devices) != 1 or case.get("bound_device") != devices[0]:
+                raise ValueError("external command requires acknowledged single-card binding")
+        if kind == "cycle":
+            on = case.get("on_seconds")
+            off = case.get("off_seconds")
+            if type(on) not in (int, float) or not 1 <= on <= 300 or type(off) not in (int, float) or not 1 <= off <= 300:
+                raise ValueError("cycle on/off seconds must be 1-300")
+        if kind in ("decode", "sustain", "cycle"):
             minimum = case.get("min_prompt_tokens", 0)
             if type(minimum) is not int or minimum < 0:
                 raise ValueError("min_prompt_tokens must be nonnegative")
@@ -120,8 +146,11 @@ def validate(plan: dict) -> None:
             if type(tokens) is not int or not 32 <= tokens <= 1024:
                 raise ValueError("output_tokens must be 32-1024")
             chars = case.get("prompt_chars", 512)
-            if type(chars) is not int or not 100 <= chars <= 30000:
-                raise ValueError("prompt_chars must be 100-30000")
+            if type(chars) is not int or not 100 <= chars <= 200000:
+                raise ValueError("prompt_chars must be 100-200000")
+            fraction = case.get("min_vram_fraction")
+            if fraction is not None and (type(fraction) not in (int, float) or not 0 < fraction < 1):
+                raise ValueError("min_vram_fraction must be between 0 and 1")
             if kind == "decode" and (type(case.get("repetitions")) is not int
                                       or not 1 <= case["repetitions"] <= 10):
                 raise ValueError("decode repetitions must be 1-10")
@@ -248,6 +277,7 @@ class Sampler:
                            "mean_utilization_pct": round(sum(busy) / len(busy), 1) if busy else None,
                            "peak_utilization_pct": max(busy, default=None),
                            "peak_memory_used_bytes": max(memory, default=None),
+                           "memory_total_bytes": rows[0].get("memory_total_bytes"),
                            "mean_clock_mhz": round(sum(clocks) / len(clocks), 1) if clocks else None,
                            "min_clock_mhz": min(clocks, default=None),
                            "peak_clock_mhz": max(clocks, default=None),
@@ -256,13 +286,53 @@ class Sampler:
         return result
 
 
+def run_external(case: dict, sampler: "Sampler", directory: Path) -> dict:
+    """Watch a selected-device native diagnostic; it must self-time and exit cleanly."""
+    started = time.monotonic()
+    deadline = started + case["seconds"]
+    with (directory / "tool.log").open("w") as log:
+        process = subprocess.Popen(case["command"], stdout=log, stderr=subprocess.STDOUT,
+                                   start_new_session=True)
+        try:
+            while process.poll() is None and not sampler.failure:
+                if time.monotonic() > deadline + 30:
+                    raise RuntimeError("external diagnostic exceeded its deadline")
+                time.sleep(0.2)
+            if sampler.failure:
+                raise RuntimeError(sampler.failure)
+            elapsed = time.monotonic() - started
+            if process.returncode != 0:
+                raise RuntimeError(f"external diagnostic exited {process.returncode}")
+            if elapsed < case["seconds"] - 2:
+                raise RuntimeError(f"external diagnostic ended early after {elapsed:.1f} s")
+            return {"command": case["command"], "exit_code": process.returncode,
+                    "wall_s": round(elapsed, 2)}
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait(timeout=5)
+
+
 def run_case(plan: dict, case: dict, directory: Path) -> dict:
     started = now()
     results = []
+    external_result = None
     error = None
     with Sampler(plan["devices"], plan["limits"], directory / "samples.jsonl") as sampler:
         try:
-            if case["kind"] == "idle":
+            occupied = case.get("require_occupied_vram_fraction")
+            if occupied is not None:
+                for device in sampler.samples[0]["devices"]:
+                    used, total = device.get("memory_used_bytes"), device.get("memory_total_bytes")
+                    if not total or used is None or used / total < occupied:
+                        raise RuntimeError(f"{device['id']} lacks required occupied VRAM before diagnostic")
+            if case["kind"] == "external":
+                external_result = run_external(case, sampler, directory)
+            elif case["kind"] == "idle":
                 until = time.monotonic() + case["seconds"]
                 while time.monotonic() < until and not sampler.failure:
                     time.sleep(min(0.2, max(0, until - time.monotonic())))
@@ -272,26 +342,60 @@ def run_case(plan: dict, case: dict, directory: Path) -> dict:
                 while not sampler.failure and (count < case.get("repetitions", 0)
                                                if case["kind"] == "decode"
                                                else count == 0 or time.monotonic() < until):
-                    with ThreadPoolExecutor(max_workers=len(plan["targets"])) as pool:
-                        futures = [pool.submit(request_completion, target, case)
-                                   for target in plan["targets"]]
-                        results.extend(f.result() for f in futures)
-                    count += 1
+                    if case["kind"] == "cycle":
+                        on_until = min(until, time.monotonic() + case["on_seconds"])
+                    else:
+                        on_until = until
+                    while not sampler.failure and (case["kind"] != "cycle" or
+                                                   time.monotonic() < on_until):
+                        with ThreadPoolExecutor(max_workers=len(plan["targets"])) as pool:
+                            futures = [pool.submit(request_completion, target, case)
+                                       for target in plan["targets"]]
+                            results.extend(f.result() for f in futures)
+                        count += 1
+                        if case["kind"] != "cycle":
+                            break
+                    if case["kind"] == "cycle":
+                        rest_until = min(until, time.monotonic() + case["off_seconds"])
+                        while time.monotonic() < rest_until and not sampler.failure:
+                            time.sleep(min(0.2, rest_until - time.monotonic()))
         except Exception as exc:
             error = str(exc)
         if sampler.failure:
             error = sampler.failure
         envelope = sampler.envelope()
     if not error and case["kind"] != "idle":
-        active = [d for d in envelope if (d["peak_utilization_pct"] or 0) >= 5]
-        if not active:
-            error = "no selected device showed activity"
+        threshold = case.get("min_peak_utilization_pct", 5)
+        inactive = [d["device_id"] for d in envelope
+                    if (d["peak_utilization_pct"] or 0) < threshold]
+        if inactive:
+            error = f"selected devices did not reach {threshold}% utilization: {inactive}"
+    if not error and case.get("min_mean_utilization_pct") is not None:
+        threshold = case["min_mean_utilization_pct"]
+        underloaded = [d["device_id"] for d in envelope
+                       if d["mean_utilization_pct"] is None or
+                       d["mean_utilization_pct"] < threshold]
+        if underloaded:
+            error = f"selected devices did not sustain {threshold}% mean utilization: {underloaded}"
+    if not error and case.get("min_vram_fraction") is not None:
+        for device in envelope:
+            used, total = device["peak_memory_used_bytes"], device["memory_total_bytes"]
+            if not total or used is None or used / total < case["min_vram_fraction"]:
+                error = f"{device['device_id']} did not reach requested VRAM occupancy"
+                break
     decode = [r["decode_tok_s"] for r in results if isinstance(r.get("decode_tok_s"), (int, float))]
     prefill = [r["prefill_tok_s"] for r in results if isinstance(r.get("prefill_tok_s"), (int, float))]
+    segment = max(1, len(decode) // 10) if decode else 0
+    early = sum(decode[:segment]) / segment if segment else None
+    late = sum(decode[-segment:]) / segment if segment else None
     request_stats = {"count": len(results),
                      "generated_tokens": sum(r["generated_tokens"] for r in results),
                      "mean_decode_tok_s": round(sum(decode) / len(decode), 2) if decode else None,
                      "min_decode_tok_s": min(decode, default=None),
+                     "early_mean_decode_tok_s": round(early, 2) if early is not None else None,
+                     "late_mean_decode_tok_s": round(late, 2) if late is not None else None,
+                     "late_vs_early_decode_pct": round(100 * (late / early - 1), 1)
+                     if early and late is not None else None,
                      "max_decode_tok_s": max(decode, default=None),
                      "last_vs_first_decode_pct": round(100 * (decode[-1] / decode[0] - 1), 1)
                      if len(decode) > 1 and decode[0] else None,
@@ -299,7 +403,8 @@ def run_case(plan: dict, case: dict, directory: Path) -> dict:
     receipt = {"schema": "gpu-qualification-case/1", "name": case["name"],
                "kind": case["kind"], "started_at": started, "finished_at": now(),
                "status": "failed" if error else "passed", "error": error,
-               "request_stats": request_stats, "requests": results, "devices": envelope}
+               "request_stats": request_stats, "requests": results,
+               "external": external_result, "devices": envelope}
     write_json(directory / "receipt.json", receipt)
     return receipt
 
@@ -316,6 +421,14 @@ def main() -> int:
         if args.execute:
             args.output.mkdir(parents=True, exist_ok=False)
             write_json(args.output / "plan.json", plan)
+            for case in plan["cases"]:
+                if case["kind"] == "external" and shutil.which(case["command"][0]) is None:
+                    write_json(args.output / "summary.json",
+                               {"schema": "gpu-qualification-run/1", "status": "failed",
+                                "stage": "preflight", "finished_at": now(),
+                                "error": f"external diagnostic unavailable: {case['command'][0]}",
+                                "cases": []})
+                    raise RuntimeError(f"external diagnostic unavailable: {case['command'][0]}")
         try:
             observed = snapshot(",".join(plan["devices"]))
             if {d["id"] for d in observed["devices"]} != set(plan["devices"]):

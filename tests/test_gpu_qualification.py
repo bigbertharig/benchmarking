@@ -223,3 +223,114 @@ def test_telemetry_adapter_fails_closed(monkeypatch):
                        f"{sys.executable} -c 'import sys;sys.exit(4)'")
     with pytest.raises(RuntimeError, match="telemetry unavailable"):
         qualification.snapshot("amd:example")
+
+
+def test_three_hour_profiles_have_expected_phase_budgets():
+    root = Path(__file__).resolve().parents[1] / "docs/examples"
+    free = json.loads((root / "gpu_qualification_free_memory_20m.template.json").read_text())
+    occupied = json.loads((root / "gpu_qualification_model_occupied_160m.template.json").read_text())
+    qualification.validate(free)
+    qualification.validate(occupied)
+    assert sum(c["seconds"] for c in free["cases"]) == 1200
+    assert sum(c["seconds"] for c in occupied["cases"]) == 9600
+    assert [c["kind"] for c in occupied["cases"]].count("external") == 2
+
+
+def test_model_occupied_external_tool_is_timed_and_logged(tmp_path, monkeypatch):
+    import sys
+    reading = sample()
+    reading["devices"][0]["memory_total_bytes"] = 8_000_000_000
+    monkeypatch.setattr(qualification, "snapshot", lambda selection: reading)
+    case = {"name": "co_resident", "kind": "external", "seconds": 1,
+            "bound_device": DEVICE, "require_occupied_vram_fraction": 0.3,
+            "min_peak_utilization_pct": 0,
+            "command": [sys.executable, "-c", "import time;print('healthy');time.sleep(1)"]}
+    value = plan()
+    value["cases"] = [case]
+    qualification.validate(value)
+    receipt = qualification.run_case(value, case, tmp_path)
+    assert receipt["status"] == "passed"
+    assert receipt["external"]["exit_code"] == 0
+    assert "healthy" in (tmp_path / "tool.log").read_text()
+
+
+def test_external_tool_rejects_missing_model_occupancy_before_launch(tmp_path, monkeypatch):
+    import sys
+    reading = sample()
+    reading["devices"][0]["memory_total_bytes"] = 8_000_000_000
+    monkeypatch.setattr(qualification, "snapshot", lambda selection: reading)
+    case = {"name": "co_resident", "kind": "external", "seconds": 1,
+            "bound_device": DEVICE, "require_occupied_vram_fraction": 0.8,
+            "min_peak_utilization_pct": 0,
+            "command": [sys.executable, "-c", "print('should not run')"]}
+    value = plan()
+    value["cases"] = [case]
+    receipt = qualification.run_case(value, case, tmp_path)
+    assert receipt["status"] == "failed"
+    assert "lacks required occupied VRAM" in receipt["error"]
+    assert not (tmp_path / "tool.log").exists()
+
+
+def test_external_tool_early_exit_fails(tmp_path, monkeypatch):
+    import sys
+    monkeypatch.setattr(qualification, "snapshot", lambda selection: sample())
+    case = {"name": "early", "kind": "external", "seconds": 3,
+            "bound_device": DEVICE, "min_peak_utilization_pct": 0,
+            "command": [sys.executable, "-c", "pass"]}
+    value = plan()
+    value["cases"] = [case]
+    receipt = qualification.run_case(value, case, tmp_path)
+    assert receipt["status"] == "failed"
+    assert "ended early" in receipt["error"]
+
+
+def test_load_idle_cycle_respects_timer(tmp_path, monkeypatch):
+    import time
+    monkeypatch.setattr(qualification, "snapshot", lambda selection: sample())
+    def completion(_target, _case):
+        time.sleep(0.1)
+        return {"generated_tokens": 128, "decode_tok_s": 20., "prefill_tok_s": 100.}
+    monkeypatch.setattr(qualification, "request_completion", completion)
+    case = {"name": "cycle", "kind": "cycle", "seconds": 2,
+            "on_seconds": 1, "off_seconds": 1,
+            "prompt_chars": 500, "output_tokens": 128}
+    value = plan()
+    value["cases"] = [case]
+    qualification.validate(value)
+    start = time.monotonic()
+    receipt = qualification.run_case(value, case, tmp_path)
+    assert receipt["status"] == "passed"
+    assert receipt["request_stats"]["count"] > 0
+    assert 1.8 <= time.monotonic() - start <= 3.0
+
+
+def test_sustained_utilization_gate_rejects_spike_only(tmp_path, monkeypatch):
+    import sys
+    reading = sample()
+    reading["devices"][0]["utilization_pct"] = 20
+    monkeypatch.setattr(qualification, "snapshot", lambda selection: reading)
+    case = {"name": "compute", "kind": "external", "seconds": 1,
+            "bound_device": DEVICE, "min_mean_utilization_pct": 50,
+            "command": [sys.executable, "-c", "import time;time.sleep(1)"]}
+    value = plan()
+    value["cases"] = [case]
+    receipt = qualification.run_case(value, case, tmp_path)
+    assert receipt["status"] == "failed"
+    assert "did not sustain 50%" in receipt["error"]
+
+
+def test_decode_receipt_reports_early_late_rate(tmp_path, monkeypatch, endpoint):
+    monkeypatch.setattr(qualification, "snapshot", lambda selection: sample())
+    rates = iter([40., 40., 30., 30.])
+    def completion(_target, _case):
+        return {"generated_tokens": 128, "decode_tok_s": next(rates),
+                "prefill_tok_s": 100.}
+    monkeypatch.setattr(qualification, "request_completion", completion)
+    case = {"name": "rate", "kind": "decode", "repetitions": 4,
+            "prompt_chars": 500, "output_tokens": 128}
+    value = plan(endpoint)
+    value["cases"] = [case]
+    receipt = qualification.run_case(value, case, tmp_path)
+    assert receipt["request_stats"]["early_mean_decode_tok_s"] == 40
+    assert receipt["request_stats"]["late_mean_decode_tok_s"] == 30
+    assert receipt["request_stats"]["late_vs_early_decode_pct"] == -25.0

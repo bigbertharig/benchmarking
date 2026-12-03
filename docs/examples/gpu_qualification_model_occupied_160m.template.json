@@ -1,0 +1,104 @@
+{
+  "schema": "gpu-qualification-plan/1",
+  "devices": [
+    "amd:0000:13:00.0"
+  ],
+  "expected_power_caps_w": {
+    "amd:0000:13:00.0": 180
+  },
+  "targets": [
+    {
+      "url": "http://127.0.0.1:18100",
+      "devices": [
+        "amd:0000:13:00.0"
+      ],
+      "model": "pinned-qualification-gguf"
+    }
+  ],
+  "limits": {
+    "max_temperature_c": 85,
+    "max_junction_c": 100,
+    "max_memory_temperature_c": 90,
+    "max_power_w": 250
+  },
+  "cases": [
+    {
+      "name": "model_occupied_idle",
+      "kind": "idle",
+      "seconds": 300
+    },
+    {
+      "name": "model_occupied_compute",
+      "kind": "external",
+      "seconds": 900,
+      "bound_device": "amd:0000:13:00.0",
+      "require_occupied_vram_fraction": 0.5,
+      "command": [
+        "/path/to/verified-single-card-compute-test",
+        "--device",
+        "REPLACE_WITH_TOOL_DEVICE_ID",
+        "--seconds",
+        "900",
+        "--memory-mb",
+        "REPLACE_WITH_SAFE_HEADROOM"
+      ],
+      "min_peak_utilization_pct": 60,
+      "min_mean_utilization_pct": 50
+    },
+    {
+      "name": "model_occupied_memory",
+      "kind": "external",
+      "seconds": 600,
+      "bound_device": "amd:0000:13:00.0",
+      "require_occupied_vram_fraction": 0.5,
+      "command": [
+        "/path/to/verified-single-card-memory-test",
+        "--device",
+        "REPLACE_WITH_TOOL_DEVICE_ID",
+        "--seconds",
+        "600",
+        "--memory-mb",
+        "REPLACE_WITH_SAFE_HEADROOM"
+      ],
+      "min_peak_utilization_pct": 0
+    },
+    {
+      "name": "prefill_soak",
+      "kind": "sustain",
+      "seconds": 900,
+      "prompt_chars": 9000,
+      "min_prompt_tokens": 1500,
+      "output_tokens": 128
+    },
+    {
+      "name": "decode_soak",
+      "kind": "sustain",
+      "seconds": 3600,
+      "prompt_chars": 500,
+      "output_tokens": 768
+    },
+    {
+      "name": "context_memory_soak",
+      "kind": "sustain",
+      "seconds": 1500,
+      "prompt_chars": 30000,
+      "min_prompt_tokens": 5000,
+      "output_tokens": 256,
+      "min_vram_fraction": 0.8
+    },
+    {
+      "name": "load_idle_cycles",
+      "kind": "cycle",
+      "seconds": 1200,
+      "on_seconds": 30,
+      "off_seconds": 30,
+      "prompt_chars": 500,
+      "output_tokens": 512
+    },
+    {
+      "name": "cooldown",
+      "kind": "idle",
+      "seconds": 600
+    }
+  ]
+}
