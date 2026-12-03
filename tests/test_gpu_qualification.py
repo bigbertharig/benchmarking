@@ -334,3 +334,66 @@ def test_decode_receipt_reports_early_late_rate(tmp_path, monkeypatch, endpoint)
     assert receipt["request_stats"]["early_mean_decode_tok_s"] == 40
     assert receipt["request_stats"]["late_mean_decode_tok_s"] == 30
     assert receipt["request_stats"]["late_vs_early_decode_pct"] == -25.0
+
+
+def test_single_power_excursion_is_recorded_and_clears(tmp_path, monkeypatch):
+    count = 0
+    def readings(_selection):
+        nonlocal count
+        count += 1
+        reading = sample()
+        reading["devices"][0]["power_w"] = 187.4 if count == 2 else 135.0
+        return reading
+    monkeypatch.setattr(qualification, "snapshot", readings)
+    sampler = qualification.Sampler([DEVICE], {"max_temperature_c": 85,
+                                                "max_power_w": 180},
+                                    tmp_path / "samples.jsonl")
+    with sampler:
+        assert not sampler.stop.wait(2)
+    assert sampler.failure is None
+    assert len(sampler.samples) >= 3
+    assert sampler.limit_events == [{"device_id": DEVICE, "sensor": "power",
+                                     "limit": 180, "first_value": 187.4,
+                                     "first_observed_at": sampler.samples[1]["observed_at"],
+                                     "status": "cleared",
+                                     "cleared_at": sampler.samples[2]["observed_at"]}]
+
+
+def test_sustained_power_excursion_stops_after_confirmation(tmp_path, monkeypatch):
+    reading = sample()
+    reading["devices"][0]["power_w"] = 187.4
+    monkeypatch.setattr(qualification, "snapshot", lambda _selection: reading)
+    sampler = qualification.Sampler([DEVICE], {"max_temperature_c": 85,
+                                                "max_power_w": 180},
+                                    tmp_path / "samples.jsonl")
+    with pytest.raises(RuntimeError, match="power stop"):
+        with sampler:
+            pass
+    assert len(sampler.samples) == 2
+    assert sampler.limit_events[0]["status"] == "confirmed"
+
+
+def test_mild_temperature_excursion_requires_confirmation(tmp_path, monkeypatch):
+    count = 0
+    def readings(_selection):
+        nonlocal count
+        count += 1
+        return sample(temp=85 if count == 2 else 50)
+    monkeypatch.setattr(qualification, "snapshot", readings)
+    sampler = qualification.Sampler([DEVICE], {"max_temperature_c": 85},
+                                    tmp_path / "samples.jsonl")
+    with sampler:
+        assert not sampler.stop.wait(2)
+    assert sampler.failure is None
+    assert sampler.limit_events[0]["status"] == "cleared"
+
+
+def test_severe_temperature_stops_without_confirmation(tmp_path, monkeypatch):
+    monkeypatch.setattr(qualification, "snapshot", lambda _selection: sample(temp=95))
+    sampler = qualification.Sampler([DEVICE], {"max_temperature_c": 85},
+                                    tmp_path / "samples.jsonl")
+    with pytest.raises(RuntimeError, match="temperature stop"):
+        with sampler:
+            pass
+    assert len(sampler.samples) == 1
+    assert sampler.limit_events[0]["status"] == "severe"

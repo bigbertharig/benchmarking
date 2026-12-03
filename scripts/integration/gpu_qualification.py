@@ -187,15 +187,29 @@ def request_completion(target: dict, case: dict) -> dict:
             "finish_reason": result.get("choices", [{}])[0].get("finish_reason")}
 
 
+def limit_violations(device: dict, limits: dict) -> list[tuple[str, float, float]]:
+    """Return the selected device sensors at or above their configured stops."""
+    readings = [("temperature", device.get("temperature_c"), limits["max_temperature_c"]),
+                ("power", device.get("power_w"), limits.get("max_power_w"))]
+    temperatures = device.get("temperatures_c") or {}
+    readings.extend((label, temperatures.get(label), limits.get(key)) for label, key in
+                    (("junction", "max_junction_c"), ("mem", "max_memory_temperature_c")))
+    return [(label, value, ceiling) for label, value, ceiling in readings
+            if value is not None and ceiling is not None and value >= ceiling]
+
+
 class Sampler:
     def __init__(self, devices: list[str], limits: dict, path: Path):
         self.devices, self.limits, self.path = devices, limits, path
         self.stop = threading.Event()
+        self.ready = threading.Event()
         self.failure: str | None = None
         self.samples: list[dict] = []
+        self.limit_events: list[dict] = []
         self.thread = threading.Thread(target=self._run, daemon=True)
 
     def _run(self) -> None:
+        pending: dict[tuple[str, str], dict] = {}
         with self.path.open("w") as stream:
             while not self.stop.is_set():
                 try:
@@ -213,33 +227,48 @@ class Sampler:
                     self.samples.append(sample)
                     stream.write(json.dumps(sample) + "\n")
                     stream.flush()
+                    violations = {}
                     for device in sample["devices"]:
-                        temp = device.get("temperature_c")
-                        power = device.get("power_w")
-                        if temp is not None and temp >= self.limits["max_temperature_c"]:
-                            raise RuntimeError(f"{device['id']} reached temperature stop: {temp} C")
-                        temperatures = device.get("temperatures_c") or {}
-                        for label, key in (("junction", "max_junction_c"),
-                                           ("mem", "max_memory_temperature_c")):
-                            ceiling_temp = self.limits.get(key)
-                            reading = temperatures.get(label)
-                            if ceiling_temp is not None and reading is not None and reading >= ceiling_temp:
-                                raise RuntimeError(f"{device['id']} reached {label} stop: {reading} C")
-                        ceiling = self.limits.get("max_power_w")
-                        if ceiling is not None and power is not None and power >= ceiling:
-                            raise RuntimeError(f"{device['id']} reached power stop: {power} W")
+                        for label, value, ceiling in limit_violations(device, self.limits):
+                            key = (device["id"], label)
+                            violations[key] = (value, ceiling)
+                            if key in pending:
+                                event = pending[key]
+                                event.update(status="confirmed", confirmation_value=value,
+                                             confirmed_at=sample.get("observed_at", now()))
+                                unit = "W" if label == "power" else "C"
+                                raise RuntimeError(f"{device['id']} reached {label} stop: "
+                                                   f"{event['first_value']} then {value} {unit}")
+                            event = {"device_id": device["id"], "sensor": label,
+                                     "limit": ceiling, "first_value": value,
+                                     "first_observed_at": sample.get("observed_at", now()),
+                                     "status": "pending"}
+                            self.limit_events.append(event)
+                            pending[key] = event
+                            # A severe thermal reading stops immediately; waiting for
+                            # another sensor command would add avoidable heat exposure.
+                            if label != "power" and value >= ceiling + 5:
+                                event["status"] = "severe"
+                                raise RuntimeError(f"{device['id']} reached {label} stop: {value} C")
+                    for key in pending.keys() - violations.keys():
+                        pending[key].update(status="cleared",
+                                            cleared_at=sample.get("observed_at", now()))
+                        del pending[key]
+                    if not pending:
+                        self.ready.set()
                 except Exception as exc:
                     self.failure = str(exc)
                     self.stop.set()
+                    self.ready.set()
                     return
-                self.stop.wait(1.0)
+                self.stop.wait(0.25 if pending else 1.0)
 
     def __enter__(self):
-        self.thread.start()
-        for _ in range(50):
-            if self.samples or self.failure:
-                break
-            time.sleep(0.1)
+        if not self.thread.is_alive():
+            self.thread.start()
+        if not self.ready.wait(5):
+            self.close()
+            raise RuntimeError("telemetry did not start or confirm initial limit reading")
         if self.failure or not self.samples:
             self.close()
             raise RuntimeError(self.failure or "telemetry did not start")
@@ -404,7 +433,8 @@ def run_case(plan: dict, case: dict, directory: Path) -> dict:
                "kind": case["kind"], "started_at": started, "finished_at": now(),
                "status": "failed" if error else "passed", "error": error,
                "request_stats": request_stats, "requests": results,
-               "external": external_result, "devices": envelope}
+               "external": external_result, "devices": envelope,
+                "limit_events": sampler.limit_events}
     write_json(directory / "receipt.json", receipt)
     return receipt
 
