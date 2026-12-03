@@ -349,14 +349,13 @@ def test_single_power_excursion_is_recorded_and_clears(tmp_path, monkeypatch):
                                                 "max_power_w": 180},
                                     tmp_path / "samples.jsonl")
     with sampler:
-        assert not sampler.stop.wait(2)
+        assert not sampler.stop.wait(3)
     assert sampler.failure is None
-    assert len(sampler.samples) >= 3
-    assert sampler.limit_events == [{"device_id": DEVICE, "sensor": "power",
-                                     "limit": 180, "first_value": 187.4,
-                                     "first_observed_at": sampler.samples[1]["observed_at"],
-                                     "status": "cleared",
-                                     "cleared_at": sampler.samples[2]["observed_at"]}]
+    assert len(sampler.samples) >= 6
+    assert len(sampler.limit_events) == 1
+    assert sampler.limit_events[0]["status"] == "unconfirmed"
+    assert sampler.limit_events[0]["over_limit_count"] == 1
+    assert len(sampler.limit_events[0]["readings"]) == 5
 
 
 def test_sustained_power_excursion_stops_after_confirmation(tmp_path, monkeypatch):
@@ -369,8 +368,9 @@ def test_sustained_power_excursion_stops_after_confirmation(tmp_path, monkeypatc
     with pytest.raises(RuntimeError, match="power stop"):
         with sampler:
             pass
-    assert len(sampler.samples) == 2
+    assert len(sampler.samples) == 5
     assert sampler.limit_events[0]["status"] == "confirmed"
+    assert sampler.limit_events[0]["over_limit_count"] == 5
 
 
 def test_mild_temperature_excursion_requires_confirmation(tmp_path, monkeypatch):
@@ -383,9 +383,9 @@ def test_mild_temperature_excursion_requires_confirmation(tmp_path, monkeypatch)
     sampler = qualification.Sampler([DEVICE], {"max_temperature_c": 85},
                                     tmp_path / "samples.jsonl")
     with sampler:
-        assert not sampler.stop.wait(2)
+        assert not sampler.stop.wait(3)
     assert sampler.failure is None
-    assert sampler.limit_events[0]["status"] == "cleared"
+    assert sampler.limit_events[0]["status"] == "unconfirmed"
 
 
 def test_severe_temperature_stops_without_confirmation(tmp_path, monkeypatch):
@@ -397,3 +397,18 @@ def test_severe_temperature_stops_without_confirmation(tmp_path, monkeypatch):
             pass
     assert len(sampler.samples) == 1
     assert sampler.limit_events[0]["status"] == "severe"
+
+
+def test_four_of_five_power_readings_confirm_even_with_one_dip(tmp_path, monkeypatch):
+    values = iter([185, 186, 120, 188, 187])
+    monkeypatch.setattr(qualification, "snapshot",
+                        lambda _selection: {**sample(), "devices": [
+                            {**sample()["devices"][0], "power_w": next(values)}]})
+    sampler = qualification.Sampler([DEVICE], {"max_temperature_c": 85,
+                                                "max_power_w": 180},
+                                    tmp_path / "samples.jsonl")
+    with pytest.raises(RuntimeError, match="4/5 readings"):
+        with sampler:
+            pass
+    assert sampler.limit_events[0]["status"] == "confirmed"
+    assert sampler.limit_events[0]["over_limit_count"] == 4

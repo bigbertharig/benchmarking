@@ -227,33 +227,47 @@ class Sampler:
                     self.samples.append(sample)
                     stream.write(json.dumps(sample) + "\n")
                     stream.flush()
-                    violations = {}
+                    readings = {}
+                    observed_at = sample.get("observed_at", now())
                     for device in sample["devices"]:
+                        device_readings = {"temperature": device.get("temperature_c"),
+                                           "power": device.get("power_w")}
+                        temperatures = device.get("temperatures_c") or {}
+                        device_readings.update((label, temperatures.get(label))
+                                               for label in ("junction", "mem"))
+                        readings.update(((device["id"], label), value)
+                                        for label, value in device_readings.items())
                         for label, value, ceiling in limit_violations(device, self.limits):
                             key = (device["id"], label)
-                            violations[key] = (value, ceiling)
-                            if key in pending:
-                                event = pending[key]
-                                event.update(status="confirmed", confirmation_value=value,
-                                             confirmed_at=sample.get("observed_at", now()))
-                                unit = "W" if label == "power" else "C"
-                                raise RuntimeError(f"{device['id']} reached {label} stop: "
-                                                   f"{event['first_value']} then {value} {unit}")
-                            event = {"device_id": device["id"], "sensor": label,
-                                     "limit": ceiling, "first_value": value,
-                                     "first_observed_at": sample.get("observed_at", now()),
-                                     "status": "pending"}
-                            self.limit_events.append(event)
-                            pending[key] = event
+                            if key not in pending:
+                                event = {"device_id": device["id"], "sensor": label,
+                                         "limit": ceiling, "first_value": value,
+                                         "first_observed_at": observed_at,
+                                         "status": "pending", "readings": []}
+                                self.limit_events.append(event)
+                                pending[key] = event
                             # A severe thermal reading stops immediately; waiting for
-                            # another sensor command would add avoidable heat exposure.
+                            # more samples would add avoidable heat exposure.
                             if label != "power" and value >= ceiling + 5:
-                                event["status"] = "severe"
+                                pending[key]["readings"].append({"at": observed_at, "value": value})
+                                pending[key]["status"] = "severe"
                                 raise RuntimeError(f"{device['id']} reached {label} stop: {value} C")
-                    for key in pending.keys() - violations.keys():
-                        pending[key].update(status="cleared",
-                                            cleared_at=sample.get("observed_at", now()))
+                    for key, event in list(pending.items()):
+                        value = readings.get(key)
+                        event["readings"].append({"at": observed_at, "value": value})
+                        if len(event["readings"]) < 5:
+                            continue
+                        over = sum(row["value"] is not None and
+                                   row["value"] >= event["limit"]
+                                   for row in event["readings"])
+                        event["over_limit_count"] = over
+                        event["status"] = "confirmed" if over >= 4 else "unconfirmed"
+                        event["finished_at"] = observed_at
                         del pending[key]
+                        if over >= 4:
+                            unit = "W" if key[1] == "power" else "C"
+                            raise RuntimeError(f"{key[0]} reached {key[1]} stop: "
+                                               f"{over}/5 readings >= {event['limit']} {unit}")
                     if not pending:
                         self.ready.set()
                 except Exception as exc:
@@ -261,14 +275,14 @@ class Sampler:
                     self.stop.set()
                     self.ready.set()
                     return
-                self.stop.wait(0.25 if pending else 1.0)
+                self.stop.wait(0.30 if pending else 1.0)
 
     def __enter__(self):
         if not self.thread.is_alive():
             self.thread.start()
         if not self.ready.wait(5):
             self.close()
-            raise RuntimeError("telemetry did not start or confirm initial limit reading")
+            raise RuntimeError("telemetry did not start or complete initial limit window")
         if self.failure or not self.samples:
             self.close()
             raise RuntimeError(self.failure or "telemetry did not start")

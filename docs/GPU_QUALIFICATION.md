@@ -89,11 +89,12 @@ generation, insufficient prompt depth, absent selected-card activity, missed
 VRAM occupancy, or failed native diagnostic. It can stop between HTTP requests;
 one in-flight request may finish or time out after a sensor limit, so keep the
 rig's independent guard active. Reported GPU power is not wall-plug power.
-The first sample at or above a configured temperature or GPU-power limit triggers
-an expedited second reading after 0.25 seconds. The same sensor must still be
-over its limit to stop the phase. A temperature at least 5?C over its limit stops
-immediately. The case receipt records cleared, confirmed, and severe excursions
-in `limit_events`, and raw readings remain in `samples.jsonl`. Device loss,
+The first sample at or above a configured temperature or GPU-power limit starts
+a five-reading window, sampled 0.30 seconds apart (about 1.2 seconds total).
+Four or more readings at or above the same sensor limit stop the phase; fewer
+are recorded as unconfirmed. A temperature at least 5?C over its limit stops
+immediately. The case receipt records unconfirmed, confirmed, and severe
+excursions in `limit_events`, and raw readings remain in `samples.jsonl`. Device loss,
 telemetry errors, and power-cap changes still stop immediately. This confirmation
 filters isolated sensor spikes; it does not establish whether an isolated reported
 power excursion was physical. Orchestration's independent guard remains active.
