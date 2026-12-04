@@ -554,7 +554,12 @@ and concurrent turns to validate the predicted count.
 
 Once Phase L is ready, use separate managed cases for Strata, additional split
 loads, CPU/RAM/NVMe placement, or a different
-quant. Start with catalog and runtime compatibility, then check a real answer,
+quant. The registry loading_stage.context_limit is the tested baseline admission
+ceiling, not the GGUF trained limit or a prediction for every card group. The
+Manager intentionally rejects a larger request until a separate Phase 9C recipe
+has an experimental claim, real load, observed placement, and depth receipt;
+then add that recipe and its measured limit to admission. Phase 9C does not
+automatically teach the Manager or raise the baseline limit. Start with catalog and runtime compatibility, then check a real answer,
 observed placement and headroom, useful context, speed, and physical I/O where
 storage is part of the question. Keep each exact artifact and runtime as its
 own loading recipe and receipt. A successful experiment does not change the
