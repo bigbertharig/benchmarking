@@ -1,0 +1,75 @@
+{
+    "model_id":  "qwen4:35b-a3b",
+    "reviewed_at":  "2026-12-03",
+    "decision":  "trial",
+    "decision_reason":  "Qwen released Apache-2.0 weights and ggml-org published a Q4_K_M GGUF. Compare its local quality, speed, and placement with active Qwen3.8 27B and the previously tested Qwen3.6 35B-A3B.",
+    "official_model_url":  "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "upstream_model_id":  "Qwen/Qwen4-35B-A3B",
+    "release_status":  "released_weights",
+    "license":  "Apache-2.0",
+    "weights_url":  "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "quant_url":  "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf",
+    "quant_file":  "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "quant_size_gb":  36,
+    "quant_sha256":  "064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea",
+    "architecture":  "Qwen4 hybrid DeltaNet and sparse-attention MoE; 35B main parameters, 3B active, plus 20B n-gram embeddings and 2B MTP",
+    "native_context_tokens":  1048576,
+    "target_lane":  "split 3090 plus GTX 1060 capacity lane; placement subject to managed fit and real load",
+    "fit_estimate":  "ggml-org reports Q4_K_M as 36.0 GB on disk but 21.9 GB resident RAM under llama.cpp lazy-mode auto: a 14.1 GB n-gram table stays on NVMe and is read on demand. This may fit the single 24 GB RTX 3090 at compact context, but KV, compute buffers, and CUDA allocations still need a real managed load. Split 3090+1060 placement remains the fallback. A Qwen4-compatible runtime is required.",
+    "local_comparator":  "qwen3.8:27b",
+    "secondary_comparator":  "qwen3.6:35b-a3b",
+    "test_question":  "On the same rig and benchmark suites, does Qwen4 35B-A3B improve quality or throughput versus the prior Qwen3.6 35B-A3B and the active Qwen3.8 27B, at a workable split-GPU context?",
+    "public_evidence":  [
+
+                        ],
+    "no_public_scores_reason":  "The official model card presents aggregate benchmark comparisons without a complete directly comparable prompt, quant, rig, and repetition specification for this GGUF trial; public claims are directional only.",
+    "sources":  [
+                    {
+                        "url":  "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+                        "kind":  "official_model_card",
+                        "finding":  "Official Apache-2.0 weights, architecture, 35B/3B active plus n-gram/MTP components, and native 1,048,576-token context."
+                    },
+                    {
+                        "url":  "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/blob/main/Qwen4-35B-A3B-Q4_K_M.gguf",
+                        "kind":  "quant_publisher",
+                        "finding":  "Q4_K_M GGUF is listed at 36 GB with SHA256 064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea."
+                    },
+                    {
+                        "url":  "https://huggingface.co/blog/qwen4",
+                        "kind":  "platform_release",
+                        "finding":  "Hugging Face release article dated 2026-12-04 reports day-zero llama.cpp support."
+                    },
+                    {
+                        "url":  "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+                        "kind":  "quant_publisher",
+                        "finding":  "Publisher lists Q4/Q6/Q8/BF16 disk and resident sizes, lazy n-gram behavior, and KL/top-token measures from 20 x 512-token samples; these are not task benchmark scores."
+                    }
+                ],
+    "quant_resident_gb":  21.9,
+    "quant_alternatives":  [
+                               {
+                                   "quant":  "Q8_0",
+                                   "file_gb":  59.4,
+                                   "resident_gb":  37.6,
+                                   "fit":  "Split GPU trial; exceeds one RTX 3090",
+                                   "publisher_kl":  0.0359,
+                                   "publisher_same_top_token_pct":  94
+                               },
+                               {
+                                   "quant":  "BF16",
+                                   "file_gb":  111.1,
+                                   "resident_gb":  70.1,
+                                   "fit":  "Requires CPU offload or another placement strategy; exceeds aggregate rig VRAM",
+                                   "publisher_kl":  0,
+                                   "publisher_same_top_token_pct":  100
+                               },
+                               {
+                                   "quant":  "Q6_K",
+                                   "file_gb":  51,
+                                   "resident_gb":  29.2,
+                                   "fit":  "Split GPU trial",
+                                   "publisher_kl":  0.0479,
+                                   "publisher_same_top_token_pct":  92.9
+                               }
+                           ]
+}

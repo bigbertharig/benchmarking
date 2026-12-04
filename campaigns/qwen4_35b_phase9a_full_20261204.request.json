@@ -1,0 +1,38 @@
+{
+    "tests":  [
+                  {
+                      "suite":  "bench-reasoning",
+                      "tasks":  [
+                                    "gsm8k",
+                                    "bbh",
+                                    "drop",
+                                    "ifeval"
+                                ],
+                      "limit":  50
+                  },
+                  {
+                      "suite":  "bench-reasoning",
+                      "tasks":  [
+                                    "mmlu_pro"
+                                ],
+                      "limit":  20
+                  },
+                  {
+                      "suite":  "bench-code"
+                  },
+                  {
+                      "suite":  "bench-geoimport"
+                  },
+                  {
+                      "suite":  "bench-pipeline"
+                  },
+                  {
+                      "suite":  "bench-runtime"
+                  }
+              ],
+    "name":  "qwen4_35b_phase9a_full_20261204",
+    "models":  [
+                   "qwen4:35b-a3b"
+               ],
+    "run_class":  "full"
+}

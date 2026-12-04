@@ -2,7 +2,7 @@
 
 The process for taking a new model from research to published scores (Part 1, current), and the log of
 past integrations (Part 2, history). Rewritten 2026-10-23 for how the rig runs now: every load goes
-through the rig manager (llm-gateway), Phases 3-6 run as a lane, and Phase 9 as a campaign, both
+through the rig manager (llm-gateway), Phases 3-6 run as a lane, and the Phase 9A suite branch as a campaign, both
 started as runs in the rig's report.
 
 **Required first step for a new model:** complete [MODEL_RESEARCH_GATE.md](MODEL_RESEARCH_GATE.md)
@@ -22,7 +22,7 @@ versus parallel execution.
 1. Research and register the candidate, then publish the model-library export.
    A rig survey is needed when hardware changes; it is not repeated for every
    model. Candidate status is valid for explicit tests.
-2. Establish a basic profile with real loads: a useful working context,
+2. Establish a basic one-chat profile with real loads: a useful working context,
    placement and memory headroom, a short answer check, and load/decode timing.
    Probe compact and larger contexts and split placement where the model needs
    them. Run a deeper context curve only when the intended use or initial
@@ -33,15 +33,14 @@ versus parallel execution.
    `in_progress` model may run diagnostic `smoke` blocks; `provisional`,
    `validated`, and `full` blocks require `ready_for_benchmark`. A blocked
    model cannot enter a campaign request.
-3. Submit models and suites. `scripts/active/submit_campaign_request.py`
-   compiles a small request into the existing campaign-v1 blocks and starts a
-   managed, resumable run. It groups
-   suites by model so the runner can reuse one load, and leaves card choice to
-   rig admission. The campaign runner schedules separate model groups against
-   available capacity, checkpoints results, and resumes interrupted blocks.
-   See `docker/CAMPAIGN_RUNNER.md` for the current command path.
-4. Review scored receipts, then deliberately update registry status, roles,
-   and offers. A passing load or benchmark does not auto-promote a model.
+3. Once Phase L records the baseline one-chat load as ready, choose any of
+   three independent Phase 9 branches: benchmark suites (9A), shared-weight
+   multi-chat capacity (9B), or advanced Strata/split-load research (9C).
+   None of these branches requires either of the others. The suite branch uses
+   `scripts/active/submit_campaign_request.py` to compile and start the
+   existing managed, resumable campaign; see `docker/CAMPAIGN_RUNNER.md`.
+4. Review each branch's receipts and deliberately update registry status,
+   roles, or offers. A passing load or experiment does not auto-promote a model.
 
 Onboarding is the judgment-heavy stage. After that, suite execution is a
 deterministic managed run: preflight, load, execute, save results, and emit one
@@ -49,10 +48,14 @@ terminal receipt. The existing completion watcher waits on that receipt with
 filesystem events rather than asking an LLM to poll model or GPU state.
 
 The submit command is the current CLI bridge. Gateway still lacks a single
-user-facing “models + suites” submission endpoint; adding that endpoint should
+user-facing ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œmodels + suitesÃƒÂ¢Ã¢â€šÂ¬Ã‚Â submission endpoint; adding that endpoint should
 reuse this request shape and the existing runner rather than create another
 scheduler. The detailed phases below remain the evidence procedures for each
 stage, not a fixed requirement to run every experiment on every model.
+
+Phases R and 0 prepare the artifact; Phases 1-8 establish the basic load and
+Phase L records readiness. The three Phase 9 branches extend that result
+independently and can be run in any order.
 
 ## Scope and status
 
@@ -101,23 +104,28 @@ was run. Use the existing managed placement experiments for complex models.
 | R (required before 0) | Public research and shortlist | `MODEL_RESEARCH_GATE.md`; record in `research/candidates/`; `check_model_research.py <model-id>` | Official weights and quant identified, public claims sourced, rig-fit estimate and local comparator recorded, trial decision passes |
 | 0 | Download | on the rig, to the NVMe hotset, then the shared library | download: size and SHA-256 match the source; library copy: size |
 | 1 | Register | registry entry, `model_library.py export`, `rigctl fit` | `check` ok, `fit` says it fits |
-| 2 | Context bounds and serving capacity | `run_model_context_bounds.py` on compact and ceiling GPU groups; for shared-weight candidates, `shared_kv_capacity_probe.py` | manager min/max fits and real loads pass; intended multi-chat models also have a measured context-memory curve, safe chat count, and concurrent speed |
+| 2 | Context bounds | `run_model_context_bounds.py` on compact and ceiling GPU groups | manager min/max fits and real loads pass |
 | 3 | First load | the lane (`rigctl load-model` through the manager) | the model serves, every layer on the GPUs |
 | 4 | Litmus | the lane (`litmus.py`) | the 3 checks pass, or each failure is documented |
 | 5 | Runtime characterization | the lane (`runtime_char.py`) | a `results/runtime_experiments/` record |
 | 6 | Smoke (limit 10) | the lane (`phase4.sh`) | every suite scores; raw answers read |
 | 7 | Settings experiments (optional) | operator's choice after reading Phase 6: the lane's thinking A/B (`LANE_START_AT=7`), experiments by hand | each Phase 6 problem tried against the options that could fix it |
 | 8 | Depth check | `capacity_run.py` at the validated compact and ceiling contexts | 10%/90% final-answer recall and speed recorded; deep-context claims only after a passing result |
-| L (before 9) | Loading and context decision | `MODEL_LOADING_GATE.md`; summarize the working recipe and tested context in the registry | a useful load method and context limit are known before the full campaign |
-| 9 | Full run (limit 50 + full code) | a campaign | all blocks complete |
+| L (ready) | Baseline one-chat loading decision | `MODEL_LOADING_GATE.md`; summarize the working recipe and tested context in the registry | a useful load method and context limit are known; Phase 9 branches can begin independently |
+| 9A (optional) | Benchmark suites | a managed campaign | requested blocks complete and scores recorded |
+| 9B (optional) | Shared-weight multi-chat capacity | `shared_kv_capacity_probe.py` plus concurrent saturation checks | measured per-chat memory curve, parent and worker reserves, safe chat count and speed before a multi-chat offer |
+| 9C (optional) | Advanced loading research | separate managed Strata, split-load, or tier-placement cases on the exact artifact | each new runtime/placement gets its own fit, answer, context, speed and receipt before being called ready |
 | 10 | Finalize | registry status and notes, integration log | the model is discoverable with its settings |
 
 For simple llama.cpp models, Phases 2-5 and 8 establish the loading and context decision without
 extra placement experiments. For complex MoE, offload, split-runtime or multi-chat recipes, use
 `LANE_STOP_AFTER=5` or managed experiments to find a useful load. The Phase 6 smoke may help diagnose
-settings before the loading decision is finalized; Phase L gates the full Phase 9 campaign. Do not infer
-that one quant or runtime validates another. Phase 2 sizes context before the lane, Phase 7 is a separate
-settings decision, and Phase 8 checks depth before Phase L. The manager
+settings before the loading decision is finalized; Phase L establishes baseline
+one-chat loading readiness. Do not infer that one quant or runtime validates
+another. Phase 2 sizes context before the lane, Phase 7 is a separate settings
+decision, and Phase 8 checks depth before Phase L. After L, Phase 9A suites,
+Phase 9B multi-chat capacity, and Phase 9C advanced loading research are
+independent choices. The manager
 does placement: say which cards a lane uses, and it checks the fit and picks context and split.
 
 For a recipe that uses a new runtime, quant, or placement, check its loading record before a full
@@ -126,8 +134,8 @@ An absent field on a historical model means its loading evidence has not yet bee
 not invalidate existing benchmark receipts. Add the summary when that model is next reviewed.
 
 Research Phase R precedes the existing whole-number sequence for new integrations. Historical entries in Part 2, existing receipts,
-run IDs, and helper filenames retain their old labels. The legacy mapping is 1.5→2, 2→3, 3→4,
-3.5→5, 4→6, 4.5→7, 4.7→8, 5→9, and 6→10. In particular, `phase3_` and `phase4_` receipt paths,
+run IDs, and helper filenames retain their old labels. The legacy mapping is 1.5ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢2, 2ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢3, 3ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢4,
+3.5ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢5, 4ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢6, 4.5ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢7, 4.7ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢8, 5ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢9, and 6ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢10. In particular, `phase3_` and `phase4_` receipt paths,
 `phase4.sh`, `suggest_p45.py`, and `_w_p45_` run IDs are stable artifact identifiers, not current
 phase numbers. New lane commands use `LANE_START_AT=7` and `LANE_STOP_AFTER=5`; the old values
 `4.5` and `3` remain accepted aliases for existing automation.
@@ -246,12 +254,33 @@ Then:
 python3 scripts/active/model_library.py export
 python3 scripts/active/model_library.py check
 python3 scripts/active/model_library.py model <short-id>
+python3 scripts/active/export_model_library.py sync
+cd ~/llm_orchestration
+BENCHMARKING_ROOT=~/benchmarking python3 shared/scripts/sync_model_library.py sync
+BENCHMARKING_ROOT=~/benchmarking python3 shared/scripts/sync_model_library.py check
+BENCHMARKING_ROOT=~/benchmarking python3 tools/generate_profiles.py
+BENCHMARKING_ROOT=~/benchmarking python3 tools/generate_profiles.py --check
+# Deploy shared/model_library/{model_library.json,model_tuning_profiles.json,
+# models.catalog.json,model_access.json} to the rig's matching local checkout.
 rigctl fit <short-id>                  # the harness picks the cards: ctx, split, MiB per card
 rigctl fit <short-id> --gpus 1,2       # or for the cards a lane will use
 ```
 
-**Gate**: `check` reports ok; `model <short-id>` resolves the expected GGUF and settings; `fit` says it
-fits on the cards you intend to use, with headroom on every card.
+The rig reads its own imported `model_library.json` snapshot, so the Pi export and catalog check
+alone do not make a new model visible to `rigctl fit`. Sync the imported library to the rig
+before fit; candidates stay out of routine interactive offers. Before a rig-side
+runner job, also compare its script and imported helpers with the Pi Benchmarking
+source and sync any stale copies. The context-bounds runner must request
+`--use benchmark`; a stale `--use chat` copy rejects testing candidates.
+Before running benchmark suites on the rig, deploy the Pi Benchmarking
+`model_registry.json`, `model_library_export.json`, `model_tuning_profiles.json`,
+`models.catalog.json`, `custom_tasks/model_prompt_profiles.json`, and
+`benchmark_methodologies.json` to the rig-side Benchmarking checkout. A stale
+tuning export can prevent prompt resolution; a stale methodology catalog can
+reject a suite result after generation even when the model answered correctly.
+
+**Gate**: both `check` commands report ok; `model <short-id>` resolves the expected GGUF and settings;
+`fit` says it fits on the cards you intend to use, with headroom on every card.
 
 ## Phase 2: Context bounds before smoke
 
@@ -277,38 +306,6 @@ alone; a claimed deployment maximum also requires deep-context recall evidence.
 **Gate**: the terminal receipt passes every distinct group, with min and max loads fully offloaded and
 unloaded. Record the observed bounds in the model's registry notes; keep the trained ceiling in
 `context_bounds.max` even when this rig cannot reach it.
-
-### Shared-weight chat capacity (when the intended deployment shares weights)
-
-A split load that adds a worker card to reach the trained context ceiling is not evidence for multiple
-independent chats. For a model intended to serve several chats from one weight load, complete this hardware
-check before the quality campaign:
-
-1. Measure the largest single-card parent context and its speed.
-2. Add the smallest intended worker card and verify the trained ceiling with a real load and Phase 8 recall.
-3. Run `shared_kv_capacity_probe.py` in a managed hardware session. It creates Q4 worker contexts at several
-   capacities, measures direct worker and parent allocation, fits `fixed MiB + MiB/token`, and verifies that
-   detach returns memory to baseline.
-4. Let the probe pack full-size chats only while direct NVIDIA free-memory telemetry retains the configured
-   parent and worker reserves. Measure labeled concurrent turns at one chat, one chat per worker card, and
-   the safe saturation count.
-
-The probe is benchmark-only and must run inside a session that owns every named card; do not launch its
-Docker runtime against unreserved hardware. Preserve the raw allocation rows as well as the fitted formula.
-The formula predicts admission, but the measured saturation receipt decides the published maximum. Keep the
-ordinary split-model placement and the shared-weight worker-pool placement as separate recipes.
-
-```bash
-python3 scripts/integration/shared_kv_capacity_probe.py \
-  --model /data/model-hotset/<model-dir>/<model>.gguf \
-  --worker-gpus 1,3,4,5 \
-  --output results/runtime_experiments/<slug>_shared_kv_capacity_<date>.json
-```
-
-**Additional gate for shared-weight offers**: the memory curve has at least three distinct context sizes,
-all labeled turns pass, safe saturation is measured with cleanup verified, and the registry records KV type,
-per-chat formula, reserves, placement, maximum chats, and concurrent speed. A conventional one-slot model
-does not need this additional gate.
 
 ## Phases 3-6: the lane
 
@@ -373,7 +370,7 @@ Every model behaves differently; do not inherit a family default because it pass
 Phase 7 is a menu, not a checklist (operator, 2026-10-22), and never automatic: the lane stops after
 the Phase 6 smoke, and the operator reads the results and decides whether Phase 7 runs and with which
 experiments (operator, 2026-10-23). It is optional: a model whose Phase 6 results
-show nothing to fix can go straight to Phase 9, and a model only tries the options that bear on what Phase 6
+show nothing to fix can go straight to Phase 8 and L, and a model only tries the options that bear on what Phase 6
 showed. Pick experiments from the symptoms:
 
 | Phase 6 symptom | Options to try |
@@ -430,9 +427,9 @@ receipt. A failed 10% probe is corrected before spending time on 90%; a 90% fail
 The fit/load bounds and the 10%/90% checks answer different questions. Passing Phase 2 says the model
 fits in memory; passing Phase 8 says it can use that context for retrieval. Summarize the usable
 context in `loading_stage` at Phase L. If deep recall fails, record the lower tested context that works;
-Phase 9 may still run there. Do not publish an untested ceiling as the usable context limit.
+Phase 9 branches may still run there. Do not publish an untested ceiling as the usable context limit.
 
-## Phase 9: Full Run
+## Phase 9A: Benchmark suites
 
 Reasoning at limit 50 (gsm8k, bbh, drop, ifeval), MMLU-Pro at limit 20, the full code suite (HumanEval +
 MBPP, 542 problems), geoimport, pipeline and runtime, with the Phase 7 settings. Run it as a campaign:
@@ -506,6 +503,72 @@ This prints a `CAPACITY_COMPLETION_ALERT` as soon as the terminal receipt is wri
 
 The run rebuilds [results/RUNTIME_REFERENCE.md](results/RUNTIME_REFERENCE.md); what the numbers mean, and the
 other speed and PCIe tools, are in [RIG_PERFORMANCE.md](RIG_PERFORMANCE.md).
+
+## Phase 9B: Shared-weight chat capacity
+
+A split load that adds a worker card to reach the trained context ceiling is not evidence for multiple
+independent chats. For a model intended to serve several chats from one weight load, complete this hardware
+check after Phase L and before making a multi-chat offer:
+
+1. Measure the largest useful single-card parent context and its speed with all weights on the parent.
+2. Choose a target chat context on the smallest intended worker card (for example 6 GB, then
+   8 GB) and verify a real worker chat plus Phase 8 recall. If the trained ceiling is beyond
+   this topology's capacity, record the highest validated worker context separately; the
+   trained ceiling is not a prerequisite for shared-weight chat tests.
+3. Run `shared_kv_capacity_probe.py` in a managed hardware session for its supported
+   worker KV format. It creates contexts at several capacities, measures direct
+   worker and parent allocation, fits `fixed MiB + MiB/token`, and verifies that
+   detach returns memory to baseline.
+4. Let the probe pack full-size chats only while direct NVIDIA free-memory telemetry retains the configured
+   parent and worker reserves. Measure labeled concurrent turns at one chat, one chat per worker card, and
+   the safe saturation count.
+
+The probe is benchmark-only and must run inside a session that owns every named card; do not launch its
+Docker runtime against unreserved hardware. Preserve the raw allocation rows as well as the fitted formula.
+The formula predicts admission, but the measured saturation receipt decides the published maximum. Keep the
+ordinary split-model placement and the shared-weight worker-pool placement as separate recipes.
+
+```bash
+python3 scripts/integration/shared_kv_capacity_probe.py \
+  --model /data/model-hotset/<model-dir>/<model>.gguf \
+  --worker-gpus 1,3,4,5 \
+  --output results/runtime_experiments/<slug>_shared_kv_capacity_<date>.json
+```
+
+**Additional gate for shared-weight offers**: the memory curve has at least three distinct context sizes,
+all labeled turns pass, safe saturation is measured with cleanup verified, and the registry records KV type,
+per-chat formula, reserves, placement, maximum chats, and concurrent speed. A conventional one-slot model
+does not need this additional gate.
+
+The formula is measured for each exact model, quant, KV type and serving topology.
+For example, `qwen3.6:35b-a3b-xl` with Q4 worker KV measured
+`ceil(1958 * context_tokens / 262144)` MiB per worker chat; its controller
+also reserves 272 MiB on each worker, 416 MiB on the parent, and 74 MiB of
+parent state per attached child. Its measured safe maximum with a main chat
+was six children, even though more worker VRAM remained. These numbers come
+from `results/runtime_experiments/qwen35_q4_context_stacking_20261118/` and
+must not be copied into a Qwen4 admission rule. Use live driver `memory.free`
+and concurrent turns to validate the predicted count.
+
+## Phase 9C: Advanced loading research
+
+Once Phase L is ready, use separate managed cases for Strata, additional split
+loads, CPU/RAM/NVMe placement, or a different
+quant. Start with catalog and runtime compatibility, then check a real answer,
+observed placement and headroom, useful context, speed, and physical I/O where
+storage is part of the question. Keep each exact artifact and runtime as its
+own loading recipe and receipt. A successful experiment does not change the
+baseline loading record or promote an advanced route automatically. Follow
+`STRATA_RUNNER_GUIDE.md` for Strata cases and `MODEL_LOADING_GATE.md` for a
+new recipe's readiness record.
+
+AMD-only and NVIDIA+AMD trials are separate managed recipes, with Vulkan and
+CUDA+Vulkan runtime images respectively. They are not covered by a CUDA-only
+llama.cpp upgrade smoke. For either route, record the selected card IDs,
+actual layer/buffer placement, a short answer, power-guard state, and clean
+lease release. Before using a newly built mixed image, repeat the AMD-only and
+mixed lifecycle checks in the Orchestration
+`docs/MANAGED_AMD_LIFECYCLE_20261202.md` process and retain its image identity.
 
 ## Phase 10: Finalize
 
@@ -683,13 +746,31 @@ Cards: <group> | GGUF: <file> (<size>, SHA-256 checked) | Source: <url>
 - Phase 6 smoke: <key scores>; suggestions: <SUGGEST lines or NOTHING TO FIX>
 - Phase 7: <experiments and results, or none>; chosen: <settings>
 - Phase 8: 10%/90% depth checks at validated bounds <pass or known limit>
-- Phase 9: campaign `<name>`: <key scores>, <time>
+- Phase 9A, if run: campaign `<name>`: <key scores>, <time>
+- Phase 9B or 9C, if run: <recipe, receipt, outcome>
 - Known limits: <...>
 ```
 
 ---
 
 # Part 2: Integration Log
+
+## Integration: qwen4:35b-a3b (2026-12-04)
+
+Cards: GPU0, RTX 3090 Ti | GGUF: `Qwen4-35B-A3B-Q4_K_M.gguf` (36,007,915,136 bytes; SHA-256 `064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea`) | Source: ggml-org/Qwen4-35B-A3B-GGUF
+
+- Phases 0-1: verified NVMe and 4TB copies; registered `qwen4:35b-a3b` as a testing candidate, imported to Orchestration, and fitted on GPU0. Old b11669 failed on the `qwen4` pre-tokenizer; b12977 candidate passed a Qwen4 smoke and 16/16 old-model regressions after giving Qwen3.8's thinking profile a sufficient output budget. The promoted image retained b11669 for rollback.
+- Phase 2: first max fit projected 207616 tokens but failed a CUDA compute-buffer allocation. After recording the tested cap, the checkpointed bounds gate passed 8192..188416 on GPU0: `results/model_context_bounds_qwen4_35b_a3b_g0_validated_20261204/terminal.json`.
+- Lane: `lanes-qwen4-35b-a3b-g0-sync-20261204`, `/mnt/shared/logs/benchmarks/worker_lanes_20261204_024315/lane_gpu0.log`. Initial suite pass had stale rig-side Benchmarking exports and was stopped; the synchronized rerun is the scored receipt.
+- Phase 3: managed load at 16K in 20.0 s; 41/41 layers offloaded to GPU0, approximately 21,321 MiB driver VRAM.
+- Phase 4: arithmetic and code passed. The no-system-prompt JSON litmus returned valid JSON in a Markdown fence; the registered system prompt and API JSON response mode returned raw JSON.
+- Phase 5: 128.82 decode tokens/s and 302.8 W average in the synchronized lane.
+- Phase 6 smoke: pipeline 6/6; first-50 HumanEval base 49/50 and plus 48/50 (recorded by a resumed standard code harness after syncing the methodology catalog); reasoning 5/5 tasks. Flexible BBH 0.8963, GSM8K 1.0, DROP 0.70, MMLU-Pro 0.7857, strict IFEval 1.0. The lane suggested a system prompt for raw JSON; the registered prompt already fixes that route.
+- Phase 7: no A/B run; keep the registered `--reasoning off` baseline for the initial comparison. Revisit settings if full suites confirm a weakness.
+- Phase 8: 188416-token GPU0 load and 10%/90% final-answer recall passed. The 90% probe sent 180281 prompt tokens, recalled the code, and took 84.0 s to first token: `results/runtime_experiments/qwen4_35b_a3b_capacity_g0_ctx188416_20261204.json`.
+- Phase L: `ready_for_benchmark` on GPU0, default 16K and tested solo-card limit 188416. Trained context 1048576 is preserved in the registry and is not a deployment claim. Phase 9 suites, multi-chat admission formula, and Strata/split experiments are independent follow-ups.
+- Phase 9A: full six-block campaign qwen4-35b-phase9a-full-v2-20261204 is running from the Pi request campaigns/qwen4_35b_phase9a_full_20261204.request.json; compare its completed results with the Qwen3.6 35B receipts. The first submission used the wrong rig runner path and exited before any suite; v2 uses the rig checkout.
+- Runtime route regression: after the b12977 CUDA promotion and catalog sync, managed AMD-only 7B and NVIDIA+AMD 14B checks passed on their separate pinned images, with observed layer placement, answers, guard ok, and empty leases after unload. This validates routing, not Qwen4 on AMD; see Orchestration docs/MANAGED_AMD_LIFECYCLE_20261202.md.
 
 ## Integration: nemotron-3.5-bolt:74b-a9b (2026-10-23)
 
@@ -1146,37 +1227,37 @@ GGUF: `gemma-4-12B-it-Q4_K_M.gguf` | Size: 7.4 GB (Q4_K_M) | Source: HuggingFace
 - Notes: File already present on shared drive.
 
 ### Phase 1: Register
-- [x] `model_tuning_profiles.json` — GGUF key added (`gemma-4-12B-it-Q4_K_M.gguf`)
-- [x] `model_tuning_profiles.json` — short alias added (`gemma-4:12b`)
-- [x] `models.catalog.json` — entry added (tier 2, split_gpu, pair_1_3/pair_4_5)
-- [x] System prompt: Worker (strict) — same family as other Gemma 4 models
+- [x] `model_tuning_profiles.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â GGUF key added (`gemma-4-12B-it-Q4_K_M.gguf`)
+- [x] `model_tuning_profiles.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â short alias added (`gemma-4:12b`)
+- [x] `models.catalog.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â entry added (tier 2, split_gpu, pair_1_3/pair_4_5)
+- [x] System prompt: Worker (strict) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â same family as other Gemma 4 models
 - [x] Runtime config: ctx_size=8192, batch_size=64, n_gpu_layers=999
 - Notes: Used same prompt and config pattern as gemma-4-e4b/e2b. Split placement matches qwen2.5-coder:14b and phi-4:14b split groups.
 
 ### Phase 2: First Load
 - [x] Runtime started with `run_runtime.sh`
 - [x] `/v1/models` responds with correct model ID (`gemma-4-12B-it-Q4_K_M.gguf`)
-- [x] Docker logs checked — no warnings (thinking=1 as expected for Gemma 4)
+- [x] Docker logs checked ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no warnings (thinking=1 as expected for Gemma 4)
 - [x] VRAM usage: GPU 1: 3372 MiB, GPU 3: 4060 MiB, CPU mapped: 924 MiB
 - [x] Load time: ~40s
 - [x] Runtime image: `llama-runtime:b8884-candidate` (b8884-750579ff1)
-- [x] Extra args needed: `--tensor-split 1,1` (NOT `1,0,1,0,0,0` — use 2-value mask matching visible GPUs), `-fit off` (auto-fitter fails with forced `--n-gpu-layers 999`), no forced n-gpu-layers
+- [x] Extra args needed: `--tensor-split 1,1` (NOT `1,0,1,0,0,0` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â use 2-value mask matching visible GPUs), `-fit off` (auto-fitter fails with forced `--n-gpu-layers 999`), no forced n-gpu-layers
 - Notes:
   - First attempt with `--n-gpu-layers 999`: auto-fitter aborted ("n_gpu_layers already set by user to 999, abort")
-  - Second attempt without forced layers but `--tensor-split 1,0,1,0,0,0`: OOM on CUDA0 — the 6-value split mask doesn't match 2 visible GPUs, full 7024 MiB allocated to device 0
+  - Second attempt without forced layers but `--tensor-split 1,0,1,0,0,0`: OOM on CUDA0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the 6-value split mask doesn't match 2 visible GPUs, full 7024 MiB allocated to device 0
   - Third attempt with `--tensor-split 1,1 -fit off --n-gpu-layers 48`: success, model split across both GPUs
   - Model buffer: CUDA0=3102 MiB, CUDA1=3786 MiB, CPU=924 MiB
   - KV cache: 34 MiB (non-SWA, 8 layers) + 212.5 MiB (SWA, 40 layers)
 
 ### Phase 3: Litmus Test
-- [x] Reasoning check (555): **PASS** — clean "555" response, no think tags
-- [!] JSON check: **FAIL** — wraps JSON in ```json markdown fences (known Gemma 4 behavior, consistent with E4B/E2B)
-- [x] Code generation check: **PASS** — clean function output (wraps in ```python but function present)
-- Fixes applied: none — JSON fencing is a known Gemma 4 trait handled by system prompt at bench time
+- [x] Reasoning check (555): **PASS** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean "555" response, no think tags
+- [!] JSON check: **FAIL** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â wraps JSON in ```json markdown fences (known Gemma 4 behavior, consistent with E4B/E2B)
+- [x] Code generation check: **PASS** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean function output (wraps in ```python but function present)
+- Fixes applied: none ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â JSON fencing is a known Gemma 4 trait handled by system prompt at bench time
 - Notes: thinking=1 active in runtime but content field receives the answer correctly. `--patch-think-tag-strip` will be needed for DROP (same as all Gemma 4 models).
 
-### Phase 4: Smoke Runs → merged with Phase 5
-- Skipped standalone smoke (limit 5) — went directly to full runs since pipeline is fast and code has no limit option.
+### Phase 4: Smoke Runs ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ merged with Phase 5
+- Skipped standalone smoke (limit 5) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â went directly to full runs since pipeline is fast and code has no limit option.
 
 ### Phase 5: Full Run
 - [x] bench-pipeline (full): json_schema 23.1%, cmd_safety 75.0%, ambiguity 46.2%, tool_plan 93.3%, orch_tradeoff 83.3%, long_context 92.9%
@@ -1186,10 +1267,10 @@ GGUF: `gemma-4-12B-it-Q4_K_M.gguf` | Size: 7.4 GB (Q4_K_M) | Source: HuggingFace
 - Flags needed: `-e BENCHMARK_DISABLE_AUTO_RESERVE=1` for all suites, `--patch-think-tag-strip` for reasoning
 - Notes:
   - Pipeline took ~45 min on split 1060s. Non-zero on all 6 tests.
-  - Code took ~12 hours on split 1060s (542 problems at ~0.75/min). Low HumanEval consistent with other Gemma 4 models — markdown code fences stripped by evalplus sanitizer.
+  - Code took ~12 hours on split 1060s (542 problems at ~0.75/min). Low HumanEval consistent with other Gemma 4 models ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â markdown code fences stripped by evalplus sanitizer.
   - First reasoning attempt (v1) failed: rig root disk 100% full, HuggingFace dataset download failed. Fixed by `docker container prune && docker image prune` (freed 22 GB). Retried as v2.
   - Reasoning v2 (l100): GSM8K completed: strict 0.01, flexible 0.10. Low strict score is format mismatch: model outputs `$18` instead of `#### 18`. Flexible extract also low because `$` prefix confuses number extractor. Known Gemma 4 output format issue, not a capability issue.
-  - L100 BBH/DROP never completed — l100 BBH on split 1060s estimated 50+ hours. Run was stopped in favor of A/B testing approach.
+  - L100 BBH/DROP never completed ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â l100 BBH on split 1060s estimated 50+ hours. Run was stopped in favor of A/B testing approach.
   - **A/B Test: Thinking On vs Off (BBH l5)**:
     - Two runtimes loaded: `gemma4-12b-budget1024` (GPUs 1+3, port 11440, `--reasoning-budget 1024`) and `gemma4-12b-nobudget` (GPUs 4+5, port 11441, `--reasoning-budget 0`)
     - Both running BBH l5 (135 requests each) simultaneously
@@ -1200,17 +1281,17 @@ GGUF: `gemma-4-12B-it-Q4_K_M.gguf` | Size: 7.4 GB (Q4_K_M) | Source: HuggingFace
     - **Recommendation for Gemma 4 12B benchmarks**: Use `--reasoning-budget 0` for all reasoning suites. The model reasons well in the visible output without needing the hidden thinking channel.
   - **Brain re-run (2026-06-13)**: BBH l50 and DROP l50 on brain (3090) with `--reasoning-budget 0` and `--patch-think-tag-strip`:
     - BBH l50: 0.8067 (confirmed l5 A/B test score of 0.822)
-    - DROP l50: EM 0.7400, F1 0.7892 — first DROP score, very strong
+    - DROP l50: EM 0.7400, F1 0.7892 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â first DROP score, very strong
     - Runtime: brain (GPU 0, 3090), `llama-runtime:b8884-candidate`, ~75 min total
     - Run name: `gemma4_12b_brain_l50_v1`
     - Note: Previous overnight attempt failed due to using default `sm61-sm86` image (Gemma 4 arch unsupported). Fixed by specifying `--image llama-runtime:b8884-candidate`.
 
 ### Phase 6: Finalize
-- [x] BENCHMARK_SCORES.md updated — family summary, pipeline, code, reasoning tables + notes (updated with brain l50 BBH/DROP)
-- [x] Model inventory updated — added the 12B split to the model list used at the time
-- [x] Runtime notes added — recorded Gemma 4 thinking behavior and context sizes
-- [x] BENCHMARK_LESSONS_LEARNED.md updated — thinking A/B test results, split-load findings, runtime image mismatch lesson
-- Notes: BBH 0.807 at l50 confirms l5 A/B test. DROP F1 0.789 is competitive with 26B-A4B (0.785) and 31B (0.793). GSM8K format issue (0.10) remains — known Gemma 4 output format, not capability.
+- [x] BENCHMARK_SCORES.md updated ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â family summary, pipeline, code, reasoning tables + notes (updated with brain l50 BBH/DROP)
+- [x] Model inventory updated ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â added the 12B split to the model list used at the time
+- [x] Runtime notes added ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â recorded Gemma 4 thinking behavior and context sizes
+- [x] BENCHMARK_LESSONS_LEARNED.md updated ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â thinking A/B test results, split-load findings, runtime image mismatch lesson
+- Notes: BBH 0.807 at l50 confirms l5 A/B test. DROP F1 0.789 is competitive with 26B-A4B (0.785) and 31B (0.793). GSM8K format issue (0.10) remains ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â known Gemma 4 output format, not capability.
 
 ## Integration: gpt-oss 20B (2026-06-12)
 
@@ -1225,18 +1306,18 @@ Architecture: MoE, 21B total params, 3.6B active. OpenAI's first open-weight mod
 - Notes: Downloaded via wget from HuggingFace. MXFP4 is a native quantization format (not post-training quant like Q4_K_M).
 
 ### Phase 1: Register
-- [x] `model_tuning_profiles.json` — GGUF key added (`gpt-oss-20b-mxfp4.gguf`)
-- [x] `model_tuning_profiles.json` — short alias added (`gpt-oss:20b`)
-- [x] `models.catalog.json` — entry added (tier 3, single_gpu/brain)
+- [x] `model_tuning_profiles.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â GGUF key added (`gpt-oss-20b-mxfp4.gguf`)
+- [x] `model_tuning_profiles.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â short alias added (`gpt-oss:20b`)
+- [x] `models.catalog.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â entry added (tier 3, single_gpu/brain)
 - [x] System prompt: Worker (strict)
 - [x] Runtime config: ctx_size=16384, batch_size=128, n_gpu_layers=999
 - [x] Extra args: `--jinja` (required for OpenAI chat template)
-- Notes: First MXFP4 model in our catalog. MoE with 3.6B active — should be fast despite 20B total.
+- Notes: First MXFP4 model in our catalog. MoE with 3.6B active ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â should be fast despite 20B total.
 
 ### Phase 2: First Load
 - [x] Runtime started with `run_runtime.sh`
 - [x] `/v1/models` responds with correct model ID (`gpt-oss-20b-mxfp4.gguf`)
-- [x] Docker logs checked — clean load, `thinking = 1` (runtime auto-detects thinking via OpenAI channels)
+- [x] Docker logs checked ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean load, `thinking = 1` (runtime auto-detects thinking via OpenAI channels)
 - [x] VRAM usage: 11,587 MiB on GPU 0 (13GB headroom on 3090)
 - [x] Load time: ~5s
 - [x] Runtime image: llama-runtime:sm61-sm86
@@ -1244,9 +1325,9 @@ Architecture: MoE, 21B total params, 3.6B active. OpenAI's first open-weight mod
 - Notes: Chat template uses OpenAI channel system (`<|start|>`, `<|channel|>`, `<|message|>`, `<|end|>`). Channels: analysis, commentary, final. "Reasoning: medium" preset. Compute buffer: 99.6 MiB. KV cache at ctx 16384.
 
 ### Phase 3: Litmus Test
-- [x] Reasoning check (555): **PASS** — clean "555" in content, reasoning goes to `reasoning_content` field (properly separated)
-- [x] JSON check: **PASS** — clean valid JSON `{"name":"Alice","age":30}`, no markdown fences
-- [x] Code generation check: **PASS** — clean `def is_palindrome(s): return s == s[::-1]`
+- [x] Reasoning check (555): **PASS** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean "555" in content, reasoning goes to `reasoning_content` field (properly separated)
+- [x] JSON check: **PASS** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean valid JSON `{"name":"Alice","age":30}`, no markdown fences
+- [x] Code generation check: **PASS** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean `def is_palindrome(s): return s == s[::-1]`
 - Fixes applied: none needed
 - Notes: Cleanest litmus results of any model tested. thinking=1 but reasoning goes to separate `reasoning_content` field via OpenAI channel system, not inline `<think>` tags. Content field is always clean. No `--reasoning-budget 0` needed, no `--patch-think-tag-strip` needed. This is how thinking SHOULD work.
 
@@ -1255,13 +1336,13 @@ Architecture: MoE, 21B total params, 3.6B active. OpenAI's first open-weight mod
 - [x] bench-code (full 542): HumanEval base 62.2% / plus 58.5%, MBPP base 73.8% / plus 63.5%
 - [x] bench-reasoning --limit 10 (v1, OLD prompt): GSM8K strict 20% / flexible 80%, BBH 6.7%, DROP EM 50% / F1 60%
 - [x] bench-reasoning --limit 10 (v2, FIXED prompt): GSM8K strict 20% / flexible 60%, **BBH 64.1%**, DROP EM 20% / F1 44.8%
-- [x] Raw outputs inspected — BBH extraction failure diagnosed (see notes)
-- [x] All suites produce non-zero scores (except BBH v1 — fixed in v2)
+- [x] Raw outputs inspected ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â BBH extraction failure diagnosed (see notes)
+- [x] All suites produce non-zero scores (except BBH v1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â fixed in v2)
 - Flags needed: None for pipeline/code. `--reasoning-budget 0` added to runtime for reasoning v2 (prompt fix, not thinking suppression).
 - Fixes applied:
   - **BBH 6.7% root cause**: Channel-based thinking puts reasoning in `reasoning_content`, content gets only terse bare letter ("A"). System prompt "keep output minimal" reinforced this. Additionally, when model does output "So the answer is", it wraps answer in markdown bold `**(A)**` which breaks the `get-answer` regex `[Ss]o the answer is \(([A-Za-z])\)`.
   - **Fix**: Changed system prompt to: "reason briefly then conclude with exactly: So the answer is (X). Use plain text only, no markdown formatting." Added `--reasoning-budget 0` to `extra_args` (prevents channel reasoning from consuming output budget).
-  - **Verified**: Manual curl test with updated prompt produces extractable "So the answer is (B)." — regex matches.
+  - **Verified**: Manual curl test with updated prompt produces extractable "So the answer is (B)." ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â regex matches.
 - Notes:
   - Pipeline: ~65s total on 3090. All 6 stages non-zero.
   - Code: ~32 min on 3090. Best HumanEval base (62.2%) and MBPP base (73.8%) in catalog.
@@ -1272,12 +1353,12 @@ Architecture: MoE, 21B total params, 3.6B active. OpenAI's first open-weight mod
 - [x] bench-reasoning --limit 100 (GSM8K, BBH, DROP): COMPLETE
   - Run name: `gptoss_l100_v1`
   - GSM8K: strict 0.15, flexible 0.80 (strict low due to format: model outputs number without `#### N` prefix)
-  - BBH: 0.645 (confirmed l10 smoke score of 0.641 — prompt fix is stable at scale)
+  - BBH: 0.645 (confirmed l10 smoke score of 0.641 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â prompt fix is stable at scale)
   - DROP: EM 0.18, F1 0.351
   - Runtime: brain (GPU 0, 3090), ~82 min total, `--reasoning-budget 0`, `--jinja`
 - [n/a] bench-pipeline: no limit parameter (fixed test set), smoke run is the full run
 - [n/a] bench-code: no limit parameter (fixed test set), smoke run is the full run
-- Notes: GSM8K flexible improved from 0.60 (l10) to 0.80 (l100) — small sample noise at l10. BBH and DROP stable. This model's main strength is code generation (HumanEval 62.2%, MBPP 73.8%).
+- Notes: GSM8K flexible improved from 0.60 (l10) to 0.80 (l100) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â small sample noise at l10. BBH and DROP stable. This model's main strength is code generation (HumanEval 62.2%, MBPP 73.8%).
 
 ### Phase 6: Finalize
 - [x] BENCHMARK_SCORES.md updated (l100 reasoning scores, family summary)
@@ -1291,7 +1372,7 @@ Tier: single (1060 6GB) | GPU target: GPUs 1-5 | Port: 11435-11439
 GGUF: `Phi-4-mini-reasoning-Q4_K_M.gguf` | Size: 2.49 GB (Q4_K_M) | Source: HuggingFace (unsloth/Phi-4-mini-reasoning-GGUF)
 
 Architecture: Dense 3.8B. Microsoft reasoning-focused variant of Phi-4-mini. MIT license.
-Has `<think>`/`</think>` reasoning tokens — similar to DeepSeek-R1 family.
+Has `<think>`/`</think>` reasoning tokens ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â similar to DeepSeek-R1 family.
 
 ### Phase 0: Download
 - [x] GGUF downloaded to `/mnt/shared/models/phi-4-mini-reasoning/`
@@ -1299,56 +1380,56 @@ Has `<think>`/`</think>` reasoning tokens — similar to DeepSeek-R1 family.
 - Notes: Downloaded via wget from HuggingFace (unsloth GGUF conversion).
 
 ### Phase 1: Register
-- [x] `model_tuning_profiles.json` — GGUF key added (`Phi-4-mini-reasoning-Q4_K_M.gguf`)
-- [x] `model_tuning_profiles.json` — short alias added (`phi-4-mini-reasoning:3.8b`)
-- [x] `models.catalog.json` — entry added (tier 1, single_gpu)
+- [x] `model_tuning_profiles.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â GGUF key added (`Phi-4-mini-reasoning-Q4_K_M.gguf`)
+- [x] `model_tuning_profiles.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â short alias added (`phi-4-mini-reasoning:3.8b`)
+- [x] `models.catalog.json` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â entry added (tier 1, single_gpu)
 - [x] System prompt: Worker (strict)
 - [x] Runtime config: ctx_size=4096, batch_size=64, n_gpu_layers=999
-- Notes: Same size as phi-4-mini-instruct but different model — trained specifically for reasoning with think tokens.
+- Notes: Same size as phi-4-mini-instruct but different model ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â trained specifically for reasoning with think tokens.
 
 ### Phase 2: First Load
 - [x] Runtime started with `run_runtime.sh`
 - [x] `/v1/models` responds with correct model ID (`Phi-4-mini-reasoning-Q4_K_M.gguf`)
-- [x] Docker logs checked — no warnings, `thinking = 0` (runtime doesn't auto-detect thinking mode)
+- [x] Docker logs checked ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no warnings, `thinking = 0` (runtime doesn't auto-detect thinking mode)
 - [x] VRAM usage: 2772 MiB on GPU 1
 - [x] Load time: ~3s
 - [x] Runtime image: llama-runtime:sm61-sm86
-- [x] Extra args needed: `--reasoning-budget 0` tested but has NO EFFECT — think tokens are structural (same as DeepSeek-R1)
+- [x] Extra args needed: `--reasoning-budget 0` tested but has NO EFFECT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â think tokens are structural (same as DeepSeek-R1)
 - Notes: Chat template detected as Phi-style (`<|system|>`, `<|user|>`, `<|assistant|>`). KV cache 272 MiB (q8_0). Model metadata includes `general.finetune = reasoning`.
 
 ### Phase 3: Litmus Test
-- [!] Reasoning check (555): **FAIL** — correct answer (555) but wrapped in verbose `<think>` chain-of-thought
-- [!] JSON check: **FAIL** — think tags + wraps JSON in ```json markdown fences
-- [!] Code generation check: **FAIL** — think tags present, function is correct inside
-- Fixes applied: None effective — `--reasoning-budget 0` does not suppress think tokens. They are structural (baked into model vocabulary/training), not an API feature.
+- [!] Reasoning check (555): **FAIL** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â correct answer (555) but wrapped in verbose `<think>` chain-of-thought
+- [!] JSON check: **FAIL** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â think tags + wraps JSON in ```json markdown fences
+- [!] Code generation check: **FAIL** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â think tags present, function is correct inside
+- Fixes applied: None effective ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â `--reasoning-budget 0` does not suppress think tokens. They are structural (baked into model vocabulary/training), not an API feature.
 - Notes: Identical behavior to DeepSeek-R1 family. The model always generates `<think>...</think>` blocks before the answer. Answers themselves are correct. Will use `--patch-think-tag-strip` at bench time for BBH/DROP. Code suite will have degraded results (evalplus sanitizer strips think + code together). This is a known limitation for think-token models.
 
 ### Phase 4: Smoke Runs (limit 10)
 - [x] bench-pipeline: json_schema 0%, cmd_safety 83.3%, ambiguity 76.9%, tool_plan 100%, orch_tradeoff 83.3%, long_context FAILED (runtime OOM killed)
-- [!] bench-code: **INCOMPATIBLE** — structural think tokens break evalplus code extraction
+- [!] bench-code: **INCOMPATIBLE** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â structural think tokens break evalplus code extraction
   - v1: OOM killed at 2g Docker memory limit (anon-rss: 2073576kB)
   - v2: Restarted with 3g/4g limits, got 64/164 HumanEval before runtime timeout
   - Root cause: Think chains produce very long output (thousands of tokens) per problem, causing either memory pressure or timeouts on 1060
-  - Parsed solutions show `<think>` as entire content — evalplus sanitizer strips think + code together
+  - Parsed solutions show `<think>` as entire content ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â evalplus sanitizer strips think + code together
   - **Known limitation**: bench-code is not viable for structural-think-token models on 1060 hardware
 - [!] bench-reasoning --limit 10: GSM8K strict 0% / flex 10%. **BBH FAILED** (runtime OOM killed after ~52 min). **DROP FAILED** (runtime already dead).
   - Root cause: BBH few-shot prompts are long (~1000+ tokens), combined with think chains exhausts memory at 3g Docker limit on 1060
   - GSM8K completed because prompts are shorter and 10 requests finished before memory pressure built
-- [x] Raw outputs inspected — think tokens in all outputs confirmed
+- [x] Raw outputs inspected ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â think tokens in all outputs confirmed
 - [!] Not all suites produce non-zero scores (json_schema 0%, bench-code incompatible)
 - Flags needed: `--patch-think-tag-strip` for bench-reasoning. Memory limit 3g/4g for runtime.
 - Notes:
-  - Pipeline: 5/6 stages passed, 1 failed (long_context — runtime died under memory pressure from long context + think chains)
-  - Code: Known limitation, documented. Not a model settings fix — structural think tokens can't be disabled.
+  - Pipeline: 5/6 stages passed, 1 failed (long_context ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â runtime died under memory pressure from long context + think chains)
+  - Code: Known limitation, documented. Not a model settings fix ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â structural think tokens can't be disabled.
   - Reasoning: Not yet attempted. Expected to work with `--patch-think-tag-strip`.
-  - Run names: `phi4mr_smoke_v1` (pipeline), `phi4mr_smoke_v1`/`phi4mr_smoke_v2` (code — both failed)
+  - Run names: `phi4mr_smoke_v1` (pipeline), `phi4mr_smoke_v1`/`phi4mr_smoke_v2` (code ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â both failed)
   - **Known Suite Incompatibilities**:
     - bench-code: Structural think tokens break evalplus extraction. No model settings fix available.
     - bench-pipeline json_schema: Think tokens in JSON responses. Would need `--patch-think-tag-strip` equivalent for pipeline suite.
 
 ### Phase 5: Full Run (limit 50/100)
 - [ ] bench-pipeline: <pending>
-- [ ] bench-code: **SKIPPED** — known incompatibility (structural think tokens)
+- [ ] bench-code: **SKIPPED** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â known incompatibility (structural think tokens)
 - [ ] bench-reasoning --limit 50: <pending>
 - Run names:
 - Notes: bench-code skipped due to documented incompatibility.

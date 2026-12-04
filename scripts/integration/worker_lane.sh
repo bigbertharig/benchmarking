@@ -33,6 +33,7 @@ export LANE_PHASE_SCHEME=whole
 RX=/mnt/shared/plans/shoulders/benchmarking/results/runtime_experiments
 L=/mnt/shared/logs/benchmarks
 STAMP=$(date +%Y%m%d)
+RUNTIME_IMAGE=$(python3 -c 'import json; print(json.load(open("/mnt/shared/plans/shoulders/benchmarking/model_registry.json"))["runtime_image"])')
 HOST="${HARNESS_HOST:-pi}"
 RIGCTL="${HARNESS_RIGCTL:-~/llm-gateway/tools/rigctl.py}"
 common=(--rm --network host -e BENCHMARK_DISABLE_AUTO_RESERVE=1 -v /mnt/shared:/mnt/shared
@@ -128,7 +129,7 @@ while MODEL=$(next_model) && [ -n "$MODEL" ]; do
   say "Phase 4 litmus"; python3 "$HERE/litmus.py" "$PORT" | tee "$LITMUS" | sed "s/^/    /"
   say "Phase 5 runtime characterization"
   python3 "$HERE/runtime_char.py" "$MODEL" "$PORT" "$GPUS" "$LOAD_S" "harness load ($PROFILE), lane GPU $GPUS" \
-    "$RX/${slug}_runtime_characterization_${STAMP}.json" image=llama-runtime:b11669 ctx_size="$CTX" \
+    "$RX/${slug}_runtime_characterization_${STAMP}.json" image="$RUNTIME_IMAGE" ctx_size="$CTX" \
     tensor_split="$SPLIT" extra_args="${EXTRA:-none}" | grep -E "generation_tokens_per_second|avg_power_w" | sed "s/^/    /"
   if [ "${LANE_STOP_AFTER:-}" = "5" ] || [ "${LANE_STOP_AFTER:-}" = "3" ]; then
     unload
