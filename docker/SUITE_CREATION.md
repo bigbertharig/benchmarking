@@ -119,7 +119,7 @@ Create one campaign manifest containing a bounded suite block. Verify:
 
 1. `--dry-run --verbose` produces the expected Docker command.
 2. A real `--limit 1` run records an artifact and exits zero.
-3. Reusing `--run-id` resumes without duplicating completed work.
+3. Reusing `--run-id` resumes without duplicating completed work or score-ledger rows. Malformed model output must be retained and scored as an invalid case instead of crashing the suite; transport and harness failures remain explicit failures.
 4. Two independent blocks can occupy non-overlapping slots.
 5. Two dependent blocks execute in dependency order.
 

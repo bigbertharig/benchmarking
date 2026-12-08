@@ -283,7 +283,8 @@ class CampaignRunnerTests(unittest.TestCase):
         self.assertIn("--gpus 0,1,2,3", remote)
         self.assertIn("--ctx 8192", remote)
         self.assertIn("--wait forever", remote)
-        self.assertIn(shlex.quote("--reasoning on"), remote)  # one argument for the remote shell
+        self.assertIn(shlex.quote("--args=--reasoning on"), remote)  # argparse accepts flag-like values via =
+        self.assertNotIn("--args ", remote)
 
     def test_manager_answer_becomes_the_runtime(self):
         ok = FakeLoad({"state": "ready", "profile": "bolt-g0-1-2-3", "port": 11434, "gpus": [0, 1, 2, 3],

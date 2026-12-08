@@ -2,7 +2,7 @@
 
 This index follows outside runtimes and benchmark suites used or investigated
 by this repo. It complements the [model library](MODEL_SELECTION.md), whose
-registry tracks model files and sources. Last checked: 2026-11-15.
+registry tracks model files and sources. Runtime references last checked: 2026-11-15; benchmark acquisitions: 2026-12-04.
 
 ## Runtimes and placement research
 
@@ -18,9 +18,16 @@ registry tracks model files and sources. Last checked: 2026-11-15.
 These are cached upstream suites. Their local revisions are snapshots; do not
 silently replace them under an existing scored campaign.
 
-| Upstream | Local checkout | HEAD on 2026-11-15 |
+Paths below are under `/media/bryan/shared/plans/shoulders/benchmarking/` on the Pi.
+See the [benchmark refresh receipt](reports/BENCHMARK_REFRESH_2026-12-04.md) for validation and comparison with existing suites.
+
+| Upstream | Local checkout on shared benchmark storage | Recorded snapshot |
 |---|---|---|
 | [ShishirPatil/gorilla](https://github.com/ShishirPatil/gorilla) (BFCL) | `repos/bfcl` | `cf12f01` |
+| [allenai/IFBench](https://github.com/allenai/IFBench) | `repos/ifbench` | `36e538d6` (2026-12-04; 300 bundled prompts) |
+| [ShishirPatil/gorilla](https://github.com/ShishirPatil/gorilla) (BFCL V4) | `repos/bfcl_v4` | `6ea57973` (2026-12-04; 20 V4 task files) |
+| [NVIDIA/RULER](https://github.com/NVIDIA/RULER) | `repos/ruler` | `db43f92f` (2026-12-04; synthetic generator) |
+| [LiveCodeBench/LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench) | `repos/livecodebench`; `datasets/livecodebench_code_generation_lite` | `28fef95e`; dataset `0fe84c39` (2026-12-04; 1,055 problems) |
 | [princeton-nlp/SWE-bench](https://github.com/princeton-nlp/SWE-bench) | `repos/swebench` | `fa79f3a` |
 | [laude-institute/terminal-bench-2](https://github.com/laude-institute/terminal-bench-2) | `repos/terminal_bench_2` | `53ff2b8` |
 

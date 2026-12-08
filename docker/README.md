@@ -40,6 +40,10 @@ reports one terminal result from that status receipt.
 | [bench-daedalmap](bench-daedalmap/README.md) | mapping research tasks |
 | [bench-dataimport](bench-dataimport/README.md) | data-import understanding |
 | [bench-geoimport](bench-geoimport/README.md) | geometry preparation |
+| [bench-ifbench](bench-ifbench/README.md) | precise instruction constraints (optional) |
+| [bench-bfcl](bench-bfcl/README.md) | selected BFCL V4 tool calls (optional) |
+| [bench-ruler](bench-ruler/README.md) | effective long context by task and length (optional) |
+| [bench-livecodebench](bench-livecodebench/README.md) | dated executable coding problems (optional) |
 
-Each suite has its own README and output contract. The separate frozen local
+Create new campaign suites using [SUITE_CREATION.md](SUITE_CREATION.md). Each suite has its own README and output contract. The separate frozen local
 image suite is under [../suites/vision](../suites/vision/README.md).

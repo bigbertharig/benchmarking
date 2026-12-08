@@ -110,6 +110,48 @@
       "comparison_group": "local-custom-individual-v2",
       "suite": "individual_custom",
       "status": "active"
+    },
+    {
+      "id": "bench-ifbench/official-loose",
+      "version": "1.2.0",
+      "comparison_group": "ifbench-ood-loose-balanced-v2",
+      "suite": "bench-ifbench",
+      "status": "active",
+      "dependencies": {
+        "ifbench_git": "36e538d6c7fd293a810c662db36f2e359f87855d"
+      }
+    },
+    {
+      "id": "bench-livecodebench/official-v6-lite",
+      "version": "1.1.0",
+      "comparison_group": "lcb-v6-lite-stratified-pass1-v2",
+      "suite": "bench-livecodebench",
+      "status": "active",
+      "dependencies": {
+        "livecodebench_git": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+        "dataset_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505"
+      }
+    },
+    {
+      "id": "bench-bfcl/official-ast-selected",
+      "version": "1.1.0",
+      "comparison_group": "bfcl-v4-native-tools-ast-v3",
+      "suite": "bench-bfcl",
+      "status": "active",
+      "dependencies": {
+        "bfcl_git": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+      }
+    },
+    {
+      "id": "bench-ruler/official-synthetic",
+      "version": "1.1.0",
+      "comparison_group": "ruler-v1-fixed-qwen4-tokenizer-v2",
+      "suite": "bench-ruler",
+      "status": "active",
+      "dependencies": {
+        "ruler_git": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+        "qwen4_tokenizer_revision": "849378c8db0d4537b7c6731738147378729d8920"
+      }
     }
   ]
 }

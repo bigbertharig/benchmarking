@@ -82,6 +82,34 @@
       "profile_policy": "fixed_suite_prompt",
       "hardware_id_required": false,
       "env_file_supported": true
+    },
+    "bench-ifbench": {
+      "runtime_mode": "external",
+      "limit_supported": true,
+      "task_selector": null,
+      "profile_policy": "fixed_suite_prompt",
+      "hardware_id_required": false
+    },
+    "bench-livecodebench": {
+      "runtime_mode": "external",
+      "limit_supported": true,
+      "task_selector": null,
+      "profile_policy": "fixed_suite_prompt",
+      "hardware_id_required": false
+    },
+    "bench-bfcl": {
+      "runtime_mode": "external",
+      "limit_supported": true,
+      "task_selector": "--tasks",
+      "profile_policy": "fixed_suite_prompt",
+      "hardware_id_required": false
+    },
+    "bench-ruler": {
+      "runtime_mode": "external",
+      "limit_supported": true,
+      "task_selector": "--tasks",
+      "profile_policy": "fixed_suite_prompt",
+      "hardware_id_required": false
     }
   }
 }

@@ -1,0 +1,56 @@
+{
+  "name": "ruler_practical_v1",
+  "version": "2026-12-04",
+  "status": "executable",
+  "campaign_registered": true,
+  "source_root": "/media/bryan/shared/plans/shoulders/benchmarking",
+  "run_policy": "optional",
+  "receipt_required": [
+    "model_id",
+    "gguf_sha256",
+    "source_git_sha",
+    "dataset_revision",
+    "sample_ids",
+    "prompt_profile",
+    "sampler",
+    "reasoning_mode",
+    "context_size",
+    "gpu_ids",
+    "raw_responses",
+    "per_task_scores",
+    "run_class"
+  ],
+  "goal": "Effective context use at practical lengths before a frontier-context claim.",
+  "source": {
+    "repo": "repos/ruler",
+    "git_sha": "db43f92ff634bbce1c33d1fb15858aec4bba509a"
+  },
+  "dataset": {
+    "generator": "repos/ruler/scripts",
+    "task_config": "repos/ruler/scripts/config_tasks.sh",
+    "tasks": [
+      "niah_multikey_1",
+      "niah_multivalue",
+      "vt",
+      "cwe"
+    ],
+    "target_lengths_tokens": [
+      32768,
+      131072
+    ],
+    "samples_per_task_length": 10,
+    "selection": "Generate once with recorded seed and tokenizer; freeze generated cases and IDs before any model run",
+    "random_seed": 42,
+    "tokenizer_revision": "849378c8db0d4537b7c6731738147378729d8920",
+    "tokenizer_sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+    "essay_sha256": "58e352531a80cef2d22c205dbebfbfd64a8afe55a32434de845f200718756c65",
+    "vocabulary_sha256": "affcd6d45fdf3cc843d585c99c97ad615094e760e6c4756b654bab6c73bc2eca"
+  },
+  "scoring": {
+    "upstream": "repos/ruler/scripts/eval",
+    "primary_metric": "accuracy_by_task_and_length",
+    "notes": "Original RULER task metrics by task and length. This is not RULERv2; it uses a fixed official Qwen4 compatibility tokenizer and records actual endpoint prompt token counts."
+  },
+  "adapter_needed": "Pinned generator fixtures, tokenizer/seed, local endpoint inference and upstream scorer bridge",
+  "runner": "bench-ruler"
+}

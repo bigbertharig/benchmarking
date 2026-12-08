@@ -200,6 +200,8 @@ Required block fields are `id`, `model`, and `suite`. Optional fields:
 | `ctx_size` | the registry profile's | Exact context to load at (bench mode loads the profile's otherwise) |
 | `profile` | `default` | Registry profile to load (e.g. a `thinking` variant) |
 | `runtime_args` | none | llama-server arguments after the profile's own `extra_args` |
+
+The runner sends runtime arguments to `rigctl` as one `--args=<value>` token. Values beginning with `--`, such as `--jinja`, require this form; a separate `--args --jinja` token is parsed as an option and fails before model loading.
 | `wait_s` | 7200 | How long the load may wait for busy cards (Orchestration collects them); -1 waits forever |
 | `hardware_id` | derived from the cards | Optional explicit hardware identity |
 | `env_file` | none | Optional, only for suites that declare support |
@@ -264,6 +266,8 @@ profile's context (it placed Nemotron 3.5 Bolt on GPUs 0-3); busy cards are wait
 they free. A refusal (won't fit, the rig busy in another mode, cards never freed) fails the block with
 Orchestration's reason. The group's model is unloaded (`rigctl unload <profile>`) after its last block, and a
 finished or stopped campaign runs `rigctl cancel-owner campaign-<run-id>` so nothing it asked for remains.
+
+When launching the campaign runner through `rigctl run-start`, give the durable job a different owner from the campaign runner's `campaign-<run-id>` owner (or leave the job owner at its default). The runner cancels its own model owner during cleanup; sharing that owner also stops the durable job and marks a completed campaign interrupted.
 
 One load request is in flight at a time: the rig loads one model at a time anyway, and two multi-card loads
 collecting cards together could each hold cards the other needs. Loaded groups run side by side on
@@ -338,3 +342,19 @@ the campaign status `completed` means the suite ran, not that the model met a
 quality threshold. `bench-code` was dry-run contract-checked but not run live:
 its smallest selectable task is the full 164-problem HumanEval set and the
 suite guide estimates 20–40 minutes.
+
+## Optional suite 10/100 policy (2026-12-05)
+
+IFBench smoke uses `--limit 10` and its real comparison uses `--limit 100`;
+these are 10 or 100 prompts drawn from the versioned constraint-balanced panel.
+Run all 300 without `--limit` for the canonical official score. BFCL smoke10/real100 means 10/100 **per selected category**, or 30/300
+with the three registered categories. LiveCodeBench smoke10/real100 means
+10/100 total code problems, sampled across both platforms and all difficulty
+levels. All four bounded panels have versioned, fixed case IDs; previous
+first-N results must stay in their historical methodology groups.
+
+RULER `--limit` is **per task and per length**. The four-task 8K default means
+40 evaluations for smoke10 and 400 for real100. For long-context decisions,
+set one target `--lengths` value per campaign block and ensure `ctx_size`
+fits prompt plus output. Do not describe 100/task as 100 total evaluations or
+compare different task-length/sample-count cells as one score.

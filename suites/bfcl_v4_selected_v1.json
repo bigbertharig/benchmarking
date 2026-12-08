@@ -1,0 +1,44 @@
+{
+  "name": "bfcl_v4_selected_v1",
+  "version": "2026-12-04",
+  "status": "executable",
+  "campaign_registered": true,
+  "source_root": "/media/bryan/shared/plans/shoulders/benchmarking",
+  "run_policy": "optional",
+  "receipt_required": [
+    "model_id",
+    "gguf_sha256",
+    "source_git_sha",
+    "dataset_revision",
+    "sample_ids",
+    "prompt_profile",
+    "sampler",
+    "reasoning_mode",
+    "context_size",
+    "gpu_ids",
+    "raw_responses",
+    "per_task_scores",
+    "run_class"
+  ],
+  "goal": "Tool selection, arguments, parallel calls, abstention, and multi-turn use.",
+  "source": {
+    "repo": "repos/bfcl_v4",
+    "git_sha": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+  },
+  "dataset": {
+    "directory": "repos/bfcl_v4/berkeley-function-call-leaderboard/bfcl_eval/data",
+    "categories": [
+      "simple_python",
+      "parallel",
+      "irrelevance"
+    ],
+    "selection": "all official rows in each named BFCL_v4_<category>.json; report category denominators separately"
+  },
+  "scoring": {
+    "upstream": "berkeley-function-call-leaderboard/bfcl_eval",
+    "primary_metric": "official_category_accuracy",
+    "notes": "Official AST checker for simple and parallel calls; no-call irrelevance. Three separate category accuracies. This is not a full leaderboard run; multi-turn requires a future stateful adapter."
+  },
+  "adapter_needed": "Official BFCL V4 model handler for local OpenAI-compatible llama.cpp endpoint",
+  "runner": "bench-bfcl"
+}

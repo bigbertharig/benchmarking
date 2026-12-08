@@ -1,0 +1,50 @@
+{
+  "name": "ifbench_v1",
+  "version": "2026-12-04",
+  "status": "executable",
+  "campaign_registered": true,
+  "source_root": "/media/bryan/shared/plans/shoulders/benchmarking",
+  "run_policy": "optional",
+  "receipt_required": [
+    "model_id",
+    "gguf_sha256",
+    "source_git_sha",
+    "dataset_revision",
+    "sample_ids",
+    "prompt_profile",
+    "sampler",
+    "reasoning_mode",
+    "context_size",
+    "gpu_ids",
+    "raw_responses",
+    "per_task_scores",
+    "run_class"
+  ],
+  "goal": "Precise instruction following for serious brain candidates.",
+  "source": {
+    "repo": "repos/ifbench",
+    "git_sha": "36e538d6c7fd293a810c662db36f2e359f87855d"
+  },
+  "dataset": {
+    "path": "repos/ifbench/data/IFBench_test.jsonl",
+    "expected_rows": 300,
+    "selection": "all rows; key order from pinned file",
+    "sha256": "d2ada7da94a38cfe406351614c4e686846ed2da6d1b339db95fa5ead19554a4a"
+  },
+  "scoring": {
+    "upstream": "evaluation_lib.py",
+    "primary_metric": "prompt_level_loose_accuracy",
+    "secondary_metrics": [
+      "prompt_level_strict_accuracy",
+      "instruction_level_loose_accuracy"
+    ],
+    "notes": "Use official verifier; score visible final content only. Record sampling, reasoning mode, output budget, raw response, and individual constraint results; compare only matched case IDs and labeled profiles."
+  },
+  "adapter_needed": "OpenAI-compatible endpoint inference and official scorer bridge",
+  "runner": "bench-ifbench",
+  "generation_profiles": {
+    "reference": "temperature 0, seed 42, registered runtime reasoning mode, max_tokens 2048",
+    "settings_sweep": "matched 100-case panel; use separate run IDs and smoke class; confirm choice on full 300",
+    "thinking": "requires runtime reasoning on, bounded thinking budget or sufficient output cap, and visible final-answer extraction"
+  }
+}

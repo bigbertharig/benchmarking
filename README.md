@@ -47,6 +47,7 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 | [MODEL_SELECTION.md](MODEL_SELECTION.md) | current selection entry point and source map |
 | [results/MODEL_BENCHMARK_REFERENCE.md](results/MODEL_BENCHMARK_REFERENCE.md) | every model's scores (generated from the records) |
 | [docker/README.md](docker/README.md) | the main evaluation suites; each `docker/bench-*/` has its README and run history |
+| [reports/BENCHMARK_REFRESH_2026-12-04.md](reports/BENCHMARK_REFRESH_2026-12-04.md) | four acquired benchmark sources, pinned data, current-suite gaps, and first comparison plan |
 | [suites/vision/README.md](suites/vision/README.md) | frozen local image-understanding smoke/full cases and the separate generation track |
 | [docker/CAMPAIGN_RUNNER.md](docker/CAMPAIGN_RUNNER.md) | Benchmarking-owned deterministic campaign runner and managed submission |
 | [scripts/integration/README.md](scripts/integration/README.md) | the lane tools for Phases 3-4.5 |

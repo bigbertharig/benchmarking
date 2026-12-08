@@ -1,0 +1,43 @@
+{
+  "name": "livecodebench_v6_lite_v1",
+  "version": "2026-12-04",
+  "status": "executable",
+  "campaign_registered": true,
+  "source_root": "/media/bryan/shared/plans/shoulders/benchmarking",
+  "run_policy": "optional",
+  "receipt_required": [
+    "model_id",
+    "gguf_sha256",
+    "source_git_sha",
+    "dataset_revision",
+    "sample_ids",
+    "prompt_profile",
+    "sampler",
+    "reasoning_mode",
+    "context_size",
+    "gpu_ids",
+    "raw_responses",
+    "per_task_scores",
+    "run_class"
+  ],
+  "goal": "Dated contest-style coding comparison for finalists.",
+  "source": {
+    "repo": "repos/livecodebench",
+    "git_sha": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24"
+  },
+  "dataset": {
+    "path": "datasets/livecodebench_code_generation_lite/test6.jsonl",
+    "hf_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+    "release": "v6 newest slice only",
+    "expected_unique_questions": 175,
+    "selection": "all question_id values in test6.jsonl",
+    "sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5"
+  },
+  "scoring": {
+    "upstream": "repos/livecodebench/lcb_runner",
+    "primary_metric": "pass@1",
+    "notes": "Execute generated code with the official checker in an isolated sandbox. This March/April 2025 slice is not fresh to 2026 models."
+  },
+  "adapter_needed": "Local endpoint generation and isolated official execution/scoring bridge",
+  "runner": "bench-livecodebench"
+}

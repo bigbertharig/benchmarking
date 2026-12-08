@@ -60,7 +60,8 @@ SUITE_SPECS: Dict[str, Dict[str, Any]] = {}
 WORKER_SUITES: Set[str] = set()
 STANDALONE_SUITES: Set[str] = set()
 SUPPORTED_SUITES: Set[str] = set()
-DIRECT_RECORD_SUITES = {"bench-knowledge", "bench-geoimport", "bench-runtime", "bench-agent", "bench-routing"}
+DIRECT_RECORD_SUITES = {"bench-knowledge", "bench-geoimport", "bench-runtime", "bench-agent", "bench-routing",
+                        "bench-ifbench", "bench-bfcl", "bench-ruler", "bench-livecodebench"}
 
 # Block states
 PENDING = "pending"
@@ -132,7 +133,7 @@ def load_cmd(block: "BlockState", owner: str) -> List[str]:
     if cfg.get("profile"):
         args += ["--profile", str(cfg["profile"])]
     if cfg.get("runtime_args"):
-        args += ["--args", shlex.join(str(a) for a in cfg["runtime_args"])]
+        args += ["--args=" + shlex.join(str(a) for a in cfg["runtime_args"])]
     return rigctl_cmd(*args)
 
 
