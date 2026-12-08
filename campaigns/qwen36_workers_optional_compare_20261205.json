@@ -1,0 +1,232 @@
+{
+  "name": "qwen36_workers_optional_compare_20261205",
+  "defaults": {
+    "run_class": "provisional"
+  },
+  "blocks": [
+    {
+      "id": "0_ifbench",
+      "model": "qwen3.6:35b-a3b-xl",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_0",
+      "limit": 50,
+      "suite": "bench-ifbench"
+    },
+    {
+      "id": "0_bfcl",
+      "model": "qwen3.6:35b-a3b-xl",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_0",
+      "limit": 50,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ]
+    },
+    {
+      "id": "0_ruler",
+      "model": "qwen3.6:35b-a3b-xl",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_0",
+      "limit": 5,
+      "suite": "bench-ruler",
+      "suite_args": [
+        "--tasks",
+        "niah_multikey_1,niah_multivalue,vt,cwe",
+        "--lengths",
+        "8192",
+        "--max-tokens",
+        "256"
+      ]
+    },
+    {
+      "id": "0_lcb",
+      "model": "qwen3.6:35b-a3b-xl",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_0",
+      "limit": 50,
+      "suite": "bench-livecodebench"
+    },
+    {
+      "id": "1_ifbench",
+      "model": "qwen2.5-coder:7b",
+      "gpus": [
+        2
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_1",
+      "limit": 20,
+      "suite": "bench-ifbench"
+    },
+    {
+      "id": "1_bfcl",
+      "model": "qwen2.5-coder:7b",
+      "gpus": [
+        2
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_1",
+      "limit": 20,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ]
+    },
+    {
+      "id": "1_ruler",
+      "model": "qwen2.5-coder:7b",
+      "gpus": [
+        2
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_1",
+      "limit": 2,
+      "suite": "bench-ruler",
+      "suite_args": [
+        "--tasks",
+        "niah_multikey_1,niah_multivalue,vt,cwe",
+        "--lengths",
+        "8192",
+        "--max-tokens",
+        "256"
+      ]
+    },
+    {
+      "id": "1_lcb",
+      "model": "qwen2.5-coder:7b",
+      "gpus": [
+        2
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_1",
+      "limit": 20,
+      "suite": "bench-livecodebench"
+    },
+    {
+      "id": "2_ifbench",
+      "model": "ministral-3:3b",
+      "gpus": [
+        1
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_2",
+      "limit": 20,
+      "suite": "bench-ifbench"
+    },
+    {
+      "id": "2_bfcl",
+      "model": "ministral-3:3b",
+      "gpus": [
+        1
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_2",
+      "limit": 20,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ]
+    },
+    {
+      "id": "2_ruler",
+      "model": "ministral-3:3b",
+      "gpus": [
+        1
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_2",
+      "limit": 2,
+      "suite": "bench-ruler",
+      "suite_args": [
+        "--tasks",
+        "niah_multikey_1,niah_multivalue,vt,cwe",
+        "--lengths",
+        "8192",
+        "--max-tokens",
+        "256"
+      ]
+    },
+    {
+      "id": "2_lcb",
+      "model": "ministral-3:3b",
+      "gpus": [
+        1
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_2",
+      "limit": 20,
+      "suite": "bench-livecodebench"
+    },
+    {
+      "id": "3_ifbench",
+      "model": "gemma-4:e4b",
+      "gpus": [
+        3
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_3",
+      "limit": 20,
+      "suite": "bench-ifbench"
+    },
+    {
+      "id": "3_bfcl",
+      "model": "gemma-4:e4b",
+      "gpus": [
+        3
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_3",
+      "limit": 20,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ]
+    },
+    {
+      "id": "3_ruler",
+      "model": "gemma-4:e4b",
+      "gpus": [
+        3
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_3",
+      "limit": 2,
+      "suite": "bench-ruler",
+      "suite_args": [
+        "--tasks",
+        "niah_multikey_1,niah_multivalue,vt,cwe",
+        "--lengths",
+        "8192",
+        "--max-tokens",
+        "256"
+      ]
+    },
+    {
+      "id": "3_lcb",
+      "model": "gemma-4:e4b",
+      "gpus": [
+        3
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "compare_3",
+      "limit": 20,
+      "suite": "bench-livecodebench"
+    }
+  ]
+}

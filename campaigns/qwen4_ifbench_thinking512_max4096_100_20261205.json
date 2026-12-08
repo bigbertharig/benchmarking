@@ -1,0 +1,28 @@
+{
+  "name": "qwen4_ifbench_thinking512_max4096_100_20261205",
+  "defaults": {
+    "run_class": "smoke"
+  },
+  "blocks": [
+    {
+      "id": "ifbench100",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "suite": "bench-ifbench",
+      "limit": 100,
+      "runtime_args": [
+        "--reasoning",
+        "on",
+        "--reasoning-budget",
+        "512"
+      ],
+      "suite_args": [
+        "--max-tokens",
+        "4096"
+      ]
+    }
+  ]
+}

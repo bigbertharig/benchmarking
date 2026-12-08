@@ -1,0 +1,67 @@
+{
+  "name": "qwen4_optional_reasoning_probe_20261205",
+  "defaults": {
+    "run_class": "smoke"
+  },
+  "blocks": [
+    {
+      "id": "ifbench",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_args": [
+        "--reasoning",
+        "on"
+      ],
+      "runtime_group": "reasoning_probe",
+      "suite": "bench-ifbench",
+      "limit": 1,
+      "suite_args": [
+        "--max-tokens",
+        "4096"
+      ]
+    },
+    {
+      "id": "bfcl_parallel",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_args": [
+        "--reasoning",
+        "on"
+      ],
+      "runtime_group": "reasoning_probe",
+      "suite": "bench-bfcl",
+      "limit": 1,
+      "suite_args": [
+        "--tasks",
+        "parallel",
+        "--max-tokens",
+        "4096"
+      ]
+    },
+    {
+      "id": "livecodebench",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_args": [
+        "--reasoning",
+        "on"
+      ],
+      "runtime_group": "reasoning_probe",
+      "suite": "bench-livecodebench",
+      "limit": 1,
+      "suite_args": [
+        "--max-tokens",
+        "4096"
+      ]
+    }
+  ]
+}

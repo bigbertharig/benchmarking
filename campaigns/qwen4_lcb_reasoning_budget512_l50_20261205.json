@@ -1,0 +1,28 @@
+{
+  "name": "qwen4_lcb_reasoning_budget512_l50_20261205",
+  "defaults": {
+    "run_class": "provisional"
+  },
+  "blocks": [
+    {
+      "id": "livecodebench",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_args": [
+        "--reasoning",
+        "on",
+        "--reasoning-budget",
+        "512"
+      ],
+      "suite": "bench-livecodebench",
+      "limit": 50,
+      "suite_args": [
+        "--max-tokens",
+        "4096"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "qwen4_ifbench_ruler_real100_20261205",
+  "defaults": {
+    "run_class": "provisional"
+  },
+  "blocks": [
+    {
+      "id": "ifbench_100",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "qwen4_suite_v2_real",
+      "suite": "bench-ifbench",
+      "limit": 100
+    },
+    {
+      "id": "ruler_100",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "runtime_group": "qwen4_suite_v2_real",
+      "suite": "bench-ruler",
+      "limit": 100,
+      "suite_args": [
+        "--lengths",
+        "8192",
+        "--tasks",
+        "niah_multikey_1,niah_multivalue,vt,cwe"
+      ]
+    }
+  ]
+}

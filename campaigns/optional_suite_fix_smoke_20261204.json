@@ -1,0 +1,25 @@
+{
+  "name": "optional_suite_fix_smoke_20261204",
+  "models": [
+    "qwen4:35b-a3b"
+  ],
+  "tests": [
+    {
+      "suite": "bench-ifbench",
+      "limit": 1
+    },
+    {
+      "suite": "bench-bfcl",
+      "tasks": [
+        "parallel",
+        "irrelevance"
+      ],
+      "limit": 1
+    },
+    {
+      "suite": "bench-livecodebench",
+      "limit": 1
+    }
+  ],
+  "run_class": "smoke"
+}

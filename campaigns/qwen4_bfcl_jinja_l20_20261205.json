@@ -1,0 +1,25 @@
+{
+  "name": "qwen4_bfcl_jinja_l20_20261205",
+  "defaults": {
+    "run_class": "provisional"
+  },
+  "blocks": [
+    {
+      "id": "bfcl_jinja",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "limit": 20,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ],
+      "runtime_args": [
+        "--jinja"
+      ]
+    }
+  ]
+}

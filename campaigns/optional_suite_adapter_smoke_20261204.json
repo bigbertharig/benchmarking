@@ -1,0 +1,31 @@
+{
+  "name": "optional_suite_adapter_smoke_20261204",
+  "models": [
+    "qwen4:35b-a3b"
+  ],
+  "tests": [
+    {
+      "suite": "bench-ifbench",
+      "limit": 1
+    },
+    {
+      "suite": "bench-bfcl",
+      "tasks": [
+        "simple_python"
+      ],
+      "limit": 1
+    },
+    {
+      "suite": "bench-ruler",
+      "tasks": [
+        "niah_multikey_1"
+      ],
+      "limit": 1
+    },
+    {
+      "suite": "bench-livecodebench",
+      "limit": 1
+    }
+  ],
+  "run_class": "smoke"
+}

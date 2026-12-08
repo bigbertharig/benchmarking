@@ -1,0 +1,74 @@
+{
+  "name": "qwen4_ifbench_settings_10_20261205",
+  "defaults": {
+    "run_class": "smoke"
+  },
+  "blocks": [
+    {
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "suite": "bench-ifbench",
+      "limit": 10,
+      "id": "off_recommended",
+      "suite_args": [
+        "--temperature",
+        "0.7",
+        "--top-p",
+        "0.8",
+        "--presence-penalty",
+        "1.5"
+      ]
+    },
+    {
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "suite": "bench-ifbench",
+      "limit": 10,
+      "id": "thinking512_t0",
+      "runtime_args": [
+        "--reasoning",
+        "on",
+        "--reasoning-budget",
+        "512"
+      ],
+      "runtime_group": "thinking512",
+      "depends_on": [
+        "off_recommended"
+      ]
+    },
+    {
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "suite": "bench-ifbench",
+      "limit": 10,
+      "id": "thinking512_recommended",
+      "runtime_args": [
+        "--reasoning",
+        "on",
+        "--reasoning-budget",
+        "512"
+      ],
+      "runtime_group": "thinking512",
+      "suite_args": [
+        "--temperature",
+        "1.0",
+        "--top-p",
+        "0.95",
+        "--presence-penalty",
+        "0.0"
+      ],
+      "depends_on": [
+        "thinking512_t0"
+      ]
+    }
+  ]
+}

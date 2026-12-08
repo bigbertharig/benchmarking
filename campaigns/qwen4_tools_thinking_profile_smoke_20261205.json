@@ -1,0 +1,23 @@
+{
+  "name": "qwen4_tools_thinking_profile_smoke_20261205",
+  "defaults": {
+    "run_class": "smoke"
+  },
+  "blocks": [
+    {
+      "id": "bfcl_parallel",
+      "model": "qwen4:35b-a3b",
+      "profile": "tools_thinking",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "suite": "bench-bfcl",
+      "limit": 2,
+      "suite_args": [
+        "--tasks",
+        "parallel"
+      ]
+    }
+  ]
+}

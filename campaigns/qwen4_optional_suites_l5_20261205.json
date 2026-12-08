@@ -1,0 +1,64 @@
+{
+  "name": "qwen4_optional_suites_l5_20261205",
+  "defaults": {
+    "run_class": "provisional"
+  },
+  "blocks": [
+    {
+      "id": "ifbench",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 65536,
+      "runtime_group": "qwen4_optional_l5",
+      "limit": 5,
+      "suite": "bench-ifbench"
+    },
+    {
+      "id": "bfcl",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 65536,
+      "runtime_group": "qwen4_optional_l5",
+      "limit": 5,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ]
+    },
+    {
+      "id": "ruler",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 65536,
+      "runtime_group": "qwen4_optional_l5",
+      "limit": 5,
+      "suite": "bench-ruler",
+      "suite_args": [
+        "--tasks",
+        "niah_multikey_1,niah_multivalue,vt,cwe",
+        "--lengths",
+        "32768",
+        "--max-tokens",
+        "256"
+      ]
+    },
+    {
+      "id": "livecodebench",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 65536,
+      "runtime_group": "qwen4_optional_l5",
+      "limit": 5,
+      "suite": "bench-livecodebench"
+    }
+  ]
+}

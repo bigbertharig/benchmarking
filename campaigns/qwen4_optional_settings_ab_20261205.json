@@ -1,0 +1,42 @@
+{
+  "name": "qwen4_optional_settings_ab_20261205",
+  "defaults": {
+    "run_class": "provisional"
+  },
+  "blocks": [
+    {
+      "id": "lcb_4096",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "limit": 50,
+      "suite": "bench-livecodebench",
+      "suite_args": [
+        "--max-tokens",
+        "4096"
+      ]
+    },
+    {
+      "id": "bfcl_jinja",
+      "model": "qwen4:35b-a3b",
+      "gpus": [
+        0
+      ],
+      "ctx_size": 16384,
+      "limit": 20,
+      "suite": "bench-bfcl",
+      "suite_args": [
+        "--tasks",
+        "simple_python,parallel,irrelevance"
+      ],
+      "runtime_args": [
+        "--jinja"
+      ],
+      "depends_on": [
+        "lcb_4096"
+      ]
+    }
+  ]
+}

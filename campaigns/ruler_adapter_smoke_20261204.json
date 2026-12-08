@@ -1,0 +1,16 @@
+{
+  "name": "ruler_adapter_smoke_20261204",
+  "models": [
+    "qwen4:35b-a3b"
+  ],
+  "tests": [
+    {
+      "suite": "bench-ruler",
+      "tasks": [
+        "niah_multikey_1"
+      ],
+      "limit": 1
+    }
+  ],
+  "run_class": "smoke"
+}
