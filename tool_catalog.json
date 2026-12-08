@@ -1,5 +1,5 @@
 {
-  "imported_at": "2026-11-25T07:27:19+00:00",
+  "imported_at": "2026-12-07T22:07:16+00:00",
   "schema_version": 1,
   "servers": {
     "gateway_reset": {
@@ -51,6 +51,44 @@
       "tools": [
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -70,6 +108,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -99,6 +175,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -130,6 +244,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -171,6 +323,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -196,6 +386,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -227,6 +455,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/github_public_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1036,6 +1302,41 @@
       "tools": [
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "private_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "upstream_unavailable",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/rig_info_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {},
@@ -1046,6 +1347,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "private_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "upstream_unavailable",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/rig_info_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {},
@@ -1056,6 +1392,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "private_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "upstream_unavailable",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/rig_info_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {},
@@ -1066,6 +1437,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "private_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "upstream_unavailable",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/rig_info_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {},
@@ -1076,6 +1482,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "private_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "upstream_unavailable",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/rig_info_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {},
@@ -1086,6 +1527,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "private_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "upstream_unavailable",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "tools/rig_info_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1117,6 +1593,44 @@
       "tools": [
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "mcp_servers/rig_search/mcp_server.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1158,6 +1672,44 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "mcp_servers/rig_search/mcp_server.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1190,6 +1742,42 @@
       "tools": [
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {},
@@ -1200,6 +1788,42 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1216,6 +1840,42 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1238,6 +1898,42 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1254,6 +1950,42 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1284,6 +2016,42 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1319,6 +2087,42 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "timeout",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 8
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_git_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1351,6 +2155,41 @@
       "tools": [
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 10
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_read_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1371,6 +2210,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 10
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_read_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1399,6 +2273,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 10
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_read_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1433,6 +2342,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 10
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_read_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1466,6 +2410,41 @@
         },
         {
           "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "local",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "result_limit",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 12000,
+              "timeout_seconds": 10
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "cpu_light",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "cpu_light",
+                "source_authority": "pi_repository",
+                "source_path": "tools/workspace_read_mcp.py",
+                "status": "active"
+              }
+            ]
+          },
           "input_schema": {
             "additionalProperties": false,
             "properties": {
@@ -1490,5 +2469,6 @@
       ]
     }
   },
-  "source_sha256": "5d94c30b3229f4358a02875d066f11928c231dc6468dc6bbe1763f99abfe6191"
+  "source_sha256": "5cabe51921ed38cf0fddfaed18b99f7f82d0efbcad17dc0e8308252c9f3465d9",
+  "tool_contract_schema": "harness-tool-contract/1"
 }

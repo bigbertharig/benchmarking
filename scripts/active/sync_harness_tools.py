@@ -14,6 +14,41 @@ from pathlib import Path
 
 DESTINATION = Path(__file__).resolve().parents[2] / "tool_catalog.json"
 VALID_APPROVALS = {"automatic", "disabled"}
+TOOL_CONTRACT_SCHEMA = "harness-tool-contract/1"
+CONTRACT_FIELDS = {
+    "contract_version", "effect", "data_boundary", "execution_mode", "result_mode",
+    "repeatability", "reconciliation", "permission_owner", "resource_class",
+    "failure_classes", "limits", "variants", "equivalence",
+}
+
+
+def _validate_contract(contract: dict, qualified_name: str) -> None:
+    required = CONTRACT_FIELDS - {"limits", "equivalence"}
+    if not isinstance(contract, dict) or not required <= set(contract) or set(contract) - CONTRACT_FIELDS:
+        raise ValueError(f"invalid tool contract for {qualified_name}")
+    if contract.get("contract_version") != 1 or contract.get("effect") not in {
+            "read", "local_write", "external_write", "execution", "privileged"}:
+        raise ValueError(f"invalid tool contract for {qualified_name}")
+    variants = contract.get("variants")
+    if not isinstance(variants, list) or not variants:
+        raise ValueError(f"missing tool variants for {qualified_name}")
+    ids = []
+    for variant in variants:
+        if (not isinstance(variant, dict) or variant.get("executor") not in
+                {"cpu_single", "cpu_swarm", "llm", "gpu_script"} or
+                variant.get("status") not in {"active", "candidate", "planned"} or
+                variant.get("source_authority") != "pi_repository" or
+                variant.get("execution_mode") not in {"synchronous", "delayed"} or
+                variant.get("resource_class") not in {"cpu_light", "cpu_heavy", "gpu_optional", "network", "model", "external_service"} or
+                not isinstance(variant.get("source_path"), str) or
+                variant["source_path"].startswith("/") or ".." in variant["source_path"].split("/")):
+            raise ValueError(f"invalid tool variant for {qualified_name}")
+        ids.append(variant.get("id"))
+    if any(not isinstance(item, str) for item in ids) or len(ids) != len(set(ids)):
+        raise ValueError(f"duplicate tool variant for {qualified_name}")
+    executable = [variant for variant in variants if variant["status"] != "planned"]
+    if len(executable) > 1 and not isinstance(contract.get("equivalence"), dict):
+        raise ValueError(f"missing variant equivalence for {qualified_name}")
 
 
 def load_source(path: Path) -> dict:
@@ -24,17 +59,28 @@ def load_source(path: Path) -> dict:
                                       for name in catalog["servers"]):
         raise ValueError("invalid dashboard MCP server")
     all_names = set()
+    contract_schema = catalog.get("tool_contract_schema")
+    if contract_schema not in (None, TOOL_CONTRACT_SCHEMA):
+        raise ValueError("unsupported harness tool contract schema")
     for server, entry in catalog["servers"].items():
         if not isinstance(entry, dict) or not isinstance(entry.get("tools"), list):
             raise ValueError(f"invalid tools for {server}")
         names = []
         for tool in entry["tools"]:
-            if not isinstance(tool, dict) or set(tool) not in ({"name", "approval"}, {"name", "approval", "input_schema", "input_schema_sha256"}):
+            basic = {"name", "approval"}
+            schema_fields = {"input_schema", "input_schema_sha256"}
+            allowed = basic | schema_fields | {"contract"}
+            if (not isinstance(tool, dict) or set(tool) - allowed or not basic <= set(tool) or
+                    bool(set(tool) & schema_fields) != (schema_fields <= set(tool))):
                 raise ValueError(f"invalid tool entry for {server}")
             if 'input_schema' in tool:
                 digest = hashlib.sha256(json.dumps(tool['input_schema'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
                 if not isinstance(tool['input_schema'],dict) or tool.get('input_schema_sha256') != digest:
                     raise ValueError(f'invalid schema digest for {server}')
+            if "contract" in tool:
+                if contract_schema != TOOL_CONTRACT_SCHEMA:
+                    raise ValueError(f"tool contract schema missing for {server}")
+                _validate_contract(tool["contract"], f"{server}.{tool.get('name')}")
             name = tool["name"]
             if not isinstance(name, str) or not name.isidentifier() or tool["approval"] not in VALID_APPROVALS:
                 raise ValueError(f"invalid tool name or approval for {server}")
@@ -49,11 +95,14 @@ def load_source(path: Path) -> dict:
 
 def projection(source: Path) -> dict:
     catalog = load_source(source)
-    return {
+    projected = {
         "schema_version": 1,
         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "servers": catalog["servers"],
     }
+    if "tool_contract_schema" in catalog:
+        projected["tool_contract_schema"] = catalog["tool_contract_schema"]
+    return projected
 
 
 def changed(before: dict, after: dict) -> dict:

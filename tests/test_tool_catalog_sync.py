@@ -37,3 +37,37 @@ def test_invalid_schema_digest_preserves_last_valid_snapshot(tmp_path, monkeypat
     monkeypatch.setattr('sys.argv', ['sync', '--source', str(source), 'sync'])
     with pytest.raises(SystemExit): sync.main()
     assert destination.read_text() == '{"last_valid":true}'
+
+
+def test_tool_contract_and_pi_source_authority_are_preserved(tmp_path):
+    import pytest
+    source = tmp_path / "tools.json"
+    contract = {
+        "contract_version": 1, "effect": "read", "data_boundary": "local",
+        "execution_mode": "synchronous", "result_mode": "inline",
+        "repeatability": "safe", "reconciliation": "not_required",
+        "permission_owner": "gateway", "resource_class": "cpu_light",
+        "failure_classes": ["invalid_request"],
+        "variants": [{
+            "id": "cpu_single", "executor": "cpu_single", "status": "active",
+            "source_authority": "pi_repository", "source_path": "tools/read.py",
+            "placement_owner": "harness", "execution_mode": "synchronous",
+            "resource_class": "cpu_light",
+        }],
+    }
+    source.write_text(json.dumps({
+        "schema_version": 1, "tool_contract_schema": "harness-tool-contract/1",
+        "servers": {"fixture": {"tools": [{
+            "name": "read", "approval": "automatic", "contract": contract,
+        }]}},
+    }))
+    assert sync.projection(source)["tool_contract_schema"] == "harness-tool-contract/1"
+    contract["variants"][0]["source_authority"] = "worker_copy"
+    source.write_text(json.dumps({
+        "schema_version": 1, "tool_contract_schema": "harness-tool-contract/1",
+        "servers": {"fixture": {"tools": [{
+            "name": "read", "approval": "automatic", "contract": contract,
+        }]}},
+    }))
+    with pytest.raises(ValueError, match="tool variant"):
+        sync.projection(source)
