@@ -1,9 +1,9 @@
 {
-  "source_sha256": "e992436860298f29b4eec2913ac173cecaf2d3a3bd447270093c241049de5706",
+  "source_sha256": "6cf6a4f8408ecba654a4252442935ed14db261a5eb28ee2609a742e4df2ab376",
   "schema": "gpu-rig-model-library/1",
   "registry": {
     "schema": "model-registry/1",
-    "updated": "2026-11-06",
+    "updated": "2026-12-08",
     "about": "Every model the rig has tested, with its archive GGUF, status, scheduling placement, and named profiles. The only place model settings are edited. models.catalog.json, model_tuning_profiles.json and custom_tasks/model_prompt_profiles.json are generated from this file by scripts/active/model_library.py.",
     "archive_root": "/mnt/shared/models",
     "runtime_image": "llama-runtime:b12977",
@@ -2637,13 +2637,14 @@
         },
         "gguf": "qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf",
         "source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf",
-        "status": "candidate",
-        "in_testing": true,
+        "status": "active",
+        "in_testing": false,
+        "status_note": "Promoted 2026-12-08 after validated loading/context gates, benchmark suites, structured repository-claim assessment, and successful single-card and heterogeneous-placement trials. Approved for routine local analysis; reasoning remains off by default.",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
           "tags": [
-            "brain_candidate",
+            "brain",
             "moe"
           ]
         },
@@ -3578,9 +3579,8 @@
         "tier": 3,
         "placement": "single_gpu",
         "gguf_path": "/mnt/shared/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf",
-        "in_testing": true,
         "tags": [
-          "brain_candidate",
+          "brain",
           "moe"
         ]
       }
@@ -3719,7 +3719,7 @@
     }
   },
   "tuning_profiles": {
-    "version": "2026-11-06",
+    "version": "2026-12-08",
     "notes": "Generated from model_registry.json by scripts/active/model_library.py export. Do not edit.",
     "models": {
       "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf": {
@@ -7928,14 +7928,13 @@
       "default": {
         "model": "qwen4:35b-a3b",
         "profile": "default",
-        "status": "candidate",
-        "in_testing": true,
+        "status": "active",
         "gguf_path": "/mnt/shared/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
           "tags": [
-            "brain_candidate",
+            "brain",
             "moe"
           ]
         },
@@ -7970,14 +7969,13 @@
       "tools_thinking": {
         "model": "qwen4:35b-a3b",
         "profile": "tools_thinking",
-        "status": "candidate",
-        "in_testing": true,
+        "status": "active",
         "gguf_path": "/mnt/shared/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
           "tags": [
-            "brain_candidate",
+            "brain",
             "moe"
           ]
         },
@@ -23272,6 +23270,26 @@
         "runtime": null
       },
       {
+        "model": "qwen4:35b-a3b",
+        "status": "active",
+        "placement": "single_gpu",
+        "tier": 3,
+        "profiles": [
+          "default",
+          "tools_thinking"
+        ],
+        "roles": [],
+        "source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf",
+        "superseded_by": null,
+        "scores": {},
+        "score_groups": {},
+        "pipeline": null,
+        "pipeline_tests": 0,
+        "pipeline_by_group": [],
+        "pipeline_evidence": {},
+        "runtime": null
+      },
+      {
         "model": "smollm3:3b",
         "status": "active",
         "placement": "single_gpu",
@@ -26427,26 +26445,6 @@
             }
           }
         },
-        "runtime": null
-      },
-      {
-        "model": "qwen4:35b-a3b",
-        "status": "candidate",
-        "placement": "single_gpu",
-        "tier": 3,
-        "profiles": [
-          "default",
-          "tools_thinking"
-        ],
-        "roles": [],
-        "source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf",
-        "superseded_by": null,
-        "scores": {},
-        "score_groups": {},
-        "pipeline": null,
-        "pipeline_tests": 0,
-        "pipeline_by_group": [],
-        "pipeline_evidence": {},
         "runtime": null
       },
       {
