@@ -1,5 +1,5 @@
 {
-  "imported_at": "2026-12-07T22:07:16+00:00",
+  "imported_at": "2026-12-10T02:24:27+00:00",
   "schema_version": 1,
   "servers": {
     "gateway_reset": {
@@ -1297,7 +1297,7 @@
     "rig_info": {
       "family": "internal",
       "origin": "internal",
-      "purpose": "Read-only rig, model, benchmark, and orchestration status through gateway APIs",
+      "purpose": "Read-only rig, model, and benchmark status through gateway APIs",
       "source_bundle": "internal",
       "tools": [
         {
@@ -1434,154 +1434,6 @@
           },
           "input_schema_sha256": "99334726611ccf58a148b0814696bfa6fe08c1b2d027e946beccf5a74331c9aa",
           "name": "get_benchmark_status"
-        },
-        {
-          "approval": "automatic",
-          "contract": {
-            "contract_version": 1,
-            "data_boundary": "private_network",
-            "effect": "read",
-            "execution_mode": "synchronous",
-            "failure_classes": [
-              "invalid_request",
-              "permission_denied",
-              "upstream_unavailable",
-              "timeout",
-              "result_limit",
-              "internal_error"
-            ],
-            "limits": {
-              "max_result_bytes": 12000,
-              "timeout_seconds": 15
-            },
-            "permission_owner": "gateway",
-            "reconciliation": "not_required",
-            "repeatability": "safe",
-            "resource_class": "network",
-            "result_mode": "inline",
-            "variants": [
-              {
-                "execution_mode": "synchronous",
-                "executor": "cpu_single",
-                "id": "cpu_single",
-                "placement_owner": "harness",
-                "resource_class": "network",
-                "source_authority": "pi_repository",
-                "source_path": "tools/rig_info_mcp.py",
-                "status": "active"
-              }
-            ]
-          },
-          "input_schema": {
-            "additionalProperties": false,
-            "properties": {},
-            "type": "object"
-          },
-          "input_schema_sha256": "99334726611ccf58a148b0814696bfa6fe08c1b2d027e946beccf5a74331c9aa",
-          "name": "get_orchestration_status"
-        },
-        {
-          "approval": "automatic",
-          "contract": {
-            "contract_version": 1,
-            "data_boundary": "private_network",
-            "effect": "read",
-            "execution_mode": "synchronous",
-            "failure_classes": [
-              "invalid_request",
-              "permission_denied",
-              "upstream_unavailable",
-              "timeout",
-              "result_limit",
-              "internal_error"
-            ],
-            "limits": {
-              "max_result_bytes": 12000,
-              "timeout_seconds": 15
-            },
-            "permission_owner": "gateway",
-            "reconciliation": "not_required",
-            "repeatability": "safe",
-            "resource_class": "network",
-            "result_mode": "inline",
-            "variants": [
-              {
-                "execution_mode": "synchronous",
-                "executor": "cpu_single",
-                "id": "cpu_single",
-                "placement_owner": "harness",
-                "resource_class": "network",
-                "source_authority": "pi_repository",
-                "source_path": "tools/rig_info_mcp.py",
-                "status": "active"
-              }
-            ]
-          },
-          "input_schema": {
-            "additionalProperties": false,
-            "properties": {},
-            "type": "object"
-          },
-          "input_schema_sha256": "99334726611ccf58a148b0814696bfa6fe08c1b2d027e946beccf5a74331c9aa",
-          "name": "get_orchestration_diagnostics"
-        },
-        {
-          "approval": "automatic",
-          "contract": {
-            "contract_version": 1,
-            "data_boundary": "private_network",
-            "effect": "read",
-            "execution_mode": "synchronous",
-            "failure_classes": [
-              "invalid_request",
-              "permission_denied",
-              "upstream_unavailable",
-              "timeout",
-              "result_limit",
-              "internal_error"
-            ],
-            "limits": {
-              "max_result_bytes": 12000,
-              "timeout_seconds": 15
-            },
-            "permission_owner": "gateway",
-            "reconciliation": "not_required",
-            "repeatability": "safe",
-            "resource_class": "network",
-            "result_mode": "inline",
-            "variants": [
-              {
-                "execution_mode": "synchronous",
-                "executor": "cpu_single",
-                "id": "cpu_single",
-                "placement_owner": "harness",
-                "resource_class": "network",
-                "source_authority": "pi_repository",
-                "source_path": "tools/rig_info_mcp.py",
-                "status": "active"
-              }
-            ]
-          },
-          "input_schema": {
-            "additionalProperties": false,
-            "properties": {
-              "after": {
-                "description": "Cursor from a previous page",
-                "minimum": 0,
-                "type": "integer"
-              },
-              "batch_id": {
-                "description": "Active or recently finished batch ID",
-                "type": "string"
-              }
-            },
-            "required": [
-              "batch_id"
-            ],
-            "type": "object"
-          },
-          "input_schema_sha256": "b5f8cce71278c204bac5ce1257b6ed194bdb1029320aa827819fd9c84186e873",
-          "name": "get_orchestration_activity"
         }
       ]
     },
@@ -1718,6 +1570,13 @@
                 "minimum": 500,
                 "type": "integer"
               },
+              "rendering": {
+                "enum": [
+                  "direct",
+                  "rendered"
+                ],
+                "type": "string"
+              },
               "url": {
                 "maxLength": 2048,
                 "minLength": 12,
@@ -1729,8 +1588,75 @@
             ],
             "type": "object"
           },
-          "input_schema_sha256": "9e1a1bc9950562c247c7e224db91bad06adce47e029cd0b22a0c4c22935e5926",
+          "input_schema_sha256": "f98564db22404843ede9115f62953173b301e9546a2997be68d8ed6e2cef9d6f",
           "name": "fetch_page"
+        },
+        {
+          "approval": "automatic",
+          "contract": {
+            "contract_version": 1,
+            "data_boundary": "public_network",
+            "effect": "read",
+            "execution_mode": "synchronous",
+            "failure_classes": [
+              "invalid_request",
+              "permission_denied",
+              "boundary_denied",
+              "not_found",
+              "rate_limited",
+              "timeout",
+              "result_limit",
+              "upstream_unavailable",
+              "internal_error"
+            ],
+            "limits": {
+              "max_result_bytes": 2000000,
+              "timeout_seconds": 15
+            },
+            "permission_owner": "gateway",
+            "reconciliation": "not_required",
+            "repeatability": "safe",
+            "resource_class": "network",
+            "result_mode": "inline",
+            "variants": [
+              {
+                "execution_mode": "synchronous",
+                "executor": "cpu_single",
+                "id": "cpu_single",
+                "placement_owner": "harness",
+                "resource_class": "network",
+                "source_authority": "pi_repository",
+                "source_path": "mcp_servers/rig_search/mcp_server.py",
+                "status": "active"
+              }
+            ]
+          },
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "max_chars": {
+                "maximum": 100000,
+                "minimum": 500,
+                "type": "integer"
+              },
+              "max_pages": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "url": {
+                "maxLength": 2048,
+                "minLength": 12,
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "input_schema_sha256": "e13c9d9f999af37e6fe2b27643916807130323624b1ee8cdd4fb0084161f7d6d",
+          "name": "fetch_pdf_text"
         }
       ]
     },
@@ -2469,6 +2395,6 @@
       ]
     }
   },
-  "source_sha256": "5cabe51921ed38cf0fddfaed18b99f7f82d0efbcad17dc0e8308252c9f3465d9",
+  "source_sha256": "2585cdaef0743ed14ac961d3838cbf956d01c7796a2647e53d7a7e79afb0e7d2",
   "tool_contract_schema": "harness-tool-contract/1"
 }
