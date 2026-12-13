@@ -17,11 +17,24 @@ Status by case (`project/results/chat-pool/night/experiment-register.csv`) lists
 - **74B recovery.** Original failure (`project/results/chat-pool/night/gpu/heavy/a.log`) requested 6,526.07 MiB on 6,144 MiB CUDA4. The Bolt retry (`campaigns/20261213-bolt/README.md`) passed through 2,048 tokens using 54/17/8/5/5 layers on CUDA 0/2/1/3/4. Compare RAM parking with the slow spare before promotion.
 - **Unstarted at cutoff.** Resume q4-fast, q27-faon, park, dual-vega and q27-ram at 4,096. Then q27-faon, park and q27-ram at 8,192. Finally ram-d16384 and ram-d32768 use the small model. Confirm real history depth, memory fit and output room before advancing. Reuse the queue configurations with fresh identifiers and preserve original results.
 
+## December 13 recovery and placement follow-up
+
+[Tracks A and B](../results/runtime_experiments/gpu_ab_20261213/README.md)
+cover 97 native paths and 48 HTTP arrivals. The post-stop token difference
+reproduced on all three original Llama peer paths, including one without
+a second save. Keep strict 32K peer parity on hold. At 64K the local
+checkpoint preserved the sequence, but the answer ended early. Across the
+sampled costs, short turns favored RAM, longer ones favored the peer and
+the 16-token decision depended on parking. Extra arrivals on single-slot
+servers mostly added queue latency. Repeat on the [next rig](NEW_GPU_RIG.md)
+before changing defaults. Test actual long answers, interrupted processes,
+intermediate turn lengths and multi-slot admission next.
+
 ## Optimization register
 
 | ID | Status and next controlled test | Decision |
 |---|---|---|
-| OPT-00 | Partial. Verify source patch (`project/3376eb34e.patch`) restore and build, pin engine, model, inventory, actual device UUID order, fallback and recovery. | A clean independent replay reproduces placement and output. |
+| OPT-00 | Partial. Private patch restored into a temporary index with an exact tree match. Verify an independent build, pin engine, model, inventory, actual device UUID order, fallback and recovery. | A clean independent replay reproduces placement and output. |
 | OPT-01 | Open. Repeat November fixed-50K Strata and llama.cpp controls, draft disabled/enabled. Inspect accepted/proposed tokens, actual draft path, expert slots, NVMe reads and time per phase. Vary one draft setting at a time. | Promote only a repeatable full-turn gain at matched quality. The recorded Strata control rejected this Qwen4 artifact. Verify compatibility first. |
 | OPT-02 | Deferred to an attended physical recovery window. Isolate the 3090 Ti GPU Unlock question from driver changes. Compare stock/candidate/stock with compute, numerical, LLM and SDXL qualification. | Require reversible recovery, stability, temperature and correctness. Keep out of overnight batches. |
 | OPT-03 | Native sharing demonstrated. Profile 1060/1070 by UUID, attention, dequantization, CPU/API wait, transfers and prefill versus decode. | Attribute time by phase. Existing PCIe samples (`project/results/chat-pool/night/pi/pcie.csv`) cover only later steps. Correlation alone cannot explain slow decode. |
