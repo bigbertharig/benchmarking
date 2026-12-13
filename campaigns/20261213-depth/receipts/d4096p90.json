@@ -1,0 +1,425 @@
+{
+ "start": "2026-12-13T21:41:26.605547+00:00",
+ "cfg": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425223",
+   "b": "867290"
+  },
+  "pos": 90,
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 32
+ },
+ "status": "pass",
+ "pids": {
+  "a": [
+   9,
+   [
+    "/trial/hostkv",
+    "/tiny/Qwen3-1.7B-Q4_K_M.gguf",
+    "0",
+    "1",
+    "4352"
+   ]
+  ],
+  "b": [
+   22,
+   [
+    "/trial/hostkv",
+    "/ll/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "0",
+    "1",
+    "4352"
+   ]
+  ]
+ },
+ "cold": [
+  19,
+  4,
+  6,
+  4,
+  4,
+  4,
+  14,
+  14
+ ],
+ "recall": {
+  "a": true,
+  "b": true
+ },
+ "after": [
+  19,
+  4,
+  6,
+  4,
+  4,
+  4,
+  14,
+  14
+ ],
+ "finish": "2026-12-13T21:41:34.346589+00:00",
+ "exits": {
+  "a": 0,
+  "b": 0
+ },
+ "exit": 0,
+ "stop": false,
+ "power": {
+  "name": "bbpaired-d4096p90",
+  "samples": 6,
+  "devices": {
+   "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb": {
+    "energy_wh": 0.2946487073611111,
+    "integrated_s": 7.4559,
+    "peak_w": 206.76,
+    "peak_used_mib": 4856.0,
+    "peak_core_c": 55.0
+   },
+   "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c": {
+    "energy_wh": 0.009451019444444445,
+    "integrated_s": 7.4559,
+    "peak_w": 4.87,
+    "peak_used_mib": 6.0,
+    "peak_core_c": 46.0
+   },
+   "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519": {
+    "energy_wh": 0.01931092138888889,
+    "integrated_s": 7.4559,
+    "peak_w": 9.41,
+    "peak_used_mib": 8.0,
+    "peak_core_c": 44.0
+   },
+   "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436": {
+    "energy_wh": 0.009206346388888889,
+    "integrated_s": 7.4559,
+    "peak_w": 4.82,
+    "peak_used_mib": 6.0,
+    "peak_core_c": 39.0
+   },
+   "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225": {
+    "energy_wh": 0.013710849583333334,
+    "integrated_s": 7.4559,
+    "peak_w": 7.08,
+    "peak_used_mib": 6.0,
+    "peak_core_c": 44.0
+   },
+   "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57": {
+    "energy_wh": 0.00975375236111111,
+    "integrated_s": 7.4559,
+    "peak_w": 5.1,
+    "peak_used_mib": 6.0,
+    "peak_core_c": 42.0
+   },
+   "card6": {
+    "energy_wh": 0.007039166666666667,
+    "integrated_s": 7.4559,
+    "peak_w": 4.0,
+    "peak_core_c": 33.0,
+    "peak_used_mib": 14.0625,
+    "peak_mem_c": 36.0,
+    "peak_junction_c": 36.0
+   },
+   "card7": {
+    "energy_wh": 0.0124265,
+    "integrated_s": 7.4559,
+    "peak_w": 6.0,
+    "peak_core_c": 36.0,
+    "peak_used_mib": 14.0625,
+    "peak_mem_c": 38.0,
+    "peak_junction_c": 38.0
+   }
+  },
+  "status": "removed_or_inspect_failed",
+  "container_id": "19be2d7dfeaac359889e920f80c0ef8bd0cb636711f1b70c5e3a31ac5e4f87c4",
+  "min_available_mib": 25726.46875,
+  "wall_s": 10.563,
+  "sampled_gpu_wh": 0.3755472631944444
+ },
+ "placement": {
+  "a": [
+   "load_tensors:   CPU_Mapped model buffer size =   243.43 MiB",
+   "load_tensors:        CUDA0 model buffer size =  1050.43 MiB",
+   "llama_kv_cache:      CUDA0 KV buffer size =   476.00 MiB"
+  ],
+  "b": [
+   "load_tensors:   CPU_Mapped model buffer size =   308.23 MiB",
+   "load_tensors:        CUDA0 model buffer size =  1918.35 MiB",
+   "llama_kv_cache:      CUDA0 KV buffer size =   476.00 MiB"
+  ]
+ },
+ "steps": [
+  {
+   "label": "load-a",
+   "mem": [
+    2015,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 380.432127
+   },
+   "elapsed": 2.062089870974887,
+   "state": {}
+  },
+  {
+   "label": "load-b",
+   "mem": [
+    4856,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "b": 518.256025
+   },
+   "elapsed": 1.2618745249928907,
+   "state": {}
+  },
+  {
+   "label": "save0",
+   "mem": [
+    4856,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 302.817429,
+    "b": 309.045467
+   },
+   "elapsed": 0.3091760370298289,
+   "state": {
+    "a": 469811905,
+    "b": 469811905
+   }
+  },
+  {
+   "label": "control",
+   "mem": [
+    4862,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 249.907335,
+    "b": 247.030611
+   },
+   "elapsed": 0.25011187396012247,
+   "state": {}
+  },
+  {
+   "label": "park0",
+   "mem": [
+    3594,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 8.073419,
+    "b": 5.965629
+   },
+   "elapsed": 0.008251941995695233,
+   "state": {}
+  },
+  {
+   "label": "restore0",
+   "mem": [
+    4846,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 132.090256,
+    "b": 137.272984
+   },
+   "elapsed": 0.13736675697145984,
+   "state": {
+    "a": 469811905,
+    "b": 469811905
+   }
+  },
+  {
+   "label": "decode0",
+   "mem": [
+    4850,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 115.20405,
+    "b": 119.107901
+   },
+   "elapsed": 0.11922123999102041,
+   "state": {}
+  },
+  {
+   "label": "save1",
+   "mem": [
+    4850,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 335.325329,
+    "b": 341.024762
+   },
+   "elapsed": 0.3411196239758283,
+   "state": {
+    "a": 471647105,
+    "b": 471647105
+   }
+  },
+  {
+   "label": "park1",
+   "mem": [
+    3594,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 6.760838,
+    "b": 5.773078
+   },
+   "elapsed": 0.006916771992109716,
+   "state": {}
+  },
+  {
+   "label": "restore1",
+   "mem": [
+    4846,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 135.561778,
+    "b": 130.967216
+   },
+   "elapsed": 0.13575031299842522,
+   "state": {
+    "a": 471647105,
+    "b": 471647105
+   }
+  },
+  {
+   "label": "decode1",
+   "mem": [
+    4850,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 117.690734,
+    "b": 114.843163
+   },
+   "elapsed": 0.11787985201226547,
+   "state": {}
+  },
+  {
+   "label": "park2",
+   "mem": [
+    3594,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 6.949282,
+    "b": 5.896334
+   },
+   "elapsed": 0.0071144779794849455,
+   "state": {}
+  },
+  {
+   "label": "quit",
+   "mem": [
+    622,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 0.003581,
+    "b": 0.005049
+   },
+   "elapsed": 0.00015417300164699554,
+   "state": {}
+  }
+ ]
+}

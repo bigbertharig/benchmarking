@@ -1,0 +1,122 @@
+{
+ "status": "pass",
+ "requests": [
+  {
+   "marker": "AMBER7421",
+   "cancel": false,
+   "turn": 1,
+   "done": true,
+   "text": "AMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAMBER7421\nAM",
+   "chunks": 96,
+   "first_ms": 61.8,
+   "elapsed_ms": 459.5,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "COBALT5936",
+   "cancel": false,
+   "turn": 1,
+   "done": true,
+   "text": "COBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\nCOBALT5936\n",
+   "chunks": 96,
+   "first_ms": 62.0,
+   "elapsed_ms": 459.7,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "COBALT5936",
+   "cancel": false,
+   "turn": 2,
+   "done": true,
+   "text": "COBALT5936",
+   "chunks": 5,
+   "first_ms": 24.9,
+   "elapsed_ms": 45.1,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "AMBER7421",
+   "cancel": false,
+   "turn": 2,
+   "done": true,
+   "text": "AMBER7421",
+   "chunks": 4,
+   "first_ms": 15.4,
+   "elapsed_ms": 31.4,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "CEDAR1019",
+   "cancel": true,
+   "turn": 1,
+   "done": false,
+   "text": "CEDAR1019\nCEDAR101",
+   "chunks": 8,
+   "first_ms": 26.0,
+   "elapsed_ms": 58.0,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "TOPAZ8462",
+   "cancel": false,
+   "turn": 1,
+   "done": true,
+   "text": "TOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOPAZ8462\nTOP",
+   "chunks": 96,
+   "first_ms": 25.8,
+   "elapsed_ms": 380.1,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "CEDAR1019",
+   "cancel": false,
+   "turn": 2,
+   "done": true,
+   "text": "CEDAR1019",
+   "chunks": 4,
+   "first_ms": 14.6,
+   "elapsed_ms": 31.0,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "RIVER6021",
+   "cancel": false,
+   "turn": 1,
+   "done": true,
+   "text": "RIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nRIVER6021\nR",
+   "chunks": 96,
+   "first_ms": 18.3,
+   "elapsed_ms": 415.1,
+   "foreign": [],
+   "correct": true
+  },
+  {
+   "marker": "ORBIT4853",
+   "cancel": false,
+   "turn": 1,
+   "done": true,
+   "text": "ORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nORBIT4853\nOR",
+   "chunks": 96,
+   "first_ms": 18.5,
+   "elapsed_ms": 415.3,
+   "foreign": [],
+   "correct": true
+  }
+ ],
+ "peak_slots": 2,
+ "total_slots": 2,
+ "overlap": [
+  2,
+  2,
+  2
+ ],
+ "idle_after_cancel": true,
+ "idle_at_end": true
+}
