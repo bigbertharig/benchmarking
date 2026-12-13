@@ -4,7 +4,7 @@
 
 ## Scope and starting evidence
 
-Gateway owns the desktop instance, accounts, private mobile listener, network policy and approvals. Harness is optional for tools and durable execution. No local Orchestration endpoint is required for this product. Desktop SSH to the Pi was recovered. Previous Pi dashboard tests establish a pattern. Independent desktop installation and cellular acceptance remain open.
+Gateway owns the desktop instance, accounts, private mobile listener, network policy and approvals. Harness is optional for tools and durable execution. No local Orchestration endpoint is required for this product. Desktop SSH to the Pi was recovered. Previous Pi dashboard tests establish a pattern. Independent desktop installation and cellular acceptance remain open. Keep the Pi dashboard available during verification. The [GPU campaign](../campaigns/20261213-pool/README.md) tested native clients only. Desktop reconnect and session recovery need separate evidence.
 
 Read Gateway docs/STANDALONE.md, docs/MOBILE_DASHBOARD.md, docs/REMOTE_ACCESS_SECURITY.md and docs/DASHBOARD.md. Check Harness docs/REMOTE_SESSIONS_DESIGN.md for replay semantics. Use a separate profile and checkout from [routing](02-routing.md). Inventory existing listeners and deployments before selecting local ports.
 

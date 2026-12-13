@@ -1,6 +1,6 @@
 # Orange Pi compute fleet
 
-Connect with `ssh pi-wifi` and work from `~/big-bertha/project` on the Pi. This is the authoritative CPU brief. Keep new campaign files in `~/big-bertha/campaigns/` on the mounted drive. Read the [queue and live notes](README.md) and [access guide](../RIG_START_HERE.md). Check the owning checkout, active claims and board health. Preserve local changes and leases. Resume the first available item below. Record commands, revisions, fixtures, measurements, exit status and decisions under `results/fleet/`.
+Connect with `ssh pi-wifi` and work from `~/big-bertha/project` on the Pi. This is the authoritative CPU brief. The [GPU and fleet report](../REPORT-20261213.md) summarizes the six-board operating point. Keep CPU work on its own reservation schedule. Keep new campaign files in `~/big-bertha/campaigns/` on the mounted drive. Read the [queue and live notes](README.md) and [access guide](../RIG_START_HERE.md). Check the owning checkout, active claims and board health. Preserve local changes and leases. Resume the first available item below. Record commands, revisions, fixtures, measurements, exit status and decisions under `results/fleet/`.
 
 ## Operating decision · December 13, 2026
 

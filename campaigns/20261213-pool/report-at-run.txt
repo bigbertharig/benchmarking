@@ -1,0 +1,75 @@
+# Big Bertha experiment report
+13 December 2026 | Pi experiment archive | GPU rig and related work
+
+## What to build
+
+Keep weights resident. Use each model's normal GPU placement for interactive work. Park idle chat state in system RAM and restore it when the scheduler admits another active user. Distinguish that from computing attention on CPU, which can hold up other users. Charge each card for its own context, scratch and first-use costs. Reserve before attaching, confirm placement, then release only after verifying detach.
+
+## Evidence from the earlier runs
+
+| Question | Observations | Implication |
+|---|---|---|
+| Can different models share spare cards? | The [small-pair tests](project/results/chat-pool/gpu-20261213/README.md) exercised separate and shared GTX 1060s. The first use retained about 70 MiB per process and spare. A warmed 4K chat added about 452 MiB on the spare and 8 MiB on the parent. | Include warm-up and process costs. These figures depend on the fixture. |
+| Did the overnight sweep finish? | The [register](project/results/chat-pool/night/experiment-register.csv) has 103 entries. Including the pilot, 88 passed, two failed, three were skipped and ten never started. The original RAM attach and 74B load failed. The rig was restored. | Retain both failures. Later host-capable runs and revised 74B placement supplied new evidence. |
+| Does RAM beat a spare? | At depth 256 the [paired Qwen tests](campaigns/20261213-paired/README.md) took about 36 s for both CPU-backed turns, 45 s mixed and 66 s on a shared GTX 1060, including prefill and 32 output tokens each. The small pair reversed this at depth 2,048 with about 1.46 tokens/s each on host versus 44 and 36 on shared CUDA. | Model and placement matter. CPU mode changes attention execution as well as memory location. |
+| What about mixing vendors? | [Overnight results](project/results/chat-pool/night/LATEST.md) include NVIDIA and Vega runs. At 2,048 the large pair achieved 1.02/1.18 tokens/s on the shared 1060 versus 0.45/0.57 on Vega with a different layout and attach order. Mixed Coder 14B and Qwen27 also ran through 4K. | Capacity demonstrated. The vendor comparison is confounded. Flash-request measurements need kernel confirmation. |
+| Can the 74B model fit? | One split attempted 6,526 MiB on a 6,144 MiB card. The [rebalanced Bolt split](campaigns/20261213-bolt/README.md) placed 54/17/8/5/5 layers on CUDA 0/2/1/3/4. All four depths through 2,048 passed. At 2,048 the spare needed 429 s to attach and delivered 0.67 tokens/s versus 25.42 for the primary. | Rebalance by layer bytes. Keep this as a capacity test. |
+| Can RAM hold inactive sessions? | The [reactivation run](campaigns/20261213-resume/README.md) matched 32 subsequent greedy IDs in all 48 restores. State for the pair occupied 220 to 236 MiB. GPU reactivation added 614 MiB in aggregate and took 0.21 to 0.23 s across medians. | Keep the pending token with the state. Measure VRAM separately from serialized bytes. |
+| Does a second chat affect the first? | [Time-sliced tests](campaigns/20261213-busy/README.md) compared identical secondary positions. All 48 continuations and eight foreground streams matched. At 2,048 input tokens, both models together completed 16 tokens per chat in 2.28 s with GPU resume versus 10.60 s with CPU resume. Qwen4 foreground alone took 0.65 s, rising to 1.95 s sharing GPU and 10.38 s sharing with CPU attention. | The worker waits for the other chat. Protect active users explicitly. |
+
+The [raw timing summary](RESULTS.md) records the paired controller exit 1. It deliberately handed restoration to Bolt, which returned both services. Compare rates within a fixture. The runs use different prompt lengths, output lengths and boundaries. They do not measure production HTTP latency.
+
+## Four new experiments
+
+The [campaign method](campaigns/20261213-pool/README.md), [per-trial data](campaigns/20261213-pool/trials.csv) and [terminal receipt](campaigns/20261213-pool/terminal.json) cover two resident models. Qwen3.8 27B used CUDA0. Qwen4 35B A3B used CUDA2 through CUDA5. Inputs were 64 tokens, followed by four generated tokens before saving. Each measured request then produced 16 more tokens.
+
+### 1. Last-slot admission
+
+Twelve two-process races across the two models each produced exactly one winner. All twelve losing requests obtained the slot on retry after verified release. Both clients' outputs matched their controls in all 24 admissions. This combines a SQLite reservation budget and live free-memory checks with native restores. It tests a configured last slot without deliberately exhausting VRAM. The benchmark controller performs the actual restores. Production HTTP races remain open.
+
+### 2. Queue or run attention on CPU
+
+The capacity test allows only one active GPU chat per model. The waiting user either queues for that slot or uses CPU attention while sharing the worker.
+
+### 3. Foreground priority
+
+Each row below is a median of three runs in milliseconds. The active column ends at the incumbent's 16th token. First is the waiting user's first token. Both ends after both users receive 16 tokens each. All start with the incumbent already admitted. Timings include secondary restore and exclude instrumentation between commands.
+
+| Model | Policy | Active | First | Both |
+|---|---|---:|---:|---:|
+| Qwen27 | Queue until release | 341 | 417 | 733 |
+| Qwen27 | CPU fallback | 1,775 | 322 | 1,852 |
+| Qwen27 | GPU 1 to 1 | 708 | 95 | 729 |
+| Qwen27 | GPU 2 to 1 | 535 | 114 | 724 |
+| Qwen27 | GPU 4 to 1 | 451 | 157 | 724 |
+| Qwen4 | Queue until release | 668 | 921 | 1,543 |
+| Qwen4 | CPU fallback | 8,393 | 711 | 8,896 |
+| Qwen4 | GPU 1 to 1 | 1,457 | 296 | 1,497 |
+| Qwen4 | GPU 2 to 1 | 1,135 | 337 | 1,493 |
+| Qwen4 | GPU 4 to 1 | 976 | 416 | 1,494 |
+
+**With one GPU slot**, queueing shortened total completion by about 60% on Qwen27 and 83% on Qwen4. CPU fallback produced the first secondary token 94 and 211 ms sooner respectively. A long incumbent could change that tradeoff. These are short jobs with no external backlog.
+
+**With two GPU slots**, a 2 to 1 policy means two active tokens per secondary token until the active turn ends. Relative to equal turns, the active user finished about 24% sooner on Qwen27 and 22% sooner on Qwen4. The waiting user's first token took about 20 and 42 ms longer. At 4 to 1, active completion improved about 36% and 33% but first token cost rose by 62 and 121 ms. Total work finished within about 1% across GPU policies. Test 2 to 1 as the interactive default and 4 to 1 for explicitly prioritized jobs. Rotate priority or cap waiting time before deploying.
+
+### 4. Parking and repeated switching
+
+The 64 simultaneous parked states totaled 6,996 MiB (6.83 GiB), excluding process overhead. The 32 Qwen27 states used 4,924 MiB and the 32 Qwen4 states 2,072 MiB. Available system memory stayed above 20,521 MiB. All 128 replayed blocks matched the corresponding uninterrupted controls across two shuffled passes. Median native restore took 44.5 ms for Qwen27 and 205.9 ms for Qwen4. Each card's readings after detach were constant through both passes. All eight returned to their pre-run readings after process exit.
+
+Each model used 32 different suffixes, but only 22 and 21 distinct output blocks appeared respectively. Repeated token sequences could mask a session mix-up. Next require unique session markers, advance and re-save each turn, increase context lengths and test cancellation and eviction. These figures establish short snapshot capacity and replay stability. They do not establish a 64-user simultaneous generation limit.
+
+## Project handoff
+
+1. **[Chat pool](project/01-chat-pool.md)**. Next exercise an integrated server with independent HTTP sessions, arrival times and different prompts. Test long and short jobs together, enforce a maximum queue wait and compare with continuous batching. Measure per-user first token, gaps, completion and aggregate throughput. Preserve chat isolation through cancellation, lost replies and a controller restart. Earlier native child-loss and CUDA-to-Vega probes cover part of this path.
+2. **[Routing](project/02-routing.md)**. Carry session identity and affinity through Gateway. Verify two competing node offers, expiry and exactly-once reconciliation. Keep physical admission in Orchestration. Earlier cross-platform tests predate the control split.
+3. **[Desktop](project/03-desktop.md)**. The Pi remains the working experiment home. Independent cloud-only Gateway startup, cellular access and mobile reconnection still need acceptance tests.
+4. **[CPU fleet](project/04-fleet.md)**. The [parallel team's status](campaigns/cpu-swarm-20261213/owning-status.md) reports the same 18,504 merged facts across a 14-shard fixture. At two slots per board, median dispatch fell from 7.83 s on one board to 3.82 s on seven. Recovery accepted 14 shards in 15 attempts and rejected the stale claim. One board reached 92.9 degrees C and one was unreachable. These short independent CPU jobs do not establish distributed LLM speed.
+5. **[Research](project/05-research.md)**. Revisit outstanding 4K and 8K cases, then the small-model 16K and 32K tests. Measure actual recall, memory peaks and throughput under churn. Verify draft activation separately. Keep the earlier and revised split receipts distinct.
+
+## Scope and reproducibility
+
+Experiments run on a controller claim with a power monitor and a ten-minute progress check. Logs, executable hashes, configurations, timings and terminal receipts live on the Pi external disk under ~/big-bertha/campaigns. New GPU runs use the rig's model cache and write results to the Pi share. The desktop collector stays off. The earlier space loss closely tracked growth of the separate global map Git database. Its cleanup belongs to the other session.
+
+Greedy token equality tests short deterministic continuations. These tests do not prove sampling reproducibility, semantic quality, long-term persistence, security isolation or capacity under arbitrary user loads. The performance numbers describe this rig and these model builds. No production routing or scheduler defaults changed.
+
+The pool campaign exited successfully. Both original Qwen services returned ready. The Pi controller released the experiment claim.

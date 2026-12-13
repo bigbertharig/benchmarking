@@ -1,0 +1,26 @@
+# Pi experiment history
+
+The main branch in ~/big-bertha tracks the briefs, original source documents, runner code, queues, timing summaries and terminal receipts. The project link resolves to Big-Bertha-20261212. The Pi external drive holds the raw measurements, binaries, older project evidence, CPU job files and recovery archives outside this Git history. Retain that drive for reproduction. A Git bundle on the same drive only protects revision history.
+
+## December 13 baseline
+
+- 6803663 preserves the project before the portability audit.
+- 706e41c records five campaigns through pool64. The pool checksum now points at the byte-identical report-at-run.txt so the consolidated report can evolve.
+- Use git log --oneline -- campaigns/20261213-portability for the next campaign. Use git log --oneline -- Big-Bertha-20261212 for brief changes.
+
+## Code checkouts at the portability audit
+
+| Pi checkout | Pi commit | Desktop commit | Additional Pi commits |
+|---|---|---|---:|
+| benchmarking | 500dc20 | 5ead388 | 32 |
+| llm-gateway | 12d028e | 7bb611f | 32 |
+| llm-harness | 4baa8e5 | 2c21546 | 24 |
+| llm_orchestration | 69733e4 | 66a99ff | 31 |
+
+Each Pi branch contained its corresponding desktop commit. The AMD bring-up notes and portability guidance are present on the Pi. The desktop has local changes and historical evidence. No checkout was reset or overwritten. These are local ancestry checks. Remote branch freshness was not checked.
+
+The runtime uses the existing independent-chat build on GPU NVMe. The campaign freezes its native client and Python runner on the Pi. The production checkout revisions above do not identify that build. See the per-campaign manifests and the project patch.
+
+## Verification
+
+Check the terminal receipt, then run sha256sum -c SHA256SUMS inside a completed campaign. For the portability run also use python3 -B verify.py. Inspect git status --short before staging. Keep active telemetry and caches out of commits. Never copy a runner's claim or ordinal assignments to a new rig without checking its controller inventory.

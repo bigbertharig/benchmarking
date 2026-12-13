@@ -7,7 +7,7 @@ Use this directory for new GPU work. From the desktop use ssh pi-wifi, then cd ~
 ## Start here
 
 - [Project briefs](project/README.md) and [chat memory](project/01-chat-pool.md). The five briefs started from the December 13 desktop snapshot. Other ongoing chats may have newer independent fleet or Gateway changes.
-- [Paired campaign](campaigns/20261213-paired/README.md). Check last.json, events.log and terminal.json. The live supervisor is bb-paired-13. The watchdog is bb-paired-watch. Touch STOP in the campaign folder to stop scheduling after the current case.
+- [Paired campaign](campaigns/20261213-paired/README.md) and [Bolt retry](campaigns/20261213-bolt/README.md) finished. The paired runner handed service restoration to Bolt. Check a new campaign's events.log, last.json and terminal.json for its own status. Touch STOP in the active campaign to skip future cases after the current case finishes.
 - [Prior evidence checksums](archives/SHA256SUMS). desktop.tar.gz contains the original project and shared guides. controller.tar.gz contains the first Pi runners and overnight state. gpu.tar.gz contains both earlier GPU run trees excluding cached models. Keep these archives separate from working output.
 
 ## New runs
@@ -16,10 +16,8 @@ Create a dated subfolder of campaigns for each run. Store configuration, exact s
 
 Use raw/ for individual runs, receipts/ for their summaries, comparison.csv for analysis and terminal.json for final status. Check per-case exits, memory return and rig restoration before archiving. Keep models out of evidence archives. Original desktop files are historical copies. Do not run the old Windows sync watcher for new work.
 
-## Latest measurements
+## Measurements and history
 
-[Verified results](RESULTS.md) refresh from raw receipts during the run. Regenerate with python3 -B review.py. [Nemotron retry](campaigns/20261213-bolt/README.md) follows the paired tests. The paired controller intentionally holds model restoration for the handoff. Check campaigns/20261213-bolt/terminal.json for the final restoration outcome. Follow bb-paired-13 and bb-bolt-13 with systemctl --user status. No recurring desktop downloads.
-
-[December 13 chat reactivation](campaigns/20261213-resume/README.md) passed all four cases and restored both services. The paired and Bolt units above are historical.
-
-[Active chat latency](campaigns/20261213-busy/README.md) passed all four cases, including 2,048 tokens. Services restored.
+- [Paired and Bolt timing tables](RESULTS.md) and [consolidated findings](REPORT-20261213.md).
+- [GPU reactivation](campaigns/20261213-resume/README.md), [active chat latency](campaigns/20261213-busy/README.md) and [admission, scheduling and switching](campaigns/20261213-pool/README.md).
+- [Code and experiment revisions](HISTORY.md). Run git log --oneline from this directory to see subsequent documentation and campaign commits.
