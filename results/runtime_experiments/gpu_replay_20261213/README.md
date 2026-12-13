@@ -32,6 +32,8 @@ in the repetition instruction and token caps shown above.
 
 ## Long-context tier comparison
 
+See the [matched save follow-up](repark/README.md) for the complete cycle and 32K hold.
+
 Both Qwen3 1.7B (tiny) and Llama 3.2 3B (ll) had weights on the 3090 Ti.
 The two independent processes restored simultaneously onto host RAM or
 one spare card apiece. At 4K and 32K Qwen used the GTX 1060 6GB and Llama
