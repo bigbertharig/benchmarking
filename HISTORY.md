@@ -36,3 +36,16 @@ Run python3 -B verify_archive.py from the Pi project root to check local links a
 ## Serving, depth and live inventory
 
 See the [depth audit](campaigns/20261213-depth/README.md) for the original exit 2, restored services and corrected offline validation. The [discovery screen](campaigns/20261213-discovery/README.md) is read-only. The controller remains the reservation authority.
+
+## December 13 product commits
+
+The [product revision map](PRODUCT_REVISIONS_20261213.json) records each Pi checkout, parent and paths. The first nine experiment commits remain here through 89b95a4. Each product has a scoped change with its own history. Keep raw logs, hardware captures, one-off launch scripts and recovery bundles on this external drive. Develop reusable changes in the owning product first.
+
+| Pi checkout | Commit | Responsibility and checks |
+|---|---|---|
+| benchmarking | 13b6510 | Measurement record and frozen probe inputs. 31 files verified byte for byte against the archive and all nine source revisions indexed. |
+| llm_orchestration | 3dcef09 | Offline device qualification and isolated admission regression. 30 tests passed. The memory decisions matched five plans on three archived inventories with a simulated active claim. |
+| llm-gateway | a0724e7 | Trusted route identity and conversation recovery gates. 14 focused tests passed. |
+| llm-harness | 85fe17f | Run journal isolation across cancellation and retry. 9 focused tests passed. |
+
+The server RAM size, CPU and NUMA topology, GPU model, partitioning and usable VRAM await observation. Qualify the single-server CPU baseline before comparing independent swarm shards and GPU acceleration. Do not combine per-node memory budgets. The next live gate is authenticated multi-node recovery. No runtime or production defaults changed and no external Git push was performed.
