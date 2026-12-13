@@ -1,5 +1,7 @@
 # Pi GPU results
 
+[Five-layout portability campaign](campaigns/20261213-portability/README.md) passed across five models and ten placements. [Timing data](campaigns/20261213-portability/comparison.csv) and [controller receipt](campaigns/20261213-portability/terminal.json) cover the short-context screen. Both services returned ready. See the [consolidated report](REPORT-20261213.md) for parking and priority results. The tables below cover the earlier paired and Bolt runs.
+
 2026-12-13T19:54:17.636574+00:00
 
 Short greedy token parity. Rates divide output length by median decode duration. Attach includes prefill. Each main reference was measured once with the same resident model set.

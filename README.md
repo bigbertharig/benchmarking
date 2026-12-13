@@ -18,6 +18,7 @@ Use raw/ for individual runs, receipts/ for their summaries, comparison.csv for 
 
 ## Measurements and history
 
+- [Five-layout portability campaign](campaigns/20261213-portability/README.md) passed across five models and ten placements. [Timing data](campaigns/20261213-portability/comparison.csv) and [controller receipt](campaigns/20261213-portability/terminal.json) cover the short-context screen. Both services returned ready.
 - [Paired and Bolt timing tables](RESULTS.md) and [consolidated findings](REPORT-20261213.md).
 - [GPU reactivation](campaigns/20261213-resume/README.md), [active chat latency](campaigns/20261213-busy/README.md) and [admission, scheduling and switching](campaigns/20261213-pool/README.md).
 - [Code and experiment revisions](HISTORY.md). Run git log --oneline from this directory to see subsequent documentation and campaign commits.

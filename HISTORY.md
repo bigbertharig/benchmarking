@@ -24,3 +24,11 @@ The runtime uses the existing independent-chat build on GPU NVMe. The campaign f
 ## Verification
 
 Check the terminal receipt, then run sha256sum -c SHA256SUMS inside a completed campaign. For the portability run also use python3 -B verify.py. Inspect git status --short before staging. Keep active telemetry and caches out of commits. Never copy a runner's claim or ordinal assignments to a new rig without checking its controller inventory.
+
+## Portability handoff
+
+- 5338d1d reconciles the five briefs with experiment and fleet evidence.
+- 400af7b records the runner and placement checks.
+- 3360cee contains the verified results for all five layouts.
+
+Run python3 -B verify_archive.py from the Pi project root to check local links and all six GPU campaigns. The recovery bundle lives under archives with its short Git revision in the name. Verify it with git bundle verify before use. Raw data and the original handoff archives remain on the mounted drive.

@@ -19,6 +19,7 @@ Projects 2 and 3 can start without GPU time. Use distinct Gateway worktrees and 
 
 ## Current evidence
 
+- [Five-layout screen](../campaigns/20261213-portability/README.md) passed on CUDA and mixed Vulkan placements. Six parked sessions per model, identical short workloads and three scheduling repeats per policy. Test another host and independent, longer requests before promotion.
 - The [December 13 queue](results/chat-pool/night/experiment-register.csv) covers 102 scheduled cases and a separate pilot. 87 scheduled passes, 2 failures, 3 dependent skips and 10 unstarted. The passing pilot explains the extra pass in [timings](results/chat-pool/night/pi/comparison.csv). Both original profiles were restored at 07:36 MST. [Terminal receipt](results/chat-pool/night/pi/terminal.json) / [watchdog log](results/chat-pool/night/pi/checks.jsonl).
 - Host cache beat a spare 1060 for Qwen27. The small pair favored the spare. Choose placement by tested model and workload. Read the [comparison and constraints](01-chat-pool.md) before changing defaults.
 - The earlier CPU session verified seven-board work at 2.18 MB/s over a 15-minute window and interrupted-claim recovery. The opt-in startup check passed 53 tests in the fleet suite. Use one slot per healthy board, exclude 10 and 15 pending validation and monitor temperature during dispatch. The current six-board recommendation uses 28 shards and one slot per board. See [fleet findings](04-fleet.md).

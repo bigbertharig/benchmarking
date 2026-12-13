@@ -58,3 +58,7 @@ Use matched A/B/A repeats with fixture hashes, explicit drift tolerance, fresh p
 ## Bolt handoff
 
 The [controller receipt](../campaigns/20261213-bolt/terminal.json) confirms all four depths passed and both services returned ready.
+
+## Hardware portability
+
+[Five-layout screen](../campaigns/20261213-portability/README.md) passed on CUDA and mixed Vulkan placements. Six parked sessions per model, identical short workloads and three scheduling repeats per policy. Test another host and independent, longer requests before promotion.

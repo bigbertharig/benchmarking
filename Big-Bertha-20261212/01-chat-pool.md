@@ -54,3 +54,7 @@ At 256 tokens the [paired tests](../campaigns/20261213-paired/README.md) finishe
 ## December 13 admission, scheduling and switching
 
 The [full report](../REPORT-20261213.md) covers the one-slot budget, three scheduling ratios and two shuffled passes over 64 short snapshots. Twelve two-process races gave one winner each and every retry succeeded. At one slot, queueing beat CPU fallback for completion of two short turns. At two slots, giving the foreground two tokens per secondary token shortened its completion by 22 to 24 percent at little change in total time. Both banks occupied 6.83 GiB. All 128 resumed blocks matched their controls. Some controls coincided, so require unique markers and advancing turns in the next fixture. No production scheduling policy has changed.
+
+## Hardware portability
+
+[Five-layout screen](../campaigns/20261213-portability/README.md) passed on CUDA and mixed Vulkan placements. Six parked sessions per model, identical short workloads and three scheduling repeats per policy. Test another host and independent, longer requests before promotion.
