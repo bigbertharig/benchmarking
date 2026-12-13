@@ -9,7 +9,7 @@ Start a chat in the GPU Rig folder and name one brief. The opening paragraph is 
 
 | Order | Project | Next useful result | Shared resources |
 |---|---|---|---|
-| 1 | [Chat memory](01-chat-pool.md) | [RAM parking and GPU resume](../campaigns/20261213-resume/README.md) passed. [Active sharing](../campaigns/20261213-busy/README.md) passed. [Admission and scheduling](../REPORT-20261213.md) passed in the native fixture. Next test independent HTTP users | GPU rig |
+| 1 | [Chat memory](01-chat-pool.md) | [RAM parking and GPU resume](../campaigns/20261213-resume/README.md) passed. [Active sharing](../campaigns/20261213-busy/README.md) passed. [Admission and scheduling](../REPORT-20261213.md) passed in the native fixture. Next integrate Gateway and native checkpoints | GPU rig |
 | 2 | [Routing](02-routing.md) | Two simulated clients, expiry and exactly-once reconciliation | Gateway registry and Orchestration contracts |
 | 3 | [Desktop](03-desktop.md) | Independent cloud-only desktop and mobile recovery | Separate Gateway profile |
 | 4 | [CPU fleet](04-fleet.md) | Repeat the six-board 28 versus 56 shard comparison in reverse order | Orange Pi workers |
@@ -48,3 +48,7 @@ Ahead counts use local tracking refs. Inspect differences before syncing. Pi cod
 
 The clean Pi llama.cpp branch feature/independent-chat-bindings ended at 3376eb34e022e5b695be1b1b632057ff2375d77c. [Private format patch](3376eb34e.patch) contains its 18-file change. Restore in a fresh llama.cpp checkout at 1579b02545274244eb159d204218d8dfab37baf0 with git am and the absolute patch path. SHA-256 matched the Pi export and git apply --stat parsed it. Restore and build remain untested.
 
+
+## Follow-up on December 13
+
+[HTTP and depth results](../campaigns/20261213-depth/README.md) and [live rig discovery](../campaigns/20261213-discovery/README.md). The two-slot server passed concurrent streaming, disconnect and history replay. The small models passed through 32K. Connect the authenticated Gateway and native checkpoint path next.

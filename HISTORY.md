@@ -31,4 +31,8 @@ Check the terminal receipt, then run sha256sum -c SHA256SUMS inside a completed 
 - 400af7b records the runner and placement checks.
 - 3360cee contains the verified results for all five layouts.
 
-Run python3 -B verify_archive.py from the Pi project root to check local links and all six GPU campaigns. The recovery bundle lives under archives with its short Git revision in the name. Verify it with git bundle verify before use. Raw data and the original handoff archives remain on the mounted drive.
+Run python3 -B verify_archive.py from the Pi project root to check local links and the GPU campaigns and discovery evidence. The recovery bundle lives under archives with its short Git revision in the name. Verify it with git bundle verify before use. Raw data and the original handoff archives remain on the mounted drive.
+
+## Serving, depth and live inventory
+
+See the [depth audit](campaigns/20261213-depth/README.md) for the original exit 2, restored services and corrected offline validation. The [discovery screen](campaigns/20261213-discovery/README.md) is read-only. The controller remains the reservation authority.

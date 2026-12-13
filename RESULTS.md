@@ -1,6 +1,6 @@
 # Pi GPU results
 
-[Five-layout portability campaign](campaigns/20261213-portability/README.md) passed across five models and ten placements. [Timing data](campaigns/20261213-portability/comparison.csv) and [controller receipt](campaigns/20261213-portability/terminal.json) cover the short-context screen. Both services returned ready. See the [consolidated report](REPORT-20261213.md) for parking and priority results. The tables below cover the earlier paired and Bolt runs.
+[Five-layout portability campaign](campaigns/20261213-portability/README.md) passed across five models and ten placements. [Timing data](campaigns/20261213-portability/comparison.csv) and [controller receipt](campaigns/20261213-portability/terminal.json) cover the short-context screen. Both services returned ready. See the [consolidated report](REPORT-20261213.md) for parking and priority results. See [32K replay and HTTP concurrency](campaigns/20261213-depth/README.md) and [device discovery](campaigns/20261213-discovery/README.md). The tables below cover the earlier paired and Bolt runs.
 
 2026-12-13T19:54:17.636574+00:00
 

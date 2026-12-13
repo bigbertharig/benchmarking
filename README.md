@@ -6,6 +6,8 @@ Use this directory for new GPU work. From the desktop use ssh pi-wifi, then cd ~
 
 ## Start here
 
+[HTTP and depth results](campaigns/20261213-depth/README.md) and [live rig discovery](campaigns/20261213-discovery/README.md). The two-slot server passed concurrent streaming, disconnect and history replay. The small models passed through 32K. Connect the authenticated Gateway and native checkpoint path next.
+
 - [Project briefs](project/README.md) and [chat memory](project/01-chat-pool.md). The five briefs started from the December 13 desktop snapshot. Other ongoing chats may have newer independent fleet or Gateway changes.
 - [Paired campaign](campaigns/20261213-paired/README.md) and [Bolt retry](campaigns/20261213-bolt/README.md) finished. The paired runner handed service restoration to Bolt. Check a new campaign's events.log, last.json and terminal.json for its own status. Touch STOP in the active campaign to skip future cases after the current case finishes.
 - [Prior evidence checksums](archives/SHA256SUMS). desktop.tar.gz contains the original project and shared guides. controller.tar.gz contains the first Pi runners and overnight state. gpu.tar.gz contains both earlier GPU run trees excluding cached models. Keep these archives separate from working output.

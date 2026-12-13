@@ -1,6 +1,6 @@
 # 1. Shared chat memory and recovery
 
-> Start with [reactivation results](../campaigns/20261213-resume/README.md). See [active chat results](../campaigns/20261213-busy/README.md). See the [last-slot and scheduling results](../campaigns/20261213-pool/README.md). Next test independent HTTP arrivals and unique session markers. Store new evidence on the Pi under ~/big-bertha/campaigns/.
+> Start with [reactivation results](../campaigns/20261213-resume/README.md). See [active chat results](../campaigns/20261213-busy/README.md). See the [last-slot and scheduling results](../campaigns/20261213-pool/README.md). Next test authenticated Gateway arrivals with unique markers and durable recovery. Store new evidence on the Pi under ~/big-bertha/campaigns/.
 
 Orchestration owns model servers, device bindings, claims and capacity. Benchmarking owns the comparisons. Gateway only needs an instance-scoped offer, context limit, route and session identity. Coordinate GPU time with [research](05-research.md).
 
@@ -58,3 +58,7 @@ The [full report](../REPORT-20261213.md) covers the one-slot budget, three sched
 ## Hardware portability
 
 [Five-layout screen](../campaigns/20261213-portability/README.md) passed on CUDA and mixed Vulkan placements. Six parked sessions per model, identical short workloads and three scheduling repeats per policy. Test another host and independent, longer requests before promotion.
+
+## Follow-up on December 13
+
+[HTTP and depth results](../campaigns/20261213-depth/README.md) and [live rig discovery](../campaigns/20261213-discovery/README.md). The two-slot server passed concurrent streaming, disconnect and history replay. The small models passed through 32K. Connect the authenticated Gateway and native checkpoint path next.

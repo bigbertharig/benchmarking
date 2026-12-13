@@ -62,3 +62,7 @@ The [controller receipt](../campaigns/20261213-bolt/terminal.json) confirms all 
 ## Hardware portability
 
 [Five-layout screen](../campaigns/20261213-portability/README.md) passed on CUDA and mixed Vulkan placements. Six parked sessions per model, identical short workloads and three scheduling repeats per policy. Test another host and independent, longer requests before promotion.
+
+## Follow-up on December 13
+
+[HTTP and depth results](../campaigns/20261213-depth/README.md) and [live rig discovery](../campaigns/20261213-discovery/README.md). Both small models passed exact retrieval and two checkpoint cycles through 32K. The historical overnight queue still describes different offload configurations. Extend to unrelated document prompts and large models.

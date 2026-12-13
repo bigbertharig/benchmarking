@@ -30,3 +30,7 @@ From each owning repo use its .venv/bin/python -B -m pytest -q -p no:cacheprovid
 Keep a common control contract and platform adapters in Orchestration. Separate packaging only where build systems warrant it. Preserve Linux mixed CUDA/Vulkan placement within one host. Record unsupported capabilities explicitly. Before a live rollout reproduce the single-node tokenizer route, rollback and reconnect with a disposable configuration.
 
 Save redacted configuration, versions, offer snapshots, event ordering, accepted result IDs, recovery times and per-node cleanup. Coordinate Gateway provisioning with [project 3](03-desktop.md). Compare GPUStack, LocalAI and localhost.ai for routing, and Termux or PocketLLM for Android feasibility after checking versions and licenses. [Architecture](sources/01_ARCHITECTURE_DIRECTION.md) / [Platforms](sources/03_MULTI_NODE_AND_PLATFORM_PORTABILITY.md) / [References](sources/07_EXTERNAL_PROJECT_REFERENCES.md).
+
+## Follow-up on December 13
+
+[HTTP and depth results](../campaigns/20261213-depth/README.md) and [live rig discovery](../campaigns/20261213-discovery/README.md). The direct server handled concurrent requests and cancellation. Test node affinity, duplicate completion and recovery through authenticated Gateway sessions. A memory fit never grants a lease.
