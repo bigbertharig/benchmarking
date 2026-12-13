@@ -38,12 +38,20 @@ with tempfile.TemporaryDirectory(prefix="ring-",dir="/tmp") as td:
         if os.uname().nodename != cfg["name"]: raise RuntimeError("identity")
         if shutil.disk_usage(td).free < cfg["size"]+64000000: raise RuntimeError("storage")
         deadline=time.monotonic()+45
-        while sample()>65:
+        while sample()>58:
             if time.monotonic()>deadline: raise TimeoutError("warm start")
             time.sleep(1)
         for name,path,digest in cfg["files"]:
             dst=Path(td)/name
-            guarded(["cp",path,str(dst)],195)
+            # Pace cold NFS reads as well as hashing. Use a child so the parent
+            # keeps sampling both thermal zones even during a blocked NFS read.
+            copy = """import sys,time
+with open(sys.argv[1],"rb") as src, open(sys.argv[2],"xb") as dst:
+    while chunk:=src.read(2**20):
+        dst.write(chunk)
+        time.sleep(.055)
+"""
+            guarded(["python3","-I","-B","-c",copy,path,str(dst)],210)
             # Limit sustained checksum load on passively cooled boards.
             sha=hashlib.sha256()
             deadline=time.monotonic()+65
