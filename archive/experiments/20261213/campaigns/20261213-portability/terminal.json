@@ -1,0 +1,14 @@
+{
+ "start": "2026-12-13T21:19:02.330644+00:00",
+ "finish": "2026-12-13T21:31:11.820889+00:00",
+ "results": {
+  "small": "pass",
+  "swapped": "pass",
+  "cuda14": "pass",
+  "mixed14": "pass",
+  "hybrid35": "pass"
+ },
+ "exit": 0,
+ "restoration": "restored",
+ "error": null
+}

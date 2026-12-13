@@ -1,0 +1,68 @@
+# 5. Inference optimization and cooperative compute
+
+> Start with the [GPU report](../REPORT-20261213.md). Complete the remaining depth tests, measure recall and memory during churn, and verify draft activation on a supported engine. Keep new results in dated Pi campaigns. Coordinate with projects 1 and 4.
+
+Benchmarking owns experiment design, recipes, quality and promotion evidence. Orchestration verifies placement, memory, claims, guard and recovery. Use the current Benchmarking REPEATABLE_RIG_EXPERIMENTS.md and TIER_DIAGNOSTICS_AND_TEST_SERIES.md. Reuse chat_sequence, paired_replay, service_replay, component_probe, transfer_probe and depth_replay.
+
+## What the overnight campaign answered
+
+[Status by case](results/chat-pool/night/experiment-register.csv) lists the pilot and all scheduled names, inputs, prerequisites and receipts. [Per-model timings](results/chat-pool/night/pi/comparison.csv) repeat whole-case energy on multiple rows. Sum energy only once per receipt. Controlled prompts establish short token parity. They do not establish long-context recall, production latency or general rankings.
+
+- **Large pair.** cuda4 passed Qwen27 on GPU 0 with Qwen4 on 2/3/4/5, leaving GPU 1 for shared chat. At 2,048 prefilled tokens the shared 1060 delivered 1.02/1.18 tokens/s. cuda5-serial on one Vega delivered 0.45/0.57. Weight layouts and attach concurrency differ. Repeat with one change at a time. Check CPU-mapped tensors too.
+- **Mixed weights.** mixed14 placed Coder 14B on the 1070 and two Vegas. Compare coder-control on three NVIDIA cards and split-vk, hybrid-pair and balanced for Qwen4. At 4,096 tokens mixed14 shared decode reached 1.18 for Qwen27 and 4.54 for Coder. Keep per-user and aggregate measures separate.
+- **Flash request.** At 2,048, Qwen27 spare decode was 1.19 on and 1.18 off. Qwen4 was 1.56 and 1.28. Trace actual kernels and repeat before drawing a conclusion. Flash attention and speculative drafting are independent controls.
+- **State placement.** [Paired host](../campaigns/20261213-paired/README.md), [default GPU resume](../campaigns/20261213-resume/README.md) and [active chat tests](../campaigns/20261213-busy/README.md) passed. The next gate is independent client traffic.
+- **74B recovery.** [Original failure](results/chat-pool/night/gpu/heavy/a.log) requested 6,526.07 MiB on 6,144 MiB CUDA4. The [Bolt retry](../campaigns/20261213-bolt/README.md) passed through 2,048 tokens using 54/17/8/5/5 layers on CUDA 0/2/1/3/4. Compare RAM parking with the slow spare before promotion.
+- **Unstarted at cutoff.** Resume q4-fast, q27-faon, park, dual-vega and q27-ram at 4,096. Then q27-faon, park and q27-ram at 8,192. Finally ram-d16384 and ram-d32768 use the small model. Confirm real history depth, memory fit and output room before advancing. Reuse the queue configurations with fresh identifiers and preserve original results.
+
+## Optimization register
+
+| ID | Status and next controlled test | Decision |
+|---|---|---|
+| OPT-00 | Partial. Verify [source patch](3376eb34e.patch) restore and build, pin engine, model, inventory, actual device UUID order, fallback and recovery. | A clean independent replay reproduces placement and output. |
+| OPT-01 | Open. Repeat November fixed-50K Strata and llama.cpp controls, draft disabled/enabled. Inspect accepted/proposed tokens, actual draft path, expert slots, NVMe reads and time per phase. Vary one draft setting at a time. | Promote only a repeatable full-turn gain at matched quality. The recorded Strata control rejected this Qwen4 artifact. Verify compatibility first. |
+| OPT-02 | Deferred to an attended physical recovery window. Isolate the 3090 Ti GPU Unlock question from driver changes. Compare stock/candidate/stock with compute, numerical, LLM and SDXL qualification. | Require reversible recovery, stability, temperature and correctness. Keep out of overnight batches. |
+| OPT-03 | Native sharing demonstrated. Profile 1060/1070 by UUID, attention, dequantization, CPU/API wait, transfers and prefill versus decode. | Attribute time by phase. Existing [PCIe samples](results/chat-pool/night/pi/pcie.csv) cover only later steps. Correlation alone cannot explain slow decode. |
+| OPT-04 | Open. Compare fixed expert cache with shrink/grow under a second chat or vision allocation. Add revocable cold-peer replicas only when supported. | Verify physical release, hit rate, transfer stalls, refill, failure recovery and unchanged quality. |
+| OPT-05 | Partial. Match streamed and nonstreamed RAM KV at genuinely occupied 32K+, multiple conversations, parked state and active preemption. | Check recall, memory attribution, resume latency and recomputation against the earlier Strata RAM study. |
+| OPT-06 | Open. Trace kernels and batching, solo versus interleaved prefill, draft on/off, suffix drafting, compression and FITQ. Review TensorFold, Strata RDNA2 and ExLlamaV3 independently. | Test supported hardware and formats only. Report numerical tolerance, mixed-path quality, energy and latency distributions. |
+| OPT-07 | Open. Compare whole-expert placement, within-expert row shards, streamed hot/cold caches and a cooperative CPU ring. | Keep GPU shards, CPU collectives and full-model evidence separate. |
+
+Basalt is a design reference. Distinguish a single instance, peer expert work, contiguous layer splits and routed replicas. Its reviewed tensor mode was unimplemented. Separate logical context capacity from resident state and scratch. Price prefill, decode and transfer independently. Any new runtime qualification starts with a pinned compatible device, dry plan, single-device control, observed placement and cleanup.
+
+## Cooperative CPU inference
+
+OPT-07 is a separate research track. No cooperative model speedup has been demonstrated here. Reserve the whole pod exclusively and keep [independent CPU jobs](04-fleet.md) off those boards during trials. Gateway would route a complete request to one endpoint. Benchmarking owns comparisons.
+
+| Gate | Evidence needed to proceed |
+|---|---|
+| 0. Inventory | Pin model license, ARM toolchain, runtime, topology, usable RAM and rollback procedure. Set latency and numerical error budgets before testing. |
+| 1. One board | Compare a synthetic mixture-of-experts layer with a scalar reference. Check NEON kernels against explicit tolerances and measure peak resident memory. |
+| 2. Network | Measure correct reductions on 2/4/8 boards within and across switches. Test widths 1024 and 2048, prefill and decode, FP32, FP16 and 4-bit transport. Record codec error, jitter, slowest peer and p50/p95/p99 latency. Stop if the per-layer budget fails. |
+| 3. Real expert | Compare a whole expert with row shards using matched inputs and precision. Include communication and synchronization. |
+| 4. Fit | Evaluate a small candidate such as OLMoE. Carillon 35B exceeds one board's 2 GB. Budget split or replicated embeddings, weights, KV, scratch and OS per board. Check head geometry and quantization block alignment. Convert on a larger host. |
+| 5. Full model | Match context, quantization and draft settings. Compare logits, quality, time to first token, prefill, decode and energy against a reference. |
+| 6. Scale | Compare two pods at 16 boards with a single CPU-only llama.cpp server and the opportunity cost of independent jobs. Record total cost and power. |
+| 7. Integration | Require exclusive leases, a private endpoint, cancellation, peer-loss recovery and duplicate prevention before exposing an appliance through Gateway. |
+
+Report synthetic, collective, expert and full-model measurements separately. Retain failed gates and stop before larger trials when correctness, memory or latency fails.
+
+Compare Carillon and m10dis geometry, BigMoeOnEdge streaming and ordinary whole-expert placement separately. Record replicated KV groups, conversion peaks, transient copies, prefill/decode synchronization, cold and warm runs, authenticated routing and explicit state replay after node loss.
+
+## Measurement contract
+
+Use matched A/B/A repeats with fixture hashes, explicit drift tolerance, fresh prose and repetitive code. Record driver, build and model pins, physical topology, power and clocks, flags, quantization, context capacity and occupied depth, concurrency, memory by domain, disk/network traffic, warm state, load, time to first token, prefill, decode, total turn, quality, energy and cleanup. Missing counters are unknown. The archived original 32 GB rig guideline was at most 26 GB decimal new host allocation, at least 4 GiB available and no material swap growth. Recheck before scaling. The overnight emergency monitor used a lower threshold and does not certify this admission policy.
+
+[Research audit and historical baselines](sources/09_HARDWARE_AND_INFERENCE_OPTIMIZATION_RESEARCH.md) / [CPU appliance](sources/08_COOPERATIVE_CPU_INFERENCE_RESEARCH.md) / [Basalt](sources/10_BASALT_ARCHITECTURE_LESSONS.md) / [External leads](sources/07_EXTERNAL_PROJECT_REFERENCES.md).
+
+## Bolt handoff
+
+The [controller receipt](../campaigns/20261213-bolt/terminal.json) confirms all four depths passed and both services returned ready.
+
+## Hardware portability
+
+[Five-layout screen](../campaigns/20261213-portability/README.md) passed on CUDA and mixed Vulkan placements. Six parked sessions per model, identical short workloads and three scheduling repeats per policy. Test another host and independent, longer requests before promotion.
+
+## Follow-up on December 13
+
+[HTTP and depth results](../campaigns/20261213-depth/README.md) and [live rig discovery](../campaigns/20261213-discovery/README.md). Both small models passed exact retrieval and two checkpoint cycles through 32K. The historical overnight queue still describes different offload configurations. Extend to unrelated document prompts and large models.

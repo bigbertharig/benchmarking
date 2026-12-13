@@ -1,0 +1,22 @@
+{
+  "small": {
+    "roles": 2,
+    "fits_capacity_plus_256": true
+  },
+  "swapped": {
+    "roles": 2,
+    "fits_capacity_plus_256": true
+  },
+  "cuda14": {
+    "roles": 4,
+    "fits_capacity_plus_256": true
+  },
+  "mixed14": {
+    "roles": 4,
+    "fits_capacity_plus_256": true
+  },
+  "hybrid35": {
+    "roles": 6,
+    "fits_capacity_plus_256": true
+  }
+}

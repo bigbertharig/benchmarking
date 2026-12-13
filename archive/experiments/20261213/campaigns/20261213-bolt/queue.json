@@ -1,0 +1,94 @@
+{
+ "bolt64": {
+  "plans": {
+   "a": [
+    "bolt",
+    "0,2,1,3,4",
+    "107,34,16,10,11"
+   ]
+  },
+  "binary": "./hostkv",
+  "depth": 64,
+  "ctx": 4096,
+  "tokens": 16,
+  "reps": 1,
+  "flash": "on",
+  "cases": [
+   [
+    "spare",
+    {
+     "a": "CUDA5"
+    }
+   ]
+  ]
+ },
+ "bolt256": {
+  "plans": {
+   "a": [
+    "bolt",
+    "0,2,1,3,4",
+    "107,34,16,10,11"
+   ]
+  },
+  "binary": "./hostkv",
+  "depth": 256,
+  "ctx": 4096,
+  "tokens": 32,
+  "reps": 1,
+  "flash": "on",
+  "cases": [
+   [
+    "spare",
+    {
+     "a": "CUDA5"
+    }
+   ]
+  ]
+ },
+ "bolt1024": {
+  "plans": {
+   "a": [
+    "bolt",
+    "0,2,1,3,4",
+    "107,34,16,10,11"
+   ]
+  },
+  "binary": "./hostkv",
+  "depth": 1024,
+  "ctx": 4096,
+  "tokens": 32,
+  "reps": 1,
+  "flash": "on",
+  "cases": [
+   [
+    "spare",
+    {
+     "a": "CUDA5"
+    }
+   ]
+  ]
+ },
+ "bolt2048": {
+  "plans": {
+   "a": [
+    "bolt",
+    "0,2,1,3,4",
+    "107,34,16,10,11"
+   ]
+  },
+  "binary": "./hostkv",
+  "depth": 2048,
+  "ctx": 4096,
+  "tokens": 32,
+  "reps": 1,
+  "flash": "on",
+  "cases": [
+   [
+    "spare",
+    {
+     "a": "CUDA5"
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,3065 @@
+{
+ "start": "2026-12-13T21:25:49.678666+00:00",
+ "cfg": {
+  "binary": "/trial/hostkv",
+  "text": "The wildlife survey began in the early morning.",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,6,7",
+    "10,7,7,10,10"
+   ]
+  },
+  "depth": 64,
+  "ctx": 4096,
+  "flash": "on",
+  "tokens": 16,
+  "slots": 6,
+  "rounds": 3,
+  "reps": 3
+ },
+ "status": "pass",
+ "pids": {
+  "a": [
+   9,
+   [
+    "/trial/hostkv",
+    "/hot/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "0",
+    "1",
+    "4096"
+   ]
+  ],
+  "b": [
+   19,
+   [
+    "/trial/hostkv",
+    "/hot/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf",
+    "2,3,4,6,7",
+    "0",
+    "4096",
+    "10,7,7,10,10"
+   ]
+  ]
+ },
+ "cold": [
+  19,
+  4,
+  6,
+  4,
+  4,
+  4,
+  14,
+  14
+ ],
+ "races": [
+  {
+   "round": 0,
+   "winners": {
+    "a": 0,
+    "b": 1
+   },
+   "retried": true
+  },
+  {
+   "round": 1,
+   "winners": {
+    "a": 1,
+    "b": 0
+   },
+   "retried": true
+  },
+  {
+   "round": 2,
+   "winners": {
+    "a": 0,
+    "b": 1
+   },
+   "retried": true
+  }
+ ],
+ "checks": [
+  {
+   "slot": 0,
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "available": 26745
+  },
+  {
+   "slot": 1,
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "available": 26536
+  },
+  {
+   "slot": 2,
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "available": 26320
+  },
+  {
+   "slot": 3,
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "available": 26084
+  },
+  {
+   "slot": 4,
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "available": 25845
+  },
+  {
+   "slot": 5,
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "available": 25622
+  }
+ ],
+ "mismatches": [],
+ "cost": {
+  "a": {
+   "0": 516
+  },
+  "b": {
+   "2": 128,
+   "3": 128,
+   "4": 128,
+   "6": 128,
+   "7": 128
+  }
+ },
+ "after": [
+  19,
+  4,
+  6,
+  4,
+  4,
+  4,
+  14,
+  14
+ ],
+ "finish": "2026-12-13T21:29:06.505296+00:00",
+ "exits": {
+  "a": 0,
+  "b": 0
+ },
+ "exit": 0,
+ "stop": false,
+ "power": {
+  "name": "bbpaired-hybrid35",
+  "samples": 132,
+  "devices": {
+   "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb": {
+    "energy_wh": 6.285343097361112,
+    "integrated_s": 196.5012,
+    "peak_w": 281.27,
+    "peak_used_mib": 15893.0,
+    "peak_core_c": 59.0
+   },
+   "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c": {
+    "energy_wh": 0.2598398002777778,
+    "integrated_s": 196.5012,
+    "peak_w": 7.65,
+    "peak_used_mib": 6.0,
+    "peak_core_c": 46.0
+   },
+   "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519": {
+    "energy_wh": 2.2008615168055563,
+    "integrated_s": 196.5012,
+    "peak_w": 78.73,
+    "peak_used_mib": 5354.0,
+    "peak_core_c": 65.0
+   },
+   "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436": {
+    "energy_wh": 1.3767217363888893,
+    "integrated_s": 196.5012,
+    "peak_w": 49.6,
+    "peak_used_mib": 3142.0,
+    "peak_core_c": 46.0
+   },
+   "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225": {
+    "energy_wh": 1.5239662524999995,
+    "integrated_s": 196.5012,
+    "peak_w": 52.69,
+    "peak_used_mib": 3668.0,
+    "peak_core_c": 56.0
+   },
+   "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57": {
+    "energy_wh": 0.2714703719444445,
+    "integrated_s": 196.5012,
+    "peak_w": 6.39,
+    "peak_used_mib": 6.0,
+    "peak_core_c": 48.0
+   },
+   "card6": {
+    "energy_wh": 0.4686926250000001,
+    "integrated_s": 196.5012,
+    "peak_w": 25.0,
+    "peak_core_c": 41.0,
+    "peak_used_mib": 4558.13671875,
+    "peak_mem_c": 43.0,
+    "peak_junction_c": 43.0
+   },
+   "card7": {
+    "energy_wh": 0.5719415972222222,
+    "integrated_s": 196.5012,
+    "peak_w": 21.0,
+    "peak_core_c": 45.0,
+    "peak_used_mib": 4693.94921875,
+    "peak_mem_c": 46.0,
+    "peak_junction_c": 47.0
+   }
+  },
+  "status": "removed_or_inspect_failed",
+  "container_id": "8d17a1af9cefc7a9fb9fd4f4e32348a83df34c5308126e103b005edf2eafc32b",
+  "min_available_mib": 25574.31640625,
+  "wall_s": 199.574,
+  "sampled_gpu_wh": 12.958836997500002
+ },
+ "placement": {
+  "a": [
+   "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+   "load_tensors:        CUDA0 model buffer size = 14674.45 MiB",
+   "llama_kv_cache:      CUDA0 KV buffer size =   256.00 MiB",
+   "llama_memory_recurrent:      CUDA0 RS buffer size =   149.62 MiB",
+   "llama_kv_cache:        CPU KV buffer size =   256.00 MiB",
+   "llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB"
+  ],
+  "b": [
+   "load_tensors:   CPU_Mapped model buffer size =   272.81 MiB",
+   "load_tensors:        CUDA2 model buffer size =  5134.31 MiB",
+   "load_tensors:        CUDA3 model buffer size =  2963.95 MiB",
+   "load_tensors:        CUDA4 model buffer size =  3501.97 MiB",
+   "load_tensors:      Vulkan0 model buffer size =  4439.99 MiB",
+   "load_tensors:      Vulkan1 model buffer size =  4588.27 MiB",
+   "load_tensors:   CPU_Mapped model buffer size = 13428.04 MiB",
+   "llama_kv_cache:      CUDA2 KV buffer size =    16.00 MiB",
+   "llama_kv_cache:      CUDA3 KV buffer size =    16.00 MiB",
+   "llama_kv_cache:      CUDA4 KV buffer size =     8.00 MiB",
+   "llama_kv_cache:    Vulkan0 KV buffer size =    24.00 MiB",
+   "llama_kv_cache:    Vulkan1 KV buffer size =    16.00 MiB",
+   "llama_memory_recurrent:      CUDA2 RS buffer size =    17.03 MiB",
+   "llama_memory_recurrent:      CUDA3 RS buffer size =     8.38 MiB",
+   "llama_memory_recurrent:      CUDA4 RS buffer size =    12.56 MiB",
+   "llama_memory_recurrent:    Vulkan0 RS buffer size =    12.56 MiB",
+   "llama_memory_recurrent:    Vulkan1 RS buffer size =    12.56 MiB",
+   "llama_kv_cache:      CUDA2 KV buffer size =     4.00 MiB",
+   "llama_kv_cache:      CUDA3 KV buffer size =     4.00 MiB",
+   "llama_kv_cache:      CUDA4 KV buffer size =     2.00 MiB",
+   "llama_kv_cache:    Vulkan0 KV buffer size =     6.00 MiB",
+   "llama_kv_cache:    Vulkan1 KV buffer size =     4.00 MiB",
+   "llama_kv_cache:        CPU KV buffer size =    80.00 MiB",
+   "llama_memory_recurrent:        CPU RS buffer size =    63.09 MiB",
+   "llama_kv_cache:        CPU KV buffer size =    20.00 MiB"
+  ]
+ },
+ "steps": [
+  {
+   "label": "load-a",
+   "mem": [
+    15431,
+    6,
+    8,
+    6,
+    6,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 266.27553
+   },
+   "elapsed": 4.699708758969791,
+   "state": {}
+  },
+  {
+   "label": "load-b",
+   "mem": [
+    15431,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "b": 8939.751653
+   },
+   "elapsed": 83.82612870901357,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.010336,
+    "b": 0.004525
+   },
+   "elapsed": 0.00013477099128067493,
+   "state": {}
+  },
+  {
+   "label": "create",
+   "mem": null,
+   "ms": {
+    "a": 234.926487,
+    "b": 1001.797216
+   },
+   "elapsed": 1.0019531959551387,
+   "state": {}
+  },
+  {
+   "label": "seed",
+   "mem": null,
+   "ms": {
+    "a": 104.097631,
+    "b": 266.476053
+   },
+   "elapsed": 0.2666326109902002,
+   "state": {}
+  },
+  {
+   "label": "save",
+   "mem": null,
+   "ms": {
+    "a": 84.910113,
+    "b": 216.786593
+   },
+   "elapsed": 0.21695829497184604,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "control",
+   "mem": null,
+   "ms": {
+    "a": 335.480691,
+    "b": 930.828583
+   },
+   "elapsed": 0.9309807459940203,
+   "state": {}
+  },
+  {
+   "label": "park",
+   "mem": null,
+   "ms": {
+    "a": 7.319815,
+    "b": 8.459876
+   },
+   "elapsed": 0.008586298034060746,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007942,
+    "b": 0.007867
+   },
+   "elapsed": 0.00017976999515667558,
+   "state": {}
+  },
+  {
+   "label": "create",
+   "mem": null,
+   "ms": {
+    "a": 216.094519,
+    "b": 985.121672
+   },
+   "elapsed": 0.9852693770080805,
+   "state": {}
+  },
+  {
+   "label": "seed",
+   "mem": null,
+   "ms": {
+    "a": 89.595604,
+    "b": 239.375808
+   },
+   "elapsed": 0.23949708399595693,
+   "state": {}
+  },
+  {
+   "label": "save",
+   "mem": null,
+   "ms": {
+    "a": 84.603641,
+    "b": 237.619291
+   },
+   "elapsed": 0.23776916303904727,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "control",
+   "mem": null,
+   "ms": {
+    "a": 335.845531,
+    "b": 921.367173
+   },
+   "elapsed": 0.9215015649679117,
+   "state": {}
+  },
+  {
+   "label": "park",
+   "mem": null,
+   "ms": {
+    "a": 6.335318,
+    "b": 6.875698
+   },
+   "elapsed": 0.006989758985582739,
+   "state": {}
+  },
+  {
+   "label": "client",
+   "mem": null,
+   "ms": {
+    "a": 0.006819,
+    "b": 0.007953
+   },
+   "elapsed": 0.00016173801850527525,
+   "state": {}
+  },
+  {
+   "label": "grant",
+   "mem": [
+    15879,
+    6,
+    5340,
+    3128,
+    3654,
+    6,
+    4557,
+    4692
+   ],
+   "ms": {
+    "a": 48.97882,
+    "b": 287.837525
+   },
+   "elapsed": 0.28801537002436817,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "reply",
+   "mem": null,
+   "ms": {
+    "a": 341.795677,
+    "b": 934.924823
+   },
+   "elapsed": 0.9351018749875948,
+   "state": {}
+  },
+  {
+   "label": "close",
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "a": 4.613637,
+    "b": 3.529128
+   },
+   "elapsed": 0.00478257704526186,
+   "state": {}
+  },
+  {
+   "label": "client",
+   "mem": null,
+   "ms": {
+    "a": 0.006942,
+    "b": 0.00432
+   },
+   "elapsed": 0.00012277497444301844,
+   "state": {}
+  },
+  {
+   "label": "grant",
+   "mem": [
+    15879,
+    6,
+    5340,
+    3128,
+    3654,
+    6,
+    4557,
+    4692
+   ],
+   "ms": {
+    "a": 41.557989,
+    "b": 283.59796
+   },
+   "elapsed": 0.28375258803134784,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "reply",
+   "mem": null,
+   "ms": {
+    "a": 340.356205,
+    "b": 933.362547
+   },
+   "elapsed": 0.933547627995722,
+   "state": {}
+  },
+  {
+   "label": "close",
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "a": 4.719227,
+    "b": 3.58723
+   },
+   "elapsed": 0.004895746009424329,
+   "state": {}
+  },
+  {
+   "label": "client",
+   "mem": null,
+   "ms": {
+    "a": 0.003872,
+    "b": 0.007412
+   },
+   "elapsed": 0.0001169719616882503,
+   "state": {}
+  },
+  {
+   "label": "grant",
+   "mem": [
+    15879,
+    6,
+    5340,
+    3128,
+    3654,
+    6,
+    4557,
+    4692
+   ],
+   "ms": {
+    "a": 41.763642,
+    "b": 281.770157
+   },
+   "elapsed": 0.28193793597165495,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "reply",
+   "mem": null,
+   "ms": {
+    "a": 341.472037,
+    "b": 936.712158
+   },
+   "elapsed": 0.9369003539904952,
+   "state": {}
+  },
+  {
+   "label": "close",
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "a": 4.989497,
+    "b": 3.602777
+   },
+   "elapsed": 0.0051458439556881785,
+   "state": {}
+  },
+  {
+   "label": "client",
+   "mem": null,
+   "ms": {
+    "a": 0.007876,
+    "b": 0.004
+   },
+   "elapsed": 0.00015507300850003958,
+   "state": {}
+  },
+  {
+   "label": "grant",
+   "mem": [
+    15879,
+    6,
+    5340,
+    3128,
+    3654,
+    6,
+    4557,
+    4692
+   ],
+   "ms": {
+    "a": 44.266277,
+    "b": 283.720148
+   },
+   "elapsed": 0.2838909159763716,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "reply",
+   "mem": null,
+   "ms": {
+    "a": 340.361868,
+    "b": 935.471119
+   },
+   "elapsed": 0.9355994120123796,
+   "state": {}
+  },
+  {
+   "label": "close",
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "a": 4.744599,
+    "b": 3.37293
+   },
+   "elapsed": 0.004916418984066695,
+   "state": {}
+  },
+  {
+   "label": "client",
+   "mem": null,
+   "ms": {
+    "a": 0.007516,
+    "b": 0.003674
+   },
+   "elapsed": 0.00010887801181524992,
+   "state": {}
+  },
+  {
+   "label": "grant",
+   "mem": [
+    15879,
+    6,
+    5340,
+    3128,
+    3654,
+    6,
+    4557,
+    4692
+   ],
+   "ms": {
+    "a": 41.828018,
+    "b": 281.245796
+   },
+   "elapsed": 0.2814126130542718,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "reply",
+   "mem": null,
+   "ms": {
+    "a": 340.582304,
+    "b": 934.145645
+   },
+   "elapsed": 0.9342852809932083,
+   "state": {}
+  },
+  {
+   "label": "close",
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "a": 4.906899,
+    "b": 3.364164
+   },
+   "elapsed": 0.0051019450183957815,
+   "state": {}
+  },
+  {
+   "label": "client",
+   "mem": null,
+   "ms": {
+    "a": 0.007319,
+    "b": 0.004378
+   },
+   "elapsed": 0.00014195800758898258,
+   "state": {}
+  },
+  {
+   "label": "grant",
+   "mem": [
+    15879,
+    6,
+    5340,
+    3128,
+    3654,
+    6,
+    4557,
+    4692
+   ],
+   "ms": {
+    "a": 42.376364,
+    "b": 282.511
+   },
+   "elapsed": 0.2826886689872481,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "reply",
+   "mem": null,
+   "ms": {
+    "a": 340.528018,
+    "b": 933.290683
+   },
+   "elapsed": 0.9334770130226389,
+   "state": {}
+  },
+  {
+   "label": "close",
+   "mem": [
+    15463,
+    6,
+    5296,
+    3092,
+    3624,
+    6,
+    4507,
+    4649
+   ],
+   "ms": {
+    "a": 4.828262,
+    "b": 3.185751
+   },
+   "elapsed": 0.005016254028305411,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 5.977513,
+    "b": 9.657495
+   },
+   "elapsed": 0.009816189005505294,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002892,
+    "b": 0.004942
+   },
+   "elapsed": 0.0001052430015988648,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 47.019769,
+    "b": 281.994946
+   },
+   "elapsed": 0.2821209770045243,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003685,
+    "b": 0.002122
+   },
+   "elapsed": 0.00014666799688711762,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.0028,
+    "b": 0.002195
+   },
+   "elapsed": 0.00013803801266476512,
+   "state": {}
+  },
+  {
+   "label": "queue-run",
+   "mem": null,
+   "ms": {
+    "a": 341.1441,
+    "b": 934.852889
+   },
+   "elapsed": 0.9350211780401878,
+   "state": {}
+  },
+  {
+   "label": "queue-free",
+   "mem": null,
+   "ms": {
+    "a": 4.600935,
+    "b": 3.588785
+   },
+   "elapsed": 0.004789597995113581,
+   "state": {}
+  },
+  {
+   "label": "queue-restore",
+   "mem": null,
+   "ms": {
+    "a": 47.703248,
+    "b": 281.969395
+   },
+   "elapsed": 0.2821282699587755,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "queue-finish",
+   "mem": null,
+   "ms": {
+    "a": 341.527203,
+    "b": 934.85155
+   },
+   "elapsed": 0.9349916369537823,
+   "state": {}
+  },
+  {
+   "label": "queue-end",
+   "mem": null,
+   "ms": {
+    "a": 4.612996,
+    "b": 3.757466
+   },
+   "elapsed": 0.004804733034688979,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002986,
+    "b": 0.005736
+   },
+   "elapsed": 0.00012732500908896327,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 43.809448,
+    "b": 284.608861
+   },
+   "elapsed": 0.28474419901613146,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.002852,
+    "b": 0.003637
+   },
+   "elapsed": 0.00014668999938294291,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002286,
+    "b": 0.003886
+   },
+   "elapsed": 0.00010293402010574937,
+   "state": {}
+  },
+  {
+   "label": "cpu-restore",
+   "mem": null,
+   "ms": {
+    "a": 211.544018,
+    "b": 120.208233
+   },
+   "elapsed": 0.21175619401037693,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "cpu-run",
+   "mem": null,
+   "ms": {
+    "a": 1832.790008,
+    "b": 11694.378197
+   },
+   "elapsed": 11.69455046299845,
+   "state": {}
+  },
+  {
+   "label": "cpu-end",
+   "mem": null,
+   "ms": {
+    "a": 29.027517,
+    "b": 17.613119
+   },
+   "elapsed": 0.029222756973467767,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 3.721821,
+    "b": 3.579833
+   },
+   "elapsed": 0.0038497690111398697,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.005018,
+    "b": 0.003238
+   },
+   "elapsed": 0.00011417502537369728,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 45.085564,
+    "b": 283.677667
+   },
+   "elapsed": 0.2838469269918278,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003772,
+    "b": 0.001847
+   },
+   "elapsed": 0.0001485739485360682,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002808,
+    "b": 0.002175
+   },
+   "elapsed": 0.0001335199922323227,
+   "state": {}
+  },
+  {
+   "label": "p1-restore",
+   "mem": null,
+   "ms": {
+    "a": 42.574575,
+    "b": 281.712291
+   },
+   "elapsed": 0.2818695589667186,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p1-run",
+   "mem": null,
+   "ms": {
+    "a": 683.94625,
+    "b": 1807.085807
+   },
+   "elapsed": 1.8072677259915508,
+   "state": {}
+  },
+  {
+   "label": "p1-end",
+   "mem": null,
+   "ms": {
+    "a": 4.941039,
+    "b": 3.222322
+   },
+   "elapsed": 0.005176045000553131,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.875785,
+    "b": 3.260884
+   },
+   "elapsed": 0.008020210021641105,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004796,
+    "b": 0.00327
+   },
+   "elapsed": 0.00013857695739716291,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 43.870361,
+    "b": 283.056772
+   },
+   "elapsed": 0.28322257997933775,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003705,
+    "b": 0.002636
+   },
+   "elapsed": 0.00015638000331819057,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.003094,
+    "b": 0.002204
+   },
+   "elapsed": 0.00013079802738502622,
+   "state": {}
+  },
+  {
+   "label": "p2-restore",
+   "mem": null,
+   "ms": {
+    "a": 43.34044,
+    "b": 282.806141
+   },
+   "elapsed": 0.2829640730051324,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p2-run",
+   "mem": null,
+   "ms": {
+    "a": 682.203075,
+    "b": 1851.336282
+   },
+   "elapsed": 1.8515125489793718,
+   "state": {}
+  },
+  {
+   "label": "p2-end",
+   "mem": null,
+   "ms": {
+    "a": 4.944332,
+    "b": 3.378886
+   },
+   "elapsed": 0.007896872994024307,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 5.381703,
+    "b": 3.217827
+   },
+   "elapsed": 0.005561419005971402,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.005114,
+    "b": 0.002862
+   },
+   "elapsed": 0.00013330398360267282,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 44.461766,
+    "b": 283.953922
+   },
+   "elapsed": 0.28408627997851,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.004543,
+    "b": 0.002606
+   },
+   "elapsed": 0.00013257097452878952,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002203,
+    "b": 0.002124
+   },
+   "elapsed": 0.0001746669877320528,
+   "state": {}
+  },
+  {
+   "label": "p4-restore",
+   "mem": null,
+   "ms": {
+    "a": 42.90801,
+    "b": 281.967959
+   },
+   "elapsed": 0.28214278304949403,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p4-run",
+   "mem": null,
+   "ms": {
+    "a": 684.095177,
+    "b": 1872.417322
+   },
+   "elapsed": 1.8725992750260048,
+   "state": {}
+  },
+  {
+   "label": "p4-end",
+   "mem": null,
+   "ms": {
+    "a": 4.903936,
+    "b": 4.021288
+   },
+   "elapsed": 0.005092847975902259,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.919789,
+    "b": 3.414288
+   },
+   "elapsed": 0.008066825044807047,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004537,
+    "b": 0.003034
+   },
+   "elapsed": 0.00013226299779489636,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 44.083851,
+    "b": 283.695886
+   },
+   "elapsed": 0.28383177204523236,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003952,
+    "b": 0.002673
+   },
+   "elapsed": 0.0001524820108897984,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002723,
+    "b": 0.002712
+   },
+   "elapsed": 0.00013530801516026258,
+   "state": {}
+  },
+  {
+   "label": "cpu-restore",
+   "mem": null,
+   "ms": {
+    "a": 210.149841,
+    "b": 117.102433
+   },
+   "elapsed": 0.21036398102296516,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "cpu-run",
+   "mem": null,
+   "ms": {
+    "a": 1819.273863,
+    "b": 11687.198161
+   },
+   "elapsed": 11.687376162037253,
+   "state": {}
+  },
+  {
+   "label": "cpu-end",
+   "mem": null,
+   "ms": {
+    "a": 27.078367,
+    "b": 13.107062
+   },
+   "elapsed": 0.027282870025373995,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 3.617446,
+    "b": 3.923582
+   },
+   "elapsed": 0.0040443469770252705,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.005366,
+    "b": 0.003269
+   },
+   "elapsed": 0.0001376610016450286,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 44.598452,
+    "b": 283.235133
+   },
+   "elapsed": 0.2833956549875438,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.004376,
+    "b": 0.001924
+   },
+   "elapsed": 0.00014967098832130432,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002863,
+    "b": 0.002128
+   },
+   "elapsed": 0.00013543799286708236,
+   "state": {}
+  },
+  {
+   "label": "p1-restore",
+   "mem": null,
+   "ms": {
+    "a": 43.095124,
+    "b": 282.839275
+   },
+   "elapsed": 0.2830050520133227,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p1-run",
+   "mem": null,
+   "ms": {
+    "a": 683.857697,
+    "b": 1804.343808
+   },
+   "elapsed": 1.8045314129558392,
+   "state": {}
+  },
+  {
+   "label": "p1-end",
+   "mem": null,
+   "ms": {
+    "a": 4.811237,
+    "b": 3.269322
+   },
+   "elapsed": 0.004971567017491907,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.937155,
+    "b": 3.31929
+   },
+   "elapsed": 0.008105472952593118,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004892,
+    "b": 0.002987
+   },
+   "elapsed": 0.0001329969963990152,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 42.95554,
+    "b": 284.730499
+   },
+   "elapsed": 0.28489106602501124,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.00431,
+    "b": 0.002005
+   },
+   "elapsed": 0.0001453820150345564,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002749,
+    "b": 0.002329
+   },
+   "elapsed": 0.0001285539474338293,
+   "state": {}
+  },
+  {
+   "label": "p2-restore",
+   "mem": null,
+   "ms": {
+    "a": 43.079379,
+    "b": 281.68756
+   },
+   "elapsed": 0.2818561119493097,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p2-run",
+   "mem": null,
+   "ms": {
+    "a": 683.996096,
+    "b": 1800.835561
+   },
+   "elapsed": 1.8010354340076447,
+   "state": {}
+  },
+  {
+   "label": "p2-end",
+   "mem": null,
+   "ms": {
+    "a": 4.931694,
+    "b": 3.351722
+   },
+   "elapsed": 0.00510559300892055,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.911607,
+    "b": 3.460884
+   },
+   "elapsed": 0.008051807002630085,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004508,
+    "b": 0.004123
+   },
+   "elapsed": 0.00013924500672146678,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 43.779629,
+    "b": 282.888527
+   },
+   "elapsed": 0.2830493950168602,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003723,
+    "b": 0.001874
+   },
+   "elapsed": 0.00015227700350806117,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002807,
+    "b": 0.002202
+   },
+   "elapsed": 0.00012809195322915912,
+   "state": {}
+  },
+  {
+   "label": "p4-restore",
+   "mem": null,
+   "ms": {
+    "a": 42.936338,
+    "b": 280.814993
+   },
+   "elapsed": 0.2809987270156853,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p4-run",
+   "mem": null,
+   "ms": {
+    "a": 683.341692,
+    "b": 1800.280813
+   },
+   "elapsed": 1.8004667700151913,
+   "state": {}
+  },
+  {
+   "label": "p4-end",
+   "mem": null,
+   "ms": {
+    "a": 4.9974,
+    "b": 3.304456
+   },
+   "elapsed": 0.005196149984840304,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.883207,
+    "b": 3.100659
+   },
+   "elapsed": 0.008063683053478599,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.005106,
+    "b": 0.0032
+   },
+   "elapsed": 0.00012814899673685431,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 43.881532,
+    "b": 283.458449
+   },
+   "elapsed": 0.2836311730206944,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003778,
+    "b": 0.001927
+   },
+   "elapsed": 0.00014840200310572982,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002755,
+    "b": 0.002202
+   },
+   "elapsed": 0.00013447599485516548,
+   "state": {}
+  },
+  {
+   "label": "queue-run",
+   "mem": null,
+   "ms": {
+    "a": 343.408414,
+    "b": 902.000769
+   },
+   "elapsed": 0.9021756270085461,
+   "state": {}
+  },
+  {
+   "label": "queue-free",
+   "mem": null,
+   "ms": {
+    "a": 16.610578,
+    "b": 21.318587
+   },
+   "elapsed": 0.02144179499009624,
+   "state": {}
+  },
+  {
+   "label": "queue-restore",
+   "mem": null,
+   "ms": {
+    "a": 47.98542,
+    "b": 287.329582
+   },
+   "elapsed": 0.2874718999955803,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "queue-finish",
+   "mem": null,
+   "ms": {
+    "a": 341.12403,
+    "b": 901.355553
+   },
+   "elapsed": 0.9015239489963278,
+   "state": {}
+  },
+  {
+   "label": "queue-end",
+   "mem": null,
+   "ms": {
+    "a": 3.692369,
+    "b": 3.588934
+   },
+   "elapsed": 0.0038738579605706036,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004501,
+    "b": 0.002872
+   },
+   "elapsed": 0.0001317639835178852,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 43.295997,
+    "b": 283.00265
+   },
+   "elapsed": 0.28316343296319246,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.00425,
+    "b": 0.002078
+   },
+   "elapsed": 0.00013494602171704173,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.00308,
+    "b": 0.002072
+   },
+   "elapsed": 0.0001401760382577777,
+   "state": {}
+  },
+  {
+   "label": "p1-restore",
+   "mem": null,
+   "ms": {
+    "a": 42.714468,
+    "b": 281.195022
+   },
+   "elapsed": 0.28135628101881593,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p1-run",
+   "mem": null,
+   "ms": {
+    "a": 682.856584,
+    "b": 1809.655614
+   },
+   "elapsed": 1.8098355759866536,
+   "state": {}
+  },
+  {
+   "label": "p1-end",
+   "mem": null,
+   "ms": {
+    "a": 5.294164,
+    "b": 3.815353
+   },
+   "elapsed": 0.005456364015117288,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.92716,
+    "b": 3.430693
+   },
+   "elapsed": 0.00809070497052744,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.005,
+    "b": 0.00291
+   },
+   "elapsed": 0.00012833898654207587,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 42.860327,
+    "b": 282.237696
+   },
+   "elapsed": 0.2824053390068002,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003714,
+    "b": 0.002292
+   },
+   "elapsed": 0.00014670303789898753,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002865,
+    "b": 0.002189
+   },
+   "elapsed": 0.0001274690148420632,
+   "state": {}
+  },
+  {
+   "label": "p2-restore",
+   "mem": null,
+   "ms": {
+    "a": 43.089641,
+    "b": 281.35717
+   },
+   "elapsed": 0.28152178501477465,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p2-run",
+   "mem": null,
+   "ms": {
+    "a": 682.458422,
+    "b": 1804.062692
+   },
+   "elapsed": 1.8042836699751206,
+   "state": {}
+  },
+  {
+   "label": "p2-end",
+   "mem": null,
+   "ms": {
+    "a": 4.977572,
+    "b": 3.282362
+   },
+   "elapsed": 0.005166745977476239,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.928946,
+    "b": 3.775026
+   },
+   "elapsed": 0.008090256014838815,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.006196,
+    "b": 0.003196
+   },
+   "elapsed": 8.88639478944242e-05,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 60.737317,
+    "b": 304.859137
+   },
+   "elapsed": 0.3050055869971402,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.004259,
+    "b": 0.002034
+   },
+   "elapsed": 0.0001483539817854762,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.003162,
+    "b": 0.002135
+   },
+   "elapsed": 0.00016889598919078708,
+   "state": {}
+  },
+  {
+   "label": "p4-restore",
+   "mem": null,
+   "ms": {
+    "a": 43.054881,
+    "b": 280.931428
+   },
+   "elapsed": 0.2811005389667116,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "p4-run",
+   "mem": null,
+   "ms": {
+    "a": 684.409256,
+    "b": 1804.358478
+   },
+   "elapsed": 1.8045465890318155,
+   "state": {}
+  },
+  {
+   "label": "p4-end",
+   "mem": null,
+   "ms": {
+    "a": 4.935624,
+    "b": 3.115377
+   },
+   "elapsed": 0.005097229033708572,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 7.945934,
+    "b": 3.13404
+   },
+   "elapsed": 0.008110121998470277,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.005198,
+    "b": 0.002963
+   },
+   "elapsed": 0.00012192601570859551,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 43.156328,
+    "b": 284.622901
+   },
+   "elapsed": 0.2847957600024529,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003661,
+    "b": 0.002077
+   },
+   "elapsed": 0.0001404730137437582,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002051,
+    "b": 0.002205
+   },
+   "elapsed": 0.00013632001355290413,
+   "state": {}
+  },
+  {
+   "label": "queue-run",
+   "mem": null,
+   "ms": {
+    "a": 340.609308,
+    "b": 900.852166
+   },
+   "elapsed": 0.900990994006861,
+   "state": {}
+  },
+  {
+   "label": "queue-free",
+   "mem": null,
+   "ms": {
+    "a": 3.732156,
+    "b": 3.79293
+   },
+   "elapsed": 0.003907327016349882,
+   "state": {}
+  },
+  {
+   "label": "queue-restore",
+   "mem": null,
+   "ms": {
+    "a": 46.139429,
+    "b": 281.910479
+   },
+   "elapsed": 0.28204873902723193,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "queue-finish",
+   "mem": null,
+   "ms": {
+    "a": 341.158387,
+    "b": 900.727664
+   },
+   "elapsed": 0.9009005560074002,
+   "state": {}
+  },
+  {
+   "label": "queue-end",
+   "mem": null,
+   "ms": {
+    "a": 3.704723,
+    "b": 3.604014
+   },
+   "elapsed": 0.0038627409958280623,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004652,
+    "b": 0.003394
+   },
+   "elapsed": 0.00010478502372279763,
+   "state": {}
+  },
+  {
+   "label": "incumbent",
+   "mem": null,
+   "ms": {
+    "a": 44.598069,
+    "b": 284.182707
+   },
+   "elapsed": 0.2843422699952498,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "promote",
+   "mem": null,
+   "ms": {
+    "a": 0.003865,
+    "b": 0.001967
+   },
+   "elapsed": 0.00014150497736409307,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.002627,
+    "b": 0.002188
+   },
+   "elapsed": 0.00012445903848856688,
+   "state": {}
+  },
+  {
+   "label": "cpu-restore",
+   "mem": null,
+   "ms": {
+    "a": 212.235027,
+    "b": 119.23272
+   },
+   "elapsed": 0.21243997500278056,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "cpu-run",
+   "mem": null,
+   "ms": {
+    "a": 1809.00487,
+    "b": 11742.379214
+   },
+   "elapsed": 11.742569607042242,
+   "state": {}
+  },
+  {
+   "label": "cpu-end",
+   "mem": null,
+   "ms": {
+    "a": 23.724347,
+    "b": 9.929004
+   },
+   "elapsed": 0.02388850098941475,
+   "state": {}
+  },
+  {
+   "label": "release",
+   "mem": null,
+   "ms": {
+    "a": 3.919823,
+    "b": 3.767553
+   },
+   "elapsed": 0.004053081036545336,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007446,
+    "b": 0.004372
+   },
+   "elapsed": 0.0001333449617959559,
+   "state": {}
+  },
+  {
+   "label": "create",
+   "mem": null,
+   "ms": {
+    "a": 212.415545,
+    "b": 903.303189
+   },
+   "elapsed": 0.9034680899931118,
+   "state": {}
+  },
+  {
+   "label": "seed",
+   "mem": null,
+   "ms": {
+    "a": 89.536232,
+    "b": 231.119852
+   },
+   "elapsed": 0.23129135300405324,
+   "state": {}
+  },
+  {
+   "label": "save",
+   "mem": null,
+   "ms": {
+    "a": 86.023645,
+    "b": 238.476834
+   },
+   "elapsed": 0.23867234302451834,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "control",
+   "mem": null,
+   "ms": {
+    "a": 336.781163,
+    "b": 901.664907
+   },
+   "elapsed": 0.9018447540001944,
+   "state": {}
+  },
+  {
+   "label": "park",
+   "mem": null,
+   "ms": {
+    "a": 5.351041,
+    "b": 8.085856
+   },
+   "elapsed": 0.008213719993364066,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.006867,
+    "b": 0.004034
+   },
+   "elapsed": 0.00016866304213181138,
+   "state": {}
+  },
+  {
+   "label": "create",
+   "mem": null,
+   "ms": {
+    "a": 206.50694,
+    "b": 977.964123
+   },
+   "elapsed": 0.9781207479536533,
+   "state": {}
+  },
+  {
+   "label": "seed",
+   "mem": null,
+   "ms": {
+    "a": 89.631695,
+    "b": 237.83502
+   },
+   "elapsed": 0.23799711203901097,
+   "state": {}
+  },
+  {
+   "label": "save",
+   "mem": null,
+   "ms": {
+    "a": 84.908573,
+    "b": 238.018367
+   },
+   "elapsed": 0.23820486303884536,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "control",
+   "mem": null,
+   "ms": {
+    "a": 336.405963,
+    "b": 921.710906
+   },
+   "elapsed": 0.921889477991499,
+   "state": {}
+  },
+  {
+   "label": "park",
+   "mem": null,
+   "ms": {
+    "a": 5.209314,
+    "b": 8.038397
+   },
+   "elapsed": 0.008166587969753891,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007465,
+    "b": 0.004526
+   },
+   "elapsed": 0.00017012300668284297,
+   "state": {}
+  },
+  {
+   "label": "create",
+   "mem": null,
+   "ms": {
+    "a": 207.47786,
+    "b": 980.574219
+   },
+   "elapsed": 0.9807318770326674,
+   "state": {}
+  },
+  {
+   "label": "seed",
+   "mem": null,
+   "ms": {
+    "a": 89.501527,
+    "b": 237.814872
+   },
+   "elapsed": 0.2380061469739303,
+   "state": {}
+  },
+  {
+   "label": "save",
+   "mem": null,
+   "ms": {
+    "a": 85.237594,
+    "b": 239.520732
+   },
+   "elapsed": 0.23972112900810316,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "control",
+   "mem": null,
+   "ms": {
+    "a": 336.010073,
+    "b": 921.755051
+   },
+   "elapsed": 0.9219321709824726,
+   "state": {}
+  },
+  {
+   "label": "park",
+   "mem": null,
+   "ms": {
+    "a": 4.912598,
+    "b": 9.325806
+   },
+   "elapsed": 0.009482166962698102,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007802,
+    "b": 0.004545
+   },
+   "elapsed": 0.00016598799265921116,
+   "state": {}
+  },
+  {
+   "label": "create",
+   "mem": null,
+   "ms": {
+    "a": 207.734666,
+    "b": 978.618511
+   },
+   "elapsed": 0.9787767379893921,
+   "state": {}
+  },
+  {
+   "label": "seed",
+   "mem": null,
+   "ms": {
+    "a": 90.050817,
+    "b": 239.929602
+   },
+   "elapsed": 0.24009576899698004,
+   "state": {}
+  },
+  {
+   "label": "save",
+   "mem": null,
+   "ms": {
+    "a": 84.949365,
+    "b": 238.047569
+   },
+   "elapsed": 0.2382433780003339,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "control",
+   "mem": null,
+   "ms": {
+    "a": 336.14607,
+    "b": 921.369268
+   },
+   "elapsed": 0.9215460830018856,
+   "state": {}
+  },
+  {
+   "label": "park",
+   "mem": null,
+   "ms": {
+    "a": 4.9911,
+    "b": 7.391628
+   },
+   "elapsed": 0.007505160989239812,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007115,
+    "b": 0.004112
+   },
+   "elapsed": 0.0001334469998255372,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 44.231661,
+    "b": 284.862076
+   },
+   "elapsed": 0.28498887503519654,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.888797,
+    "b": 935.944392
+   },
+   "elapsed": 0.9361370609840378,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.669009,
+    "b": 3.743911
+   },
+   "elapsed": 0.0038538260268978775,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007385,
+    "b": 0.004495
+   },
+   "elapsed": 0.00016607699217274785,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.348236,
+    "b": 285.674618
+   },
+   "elapsed": 0.2858393359929323,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.827979,
+    "b": 932.472394
+   },
+   "elapsed": 0.9326475909911096,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.725133,
+    "b": 3.821915
+   },
+   "elapsed": 0.003929864033125341,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.00694,
+    "b": 0.003725
+   },
+   "elapsed": 0.0001662379945628345,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 44.501272,
+    "b": 284.286816
+   },
+   "elapsed": 0.284445583994966,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 342.40496,
+    "b": 935.817686
+   },
+   "elapsed": 0.9359924220480025,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 4.342061,
+    "b": 4.628116
+   },
+   "elapsed": 0.00475477403961122,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007827,
+    "b": 0.007865
+   },
+   "elapsed": 0.00015582697233185172,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 51.429303,
+    "b": 294.095427
+   },
+   "elapsed": 0.2951442350167781,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 342.172956,
+    "b": 936.193118
+   },
+   "elapsed": 0.9363423439790495,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.648089,
+    "b": 3.891273
+   },
+   "elapsed": 0.0040274340426549315,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.009039,
+    "b": 0.004254
+   },
+   "elapsed": 0.00013096496695652604,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 45.289205,
+    "b": 284.21901
+   },
+   "elapsed": 0.28436446096748114,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.033878,
+    "b": 935.190688
+   },
+   "elapsed": 0.9353027809993364,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 4.071269,
+    "b": 4.3682
+   },
+   "elapsed": 0.004480151983443648,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.004422,
+    "b": 0.007048
+   },
+   "elapsed": 0.00016360997688025236,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 42.974466,
+    "b": 285.579956
+   },
+   "elapsed": 0.2857134829973802,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.705544,
+    "b": 934.137858
+   },
+   "elapsed": 0.934259761008434,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.631637,
+    "b": 3.948301
+   },
+   "elapsed": 0.0040433709509670734,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.00867,
+    "b": 0.003873
+   },
+   "elapsed": 0.00012831902131438255,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.441594,
+    "b": 285.425633
+   },
+   "elapsed": 0.2855959739536047,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.231413,
+    "b": 930.829123
+   },
+   "elapsed": 0.931003921024967,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.663866,
+    "b": 3.821416
+   },
+   "elapsed": 0.003917988040484488,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.008425,
+    "b": 0.004241
+   },
+   "elapsed": 0.0001540629891678691,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.362682,
+    "b": 285.270897
+   },
+   "elapsed": 0.2854238960426301,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.738683,
+    "b": 936.822985
+   },
+   "elapsed": 0.9369900570018217,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.807463,
+    "b": 4.035077
+   },
+   "elapsed": 0.0041453869780525565,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.006825,
+    "b": 0.007143
+   },
+   "elapsed": 0.000144193007145077,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.683197,
+    "b": 283.312835
+   },
+   "elapsed": 0.28342483000596985,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 341.899419,
+    "b": 932.316994
+   },
+   "elapsed": 0.9324392489506863,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.761908,
+    "b": 4.042537
+   },
+   "elapsed": 0.004146264982409775,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007107,
+    "b": 0.007375
+   },
+   "elapsed": 0.00013525201939046383,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.900832,
+    "b": 283.897603
+   },
+   "elapsed": 0.2840114069986157,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.528517,
+    "b": 933.74539
+   },
+   "elapsed": 0.9339058210025541,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.858217,
+    "b": 4.941676
+   },
+   "elapsed": 0.005077712005004287,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.003755,
+    "b": 0.007508
+   },
+   "elapsed": 0.00016675697406753898,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.666443,
+    "b": 286.526512
+   },
+   "elapsed": 0.28667313302867115,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 343.494964,
+    "b": 936.540661
+   },
+   "elapsed": 0.9367163009592332,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.743404,
+    "b": 3.591705
+   },
+   "elapsed": 0.00390760600566864,
+   "state": {}
+  },
+  {
+   "label": "select",
+   "mem": null,
+   "ms": {
+    "a": 0.007507,
+    "b": 0.004016
+   },
+   "elapsed": 0.00016049400437623262,
+   "state": {}
+  },
+  {
+   "label": "switch",
+   "mem": null,
+   "ms": {
+    "a": 43.978965,
+    "b": 283.921108
+   },
+   "elapsed": 0.2840979630127549,
+   "state": {
+    "a": 161352858,
+    "b": 67903828
+   }
+  },
+  {
+   "label": "resume",
+   "mem": null,
+   "ms": {
+    "a": 340.287115,
+    "b": 931.921826
+   },
+   "elapsed": 0.9320841340231709,
+   "state": {}
+  },
+  {
+   "label": "return",
+   "mem": [
+    15057,
+    6,
+    5236,
+    3040,
+    3578,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 3.765572,
+    "b": 3.863016
+   },
+   "elapsed": 0.0039909930201247334,
+   "state": {}
+  },
+  {
+   "label": "quit",
+   "mem": [
+    381,
+    6,
+    100,
+    76,
+    76,
+    6,
+    4455,
+    4603
+   ],
+   "ms": {
+    "a": 0.003395,
+    "b": 0.005401
+   },
+   "elapsed": 0.00012043298920616508,
+   "state": {}
+  }
+ ]
+}

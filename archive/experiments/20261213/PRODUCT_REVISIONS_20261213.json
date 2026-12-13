@@ -1,0 +1,79 @@
+{
+  "source": "89b95a4f9f47ddd5c4a379697b9114594ccf6b5f",
+  "products": {
+    "benchmarking": {
+      "commit": "13b651016c28ebf07a9c2ea7186ef8025e03c35b",
+      "base": "500dc20675a673eba60910b597540feae26a4277",
+      "branch": "master",
+      "files": [
+        "REPEATABLE_RIG_EXPERIMENTS.md",
+        "results/runtime_experiments/chat_pool_20261213/README.md",
+        "results/runtime_experiments/chat_pool_20261213/bolt-comparison.csv",
+        "results/runtime_experiments/chat_pool_20261213/bolt-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/bolt-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/busy-comparison.csv",
+        "results/runtime_experiments/chat_pool_20261213/busy-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/busy-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/depth-clients.py",
+        "results/runtime_experiments/chat_pool_20261213/depth-comparison.csv",
+        "results/runtime_experiments/chat_pool_20261213/depth-hostkv.cpp",
+        "results/runtime_experiments/chat_pool_20261213/depth-http.json",
+        "results/runtime_experiments/chat_pool_20261213/depth-metadata.jsonl",
+        "results/runtime_experiments/chat_pool_20261213/depth-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/depth-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/depth-validation.json",
+        "results/runtime_experiments/chat_pool_20261213/discovery-checks.json",
+        "results/runtime_experiments/chat_pool_20261213/paired-comparison.csv",
+        "results/runtime_experiments/chat_pool_20261213/paired-paired-turns.csv",
+        "results/runtime_experiments/chat_pool_20261213/paired-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/paired-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/pool-hostkv.cpp",
+        "results/runtime_experiments/chat_pool_20261213/pool-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/pool-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/pool-trials.csv",
+        "results/runtime_experiments/chat_pool_20261213/portability-comparison.csv",
+        "results/runtime_experiments/chat_pool_20261213/portability-fit-checks.json",
+        "results/runtime_experiments/chat_pool_20261213/portability-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/portability-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/provenance.json",
+        "results/runtime_experiments/chat_pool_20261213/resume-comparison.csv",
+        "results/runtime_experiments/chat_pool_20261213/resume-queue.json",
+        "results/runtime_experiments/chat_pool_20261213/resume-resume.csv",
+        "results/runtime_experiments/chat_pool_20261213/resume-terminal.json",
+        "results/runtime_experiments/chat_pool_20261213/verify.py"
+      ]
+    },
+    "llm_orchestration": {
+      "commit": "3dcef09c1a544f97b0846772cf4de1003b5b53d7",
+      "base": "69733e49c44034ed8538349dd92cd99b918b277a",
+      "branch": "main",
+      "files": [
+        "docs/RUNTIME_DEVICE_ENVELOPE.md",
+        "shared/scripts/rig/experiments/chat_pool/README.md",
+        "shared/scripts/rig/experiments/chat_pool/admission.py",
+        "shared/scripts/rig/experiments/chat_pool/placement_screen.py",
+        "shared/scripts/rig/experiments/chat_pool/test_admission.py",
+        "shared/scripts/rig/experiments/chat_pool/test_placement_screen.py"
+      ]
+    },
+    "llm-gateway": {
+      "commit": "a0724e79d3ffad1dbadb59f0f11cfef3c9d861bb",
+      "base": "7bdcfa21cf082062b941461b4a76a6fe27e55285",
+      "branch": "main",
+      "files": [
+        "docs/multi_rig_tests.md",
+        "tests/test_runtime_nodes.py"
+      ]
+    },
+    "llm-harness": {
+      "commit": "85fe17f4ffeee8ad62feaa4520f4519e3859ae2c",
+      "base": "4baa8e5fc73c5f770b7ba28b00088667b70e148d",
+      "branch": "main",
+      "files": [
+        "docs/REMOTE_SESSIONS_DESIGN.md",
+        "tests/test_run_api.py"
+      ]
+    }
+  },
+  "exported_files": 31
+}

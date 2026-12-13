@@ -1,0 +1,75 @@
+{
+ "swapped": {
+  "status": "pass",
+  "error": null,
+  "mismatches": [],
+  "cost": {
+   "a": {
+    "2": 520
+   },
+   "b": {
+    "1": 520
+   }
+  }
+ },
+ "mixed14": {
+  "status": "pass",
+  "error": null,
+  "mismatches": [],
+  "cost": {
+   "a": {
+    "0": 516
+   },
+   "b": {
+    "2": 344,
+    "6": 323,
+    "7": 323
+   }
+  }
+ },
+ "small": {
+  "status": "pass",
+  "error": null,
+  "mismatches": [],
+  "cost": {
+   "a": {
+    "1": 520
+   },
+   "b": {
+    "2": 520
+   }
+  }
+ },
+ "hybrid35": {
+  "status": "pass",
+  "error": null,
+  "mismatches": [],
+  "cost": {
+   "a": {
+    "0": 516
+   },
+   "b": {
+    "2": 128,
+    "3": 128,
+    "4": 128,
+    "6": 128,
+    "7": 128
+   }
+  }
+ },
+ "cuda14": {
+  "status": "pass",
+  "error": null,
+  "mismatches": [],
+  "cost": {
+   "a": {
+    "0": 516
+   },
+   "b": {
+    "2": 392,
+    "1": 310,
+    "5": 280
+   }
+  }
+ }
+}

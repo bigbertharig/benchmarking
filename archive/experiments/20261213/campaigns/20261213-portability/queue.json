@@ -1,0 +1,117 @@
+{
+ "small": {
+  "binary": "/trial/hostkv",
+  "text": "The wildlife survey began in the early morning.",
+  "plans": {
+   "a": [
+    "tiny",
+    "1",
+    ""
+   ],
+   "b": [
+    "ll",
+    "2",
+    ""
+   ]
+  },
+  "depth": 64,
+  "ctx": 4096,
+  "flash": "on",
+  "tokens": 16,
+  "slots": 6,
+  "rounds": 3,
+  "reps": 3
+ },
+ "swapped": {
+  "binary": "/trial/hostkv",
+  "text": "The wildlife survey began in the early morning.",
+  "plans": {
+   "a": [
+    "tiny",
+    "2",
+    ""
+   ],
+   "b": [
+    "ll",
+    "1",
+    ""
+   ]
+  },
+  "depth": 64,
+  "ctx": 4096,
+  "flash": "on",
+  "tokens": 16,
+  "slots": 6,
+  "rounds": 3,
+  "reps": 3
+ },
+ "cuda14": {
+  "binary": "/trial/hostkv",
+  "text": "The wildlife survey began in the early morning.",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "coder",
+    "2,1,5",
+    "4,3,3"
+   ]
+  },
+  "depth": 64,
+  "ctx": 4096,
+  "flash": "on",
+  "tokens": 16,
+  "slots": 6,
+  "rounds": 3,
+  "reps": 3
+ },
+ "mixed14": {
+  "binary": "/trial/hostkv",
+  "text": "The wildlife survey began in the early morning.",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "coder",
+    "2,6,7",
+    "1,1,1"
+   ]
+  },
+  "depth": 64,
+  "ctx": 4096,
+  "flash": "on",
+  "tokens": 16,
+  "slots": 6,
+  "rounds": 3,
+  "reps": 3
+ },
+ "hybrid35": {
+  "binary": "/trial/hostkv",
+  "text": "The wildlife survey began in the early morning.",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,6,7",
+    "10,7,7,10,10"
+   ]
+  },
+  "depth": 64,
+  "ctx": 4096,
+  "flash": "on",
+  "tokens": 16,
+  "slots": 6,
+  "rounds": 3,
+  "reps": 3
+ }
+}
