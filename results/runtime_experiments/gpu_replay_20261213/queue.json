@@ -1,0 +1,182 @@
+{
+ "d4096p10": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425143",
+   "b": "867210"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 32
+ },
+ "d16384p10": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "437431",
+   "b": "879498"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA2",
+   "b": "CUDA3"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 16384,
+  "ctx": 16640,
+  "flash": "on",
+  "tokens": 32
+ },
+ "d32768p10": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "453815",
+   "b": "895882"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 32768,
+  "ctx": 33024,
+  "flash": "on",
+  "tokens": 32
+ },
+ "d4096p90": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425223",
+   "b": "867290"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 32
+ },
+ "d16384p90": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "437511",
+   "b": "879578"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA2",
+   "b": "CUDA3"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 16384,
+  "ctx": 16640,
+  "flash": "on",
+  "tokens": 32
+ },
+ "d32768p90": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "453895",
+   "b": "895962"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 32768,
+  "ctx": 33024,
+  "flash": "on",
+  "tokens": 32
+ }
+}
