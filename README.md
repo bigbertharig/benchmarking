@@ -1,6 +1,6 @@
 # Benchmarking
 
-[Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) ? [Inference research](docs/INFERENCE_RESEARCH.md)
+[Start on a new GPU rig](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md)
 
 Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, roles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
 
