@@ -123,3 +123,7 @@ synthetic recall pass into a full-model quality or speed claim.
 The outcome is one session scheduler, one case/measurement contract, and a
 small set of adapters. New card/model/Strata experiments become manifest edits
 with explicit controls rather than copies of an experiment script.
+
+## Chat memory evidence
+
+See the [December 13 measurement record](results/runtime_experiments/chat_pool_20261213/README.md) for independent chat replay, scheduling, server overlap and the next CPU and GPU comparisons.

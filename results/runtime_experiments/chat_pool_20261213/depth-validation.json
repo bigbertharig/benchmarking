@@ -1,0 +1,11 @@
+{
+ "finish": "2026-12-13T21:45:23.250174+00:00",
+ "controller_exit": 2,
+ "validation_exit": 0,
+ "services": [
+  "model-qwen3.8-27b-g0",
+  "model-qwen4-35b-a3b-g1-2-3-4-5"
+ ],
+ "stages": 9,
+ "method": "Offline receipt and raw response verification with corrected completion logic"
+}

@@ -1,0 +1,72 @@
+{
+  "source": "big-bertha",
+  "revision": "89b95a4f9f47ddd5c4a379697b9114594ccf6b5f",
+  "history": [
+    "680366397de09c3f82109543c1a640284f6172fc Record Pi project briefs, design sources and December 13 baseline report",
+    "706e41c695c4762f4ee39ce321e557eb908ce8ff Preserve GPU runners, placement plans, timing tables and controller receipts through pool64",
+    "5338d1d6a5c4391240e7bb88e804c4e3895fb26f Reconcile five project briefs with fleet measurements and verified GPU recovery",
+    "400af7b423670bf383cdb49dd8464a2d36f62a1e Exercise model swaps and cross-backend layouts with measured admission budgets and offline placement checks",
+    "3360ceed9df0a669af40cc76e6cb42c2c992c18e Verify five model and accelerator combinations with replay, priority and queue timing evidence",
+    "d6bf5d9a56357018df4dfd649d9cdd345ec43781 Index portability findings and add repeatable Pi evidence and link checks",
+    "674ed74d93619c0489f9be5ab159f01dca10f10c Discover live NVIDIA and AMD devices and separate placement fit from controller ownership",
+    "b8c1b742ac82d2a0025b0d77e19fb422fb2264aa Measure 4K through 32K checkpoint replay and verify two-client HTTP cancellation and slot reuse",
+    "89b95a4f9f47ddd5c4a379697b9114594ccf6b5f Document HTTP, discovery and long-context results and preserve the controller exit audit"
+  ],
+  "campaigns": {
+    "paired": {
+      "paired-comparison.csv": "4f1a798f73c798d27aa86b84986d76fee0b3efdec960376fc67b0232523448f8",
+      "paired-paired-turns.csv": "bf3f29a2357e798c761a25760d5f087a2e8ce822e42ec9f838bfe338b284ceb3",
+      "paired-terminal.json": "f66fa0c5f505f88af5ea0e23cd8103af5d8543ce34bb47f8a7250bead26dd7cb",
+      "paired-queue.json": "e81f284f7ace436a0eeb2329f1bf048db898996790f0d3f5c72d8e912e602d27",
+      "source_manifest_sha256": "deb95435a7e2b509b0654076eb2866fa100e73ffd98cf66c2900a1cf62471202"
+    },
+    "bolt": {
+      "bolt-comparison.csv": "f1faf3fda7bccdabc72cca72b76bcca810f42e14ab0a460948be222e1306d4ac",
+      "bolt-terminal.json": "da24bf596dfc700cf5da8362825a4303b3d4174a23ed37b2a1ddcf1c15a57270",
+      "bolt-queue.json": "2cbe3d87c2cc383e860fb332bf1283f40bf34e4a1473aa7b76964262f2b5d70c",
+      "source_manifest_sha256": "bce08d71eb073c12fd5a7664c855c0bae5e6a4e69873d2bb6ef280d972162e9b"
+    },
+    "resume": {
+      "resume-comparison.csv": "b1ec25c842297803702ede69a95eaad267e604273d101ee40c5d105a4228c67f",
+      "resume-resume.csv": "75e4d517f018f61e62929b26a8b5d93c7dfde6bcf91eeb97d67b4d2258c5e3c5",
+      "resume-terminal.json": "8a3ca8ea566e533d7f537ba0854bc6cc1806892f307c3987c1d40cd2fd4480c0",
+      "resume-queue.json": "e6885b29274c0f412f7fac16e0ce83b716cc352b6a9707bfaf8de39ba3a6e765",
+      "source_manifest_sha256": "c28b6a0ae98e216909cb63806953452175ec1cf6e1c6c639cb3013b895160a70"
+    },
+    "busy": {
+      "busy-comparison.csv": "b3ffd755d4945e3eee0ad0757cc8bd15e69ebd6c1efa65e0d5bcb05f729b1f8c",
+      "busy-terminal.json": "dc68c8d64f0e8d9703df9ea9ccca2d17513796dbb39e0d3a95992d16bef418cd",
+      "busy-queue.json": "3d3bf786ad06640fb5b67048679d7c34cbea60901722b9792195773502722910",
+      "source_manifest_sha256": "7d023445cdd4e03f6221180802a8748dc9b34e97b135fd98cfb6e71a7099fd80"
+    },
+    "pool": {
+      "pool-trials.csv": "a5d7a5527f7ab1fae2d9c23c170e4e9fc7c4040d1f91ef5005c97f24aa958733",
+      "pool-terminal.json": "948dd37a8d6cf1aa28ac0335766ef192c39e958e9a50df99b7207e61c26bcfa5",
+      "pool-queue.json": "3becdbd183847e41b04359dd3b43e64432680adf7ca60b31a1dea7b267352177",
+      "source_manifest_sha256": "cbebc11c86e7a3c4d651646c49daff28adbf1d439c16fc4e5b99e98be6d184da",
+      "pool-hostkv.cpp": "8295e899033a6b1fe525ec9e65d4d43f6bd7f7bd54cbbe12f33ede5865b9daa8"
+    },
+    "portability": {
+      "portability-comparison.csv": "d178a6a3fe730ae2ea5f59e3be1d0669c301b5daa4df5ddd8a05095c703d12dc",
+      "portability-terminal.json": "56665dd1efea1edd274145906366a40f191b436c04a396ad1139d2f53d0fa088",
+      "portability-queue.json": "d6e49dc9e988ada56ab552db9e9bdd379fa3cd6806841fd423756d8d1ee8260f",
+      "portability-fit-checks.json": "33c9cd90bdced9e0933af52a855ae281d350c380f37f9527f99af5c6ea56f5ef",
+      "source_manifest_sha256": "2100ac20774d6f0ff1bd9a686b3d0288376f0306522dc4fe90af863101e4e4f5"
+    },
+    "depth": {
+      "depth-comparison.csv": "c0f4e2c8eb89d330729c89977189f3b63ce7219dec19e79894d30b2ee88a5e16",
+      "depth-terminal.json": "557dce92e397e99f4f53930d3dd3cb1ee1e48b214d8a44b1f98c096fea9dfb86",
+      "depth-queue.json": "57ffe78fa481eba0189dd917c431c608a4f33f78284fb9d4f6ac7ef867ca7b1a",
+      "depth-validation.json": "bdc0ea94c97250a0c454e26a51f4d930dd22364279f238cf9e1d6aad6403f45d",
+      "depth-metadata.jsonl": "34fa1519e8dc71fb8fb423d9f924bafb4645f6fcf41b6cac0fd90324269d4d8f",
+      "depth-http.json": "1a9919ca3085c511a3e3339f7892bb3f7fb9e275960cd819bbb816f971dba203",
+      "source_manifest_sha256": "54a4a12901c0be8dac5dd5ad72d0bc2007209bf76441db5703e3d1cfc64d70d9",
+      "depth-clients.py": "cec7f387213544b78f926c3457f9f52534baec4fcfeea4b3fc2e87dd0c15e627",
+      "depth-hostkv.cpp": "ec8164e4164c159af1814d051de6f01832125be8ef4e9e2bef8b0411bc9dffe8"
+    },
+    "discovery": {
+      "source_manifest_sha256": "247e4b25c0c1159cbdd9c45d31529261127f0df4aa18924ced0eb5c41f7e20d1",
+      "discovery-checks.json": "cb771d1b456c4e9273a99636f9f11675f685336369a9addc19c8705a4d74f068"
+    }
+  }
+}

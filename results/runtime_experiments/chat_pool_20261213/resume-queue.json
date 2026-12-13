@@ -1,0 +1,154 @@
+{
+ "prose64": {
+  "binary": "/trial/hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 64,
+  "tokens": 16,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 3,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ],
+   [
+    "gpu",
+    {
+     "a": "DEFAULT",
+     "b": "DEFAULT"
+    }
+   ]
+  ],
+  "text": "The last ferry left before sunrise. When Mara opened the envelope on the empty pier, she found",
+  "restore": "DEFAULT"
+ },
+ "code64": {
+  "binary": "/trial/hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 64,
+  "tokens": 16,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 3,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ],
+   [
+    "gpu",
+    {
+     "a": "DEFAULT",
+     "b": "DEFAULT"
+    }
+   ]
+  ],
+  "text": "def squares_of_even_numbers(values):\n    \"\"\"Return the squares of all even integers in order.\"\"\"\n    return [",
+  "restore": "DEFAULT"
+ },
+ "prose256": {
+  "binary": "/trial/hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 256,
+  "tokens": 16,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 3,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ],
+   [
+    "gpu",
+    {
+     "a": "DEFAULT",
+     "b": "DEFAULT"
+    }
+   ]
+  ],
+  "text": "The last ferry left before sunrise. When Mara opened the envelope on the empty pier, she found",
+  "restore": "DEFAULT"
+ },
+ "code256": {
+  "binary": "/trial/hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 256,
+  "tokens": 16,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 3,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ],
+   [
+    "gpu",
+    {
+     "a": "DEFAULT",
+     "b": "DEFAULT"
+    }
+   ]
+  ],
+  "text": "def squares_of_even_numbers(values):\n    \"\"\"Return the squares of all even integers in order.\"\"\"\n    return [",
+  "restore": "DEFAULT"
+ }
+}
