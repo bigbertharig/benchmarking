@@ -1,0 +1,202 @@
+{
+  "snapshot": {
+    "host": "bryan-GPU-Rig",
+    "utc": "2026-12-13T21:41:09.684461+00:00",
+    "cards": [
+      {
+        "id": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+        "pci": "0000:01:00.0",
+        "index": 0,
+        "model": "NVIDIA GeForce RTX 3090 Ti",
+        "backend": "CUDA",
+        "total_mib": 24564,
+        "free_mib": 12957,
+        "temperature_c": 61.0,
+        "compute_mode": "Default",
+        "health": "screen passed"
+      },
+      {
+        "id": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
+        "pci": "0000:03:00.0",
+        "index": 1,
+        "model": "NVIDIA GeForce GTX 1060 6GB",
+        "backend": "CUDA",
+        "total_mib": 6144,
+        "free_mib": 6060,
+        "temperature_c": 46.0,
+        "compute_mode": "Default",
+        "health": "screen passed"
+      },
+      {
+        "id": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+        "pci": "0000:0f:00.0",
+        "index": 2,
+        "model": "NVIDIA GeForce GTX 1070",
+        "backend": "CUDA",
+        "total_mib": 8192,
+        "free_mib": 8100,
+        "temperature_c": 44.0,
+        "compute_mode": "Default",
+        "health": "screen passed"
+      },
+      {
+        "id": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+        "pci": "0000:14:00.0",
+        "index": 3,
+        "model": "NVIDIA GeForce GTX 1060 6GB",
+        "backend": "CUDA",
+        "total_mib": 6144,
+        "free_mib": 6060,
+        "temperature_c": 39.0,
+        "compute_mode": "Default",
+        "health": "screen passed"
+      },
+      {
+        "id": "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225",
+        "pci": "0000:15:00.0",
+        "index": 4,
+        "model": "NVIDIA GeForce GTX 1060 6GB",
+        "backend": "CUDA",
+        "total_mib": 6144,
+        "free_mib": 6060,
+        "temperature_c": 44.0,
+        "compute_mode": "Default",
+        "health": "screen passed"
+      },
+      {
+        "id": "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57",
+        "pci": "0000:16:00.0",
+        "index": 5,
+        "model": "NVIDIA GeForce GTX 1060 6GB",
+        "backend": "CUDA",
+        "total_mib": 6144,
+        "free_mib": 6060,
+        "temperature_c": 42.0,
+        "compute_mode": "Default",
+        "health": "screen passed"
+      },
+      {
+        "id": "amd:02150546b31c4884",
+        "pci": "0000:0b:00.0",
+        "drm": "card6",
+        "model": "RX Vega VEGA10",
+        "signature": [
+          "0x687f",
+          "0xc1",
+          "0x1002",
+          "0x0b36"
+        ],
+        "backend": "Vulkan",
+        "total_mib": 8176,
+        "free_mib": 8161,
+        "temperature_c": 32.0,
+        "health": "screen passed"
+      },
+      {
+        "id": "amd:0215065b70ce4184",
+        "pci": "0000:13:00.0",
+        "drm": "card7",
+        "model": "RX Vega VEGA10",
+        "signature": [
+          "0x687f",
+          "0xc1",
+          "0x1002",
+          "0x0b36"
+        ],
+        "backend": "Vulkan",
+        "total_mib": 8176,
+        "free_mib": 8161,
+        "temperature_c": 36.0,
+        "health": "screen passed"
+      }
+    ],
+    "warnings": []
+  },
+  "margin_mib": 256,
+  "cases": {
+    "small": {
+      "status": "live_fit",
+      "capacity": {
+        "fits": true,
+        "assignment": {
+          "b0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+          "a0": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436"
+        }
+      },
+      "live": {
+        "fits": true,
+        "assignment": {
+          "b0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+          "a0": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436"
+        }
+      }
+    },
+    "swapped": {
+      "status": "live_fit",
+      "capacity": {
+        "fits": true,
+        "assignment": {
+          "b0": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+          "a0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519"
+        }
+      },
+      "live": {
+        "fits": true,
+        "assignment": {
+          "b0": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+          "a0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519"
+        }
+      }
+    },
+    "cuda14": {
+      "status": "busy",
+      "capacity": {
+        "fits": true,
+        "assignment": {
+          "a0": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+          "b0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+          "b2": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+          "b1": "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57"
+        }
+      },
+      "live": {
+        "fits": false,
+        "reason": "No qualified free card for a0"
+      }
+    },
+    "mixed14": {
+      "status": "busy",
+      "capacity": {
+        "fits": true,
+        "assignment": {
+          "a0": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+          "b1": "amd:02150546b31c4884",
+          "b2": "amd:0215065b70ce4184",
+          "b0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519"
+        }
+      },
+      "live": {
+        "fits": false,
+        "reason": "No qualified free card for a0"
+      }
+    },
+    "hybrid35": {
+      "status": "busy",
+      "capacity": {
+        "fits": true,
+        "assignment": {
+          "a0": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+          "b0": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+          "b3": "amd:02150546b31c4884",
+          "b4": "amd:0215065b70ce4184",
+          "b2": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+          "b1": "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57"
+        }
+      },
+      "live": {
+        "fits": false,
+        "reason": "No qualified free card for a0"
+      }
+    }
+  }
+}
