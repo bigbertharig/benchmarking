@@ -1,0 +1,90 @@
+    import race,random
+    from pathlib import Path
+    r.update(races=[],checks=[],mismatches=[])
+    ref={}
+    def both(label,cmd):return step(label,{k:cmd for k in kids})
+    def selectslot(i):both('select','select '+str(i))
+    def checktokens(k,v,i,label):
+        if v!=ref[i][k]:
+            r['mismatches'].append([label,k,i])
+            if label!='cpu':raise RuntimeError('mismatch '+str(r['mismatches']))
+    def bank(i):
+        selectslot(i)
+        both('create','attach DEFAULT')
+        both('seed','extra 4')
+        saved=both('save','save')
+        check(all(x['state_bytes']>0 for x in saved.values()),'snapshot empty')
+        ref[i]={k:x['tokens'] for k,x in both('control','extra 16').items()}
+        both('park','detach')
+        r['checks'].append(dict(slot=i,mem=mem(),available=int(Path('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])//1024))
+        persist()
+    for i in range(2):bank(i)
+    for j in range(6):
+        procs={}
+        for k in kids:
+            for i in (0,1):
+                name=str(j)+'-'+str(i)
+                procs[k,i]=sp.Popen([sys.executable,'/trial/race.py',k,name],stdin=sp.PIPE,stdout=sp.PIPE,text=True)
+        for p in procs.values():check(p.stdout.readline().strip()=='ready','client startup')
+        for p in procs.values():p.stdin.write('go\n');p.stdin.flush()
+        won={}
+        for (k,i),p in procs.items():
+            value=p.communicate(timeout=25)[0].strip()
+            check(p.returncode==0 and value in ('True','False'),'client error')
+            if value=='True':
+                check(k not in won,'double grant')
+                won[k]=i
+        check(set(won)==set(kids),'no winner')
+        for turn in (0,1):
+            slots={k:i^turn for k,i in won.items()}
+            names={k:str(j)+'-'+str(i) for k,i in slots.items()}
+            if turn:
+                for k in kids:check(race.reserve(k,names[k]),'retry')
+            step('client',{k:'select '+str(i) for k,i in slots.items()})
+            both('grant','restore DEFAULT')
+            for k in kids:race.mark(k,names[k],'attached')
+            for k,x in both('reply','extra 16').items():checktokens(k,x['tokens'],slots[k],'race')
+            for k,x in both('close','detach').items():
+                check(not x['extra_used'] and not x['device'],'detach')
+                race.mark(k,names[k],'released')
+        r['races'].append(dict(round=j,winners=won,retried=True))
+        persist()
+    both('release','release')
+    for rep in range(3):
+        modes=['queue','cpu','p1','p2','p4']
+        for mode in modes[rep:]+modes[:rep]:
+            selectslot(0)
+            both('incumbent','restore DEFAULT')
+            both('promote','promote')
+            selectslot(1)
+            if mode=='queue':
+                fg=both('queue-run','main 16')
+                both('queue-free','release')
+                both('queue-restore','restore DEFAULT')
+                bg=both('queue-finish','extra 16')
+                for k in kids:
+                    checktokens(k,fg[k]['tokens'],0,mode)
+                    checktokens(k,bg[k]['tokens'],1,mode)
+                both('queue-end','detach')
+            else:
+                both(mode+'-restore','restore '+('CPU' if mode=='cpu' else 'DEFAULT'))
+                out=both(mode+'-run','schedule '+('1' if mode=='cpu' else mode[1]))
+                for k,x in out.items():
+                    checktokens(k,x['foreground'],0,'active')
+                    checktokens(k,x['tokens'],1,mode)
+                both(mode+'-end','detach')
+                both('release','release')
+            persist()
+    for i in range(2,32):
+        check(int(Path('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])>9*1024*1024,'RAM floor')
+        bank(i)
+    for j in range(2):
+        order=list(range(32))
+        random.Random(501+j).shuffle(order)
+        for i in order:
+            selectslot(i)
+            both('switch','restore DEFAULT')
+            for k,x in both('resume','extra 16').items():checktokens(k,x['tokens'],i,'switch')
+            both('return','detach')
+            persist()
+    both('quit','quit')

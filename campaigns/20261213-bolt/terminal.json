@@ -1,0 +1,13 @@
+{
+ "start": "2026-12-13T19:24:35.102725+00:00",
+ "finish": "2026-12-13T19:53:44.304310+00:00",
+ "results": {
+  "bolt64": "pass",
+  "bolt256": "pass",
+  "bolt1024": "pass",
+  "bolt2048": "pass"
+ },
+ "exit": 0,
+ "restoration": "restored",
+ "error": null
+}

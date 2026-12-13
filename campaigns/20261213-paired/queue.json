@@ -1,0 +1,110 @@
+{
+ "pair64": {
+  "binary": "./hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 64,
+  "tokens": 16,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 2,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ],
+   [
+    "spare",
+    {
+     "a": "CUDA1",
+     "b": "CUDA1"
+    }
+   ]
+  ]
+ },
+ "pair2048": {
+  "binary": "./hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 2048,
+  "tokens": 32,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 1,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ]
+  ]
+ },
+ "pair256": {
+  "binary": "./hostkv",
+  "plans": {
+   "a": [
+    "q27",
+    "0",
+    ""
+   ],
+   "b": [
+    "q4",
+    "2,3,4,5",
+    "11,8,8,8"
+   ]
+  },
+  "depth": 256,
+  "tokens": 32,
+  "ctx": 4096,
+  "flash": "on",
+  "reps": 2,
+  "cases": [
+   [
+    "host",
+    {
+     "a": "CPU",
+     "b": "CPU"
+    }
+   ],
+   [
+    "mixed",
+    {
+     "a": "CPU",
+     "b": "CUDA1"
+    }
+   ],
+   [
+    "spare",
+    {
+     "a": "CUDA1",
+     "b": "CUDA1"
+    }
+   ]
+  ]
+ }
+}

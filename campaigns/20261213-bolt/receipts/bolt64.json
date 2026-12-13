@@ -1,0 +1,313 @@
+{
+ "start": "2026-12-13T19:24:38.228453+00:00",
+ "cfg": {
+  "plans": {
+   "a": [
+    "bolt",
+    "0,2,1,3,4",
+    "107,34,16,10,11"
+   ]
+  },
+  "binary": "./hostkv",
+  "depth": 64,
+  "ctx": 4096,
+  "tokens": 16,
+  "reps": 1,
+  "flash": "on",
+  "cases": [
+   [
+    "spare",
+    {
+     "a": "CUDA5"
+    }
+   ]
+  ]
+ },
+ "status": "pass",
+ "pids": {
+  "a": [
+   9,
+   [
+    "./hostkv",
+    "/hot/nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
+    "0,2,1,3,4",
+    "5",
+    "4096",
+    "107,34,16,10,11"
+   ]
+  ]
+ },
+ "cold": [
+  19,
+  4,
+  6,
+  4,
+  4,
+  4,
+  14,
+  14
+ ],
+ "warm": [
+  21595,
+  3528,
+  5794,
+  3730,
+  3018,
+  6,
+  14,
+  14
+ ],
+ "after": [
+  19,
+  4,
+  6,
+  4,
+  4,
+  4,
+  14,
+  14
+ ],
+ "finish": "2026-12-13T19:28:21.283333+00:00",
+ "exits": {
+  "a": 0
+ },
+ "exit": 0,
+ "stop": false,
+ "power": {
+  "name": "bbbolt-bolt64",
+  "samples": 149,
+  "devices": {
+   "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb": {
+    "energy_wh": 4.456141519722223,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 133.42,
+    "peak_used_mib": 22481.0,
+    "peak_core_c": 56.0
+   },
+   "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c": {
+    "energy_wh": 1.0622434609722224,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 49.25,
+    "peak_used_mib": 3684.0,
+    "peak_core_c": 57.0
+   },
+   "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519": {
+    "energy_wh": 1.6151704898611114,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 59.43,
+    "peak_used_mib": 6050.0,
+    "peak_core_c": 65.0
+   },
+   "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436": {
+    "energy_wh": 0.9542292491666668,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 34.38,
+    "peak_used_mib": 3818.0,
+    "peak_core_c": 52.0
+   },
+   "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225": {
+    "energy_wh": 0.9452500455555561,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 48.87,
+    "peak_used_mib": 3106.0,
+    "peak_core_c": 55.0
+   },
+   "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57": {
+    "energy_wh": 0.6467315250000002,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 35.2,
+    "peak_used_mib": 1076.0,
+    "peak_core_c": 52.0
+   },
+   "card6": {
+    "energy_wh": 0.19164972222222224,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 4.0,
+    "peak_core_c": 34.0,
+    "peak_used_mib": 14.05078125,
+    "peak_mem_c": 35.0,
+    "peak_junction_c": 35.0
+   },
+   "card7": {
+    "energy_wh": 0.35996244444444464,
+    "integrated_s": 221.97820000000002,
+    "peak_w": 7.0,
+    "peak_core_c": 39.0,
+    "peak_used_mib": 14.05078125,
+    "peak_mem_c": 40.0,
+    "peak_junction_c": 41.0
+   }
+  },
+  "status": "removed_or_inspect_failed",
+  "container_id": "be05cf55cfb33f42e88853df62bcb434be21e4a146405f3a12296a12cea453b5",
+  "min_available_mib": 27625.98828125,
+  "wall_s": 225.13,
+  "sampled_gpu_wh": 10.231378456944448
+ },
+ "placement": {
+  "a": [
+   "load_tensors:   CPU_Mapped model buffer size =   544.00 MiB",
+   "load_tensors:        CUDA0 model buffer size = 21106.63 MiB",
+   "load_tensors:        CUDA1 model buffer size =  3404.71 MiB",
+   "load_tensors:        CUDA2 model buffer size =  5630.25 MiB",
+   "load_tensors:        CUDA3 model buffer size =  3619.80 MiB",
+   "load_tensors:        CUDA4 model buffer size =  2906.27 MiB",
+   "llama_kv_cache:      CUDA0 KV buffer size =    20.00 MiB",
+   "llama_kv_cache:      CUDA1 KV buffer size =     4.00 MiB",
+   "llama_kv_cache:      CUDA2 KV buffer size =     8.00 MiB",
+   "llama_memory_recurrent:      CUDA0 RS buffer size =   102.93 MiB",
+   "llama_memory_recurrent:      CUDA1 RS buffer size =    16.47 MiB",
+   "llama_memory_recurrent:      CUDA2 RS buffer size =    28.82 MiB",
+   "llama_memory_recurrent:      CUDA3 RS buffer size =     8.23 MiB",
+   "llama_memory_recurrent:      CUDA4 RS buffer size =     8.23 MiB",
+   "llama_kv_cache:      CUDA5 KV buffer size =    32.00 MiB",
+   "llama_memory_recurrent:      CUDA5 RS buffer size =   164.69 MiB"
+  ]
+ },
+ "steps": [
+  {
+   "label": "load-a",
+   "mem": [
+    21585,
+    3528,
+    5794,
+    3730,
+    3018,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 1071.4439
+   },
+   "elapsed": 179.824625526031,
+   "state": {}
+  },
+  {
+   "label": "reference",
+   "mem": [
+    21595,
+    3528,
+    5794,
+    3730,
+    3018,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 654.15178
+   },
+   "elapsed": 0.6545815989957191,
+   "state": {}
+  },
+  {
+   "label": "continuation",
+   "mem": [
+    21595,
+    3528,
+    5794,
+    3730,
+    3018,
+    6,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 597.097272
+   },
+   "elapsed": 0.5972489360137843,
+   "state": {}
+  },
+  {
+   "label": "spare-attach",
+   "mem": [
+    22465,
+    3684,
+    6050,
+    3818,
+    3106,
+    1076,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 13587.682849
+   },
+   "elapsed": 13.587817227002233,
+   "state": {}
+  },
+  {
+   "label": "spare-decode",
+   "mem": [
+    22481,
+    3684,
+    6050,
+    3818,
+    3106,
+    1076,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 23773.480656
+   },
+   "elapsed": 23.77363150200108,
+   "state": {}
+  },
+  {
+   "label": "spare-detach",
+   "mem": [
+    21621,
+    3528,
+    5794,
+    3730,
+    3018,
+    76,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 28.097549
+   },
+   "elapsed": 0.02823965298011899,
+   "state": {}
+  },
+  {
+   "label": "spare-survive",
+   "mem": [
+    21621,
+    3528,
+    5794,
+    3730,
+    3018,
+    76,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 588.590505
+   },
+   "elapsed": 0.5887425979599357,
+   "state": {}
+  },
+  {
+   "label": "quit",
+   "mem": [
+    365,
+    76,
+    100,
+    76,
+    76,
+    76,
+    14,
+    14
+   ],
+   "ms": {
+    "a": 0.00496
+   },
+   "elapsed": 0.00014307600213214755,
+   "state": {}
+  }
+ ]
+}
