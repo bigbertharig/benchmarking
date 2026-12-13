@@ -1,0 +1,50 @@
+[
+  {
+    "id": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+    "backend": "CUDA",
+    "model": "NVIDIA GeForce RTX 3090 Ti",
+    "free_mib": 24564
+  },
+  {
+    "id": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
+    "backend": "CUDA",
+    "model": "NVIDIA GeForce GTX 1060 6GB",
+    "free_mib": 6144
+  },
+  {
+    "id": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+    "backend": "CUDA",
+    "model": "NVIDIA GeForce GTX 1070",
+    "free_mib": 8192
+  },
+  {
+    "id": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+    "backend": "CUDA",
+    "model": "NVIDIA GeForce GTX 1060 6GB",
+    "free_mib": 6144
+  },
+  {
+    "id": "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225",
+    "backend": "CUDA",
+    "model": "NVIDIA GeForce GTX 1060 6GB",
+    "free_mib": 6144
+  },
+  {
+    "id": "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57",
+    "backend": "CUDA",
+    "model": "NVIDIA GeForce GTX 1060 6GB",
+    "free_mib": 6144
+  },
+  {
+    "id": "pci:0000:0b:00.0",
+    "backend": "Vulkan",
+    "model": "RX Vega VEGA10",
+    "free_mib": 8176
+  },
+  {
+    "id": "pci:0000:13:00.0",
+    "backend": "Vulkan",
+    "model": "RX Vega VEGA10",
+    "free_mib": 8176
+  }
+]

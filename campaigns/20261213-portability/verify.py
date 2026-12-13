@@ -2,7 +2,6 @@
 from pathlib import Path
 from collections import Counter
 import json, statistics, csv
-from compare import generate
 root=Path(__file__).resolve().parent
 def read(p):return json.loads((root/p).read_text())
 def verify(name,cfg):
