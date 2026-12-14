@@ -1,0 +1,16 @@
+run,host,samples,max_threads,mean_cpu_equivalents,max_cpu_equivalents,samples_above_3
+seq14,worker-17,360,4,0.327,4.058,26
+seq14,worker-11,360,4,0.432,4.036,37
+seq14,worker-12,360,4,0.435,3.961,38
+seq14,worker-13,360,4,0.381,4.011,31
+seq14,worker-14,360,4,0.569,3.97,31
+seq14,worker-16,360,4,0.594,3.967,32
+seq14,worker-10,360,4,0.494,4.013,30
+safe8,worker-10,360,4,1.134,3.828,48
+safe8,worker-12,360,4,0.855,3.775,53
+safe8,worker-14,360,4,1.148,3.765,53
+safe8,worker-11,360,4,0.87,3.831,53
+threads44,worker-10,200,4,3.33,3.771,190
+threads44,worker-12,188,4,3.379,3.819,179
+threads44,worker-14,187,4,3.349,3.774,178
+threads44,worker-11,189,4,3.358,3.823,178

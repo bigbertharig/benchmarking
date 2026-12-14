@@ -20,10 +20,9 @@ questions did not transfer. Treat this as a benchmark hypothesis.
 3. On a second inventory repeat 32K and 64K controls, thermal checks and
    pressure tests. Keep the fixed 50K regression separate. Verify actual
    draft activation before attributing any speculative decoding gain.
-4. Coordinate the [CPU pipeline](../tools/opt07/pipeline/README.md) and
-   [collective](../tools/opt07/ring/README.md) comparisons with the fleet
-   owner. Include a single-host control when available. Report observed
-   rather than nominal clock residency and retain the raw CSV.
+4. Extend the [CPU placement and clock comparisons](../results/runtime_experiments/cpu_decode_20261213/README.md).
+   Alternate run order, record frequency residency, use several held-out prompts
+   and add a single-host CPU control when available.
 
 The [project map](EXPERIMENT_WORKSPACE.md#five-active-projects) links the
 other owners. Older overnight results below are historical evidence.
@@ -170,7 +169,7 @@ The earlier 4-48 token results describe short turns only.
 | OPT-04 | Open. Compare fixed expert cache with shrink/grow under a second chat or vision allocation. Add revocable cold-peer replicas only when supported. | Verify physical release, hit rate, transfer stalls, refill, failure recovery and unchanged quality. |
 | OPT-05 | Partial. [Two-model tier replay](../results/runtime_experiments/gpu_replay_20261213/README.md) passed 48 windows through 32K. [Matched saves](../results/runtime_experiments/gpu_replay_20261213/repark/README.md) favored RAM for 16-token turns followed by parking at 4K and 16K. Isolate the 32K post-stop Llama divergence before promotion. Match streamed and nonstreamed RAM KV at genuinely occupied 32K+, multiple conversations, parked state and active preemption. | Check recall, memory attribution, resume latency and recomputation against the earlier Strata RAM study. |
 | OPT-06 | Partial. [Independent GPU groups](../results/runtime_experiments/gpu_overlap_20261213/README.md) saved 24.98% median time for two matched 4K requests. See the [streaming replay](../results/runtime_experiments/gpu_replay_20261213/README.md) for 42.7% lower median pair time with matched token counts and mixed instruction compliance. Trace kernels and batching, solo versus interleaved prefill, draft on/off, suffix drafting, compression and FITQ. Review TensorFold, Strata RDNA2 and ExLlamaV3 independently. | Test supported hardware and formats only. Report numerical tolerance, mixed-path quality, energy and latency distributions. |
-| OPT-07 | Partial. The CPU ring, GGUF fit probe and 14B layer pipeline have separate runners. Compare whole-expert placement, within-expert row shards, streamed hot/cold caches and a cooperative CPU ring. | Keep GPU shards, CPU collectives and full-model evidence separate. |
+| OPT-07 | Partial. The CPU ring, GGUF fit probe and mixed tensor and layer pipeline have separate runners. Compare whole-expert placement, within-expert row shards, streamed hot/cold caches and a cooperative CPU ring. | Keep GPU shards, CPU collectives and full-model evidence separate. |
 
 Basalt is a design reference. Distinguish a single instance, peer expert work, contiguous layer splits and routed replicas. Its reviewed tensor mode was unimplemented. Separate logical context capacity from resident state and scratch. Price prefill, decode and transfer independently. Any new runtime qualification starts with a pinned compatible device, dry plan, single-device control, observed placement and cleanup.
 
@@ -183,7 +182,7 @@ multi-turn chat with separate decode tuning. Use actual frequency residency
 and the fitted speed CSV for clock studies. The gates below are evaluation
 criteria. Working prototypes alone do not establish comparative wins.
 
-OPT-07 is a separate research track. No cooperative model speedup has been demonstrated here. Reserve the whole pod exclusively and keep independent CPU jobs (`llm-gateway/docs/CPU_FLEET.md`) off those boards during trials. Gateway would route a complete request to one endpoint. Benchmarking owns comparisons.
+OPT-07 is a separate research track. [Decode rankings](../results/runtime_experiments/cpu_decode_20261213/README.md) show a benefit over sequential CPU stages on the same boards. Four-way 4B reached 1.187 tok/s versus 0.299 sequential. Seven-board 14B reached 0.219 tok/s in groups of one, four and two. With 15 and 16 excluded, three pairs reached 0.206 tok/s and passed a two-turn check. Token choices can change with placement. The single-host comparison and MoE gates remain open. Reserve the whole pod exclusively and keep independent CPU jobs (`llm-gateway/docs/CPU_FLEET.md`) off those boards during trials. Gateway would route a complete request to one endpoint. Benchmarking owns comparisons.
 
 | Gate | Evidence needed to proceed |
 |---|---|
