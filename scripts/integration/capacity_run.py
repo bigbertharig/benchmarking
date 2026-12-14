@@ -198,6 +198,13 @@ def probe_result(resp: dict, wall: float, sampler: Sampler) -> dict:
             "gpu_envelope": sampler.summary()}
 
 
+def final_content(answer: str) -> tuple[str, bool]:
+    """Separate final text from raw reasoning, including IFM's K2 delimiter."""
+    text = answer.replace("<ifm|think>", "<think>").replace("</ifm|think>", "</think>")
+    prefix, closed, tail = text.rpartition("</think>")
+    return ("" if "<think>" in tail else tail.strip()), bool(closed)
+
+
 def depth_probe(port: int, ctx: int, fraction: float, gpus: list[int], decode_tokens: int,
                 allow_eos: bool = False, concise_instruction: bool = False) -> dict:
     """A prompt of about fraction * ctx tokens with a code at its start; the model must repeat the code."""
@@ -220,9 +227,7 @@ def depth_probe(port: int, ctx: int, fraction: float, gpus: list[int], decode_to
     answer = (message.get("content") or "").strip()
     # A thinking model can spend the forced tokens in its reasoning; the code counts as recalled there too.
     reasoning = (message.get("reasoning_content") or "").strip()
-    raw_think_closed = "</think>" in answer
-    final_answer = (answer.rsplit("</think>", 1)[-1].strip() if raw_think_closed else
-                    "" if "<think>" in answer else answer)
+    final_answer, raw_think_closed = final_content(answer)
     result = probe_result(resp, wall, s)
     result.update(target_fraction=fraction, recall_code=code, answer=answer[:80],
                   answer_tail=answer[-160:], raw_think_closed=raw_think_closed,
