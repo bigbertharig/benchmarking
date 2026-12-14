@@ -146,6 +146,8 @@ For the separate lossless comparison use `fp32 fp32-pool scatter-pool`. The veri
 
 ## Four-bit activation transfers
 
+[Q4, Q8 and NEON comparison](../../../results/runtime_experiments/cpu_q4_wire_20261214/README.md) · Four-bit activation transfers cut another 47% of Q8 traffic. With pooled threads the Q4 and Q8 medians were 1.445 and 1.453 tok/s on 4B, and 0.489 and 0.551 on 8B with repeated cooling pauses. Q8 matched more FP32 predictions. Keep FP32 as the reference.
+
 A Q4_K_M GGUF stores quantized weights. The attention output and feed-forward down projections still produce FP32 partial sums. A four-bit transfer quantizes those newly computed values again. It cannot forward the stored weight blocks as activations. The matrix multiplication, residual path, KV storage and final token selection remain unchanged.
 
 Every Q4 packet uses 64 values per block, an FP32 absolute-maximum scale divided by seven and 32 packed bytes. Signed values range from −7 through 7. The low nibble of byte i holds value i and the high nibble holds value i+32. At each exchange both peers round their own and the received contribution symmetrically. Q8 uses the same block length with a divisor of 127 and one byte per value.

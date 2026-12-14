@@ -1,0 +1,13 @@
+prompt,expected,fp32-pool,q8-fused,q4-fused
+The capital of Japan is, Tokyo, Tokyo, Tokyo, Tokyo
+The opposite of hot is, cold, cold, cold, cold
+The largest planet in our solar system is, Jupiter, Neptune, Neptune, Neptune
+The chemical symbol for gold is, Au, Au, Au, Au
+"Monday, Tuesday, Wednesday,", Thursday, Thursday, Thursday, Thursday
+The color of a clear daytime sky is, blue, blue, blue, usually
+The first month of the year is, January, January, January, January
+The square root of 81 is ,9,9,9,9
+Code word: orange. Repeat the code word:, orange, orange, orange, orange
+Alice chose red. Bob chose green. Alice chose, red, red, red, red
+"Complete: 2, 4, 6, ",8,8,8,8
+A triangle has three sides. A square has, four, four, four, four

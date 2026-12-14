@@ -175,6 +175,8 @@ Basalt is a design reference. Distinguish a single instance, peer expert work, c
 
 ## Cooperative CPU inference
 
+[Q4, Q8 and NEON comparison](../results/runtime_experiments/cpu_q4_wire_20261214/README.md) · Four-bit activation transfers cut another 47% of Q8 traffic. With pooled threads the Q4 and Q8 medians were 1.445 and 1.453 tok/s on 4B, and 0.489 and 0.551 on 8B with repeated cooling pauses. Q8 matched more FP32 predictions. Keep FP32 as the reference.
+
 [Compression results](../results/runtime_experiments/cpu_compression_20261214/README.md) · At 648 MHz with four workers, 4B rose from 1.117 to 1.441 tok/s with Q8 and thread reuse. Q8 changed predictions. The FP32 baseline led the 8B run with repeated cooling pauses.
 
 The [ring](../tools/opt07/ring/README.md) links Carillon mesh-engine at
