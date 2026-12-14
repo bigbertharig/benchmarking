@@ -1,5 +1,7 @@
 # Dense Qwen CPU pipeline
 
+**December 14 fleet update.** Leave 15 out pending sensor checks and 16 out pending storage checks. A fresh 14B chat stopped before inference on a local shard read error on 16. Its kernel logged repeated MMC read failures. Earlier scores below include 16 and describe historical runs. Do not reuse the default seven-worker roster while 16 is under investigation. The replacement four-board order is 10, 12, 14, 11. Verify identity, storage, temperatures and reservations before use.
+
 Run from the controller checkout in ~/benchmarking/tools/opt07/pipeline. This is a private foreground lab tool with no persistent listener, Gateway route or controller restart. It uses existing worker SSH identities and reservations. The default ordered ranks are 17, 11, 12, 13, 14, 16, 10. Worker 15 hit the thermal guard before the first batch in trial01. Keep it excluded. Worker 17 has also run hot previously. Check both sensor zones and allow time for cooldown.
 
 ## Interactive use after setup
@@ -63,6 +65,8 @@ For the dated campaign run `python3 -B summarize_decode.py ~/big-bertha/project/
 
 ## Parallel decode on the lab LAN
 
+[Reviewed CPU and GPU rankings](../../../results/runtime_experiments/cpu_decode_20261213/README.md) include per-request rates, pauses, token history and board order.
+
 Use one width per stage. For example, `2x18,2x18` assigns layers 0–17 to the first two workers and layers 18–35 to the last two. Each stage partitions attention heads and FFN blocks. Ranks exchange FP32 partial sums twice per layer and select the winning logit at the end. The controller waits for byte-identical replies from every peer in each group. A tied output head shares the embedding shard inside a single group and is copied for a later group.
 
 Use the environment and build above. Check the mounted drive, roster and reservations first. Only run on the trusted worker LAN. Each parallel worker temporarily accepts connections from expected peer IPs on a session-selected TCP port (30000–41999). Peer traffic is unencrypted. The controller uses SSH. No service installation or reboot is needed.
@@ -73,12 +77,12 @@ python3 -B -m unittest test_pipeline test_tensor
 src="$base/Qwen3-4B-Q4_K_M.gguf"
 job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-cpu"
 mkdir "$job"
-nice -n 12 python3 -B pack_tp.py "$src" "$job/shards" 10,12,14,16 4x36
-CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
+nice -n 12 python3 -B pack_tp.py "$src" "$job/shards" 10,12,14,11 4x36
+TP_SHARED=1 CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
 python3 -B summarize_tp.py "$job/trial" "$HOME/big-bertha/project/results/fleet/20261213-wide-ratio/cpu4"
 ```
 
-Use a fresh destination for each run. Plans include absolute paths on the shared drive. Verify sufficient space for a native copy plus any replicated head. Each worker temporarily stages its own checked shard on disk. Use the original tokenizer. The three requests share resident weights, reset KV position and decode freely. Compare all 12 token IDs to a same-model CPU receipt. The peer timer includes connection setup on the first step and waits for other ranks. The report excludes the prompt from decode and sums the slowest peer time in each stage per decode step. This is an estimate of time spent synchronizing.
+Use a fresh destination for each run. Plans include absolute paths on the shared drive. Verify sufficient space for a native copy plus any replicated head. By default each worker stages a checked shard on disk. With `TP_SHARED=1` it checks the complete prepacked file on the mounted share and maps it read-only. Keep shared files immutable for the entire run. This avoids local weight writes and relies on the network and page cache throughout. Legacy range plans cannot use shared mode. Use the original tokenizer. The three requests share resident weights, reset KV position and decode freely. Compare all 12 token IDs to a same-model CPU receipt. The peer timer includes connection setup on the first step and waits for other ranks. The report excludes the prompt from decode and sums the slowest peer time in each stage per decode step. This is an estimate of time spent synchronizing.
 
 For the 4B control use `1x7,1x11,1x11,1x7`. Only the tested dense Qwen geometries in chat.py and stage.cpp are supported. Width 8 is experimental. Keep worker 15 excluded.
 
@@ -91,3 +95,5 @@ For the lower-clock experiment, prefix the trial command with `TP_MHZ=648`. The 
 The Orange Pi Prime workers expose four Cortex-A53 cores each. For a thread sweep, use the same four-way 4B plan, `TP_MHZ=648`, and a new trial directory for each pair of settings. Set `TP_PROMPT_THREADS=2` with `TP_DECODE_THREADS` equal to 1, 2 or 4. Then set both to 4. Defaults remain 2 and 4. The prompt setting applies to batches and non-predicting steps. A one-token prediction uses the decode setting. Each stage only runs when its inputs are ready. A snapshot between graphs can show a single sleeping thread even when all four cores work during evaluation.
 
 For a live check run `python3 -B sample_cores.py` on each reserved worker during a request. The first line describes online CPUs, affinity and timer resolution. Remaining rows are worker epoch seconds, process CPU seconds per elapsed second across all threads and the instantaneous thread count. Allow for timer rounding at 200 ms. Synchronization and spinning can also consume CPU. Use measured tokens/s to assess performance.
+
+For a two-turn chat check after the three fixed prompts, set `TP_CHAT=1`. The runner asks for 2 + 2 and then asks to add 3 using the cached conversation. Read the separate `chat_check` event for answer correctness and the receipt for worker exit status. Chat uses prompt batches of two. Session peak and pause totals include the chat. Decode rates and peer times cover only the three short probes.

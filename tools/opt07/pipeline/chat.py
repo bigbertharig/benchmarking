@@ -35,14 +35,17 @@ def health():
     return mem['MemAvailable']//1024,mem['SwapFree']
 avail,swap=health()
 if avail*1048576 < cfg['weights']+cfg['cap']*(cfg['limit']-cfg['first'])*4096//cfg.get('width',1)+256*1048576: raise RuntimeError('admission memory')
-with tempfile.TemporaryDirectory(prefix='chat14-',dir=cache if cfg['temporary'] else None) as tmp:
+with tempfile.TemporaryDirectory(prefix='chat14-',dir=cache if cfg['temporary'] and not cfg['shared'] else None) as tmp:
     binary=Path(tmp)/'stage'
     spec=Path(tmp)/'manifest'
     shutil.copyfile(cfg['exe'],binary)
     if hashlib.sha256(binary.read_bytes()).hexdigest()!=cfg['sha']:raise ValueError('exe')
     binary.chmod(0o700)
     spec.write_text(cfg['spec'])
-    if cfg['temporary']:
+    if cfg['shared']:
+        weights=Path(cfg['source'])
+        if weights.stat().st_size!=cfg['weights']:raise ValueError('shared shard size')
+    elif cfg['temporary']:
         if shutil.disk_usage(tmp).free<cfg['weights']+512*2**20:
             raise RuntimeError('temporary storage')
         weights=Path(tmp)/'weights'
@@ -67,8 +70,9 @@ with tempfile.TemporaryDirectory(prefix='chat14-',dir=cache if cfg['temporary'] 
     with weights.open('rb') as f:
         while data:=f.read(2**20):
             if sample()>62:cool(58)
+            if health()[1]<swap-16384:raise RuntimeError('swap growth')
             crc=zlib.crc32(data,crc)
-            time.sleep(.040)
+            time.sleep(.125 if cfg["shared"] else .040)
     if crc!=cfg['crc']:raise ValueError('shard checksum')
     cool(60)
     p=subprocess.Popen([str(binary),str(weights),str(spec),str(cfg['cap']),str(cfg['threads']),str(cfg['decode_threads']),*map(str,cfg['geometry']),*cfg.get('mesh',[])])
@@ -113,6 +117,12 @@ def turn(text,follow=False):
     if '<|' in text: raise ValueError('special token')
     return ('<|im_end|>\n' if follow else '')+'<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n'
 
+def validate_shared(parts):
+    for part in parts:
+        if not part.get("source") or part.get("ranges")!=[[0,part["weights"]]]:
+            raise ValueError("shared mode requires complete prepacked files")
+
+
 def partition(parts, groups, layers):
     if groups is None:return [[i] for i in range(len(parts))]
     if not groups or sum(w for w,_ in groups)!=len(parts):raise ValueError("roster size")
@@ -151,6 +161,9 @@ def geometry(info, specs, widths=(1,1)):
 class Session:
     def __init__(self,folder,cap=4096,threads=2,mhz=816,decode_threads=None):
         if mhz not in (648,816,960,1008):raise ValueError("invalid clock")
+        self.shared=os.environ.get("TP_SHARED")=="1"
+        if self.shared:
+            validate_shared(layout["parts"])
         self.mhz=mhz
         self.folder=folder
         self.cap=cap
@@ -173,11 +186,11 @@ class Session:
     def open(self):
         import secrets
         port=str(30000+secrets.randbelow(12000))
-        self.emit('start',groups=self.groups,hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
+        self.emit('start',shared=self.shared,groups=self.groups,hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
         with cf.ThreadPoolExecutor(count) as pool:
             list(pool.map(idle,[NODES[h] for h in hosts]))
             for i,h in enumerate(hosts):
-                cfg=dict(config(i),temporary=bool(custom and data.get('temporary')),geometry=self.geometry,spec=self.specs[i],sha=self.digest,exe=str(self.exe),cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads)
+                cfg=dict(config(i),shared=self.shared,temporary=bool(custom and data.get('temporary')),geometry=self.geometry,spec=self.specs[i],sha=self.digest,exe=str(self.exe),cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads)
                 if cfg.get("width",1)>1:
                     cfg["mesh"]=[str(cfg["local"]),port,*[NODES[hosts[j]] for j in self.groups[cfg["group"]]]]
                 with (self.folder/(h+'.log')).open('wb') as err:

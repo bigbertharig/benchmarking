@@ -18,7 +18,10 @@ def summarize(folder, reference):
     if (json.loads((folder/'receipt.json').read_text())['exit_code']!=0 or
             run[-1].get('codes')!=[0]*len(hosts)):
         raise ValueError('incomplete run')
-    replies=[r for r in run if r['event']=='reply']
+    chat=next((i for i,r in enumerate(run) if r['event']=='chat_start'),None)
+    if chat is not None and not any(r['event']=='chat_check' for r in run[chat:]):
+        raise ValueError('missing chat result')
+    replies=[r for r in run[:chat] if r['event']=='reply']
     prev=next(r for r in ref if r['event']=='reply')
     prompt=next(r for r in ref if r['event']=='request')
     inputs=[r for r in run if r['event']=='request']
@@ -33,6 +36,9 @@ def summarize(folder, reference):
         log=[s.split() for s in (folder/(h+'.log')).read_text().splitlines() if s]
         closed.append(next(row[1:] for row in log if row[0]=='closed'))
         waits.append([float(row[2]) for row in log if row[0]=='collective' and int(row[1])>0])
+    if chat is not None:
+        # Chat follows the three decode probes and uses the same resident workers.
+        waits=[values[:33] for values in waits]
     collective=0
     for g in groups:
         if len(g)>1:

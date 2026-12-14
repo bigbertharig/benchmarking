@@ -9,6 +9,11 @@ def repeat(session):
     for _ in range(3):
         session.pos=0
         trial(session)
+    if os.environ.get("TP_CHAT")=="1":
+        session.emit("chat_start")
+        a=session.chat("What is 2 + 2? Reply with just the number.",5,batch=2)
+        b=session.chat("Add 3 to that. Number only.",5,True,batch=2)
+        session.emit("chat_check",passed=[a.strip(),b.strip()]==["4","7"])
 
 
 def threads(name, default):

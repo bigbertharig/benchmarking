@@ -7,6 +7,13 @@ from pack_tp import slice_for
 
 
 class Tensor(unittest.TestCase):
+    def test_shared(self):
+        from chat import validate_shared
+        part=dict(source="/shared/0.bin",weights=50,ranges=[[0,50]])
+        validate_shared([part])
+        for bad in (dict(part,source=""),dict(part,ranges=[[1,51]]),dict(part,ranges=[[0,20],[20,50]])):
+            self.assertRaises(ValueError,validate_shared,[bad])
+
     def test_threads(self):
         import os
         from unittest.mock import patch
