@@ -5,7 +5,7 @@ from pathlib import Path
 from statistics import median
 import sys
 
-MODES=('fp32','fp16','q8','fp32-pool','fp16-pool','q8-pool','scatter-pool')
+MODES=('fp32','fp16','q8','fp32-pool','fp16-pool','q8-pool','scatter-pool','q4-pool','q4-fused','q8-fused','q4-neon','q8-neon')
 
 
 def measure(folder):
@@ -41,7 +41,7 @@ def measure(folder):
         seconds=0
         for k,pos in enumerate([0]+list(range(5,16))):
             mode_id=MODES.index(mode)
-            unit=(256,128,68)[mode_id%3]
+            unit=(256,128,68,256,128,68,256,36,36,68,36,68)[mode_id]
             raw=73*(1 if k else 5)*(dim//64)*unit
             steps=len(hosts).bit_length()-1
             expected=(raw+8)*steps
@@ -52,6 +52,14 @@ def measure(folder):
                 raise ValueError((j,k,expected,records))
             if k:seconds+=max(float(row[3]) for row in records)
         results[mode].append((r,seconds/11,expected))
+    # Changing how a given precision is computed must preserve every
+    # prediction and winning score, including the initial unforced round.
+    for base,variant in (("q4-pool","q4-fused"),("q4-pool","q4-neon"),
+                         ("q8-pool","q8-fused"),("q8-pool","q8-neon")):
+        if base in results and variant in results:
+            for (a,_,_),(b,_,_) in zip(results[base],results[variant]):
+                if a["ids"]!=b["ids"] or a["logits"]!=b["logits"]:
+                    raise ValueError("codec parity failed: "+variant)
     for mode,items in results.items():
         if len(items)!=4:raise ValueError('unbalanced')
         free=items[0][0]

@@ -152,3 +152,29 @@ python3 -B wire_report.py "$job/wire" > "$job/wire.csv"
 ```
 
 For the separate lossless comparison use `fp32 fp32-pool scatter-pool`. The verifier supports the four-way Qwen3 4B and 8B placements. Only use the experiment on a trusted LAN. Check the exclusions at the top of this document before launching.
+
+## Four-bit activation transfers
+
+A Q4_K_M GGUF stores quantized weights. The attention output and feed-forward down projections still produce FP32 partial sums. A four-bit transfer quantizes those newly computed values again. It cannot forward the stored weight blocks as activations. The matrix multiplication, residual path, KV storage and final token selection remain unchanged.
+
+Every Q4 packet uses 64 values per block, an FP32 absolute-maximum scale divided by seven and 32 packed bytes. Signed values range from −7 through 7. The low nibble of byte i holds value i and the high nibble holds value i+32. At each exchange both peers round their own and the received contribution symmetrically. Q8 uses the same block length with a divisor of 127 and one byte per value.
+
+| TP_WIRE | Implementation |
+|---|---|
+| q4-pool | Four-bit exchange with reusable CPU threads |
+| q4-fused, q8-fused | Add and repack each intermediate 64-value block immediately for the next butterfly round |
+| q4-neon, q8-neon | Use ARM NEON to quantize, pack, unpack and add blocks |
+
+The fused implementation avoids an intermediate full-vector write and read between exchange rounds. It does not fuse the GGML matrix kernel or skip the first conversion. The NEON paths use the original two-pass schedule. Rebuild the worker binary after changing the protocol. For comparisons, use one four-worker plan at a time, the environment above and fresh directories on the controller.
+
+```bash
+export CHAT14_PLAN="$job/shards/plan.json" TP_SHARED=1 TP_RAM=0
+"$py" -B wire_trial.py "$job/bits" fp32 fp32-pool q8-pool q4-pool q4-fused q8-fused
+python3 -B wire_report.py "$job/bits" > "$job/bits.csv"
+"$py" -B wire_quality.py "$job/answers"
+python3 -B wire_quality.py "$job/answers" --report > "$job/answers.csv"
+"$py" -B wire_trial.py "$job/simd" fp32 q4-pool q4-neon q8-pool q8-neon
+python3 -B wire_report.py "$job/simd" > "$job/simd.csv"
+```
+
+The report checks the byte count for each peer on every step. For the same bit depth it also compares all optimized token predictions and winning scores with the scalar implementation. The answer smoke check uses 12 fixed completions whose expected suffix is one token. It is separate from the throughput runs.
