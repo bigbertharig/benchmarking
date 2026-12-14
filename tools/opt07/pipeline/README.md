@@ -83,3 +83,5 @@ Use a fresh destination for each run. Plans include absolute paths on the shared
 For the 4B control use `1x7,1x11,1x11,1x7`. Only the tested dense Qwen geometries in chat.py and stage.cpp are supported. Width 8 is experimental. Keep worker 15 excluded.
 
 To measure identical input histories after a divergence, supply a JSON array of the 12 CPU reference token IDs as the second argument to tp_trial.py. Only the first 11 IDs feed decode. The summarizer verifies the reference and labels this replay separately. A matching history does not guarantee matching predictions.
+
+For the lower-clock experiment, prefix the trial command with `TP_MHZ=648`. The default is 816 MHz. Compare identical layouts, rosters and input histories. Count pauses across all workers. Report each request in order to show any slowdown.
