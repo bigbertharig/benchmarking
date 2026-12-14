@@ -56,6 +56,13 @@ def analyze(folder):
         out=csv.DictWriter(f,fieldnames=list(rows[0]))
         out.writeheader()
         out.writerows(rows)
+    coefficient=models['reciprocal']['coefficient']
+    with (folder/'predictions.csv').open('w') as f:
+        out=csv.writer(f)
+        out.writerow(['mhz','predicted_percent','measured_percent','residual_points','peak_c'])
+        for row in rows:
+            est=100*predict('reciprocal',row['cap_mhz']/1368,coefficient)
+            out.writerow([row['cap_mhz'],round(est,2),row['percent'],round(row['percent']-est,2),row['peak_c']])
     (folder/'fits.json').write_text(json.dumps(models,indent=2))
     print((folder/'curve.csv').read_text(),models)
 
