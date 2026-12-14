@@ -106,28 +106,30 @@ with tempfile.TemporaryDirectory(prefix="ring-",dir="/tmp") as td:
         while sample()>58:
             if time.monotonic()>deadline: raise TimeoutError("warm start")
             time.sleep(1)
-        for name,path,digest in cfg["files"]:
-            dst=Path(td)/name
-            # Pace cold NFS reads as well as hashing. Use a child so the parent
-            # keeps sampling both thermal zones even during a blocked NFS read.
-            copy = """import sys,time
+        # Bound heat during large-shard transfer only. Restore before any timed run.
+        with ceiling(816 if cfg.get("clocks") and cfg["size"]>300*2**20 else 0):
+            for name,path,digest in cfg["files"]:
+                dst=Path(td)/name
+                # Pace cold NFS reads as well as hashing. Use a child so the parent
+                # keeps sampling both thermal zones even during a blocked NFS read.
+                copy = """import sys,time
 with open(sys.argv[1],"rb") as src, open(sys.argv[2],"xb") as dst:
     while chunk:=src.read(2**20):
         dst.write(chunk)
         time.sleep(.055)
 """
-            guarded(["python3","-I","-B","-c",copy,path,str(dst)],210)
-            # Limit sustained checksum load on passively cooled boards.
-            sha=hashlib.sha256()
-            deadline=time.monotonic()+65
-            with dst.open("rb") as stream:
-                while data:=stream.read(2**20):
-                    while sample()>63:
-                        if time.monotonic()>deadline: raise TimeoutError("hash cooldown")
-                        time.sleep(.2)
-                    sha.update(data)
-                    time.sleep(.018)
-            if sha.hexdigest()!=digest: raise RuntimeError("digest")
+                guarded(["python3","-I","-B","-c",copy,path,str(dst)],210)
+                # Limit sustained checksum load on passively cooled boards.
+                sha=hashlib.sha256()
+                deadline=time.monotonic()+65
+                with dst.open("rb") as stream:
+                    while data:=stream.read(2**20):
+                        while sample()>63:
+                            if time.monotonic()>deadline: raise TimeoutError("hash cooldown")
+                            time.sleep(.2)
+                        sha.update(data)
+                        time.sleep(.018)
+                if sha.hexdigest()!=digest: raise RuntimeError("digest")
         exe=Path(td)/"runner"
         exe.chmod(0o700)
         interface=subprocess.check_output(["ip","route","show","default"],text=True).split()[4]

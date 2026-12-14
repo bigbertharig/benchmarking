@@ -32,6 +32,9 @@ def main(args, report):
             levels=[480,648,816,960,1008,1104,1200,1296,1368]
             rng.shuffle(levels)
             clocks.extend(levels)
+        if args.skip_clock_prefix:
+            if args.clock_sweep!=1: raise ValueError("only resume a single block")
+            clocks=clocks[args.skip_clock_prefix:]
         args.runs=len(clocks)
     elif not 1<=args.runs<=3: raise ValueError("short trials only")
     def ids(s):
@@ -119,6 +122,8 @@ if __name__=="__main__":
     parser.add_argument("--prompt-ids",default="785,6722,315,9625,374")
     parser.add_argument("--expected-ids",default="12095,13,576,6722")
     parser.add_argument("boards",nargs="+",type=int)
+    parser.add_argument("--skip-clock-prefix",type=int,choices=range(9),default=0,
+                        help="skip previously measured entries in a single randomized block")
     parser.add_argument("--clock-sweep",type=int,choices=range(1,7),help="randomized nine-cap blocks")
     parser.add_argument("--runs",type=int,default=1)
     parser.add_argument("--guarded15",action="store_true")
