@@ -6,6 +6,13 @@ docs/NEW_GPU_RIG.md. From the Orchestration root run
 discovery, profiles, admission, placement, startup and recovery.
 A rig can serve local models without this repository.
 
+Use Orchestration's `--summary` preflight on the target host before
+selecting a device. Store raw receipts under the ignored `results/local`
+directory or a private external mount. Keep GPU UUIDs, hostnames, network
+addresses, operator paths and live claims out of shared examples. Historical
+placements are evidence for their source hosts. Discover fresh device IDs
+and recheck fit before replay.
+
 ## Add the experiment tools
 
 Only for measurements, use a sibling checkout of Benchmarking. The Pi
