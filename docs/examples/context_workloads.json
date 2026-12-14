@@ -1,0 +1,49 @@
+{
+  "schema": "context-workloads/1",
+  "unit": "tokens",
+  "context_includes_output": true,
+  "cases": [
+    {
+      "name": "window-16k",
+      "group": "screen",
+      "window": 16384,
+      "prompt": 15360,
+      "output_cap": 1024
+    },
+    {
+      "name": "window-32k",
+      "group": "routine",
+      "window": 32768,
+      "prompt": 30720,
+      "output_cap": 2048
+    },
+    {
+      "name": "window-64k",
+      "group": "routine",
+      "window": 65536,
+      "prompt": 62464,
+      "output_cap": 3072
+    },
+    {
+      "name": "window-128k",
+      "group": "extended",
+      "window": 131072,
+      "prompt": 126976,
+      "output_cap": 4096
+    },
+    {
+      "name": "window-256k",
+      "group": "capacity",
+      "window": 262144,
+      "prompt": 257024,
+      "output_cap": 5120
+    },
+    {
+      "name": "window-64k-fixed",
+      "group": "control",
+      "window": 65536,
+      "prompt": 63488,
+      "output_cap": 2048
+    }
+  ]
+}

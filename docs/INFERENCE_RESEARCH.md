@@ -30,6 +30,38 @@ servers mostly added queue latency. Repeat on the [next rig](NEW_GPU_RIG.md)
 before changing defaults. Test actual long answers, interrupted processes,
 intermediate turn lengths and multi-slot admission next.
 
+## Context workload ladder
+
+[Optional workload definitions](examples/context_workloads.json) use 1K = 1,024 tokens.
+These are planning targets. No job is scheduled. Count every prompt token
+after applying the template, including system text, history and tool messages.
+Reserve the remaining space for all generated tokens, including reasoning.
+
+| Total window | Formatted prompt | Output cap | Use |
+|---|---:|---:|---|
+| 16K | 15,360 | 1,024 | Quick screen |
+| 32K | 30,720 | 2,048 | Routine |
+| 64K | 62,464 | 3,072 | Routine long answer |
+| 128K | 126,976 | 4,096 | Extended qualification |
+| 256K | 257,024 | 5,120 | Capacity test only |
+
+For the routine depth comparison, reuse the 32K run and add a 64K control
+with 63,488 prompt tokens and the same 2,048 output cap. Keep the task,
+model, placement, runtime configuration and cache policy fixed. If feasible,
+keep the same allocated slot size across both inputs. Compare time to first
+content and decode speeds over equal-length generated prefixes. Report early
+stops, generated length and answer quality separately. Never force ordinary
+answers past their stop token to hit the cap. Keep a short-answer workload
+for long prompts too. Short diagnostic slices remain useful for timing
+state transfers but cannot establish sustained generation performance.
+
+Check the model's supported context and actual per-request slot capacity
+before admission. Skip unsupported cases. Reserve any additional backend
+overhead explicitly and record adjusted counts. Reject silent truncation or
+context shifting. Report exact input depths separately when replaying older
+experiments. A 65,536-token input plus 3,072 output needs at least 68,608
+positions. The previous 50,000 + 3,000 workload remains a separate baseline.
+
 ## 50K input and 3K generation
 
 The [long report trial](../results/runtime_experiments/long50_20261213/README.md)
