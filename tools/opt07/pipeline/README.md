@@ -116,6 +116,8 @@ For four-way 4B on 10,12,14,11, the checked RAM option ran without cooling pause
 
 ## Worker-to-worker compression
 
+[Compression results](../../../results/runtime_experiments/cpu_compression_20261214/README.md) · At 648 MHz with four workers, 4B rose from 1.117 to 1.441 tok/s with Q8 and thread reuse. Q8 changed predictions. The FP32 baseline led the 8B run with repeated cooling pauses.
+
 Rebuild with `bash build.sh` before using this controller. The worker start marker changed to reject an older binary. All workers in a group use the same mode. The controller passes the mode with each step. Set `TP_WIRE` on the controller. Defaults remain `fp32` with the original thread scheduling.
 
 | Mode | Transfer | CPU scheduling |

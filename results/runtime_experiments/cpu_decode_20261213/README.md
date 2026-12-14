@@ -1,5 +1,7 @@
 # CPU and GPU decode rankings
 
+[Compression results](../cpu_compression_20261214/README.md) · At 648 MHz with four workers, 4B rose from 1.117 to 1.441 tok/s with Q8 and thread reuse. Q8 changed predictions. The FP32 baseline led the 8B run with repeated cooling pauses.
+
 **Current six-worker 14B option.** Use 17/11, 10/12 and 13/14 as three pairs with 15, 19 and 14 layers respectively. At 816 MHz, local temporary shards delivered 0.206 tok/s, 94% of the historical seven-worker hybrid rate. All three replies matched the GPU reference. A cached follow-up answered 4 then 7. Leave workers 15 and 16 out. For four-way 4B on 10/12/14/11 at 648 MHz, one, two and four decode threads per board delivered 0.471, 0.813 and 1.123 tok/s. Four threads for both phases gave the quickest repeat first token.
 
 ### Six-board 14B chat

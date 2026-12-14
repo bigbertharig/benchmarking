@@ -1,0 +1,5 @@
+mode,model,free_matches,replay_matches,max_winning_score_delta,bytes_per_rank_token,reduce_s,ttft_s,tps1,tps2,tps3,median_tps,session_peak,session_pauses
+fp32,Qwen3-8B-Q4_K_M.gguf,12,36,0.0,2392080,0.6685,5.3648,0.59432,0.59283,0.46755,0.59283,73.58,39
+fp32-pool,Qwen3-8B-Q4_K_M.gguf,12,36,0.0,2392080,1.121,5.2493,0.58915,0.47378,0.42612,0.47378,73.58,39
+fp16-pool,Qwen3-8B-Q4_K_M.gguf,12,36,0.25727,1196048,0.8551,4.7959,0.63535,0.53102,0.47424,0.53102,73.58,39
+q8-pool,Qwen3-8B-Q4_K_M.gguf,5,33,0.32774,635408,1.0996,4.5279,0.69906,0.47567,0.44612,0.47567,73.58,39
