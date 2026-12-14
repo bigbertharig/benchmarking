@@ -2,7 +2,25 @@
 
 **Owner** `benchmarking`. Historical evidence paths below are relative to `~/benchmarking/results/local/20261213/` on the Pi. For new runs use a new dated folder under `~/benchmarking/results/local/` after verifying the external drive is mounted.
 
-> Start with the GPU report (`REPORT-20261213.md`). Complete the remaining depth tests, measure recall and memory during churn, and verify draft activation on a supported engine. Keep new results in dated Pi campaigns. Coordinate reservations with Orchestration and the Gateway fleet scheduler.
+## Project 5 ? Current experiment queue
+
+1. Repeat the [warm worker comparison](../results/runtime_experiments/worker_routing_20261213/README.md)
+   with unique inputs and alternating order. Compare verified completions
+   per minute including failed calls, retries and supervisor effort.
+2. Extend the [format trial](../results/runtime_experiments/worker_contract_20261213/README.md)
+   to new repository tasks. Require isolated behavioral checks on patches.
+   Do not promote an endpoint from syntax scores alone.
+3. On a second inventory repeat 32K and 64K controls, thermal checks and
+   pressure tests. Keep the fixed 50K regression separate. Verify actual
+   draft activation before attributing any speculative decoding gain.
+4. Coordinate the [CPU pipeline](../tools/opt07/pipeline/README.md) and
+   [collective](../tools/opt07/ring/README.md) comparisons with the fleet
+   owner. Include a single-host control when available. Report observed
+   rather than nominal clock residency and retain the raw CSV.
+
+The [project map](EXPERIMENT_WORKSPACE.md#five-active-projects) links the
+other owners. Older overnight results below are historical evidence.
+Defer further parked-chat campaigns.
 
 Benchmarking owns experiment design, recipes, quality and promotion evidence. Orchestration verifies placement, memory, claims, guard and recovery. Use the current Benchmarking REPEATABLE_RIG_EXPERIMENTS.md and TIER_DIAGNOSTICS_AND_TEST_SERIES.md. Reuse chat_sequence, paired_replay, service_replay, component_probe, transfer_probe and depth_replay.
 
@@ -145,11 +163,18 @@ The earlier 4-48 token results describe short turns only.
 | OPT-04 | Open. Compare fixed expert cache with shrink/grow under a second chat or vision allocation. Add revocable cold-peer replicas only when supported. | Verify physical release, hit rate, transfer stalls, refill, failure recovery and unchanged quality. |
 | OPT-05 | Partial. [Two-model tier replay](../results/runtime_experiments/gpu_replay_20261213/README.md) passed 48 windows through 32K. [Matched saves](../results/runtime_experiments/gpu_replay_20261213/repark/README.md) favored RAM for 16-token turns followed by parking at 4K and 16K. Isolate the 32K post-stop Llama divergence before promotion. Match streamed and nonstreamed RAM KV at genuinely occupied 32K+, multiple conversations, parked state and active preemption. | Check recall, memory attribution, resume latency and recomputation against the earlier Strata RAM study. |
 | OPT-06 | Partial. [Independent GPU groups](../results/runtime_experiments/gpu_overlap_20261213/README.md) saved 24.98% median time for two matched 4K requests. See the [streaming replay](../results/runtime_experiments/gpu_replay_20261213/README.md) for 42.7% lower median pair time with matched token counts and mixed instruction compliance. Trace kernels and batching, solo versus interleaved prefill, draft on/off, suffix drafting, compression and FITQ. Review TensorFold, Strata RDNA2 and ExLlamaV3 independently. | Test supported hardware and formats only. Report numerical tolerance, mixed-path quality, energy and latency distributions. |
-| OPT-07 | Open. Compare whole-expert placement, within-expert row shards, streamed hot/cold caches and a cooperative CPU ring. | Keep GPU shards, CPU collectives and full-model evidence separate. |
+| OPT-07 | Partial. The CPU ring, GGUF fit probe and 14B layer pipeline have separate runners. Compare whole-expert placement, within-expert row shards, streamed hot/cold caches and a cooperative CPU ring. | Keep GPU shards, CPU collectives and full-model evidence separate. |
 
 Basalt is a design reference. Distinguish a single instance, peer expert work, contiguous layer splits and routed replicas. Its reviewed tensor mode was unimplemented. Separate logical context capacity from resident state and scratch. Price prefill, decode and transfer independently. Any new runtime qualification starts with a pinned compatible device, dry plan, single-device control, observed placement and cleanup.
 
 ## Cooperative CPU inference
+
+The [ring](../tools/opt07/ring/README.md) links Carillon mesh-engine at
+9f838724. The [fit probe](../tools/opt07/fit/README.md) measures residency
+only. The [layer pipeline](../tools/opt07/pipeline/README.md) now supports
+multi-turn chat with separate decode tuning. Use actual frequency residency
+and the fitted speed CSV for clock studies. The gates below are evaluation
+criteria. Working prototypes alone do not establish comparative wins.
 
 OPT-07 is a separate research track. No cooperative model speedup has been demonstrated here. Reserve the whole pod exclusively and keep independent CPU jobs (`llm-gateway/docs/CPU_FLEET.md`) off those boards during trials. Gateway would route a complete request to one endpoint. Benchmarking owns comparisons.
 
