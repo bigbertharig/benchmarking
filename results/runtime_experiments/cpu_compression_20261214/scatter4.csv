@@ -1,0 +1,4 @@
+mode,model,free_matches,replay_matches,max_winning_score_delta,bytes_per_rank_token,reduce_s,ttft_s,tps1,tps2,tps3,median_tps,session_peak,session_pauses
+fp32,Qwen3-4B-Q4_K_M.gguf,12,36,0.0,1495056,0.3327,3.1433,1.11633,1.10812,1.13324,1.11633,63.883,0
+fp32-pool,Qwen3-4B-Q4_K_M.gguf,12,36,0.0,1495056,0.2693,3.0438,1.25779,1.25414,1.25266,1.25414,63.883,0
+scatter-pool,Qwen3-4B-Q4_K_M.gguf,12,36,0.0,1121296,0.3007,2.9428,1.21704,1.2125,1.21277,1.21277,63.883,0

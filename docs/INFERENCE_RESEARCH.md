@@ -175,6 +175,8 @@ Basalt is a design reference. Distinguish a single instance, peer expert work, c
 
 ## Cooperative CPU inference
 
+[Compression results](../results/runtime_experiments/cpu_compression_20261214/README.md) · At 648 MHz with four workers, 4B rose from 1.117 to 1.441 tok/s with Q8 and thread reuse. Q8 changed predictions. The FP32 baseline led the 8B run with repeated cooling pauses.
+
 The [ring](../tools/opt07/ring/README.md) links Carillon mesh-engine at
 9f838724. The [fit probe](../tools/opt07/fit/README.md) measures residency
 only. The [layer pipeline](../tools/opt07/pipeline/README.md) now supports
