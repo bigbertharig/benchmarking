@@ -13,6 +13,13 @@ SPEC.loader.exec_module(CAP)
 
 
 class CapacityRunTests(unittest.TestCase):
+    def test_final_content_excludes_ifm_and_unclosed_reasoning(self):
+        for tag in ("think", "ifm|think"):
+            self.assertEqual(CAP.final_content(f"CODE</{tag}> wrong"), ("wrong", True))
+            self.assertEqual(CAP.final_content(f"<{tag}>CODE"), ("", False))
+            self.assertEqual(CAP.final_content(f"</{tag}><{tag}>CODE"), ("", True))
+        self.assertEqual(CAP.final_content(" CODE "), ("CODE", False))
+
     def test_fit_asks_for_the_largest_context_on_the_chosen_cards(self):
         args = CAP.fit_args("m:7b", [0, 1, 2], None, None)
         self.assertEqual(args, ["fit", "m:7b", "--use", "benchmark", "--profile", "default", "--json",
