@@ -1,0 +1,42 @@
+{
+  "model_id": "inkling-2:mini",
+  "reviewed_at": "2026-12-14",
+  "decision": "trial",
+  "decision_reason": "Looped inference and strong reported repository performance warrant independent evaluation. Use the mainline GGUF layout.",
+  "official_model_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+  "upstream_model_id": "thinkingmachines/Inkling-2-Mini",
+  "release_status": "released_weights",
+  "license": "Apache-2.0",
+  "weights_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+  "quant_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
+  "quant_file": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+  "quant_size_gb": 16.6105,
+  "quant_sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae",
+  "architecture": "inkling2_loop",
+  "native_context_tokens": 1048576,
+  "target_lane": "One chat with full offload, managed placement",
+  "fit_estimate": "15.47 GiB of weights before context and scratch. Try one 24 GiB GPU then expand as required.",
+  "local_comparator": "qwen3.8:27b",
+  "test_question": "Does this model catch evidence errors missed by the baseline at acceptable latency?",
+  "public_evidence": [
+    {
+      "benchmark": "DeepSWE v1.1",
+      "score": 48.2,
+      "unit": "percent",
+      "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "notes": "Publisher result on original model. Exact quantization and harness may differ."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "kind": "official_model_card",
+      "finding": "Looped inference and strong reported repository performance warrant independent evaluation. Use the mainline GGUF layout."
+    },
+    {
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
+      "kind": "quant_publisher",
+      "finding": "Pinned GGUF artifact with publisher SHA-256 and header context."
+    }
+  ]
+}

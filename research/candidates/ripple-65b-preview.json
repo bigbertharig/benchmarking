@@ -1,0 +1,47 @@
+{
+  "model_id": "ripple:65b-preview",
+  "reviewed_at": "2026-12-14",
+  "decision": "trial",
+  "decision_reason": "A dense independent reviewer may spot missed evidence. Harness Hub deprecated the mixed-parser results, so test locally.",
+  "official_model_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+  "upstream_model_id": "ricursiveAI/Ripple-65B-Preview",
+  "release_status": "released_weights",
+  "license": "Apache-2.0",
+  "weights_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+  "quant_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
+  "quant_file": "Ripple-65B-Preview-Q4_K_M.gguf",
+  "quant_size_gb": 38.7988,
+  "quant_sha256": "51de49f0833201d82e624c1273a0316dca6c281616371770213f0c6d277b8652",
+  "architecture": "ricursive",
+  "native_context_tokens": 2097152,
+  "target_lane": "One chat with full offload, managed placement",
+  "fit_estimate": "36.13 GiB of weights before context and scratch. Test a multi-GPU split.",
+  "local_comparator": "qwen3.8:27b",
+  "test_question": "Does this model catch evidence errors missed by the baseline at acceptable latency?",
+  "public_evidence": [
+    {
+      "benchmark": "DeepSWE v1.1",
+      "score": 44.3,
+      "unit": "percent",
+      "source": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+      "notes": "Publisher result on original model. Exact quantization and harness may differ."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+      "kind": "official_model_card",
+      "finding": "A dense independent reviewer may spot missed evidence. Harness Hub deprecated the mixed-parser results, so test locally."
+    },
+    {
+      "url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
+      "kind": "quant_publisher",
+      "finding": "Pinned GGUF artifact with publisher SHA-256 and header context."
+    },
+    {
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+      "kind": "independent",
+      "finding": "Tool-call parser caveat."
+    }
+  ]
+}
