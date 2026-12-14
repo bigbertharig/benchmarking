@@ -63,15 +63,28 @@ def compile_experiment(source, source_bytes):
     if not isinstance(cases, list) or not cases:
         raise ValueError("at least one case required")
     common = _parameters(source.get("parameters", {}), "parameters")
+    workload_plan = None
     stages = []
     seen = set()
     for case in cases:
-        if not isinstance(case, dict) or set(case) - {"id", "values", "stage"}:
-            raise ValueError("case must have id, values and optional stage only")
+        if not isinstance(case, dict) or set(case) - {"id", "values", "stage", "workload"}:
+            raise ValueError("expected id, values and optional stage or workload")
         name = case.get("id")
         if not isinstance(name, str) or not CASE_ID.fullmatch(name) or name in seen:
             raise ValueError(f"invalid or duplicate case id: {name}")
         values = _parameters(case.get("values", {}), f"{name}.values")
+        if "workload" in case:
+            if __package__:
+                from . import context_workloads
+            else:
+                import context_workloads
+            if workload_plan is None:
+                workload_plan = context_workloads.load()
+            dimensions = context_workloads.parameters(case["workload"], *workload_plan)
+            conflicts = (common.keys() | values.keys()) & dimensions.keys()
+            if conflicts:
+                raise ValueError(f"{name}: reserved workload fields: {sorted(conflicts)}")
+            values = {**values, **dimensions}
         overrides = case.get("stage", {})
         if not isinstance(overrides, dict):
             raise ValueError(f"{name}.stage must be an object")

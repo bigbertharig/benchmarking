@@ -32,6 +32,34 @@ intermediate turn lengths and multi-slot admission next.
 
 ## Context workload ladder
 
+Select by task lifetime as well as size. These are proposed test envelopes,
+not observed usage percentiles or runtime defaults. The same model can serve
+either role. A large document can need a long window for a single short task.
+
+- **Spawned workers.** Start a fresh task, supply only task-specific material,
+  return a checked result, then release its slot and KV state. Keep reusable
+  weights warm when appropriate. Use 1, 2 and 4 simultaneous arrivals against
+  the same task set. Compare cold and warm readiness, queue delay, time to
+  first useful output, completed correct tasks per minute, peak memory and
+  release on completion, cancellation and failure. Reject cross-task leakage.
+  Include bounded tool loops. Do not require a saved worker checkpoint.
+- **Main conversations.** Use 32K and 64K for local multi-turn workloads.
+  Preserve history separately from any inference cache. Compare replay from
+  history with checkpoint restore only for a local session likely to resume
+  after eviction. Measure save, restore, replay, cache memory and correctness.
+  Cloud conversations cannot establish local GPU cache demand.
+- **Paused workers.** Test checkpointing separately for an approval wait,
+  long external tool, interrupted task or preemption. Count returns to the same
+  worker after eviction. A new task, another local decode step or a main chat
+  follow-up does not count. Compare against replay and restart costs before
+  adding automatic parking. Keep run and tool journals independent of KV state.
+
+For future workload estimates, aggregate by role, local versus cloud backend,
+task identity and outcome. Count pauses, evictions, resumes after eviction
+and delay buckets. Do not collect prompt bodies. Until those data exist,
+report the worker reuse rate as unknown.
+
+
 [Optional workload definitions](examples/context_workloads.json) use 1K = 1,024 tokens.
 These are planning targets. No job is scheduled. Count every prompt token
 after applying the template, including system text, history and tool messages.
@@ -39,6 +67,8 @@ Reserve the remaining space for all generated tokens, including reasoning.
 
 | Total window | Formatted prompt | Output cap | Use |
 |---|---:|---:|---|
+| 4K | 3,840 | 256 | Short spawned worker |
+| 8K | 7,680 | 512 | Worker with tools or longer input |
 | 16K | 15,360 | 1,024 | Quick screen |
 | 32K | 30,720 | 2,048 | Routine |
 | 64K | 62,464 | 3,072 | Routine long answer |

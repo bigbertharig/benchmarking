@@ -1,8 +1,7 @@
 # Repeatable rig experiments
 
-Status: design and first compiler, 2026-11-15. Owner: benchmarking. The gateway
-Manager owns admission, claims, and load requests; orchestration's rig plan and
-runtime scripts execute ordinary model loads. This repo owns protocols, case
+Status: design and first compiler, 2026-11-15. Owner: benchmarking. Orchestration
+owns admission, claims, load requests and execution on the rig. This repo owns protocols, case
 expansion, measurement, and conclusions. For a load that has no supported
 orchestration recipe, a benchmark adapter may launch the experimental engine
 under a Manager run and claim. Do not create another GPU allocator. See the
@@ -57,6 +56,23 @@ protocol fixes the same model/pack, K8V4, 256K reservation, 49,694-token
 prompt, 768-token cap, MTP off, independent loads, and physical block counter
 capture. The `chat_sequence` case uses its own two-chat admission/isolation
 oracle and must not be summarized as the same workload as fixed 50K.
+
+## Standard workload cases
+
+Use the [context ladder](docs/INFERENCE_RESEARCH.md#context-workload-ladder)
+for new comparable runs. In a schema-3 case, select one exact workload.
+The compiler expands its dimensions in the existing adapter template and
+records the name, counts and workload file SHA-256 in case_values. Example
+case for a template that consumes window, prompt and output_cap:
+
+    {"id":"worker_short","workload":"worker-4k","values":{}}
+
+Reference `${window}`, `${prompt}` and `${output_cap}` in the command or
+environment fields supported by the adapter. These are token counts.
+Inspect the expanded command with compile_experiment.py --check. Selecting
+a workload supplies parameters only. Verify observed prompt counts and
+actual generation in the receipt. Existing manifests without workload
+keep their original dimensions. Match workloads and digest when comparing.
 
 ## Shared execution contract
 

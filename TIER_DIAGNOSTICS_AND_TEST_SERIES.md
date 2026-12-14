@@ -1,5 +1,12 @@
 # Tier diagnostics and test series
 
+Use [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) for comparative generation. The shared KV capacity probe takes
+distinct reservation sizes from the 16K through 256K ladder up to the
+configured cap. Its 48-token turn checks allocation and concurrency. Use
+--curve-contexts for a custom curve such as the historical 192K point.
+Test short worker slots separately from this specialized 16K-minimum probe.
+Keep fixed kernel traces, link probes and saved-state regressions pinned.
+
 Use this workflow to compare model and chat placement across the scanned GPUs,
 RAM, and NVMe. It adds a common measurement layer to the existing experiment
 scripts. Keep the engine-specific receipt: the shared trace cannot infer tensor

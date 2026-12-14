@@ -1,8 +1,8 @@
 # New Model Integration Playbook
 
 The process for taking a new model from research to published scores (Part 1, current), and the log of
-past integrations (Part 2, history). Rewritten 2026-10-23 for how the rig runs now: every load goes
-through the rig manager (llm-gateway), Phases 3-6 run as a lane, and the Phase 9A suite branch as a campaign, both
+past integrations (Part 2, history). Rewritten 2026-10-23 for how the rig runs now: Orchestration owns
+rig admission and loading, Phases 3-6 run as a lane, and the Phase 9A suite branch as a campaign, both
 started as runs in the rig's report.
 
 **Required first step for a new model:** complete [MODEL_RESEARCH_GATE.md](MODEL_RESEARCH_GATE.md)
@@ -13,6 +13,12 @@ models already in the registry keep their existing evidence and can receive retr
 notes without repeating integration.
 
 ## Default path: onboarding, then suites
+
+For new workload measurements after the loading gate, choose [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) by
+intended task. Start with 4K or 8K for a short worker, 16K for a general
+screen and 32K or 64K for a long local conversation. Larger cases are
+optional. Preserve model-specific fit limits, Phase 8 fractional recall
+and published suite budgets. Rig setup itself requires only Orchestration.
 
 Treat these as separate jobs. **Onboarding** establishes an exact model/quant's
 working load profile; **benchmarking** measures its capabilities using that

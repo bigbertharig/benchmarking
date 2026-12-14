@@ -73,3 +73,37 @@ def test_managed_load_does_not_require_direct_card_roles():
     data["template"].pop("experimental_reason")
     data["template"].pop("gpus")
     assert compile_data(data)["cases"][0]["load_path"] == "managed"
+
+
+def test_workload_expands_matching_prompt_cap_and_window():
+    from context_workloads import load
+    cases, digest = load()
+    source = specimen()
+    source["template"]["command"] = ["probe", "${window}", "${prompt}", "${output_cap}"]
+    source["cases"] = [{"id": "trial_"+str(i), "values": {"worker": "worker"}, "workload": name}
+                       for i, name in enumerate(cases)]
+    runs = compile_experiment(source, json.dumps(source).encode())["cases"]
+    assert [r["command"][1:] for r in runs] == [
+        ["16384", "15360", "1024"], ["32768", "30720", "2048"],
+        ["65536", "62464", "3072"], ["131072", "126976", "4096"],
+        ["262144", "257024", "5120"], ["65536", "63488", "2048"],
+        ["4096", "3840", "256"], ["8192", "7680", "512"]]
+    assert all(r["case_values"]["workload_sha256"] == digest for r in runs)
+
+
+@pytest.mark.parametrize("workload,extra", [
+    ("unknown", {}), ("window-32k", {"window": 123}), ("window-64k", {"prompt": 42})])
+def test_workload_rejects_invalid_overrides(workload, extra):
+    source = specimen()
+    source["cases"][0]["workload"] = workload
+    source["cases"][0]["values"].update(extra)
+    with pytest.raises(ValueError, match="workload"):
+        compile_experiment(source, b"test")
+
+
+def test_capacity_windows_use_distinct_supported_reservations():
+    from context_workloads import capacity_windows
+    assert capacity_windows(262144) == [16384, 32768, 65536, 131072, 262144]
+    assert capacity_windows(40960) == [16384, 32768]
+    with pytest.raises(ValueError):
+        capacity_windows(8192)

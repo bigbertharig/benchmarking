@@ -44,6 +44,20 @@
       "window": 65536,
       "prompt": 63488,
       "output_cap": 2048
+    },
+    {
+      "name": "worker-4k",
+      "group": "worker",
+      "window": 4096,
+      "prompt": 3840,
+      "output_cap": 256
+    },
+    {
+      "name": "worker-8k",
+      "group": "worker",
+      "window": 8192,
+      "prompt": 7680,
+      "output_cap": 512
     }
   ]
 }
