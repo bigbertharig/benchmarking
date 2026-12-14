@@ -1,6 +1,6 @@
 # Dense Qwen CPU pipeline
 
-Run from the controller checkout in ~/benchmarking/tools/opt07/pipeline. This is a private foreground lab tool with no listening port, Gateway route or controller restart. It uses existing worker SSH identities and reservations. The default ordered ranks are 17, 11, 12, 13, 14, 16, 10. Worker 15 hit the thermal guard before the first batch in trial01. Keep it excluded. Worker 17 has also run hot previously. Check both sensor zones and allow time for cooldown.
+Run from the controller checkout in ~/benchmarking/tools/opt07/pipeline. This is a private foreground lab tool with no persistent listener, Gateway route or controller restart. It uses existing worker SSH identities and reservations. The default ordered ranks are 17, 11, 12, 13, 14, 16, 10. Worker 15 hit the thermal guard before the first batch in trial01. Keep it excluded. Worker 17 has also run hot previously. Check both sensor zones and allow time for cooldown.
 
 ## Interactive use after setup
 
@@ -60,3 +60,26 @@ CHAT14_PLAN="$plan" "$py" -B decode_trial.py "$new_run_directory"
 Temporary plans read exact tensor ranges to automatically cleaned files under the worker cache during startup and verify CRCs. Skip stage.py for those plans. For tied embeddings the last rank gets a replica and the plan records the extra bytes separately. Reserve 512 MiB of free disk beyond the shard. The five prompt IDs generate twelve greedy tokens. Measure from the first token to the last, excluding prefill and including SSH transfers, pauses and controller overhead. An optional second argument supplies a JSON array of 12 reference IDs for a forced-history timing check. These are separate measurements from free generation.
 
 For the dated campaign run `python3 -B summarize_decode.py ~/big-bertha/project/results/fleet/20261213-wide-ratio`. The verifier also reads two adjacent single-Vega receipts. The 8B dual run completed before the 14B startup timeout in the same GPU job. Its evidence is verified per model using full offload, five measured repetitions and reservation release. The 14B data comes from the successful retry.
+
+## Parallel decode on the lab LAN
+
+Use one width per stage. For example, `2x18,2x18` assigns layers 0–17 to the first two workers and layers 18–35 to the last two. Each stage partitions attention heads and FFN blocks. Ranks exchange FP32 partial sums twice per layer and select the winning logit at the end. The controller waits for byte-identical replies from every peer in each group. A tied output head shares the embedding shard inside a single group and is copied for a later group.
+
+Use the environment and build above. Check the mounted drive, roster and reservations first. Only run on the trusted worker LAN. Each parallel worker temporarily accepts connections from expected peer IPs on a session-selected TCP port (30000–41999). Peer traffic is unencrypted. The controller uses SSH. No service installation or reboot is needed.
+
+```bash
+mountpoint -q /media/bryan/shared
+python3 -B -m unittest test_pipeline test_tensor
+src="$base/Qwen3-4B-Q4_K_M.gguf"
+job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-cpu"
+mkdir "$job"
+nice -n 12 python3 -B pack_tp.py "$src" "$job/shards" 10,12,14,16 4x36
+CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
+python3 -B summarize_tp.py "$job/trial" "$HOME/big-bertha/project/results/fleet/20261213-wide-ratio/cpu4"
+```
+
+Use a fresh destination for each run. Plans include absolute paths on the shared drive. Verify sufficient space for a native copy plus any replicated head. Each worker temporarily stages its own checked shard on disk. Use the original tokenizer. The three requests share resident weights, reset KV position and decode freely. Compare all 12 token IDs to a same-model CPU receipt. The peer timer includes connection setup on the first step and waits for other ranks. The report excludes the prompt from decode and sums the slowest peer time in each stage per decode step. This is an estimate of time spent synchronizing.
+
+For the 4B control use `1x7,1x11,1x11,1x7`. Only the tested dense Qwen geometries in chat.py and stage.cpp are supported. Width 8 is experimental. Keep worker 15 excluded.
+
+To measure identical input histories after a divergence, supply a JSON array of the 12 CPU reference token IDs as the second argument to tp_trial.py. Only the first 11 IDs feed decode. The summarizer verifies the reference and labels this replay separately. A matching history does not guarantee matching predictions.

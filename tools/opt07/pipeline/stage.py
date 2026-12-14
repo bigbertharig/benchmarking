@@ -69,7 +69,7 @@ print(cfg['host'],weights.name,peak,round(time.monotonic()-start,2),flush=True)
 """
 
 def config(i):
-    return dict(layout['parts'][i],host=hosts[i],file=layout['file'],crc=crcs[i])
+    return dict(layout['parts'][i],host=hosts[i],file=layout['parts'][i].get('source',layout['file']),crc=crcs[i])
 
 def command(i,source,cfg):
     return ssh+[NODES[hosts[i]],shlex.join(['timeout','1800','python3','-I','-B','-u','-c',source,json.dumps(cfg)])]

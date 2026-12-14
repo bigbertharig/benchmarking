@@ -1,4 +1,4 @@
-"""Controller for dense Qwen stages. Workers communicate only over existing SSH."""
+"""Controller for dense Qwen stages. SSH control and optional intra-group TCP reductions."""
 from stage import *
 import contextlib, hashlib, struct, time, threading
 
@@ -34,7 +34,7 @@ def health():
     if mem['MemAvailable']<192*1024: raise RuntimeError('low memory')
     return mem['MemAvailable']//1024,mem['SwapFree']
 avail,swap=health()
-if avail*1048576 < cfg['weights']+cfg['cap']*(cfg['limit']-cfg['first'])*4096+256*1048576: raise RuntimeError('admission memory')
+if avail*1048576 < cfg['weights']+cfg['cap']*(cfg['limit']-cfg['first'])*4096//cfg.get('width',1)+256*1048576: raise RuntimeError('admission memory')
 with tempfile.TemporaryDirectory(prefix='chat14-',dir=cache if cfg['temporary'] else None) as tmp:
     binary=Path(tmp)/'stage'
     spec=Path(tmp)/'manifest'
@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory(prefix='chat14-',dir=cache if cfg['temporary'] 
             time.sleep(.040)
     if crc!=cfg['crc']:raise ValueError('shard checksum')
     cool(60)
-    p=subprocess.Popen([str(binary),str(weights),str(spec),str(cfg['cap']),str(cfg['threads']),str(cfg['decode_threads']),*map(str,cfg['geometry'])])
+    p=subprocess.Popen([str(binary),str(weights),str(spec),str(cfg['cap']),str(cfg['threads']),str(cfg['decode_threads']),*map(str,cfg['geometry']),*cfg.get('mesh',[])])
     paused=False
     pauses=0
     minimum=avail
@@ -113,7 +113,25 @@ def turn(text,follow=False):
     if '<|' in text: raise ValueError('special token')
     return ('<|im_end|>\n' if follow else '')+'<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n'
 
-def geometry(info, specs):
+def partition(parts, groups, layers):
+    if groups is None:return [[i] for i in range(len(parts))]
+    if not groups or sum(w for w,_ in groups)!=len(parts):raise ValueError("roster size")
+    result=[]
+    i=start=0
+    for g,(width,n) in enumerate(groups):
+        if width not in (1,2,4,8) or n<=0:raise ValueError("invalid group")
+        result.append(list(range(i,i+width)))
+        for local in range(width):
+            part=parts[i]
+            if [part[k] for k in ("group","local","width","first","limit")]!=[g,local,width,start,start+n]:
+                raise ValueError("inconsistent group")
+            i+=1
+        start+=n
+    if i!=len(parts) or start!=layers:raise ValueError("incomplete layout")
+    return result
+
+
+def geometry(info, specs, widths=(1,1)):
     if info is None:
         return (5120,40,48,152064)
     dims=(info["embedding_length"],info["attention.head_count"],info["block_count"])
@@ -123,11 +141,11 @@ def geometry(info, specs):
             or abs(info["attention.layer_norm_rms_epsilon"]-1e-6)>1e-10):
         raise ValueError("unsupported attention geometry")
     fields={row.split()[0]:row.split() for spec in specs for row in spec.splitlines()[1:]}
-    if len(specs)==1 and "output.weight" not in info["other"]:
+    if len(specs)==widths[0] and "output.weight" not in info["other"]:
         fields["output.weight"]=fields["token_embd.weight"]
-    if "output.weight" not in fields or fields["output.weight"][2:4]!=fields["token_embd.weight"][2:4]:
+    if "output.weight" not in fields or fields["output.weight"][2]!=fields["token_embd.weight"][2] or int(fields["output.weight"][3])*widths[-1]!=int(fields["token_embd.weight"][3])*widths[0]:
         raise ValueError("missing or incompatible output head")
-    return (*dims,int(fields["output.weight"][3]))
+    return (*dims,int(fields["output.weight"][3])*widths[-1])
 
 
 class Session:
@@ -141,7 +159,9 @@ class Session:
         self.procs=[]
         self.pos=0
         self.specs=data["specs"] if custom else json.loads((results/'specs.json').read_text())
-        self.geometry=geometry(data.get("model") if custom else None,self.specs)
+        model=data.get("model") if custom else None
+        self.groups=partition(layout["parts"],data.get("groups") if custom else None,model["block_count"] if model else 48)
+        self.geometry=geometry(model,self.specs,list(map(len,self.groups)))
         self.exe=(base/'stage-qwen').resolve()
         self.digest=hashlib.sha256(self.exe.read_bytes()).hexdigest()
 
@@ -151,11 +171,15 @@ class Session:
         with (self.folder/'events.jsonl').open('a') as f: print(line,file=f)
 
     def open(self):
-        self.emit('start',hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
+        import secrets
+        port=str(30000+secrets.randbelow(12000))
+        self.emit('start',groups=self.groups,hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
         with cf.ThreadPoolExecutor(count) as pool:
             list(pool.map(idle,[NODES[h] for h in hosts]))
             for i,h in enumerate(hosts):
                 cfg=dict(config(i),temporary=bool(custom and data.get('temporary')),geometry=self.geometry,spec=self.specs[i],sha=self.digest,exe=str(self.exe),cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads)
+                if cfg.get("width",1)>1:
+                    cfg["mesh"]=[str(cfg["local"]),port,*[NODES[hosts[j]] for j in self.groups[cfg["group"]]]]
                 with (self.folder/(h+'.log')).open('wb') as err:
                     self.procs.append(subprocess.Popen(command(i,worker,cfg),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err))
             def ready(i):
@@ -176,21 +200,27 @@ class Session:
         return codes
 
     def stage(self,i,pos,n,predict,data):
-        p=self.procs[i]
         t=clock()
-        p.stdin.write(struct.pack('<iii',pos,n,predict)+data)
-        p.stdin.flush()
-        size=self.geometry[0]*n*4 if i<count-1 else (8 if predict else 4)
-        data=p.stdout.read(size)
-        if len(data)!=size:raise RuntimeError(hosts[i]+' short output')
-        return data,round(clock()-t,4)
+        packet=struct.pack('<iii',pos,n,predict)+data
+        for j in self.groups[i]:
+            p=self.procs[j]
+            p.stdin.write(packet)
+            p.stdin.flush()
+        size=self.geometry[0]*n*4 if i<len(self.groups)-1 else (8 if predict else 4)
+        result=None
+        for j in self.groups[i]:
+            reply=self.procs[j].stdout.read(size)
+            if len(reply)!=size:raise RuntimeError(hosts[j]+' short output')
+            if result is not None and reply!=result:raise RuntimeError('rank disagreement')
+            result=reply
+        return result,round(clock()-t,4)
 
     def forward(self,ids,predict=True):
         n=len(ids)
         if not 1<=n<=32 or self.pos+n>self.cap:raise ValueError('batch or context limit')
         data=struct.pack('<'+'i'*n,*ids)
         times=[]
-        for i in range(count):
+        for i in range(len(self.groups)):
             data,dt=self.stage(i,self.pos,n,predict,data)
             times.append(dt)
         self.pos+=n
@@ -201,15 +231,15 @@ class Session:
         if not ids or batch<1 or batch>32 or self.pos+len(ids)>self.cap:
             raise ValueError('invalid prompt batch')
         if len(ids)<=batch:return self.forward(ids)
-        # One serial queue per rank. Rank k+1 may consume the previous batch
-        # while rank k processes the next batch at a later cache position.
+        # One serial queue per group. Group k+1 may consume the previous batch
+        # while group k processes the next batch at a later cache position.
         def process(i,prev,pos,n,predict):
             data,ts=prev.result()
             data,dt=self.stage(i,pos,n,predict,data)
             return data,ts+[dt]
         pending=[]
         with contextlib.ExitStack() as stack:
-            queues=[stack.enter_context(cf.ThreadPoolExecutor(1)) for _ in self.procs]
+            queues=[stack.enter_context(cf.ThreadPoolExecutor(1)) for _ in self.groups]
             for a in range(0,len(ids),batch):
                 seq=ids[a:a+batch]
                 n=len(seq)
