@@ -1,6 +1,8 @@
-# Qwen2.5-Coder 14B CPU pipeline
+# Dense Qwen CPU pipeline
 
-Run from the controller checkout in ~/benchmarking/tools/opt07/pipeline. This is a private foreground lab tool with no listening port, Gateway route or controller restart. It uses existing worker SSH identities and reservations. The default ordered ranks are 17, 11, 12, 13, 14, 16, 10. Worker 15 hit the thermal guard before the first batch in trial01. Keep it excluded. Worker 17 has also run hot previously. Check both sensor zones and allow time for cooldown.
+**December 14 fleet update.** Leave 15 out pending sensor checks and 16 out pending storage checks. A fresh 14B chat stopped before inference on a local shard read error on 16. Its kernel logged repeated MMC read failures. Earlier scores below include 16 and describe historical runs. Do not reuse the default seven-worker roster while 16 is under investigation. The replacement four-board order is 10, 12, 14, 11. Verify identity, storage, temperatures and reservations before use.
+
+Run from the controller checkout in ~/benchmarking/tools/opt07/pipeline. This is a private foreground lab tool with no persistent listener, Gateway route or controller restart. It uses existing worker SSH identities and reservations. The default ordered ranks are 17, 11, 12, 13, 14, 16, 10. Worker 15 hit the thermal guard before the first batch in trial01. Keep it excluded. Worker 17 has also run hot previously. Check both sensor zones and allow time for cooldown.
 
 ## Interactive use after setup
 
@@ -33,7 +35,7 @@ The first stage.py run writes just the assigned bytes under ~/.cache/bertha-chat
 
 ## Other worker counts
 
-`python3 -B roster.py 10,11,12,13,14,16 --context 1024` only estimates. Add `--save "$out/six.json"` to calculate controller CRCs. Set `export CHAT14_PLAN="$out/six.json"` before staging and running with matching --context. Use trusted local plans only. Rosters must be unique and enrolled in probe.NODES. A valid layer partition may still fail memory admission. The planner uses contiguous, nonempty layer ranges with large endpoint tables. Each stage receives one 5,120-element FP32 vector per token over SSH via the controller. Prompt microbatches can overlap. A generated token depends on all stages. No pairs or power-of-two groups are required. This implementation is specific to the 48-layer 14B model and has no tensor-parallel operations between workers.
+`python3 -B roster.py 10,11,12,13,14,16 --context 1024` only estimates. Add `--save "$out/six.json"` to calculate controller CRCs. Set `export CHAT14_PLAN="$out/six.json"` before staging and running with matching --context. Use trusted local plans only. Rosters must be unique and enrolled in probe.NODES. A valid layer partition may still fail memory admission. The planner uses contiguous, nonempty layer ranges with large endpoint tables. Each stage receives one FP32 vector of the model hidden width per token over SSH via the controller. Prompt microbatches can overlap. A generated token depends on all stages. No pairs or power-of-two groups are required. The supported 28- and 36-layer Qwen3 models normalize query and key heads. The 48-layer Qwen2.5-Coder model uses projection biases. Cross-worker execution uses whole layers.
 
 ## Measured operating point
 
@@ -47,3 +49,76 @@ python3 -B report.py "$out/check816"
 ```
 
 The first 816 MHz run predated clock metadata and used a five-token reply cap. Its recall attempt ended mid-sentence. The follow-up runs allow 16 answer tokens. The reported pause count is the sum across ranks. File-backed weights are reclaimable, so Linux MemAvailable during these runs does not represent spare room for other workloads.
+
+## Matched decode tests
+
+The default configuration still uses the existing Qwen2.5-Coder 14B manifest. For the Qwen3 0.6B, 1.7B, 4B and 8B files, set model to an absolute, worker-readable GGUF path and plan to a new JSON file. Use the environment from the reproduction section. Rebuild after upgrading from the stage14 executable. The current binary is stage-qwen.
+
+```bash
+python3 -B roster.py 17,11,12,13,14,16,10 --context 512 --gguf "$model" --temporary --save "$plan"
+CHAT14_PLAN="$plan" "$py" -B decode_trial.py "$new_run_directory"
+```
+
+Temporary plans read exact tensor ranges to automatically cleaned files under the worker cache during startup and verify CRCs. Skip stage.py for those plans. For tied embeddings the last rank gets a replica and the plan records the extra bytes separately. Reserve 512 MiB of free disk beyond the shard. The five prompt IDs generate twelve greedy tokens. Measure from the first token to the last, excluding prefill and including SSH transfers, pauses and controller overhead. An optional second argument supplies a JSON array of 12 reference IDs for a forced-history timing check. These are separate measurements from free generation.
+
+For the dated campaign run `python3 -B summarize_decode.py ~/benchmarking/results/local/fleet/20261213-wide-ratio`. The verifier also reads two adjacent single-Vega receipts. The 8B dual run completed before the 14B startup timeout in the same GPU job. Its evidence is verified per model using full offload, five measured repetitions and reservation release. The 14B data comes from the successful retry.
+
+## Parallel decode on the lab LAN
+
+[Reviewed CPU and GPU rankings](../../../results/runtime_experiments/cpu_decode_20261213/README.md) include per-request rates, pauses, token history and board order.
+
+Use one width per stage. For example, `2x18,2x18` assigns layers 0–17 to the first two workers and layers 18–35 to the last two. Each stage partitions attention heads and FFN blocks. Ranks exchange FP32 partial sums twice per layer and select the winning logit at the end. The controller waits for byte-identical replies from every peer in each group. A tied output head shares the embedding shard inside a single group and is copied for a later group.
+
+Use the environment and build above. Check the mounted drive, roster and reservations first. Only run on the trusted worker LAN. Each parallel worker temporarily accepts connections from expected peer IPs on a session-selected TCP port (30000–41999). Peer traffic is unencrypted. The controller uses SSH. No service installation or reboot is needed.
+
+```bash
+mountpoint -q "$SHARED_ROOT"
+python3 -B -m unittest test_pipeline test_tensor
+src="$base/Qwen3-4B-Q4_K_M.gguf"
+job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-cpu"
+mkdir "$job"
+nice -n 12 python3 -B pack_tp.py "$src" "$job/shards" 10,12,14,11 4x36
+TP_SHARED=1 CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
+python3 -B summarize_tp.py "$job/trial" "$HOME/benchmarking/results/local/fleet/20261213-wide-ratio/cpu4"
+```
+
+Use a fresh destination for each run. Plans include absolute paths on the shared drive. Verify sufficient space for a native copy plus any replicated head. By default each worker stages a checked shard on disk. With `TP_SHARED=1` it checks the complete prepacked file on the mounted share and maps it read-only. Keep shared files immutable for the entire run. This avoids local weight writes and relies on the network and page cache throughout. Legacy range plans cannot use shared mode. Use the original tokenizer. The three requests share resident weights, reset KV position and decode freely. Compare all 12 token IDs to a same-model CPU receipt. The peer timer includes connection setup on the first step and waits for other ranks. The report excludes the prompt from decode and sums the slowest peer time in each stage per decode step. This is an estimate of time spent synchronizing.
+
+For the 4B control use `1x7,1x11,1x11,1x7`. Only the tested dense Qwen geometries in chat.py and stage.cpp are supported. Width 8 is experimental. Keep worker 15 excluded.
+
+To measure identical input histories after a divergence, supply a JSON array of the 12 CPU reference token IDs as the second argument to tp_trial.py. Only the first 11 IDs feed decode. The summarizer verifies the reference and labels this replay separately. A matching history does not guarantee matching predictions.
+
+For the lower-clock experiment, prefix the trial command with `TP_MHZ=648`. The default is 816 MHz. Compare identical layouts, rosters and input histories. Count pauses across all workers. Report each request in order to show any slowdown.
+
+### Check CPU use
+
+The Orange Pi Prime workers expose four Cortex-A53 cores each. For a thread sweep, use the same four-way 4B plan, `TP_MHZ=648`, and a new trial directory for each pair of settings. Set `TP_PROMPT_THREADS=2` with `TP_DECODE_THREADS` equal to 1, 2 or 4. Then set both to 4. Defaults remain 2 and 4. The prompt setting applies to batches and non-predicting steps. A one-token prediction uses the decode setting. Each stage only runs when its inputs are ready. A snapshot between graphs can show a single sleeping thread even when all four cores work during evaluation.
+
+For a live check run `python3 -B sample_cores.py` on each reserved worker during a request. The first line describes online CPUs, affinity and timer resolution. Remaining rows are worker epoch seconds, process CPU seconds per elapsed second across all threads and the instantaneous thread count. Allow for timer rounding at 200 ms. Synchronization and spinning can also consume CPU. Use measured tokens/s to assess performance.
+
+For a two-turn chat check after the three fixed prompts, set `TP_CHAT=1`. The runner asks for 2 + 2 and then asks to add 3 using the cached conversation. Read the separate `chat_check` event for answer correctness and the receipt for worker exit status. Chat uses prompt batches of two. Session peak and pause totals include the chat. Decode rates and peer times cover only the three short probes.
+
+### Six-worker and RAM-backed checks
+
+For the six-board Qwen2.5-Coder 14B Instruct Q4_K_M experiment, use the environment from Reproduction. Make a fresh run folder and pack the original GGUF on the controller.
+
+```bash
+job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-six"
+mkdir "$job"
+src="$SHARED_ROOT"/models/qwen2.5-coder-14b/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf
+nice -n 15 python3 -B pack_tp.py "$src" "$job/shards" 17,11,10,12,13,14 2x15,2x19,2x14
+TP_CHAT=1 TP_SHARED=0 TP_RAM=0 TP_MHZ=816 CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
+```
+
+`TP_RAM=1` copies complete prepacked shards into temporary Linux memfd files. The decoder inherits a file descriptor and maps it read-only. The kernel can swap these pages. RAM mode and direct shared mapping are mutually exclusive. Leave the swap guard intact. For the six-board 14B plan four workers exceeded the allowed 16 MiB swap increase during RAM staging. Direct shared mapping also incurred long page waits. Both attempts are excluded from throughput rankings. Use fresh run directories and preserve the failure receipts.
+
+For four-way 4B on 10,12,14,11, the checked RAM option ran without cooling pauses at 648 MHz. Use the packed 4B plan with `TP_RAM=1 TP_SHARED=0 TP_MHZ=648 TP_PROMPT_THREADS=4 TP_DECODE_THREADS=4` on the trial command. For an interactive foreground chat use `TP_RAM=1 TP_SHARED=0 CHAT14_PLAN="$job/shards/plan.json" bash start.sh --threads 4 --decode-threads 4 --mhz 648 --context 512` with the **4B** job folder. The performance numbers come from tp_trial.py.
+
+Set `SHARED_ROOT` to your local model archive mount point in the examples.
+Use `CPU_FIT_DIR` to select an existing directory of fit inventories,
+including the model layout and CRC manifests. The default is
+`~/benchmarking/results/local/fleet/20261213-seven-fit`. Include the
+Gateway checkout's tools and src directories on PYTHONPATH for tests.
+Set `CPU_BUILD_DIR` to override the directory containing tok14 and stage-qwen
+and `CPU_CHAT_DIR` to select the directory containing specs.json. Include
+llama.cpp's gguf-py on PYTHONPATH and use a Python environment with NumPy.

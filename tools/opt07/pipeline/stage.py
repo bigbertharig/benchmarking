@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from probe import NODES, ROOT, idle, reserve_workers
 
 hosts = [f'worker-{i}' for i in (17,11,12,13,14,16,10)]
-fit = Path.home()/'benchmarking/results/local/fleet/20261213-seven-fit'
+fit = Path(os.environ.get('CPU_FIT_DIR', Path.home()/'benchmarking/results/local/fleet/20261213-seven-fit'))
 layout = json.loads((fit/'q14-layout.json').read_text())
 crcs = json.loads((fit/'q14-crcs.json').read_text())
 custom = os.environ.get("CHAT14_PLAN")
@@ -69,7 +69,7 @@ print(cfg['host'],weights.name,peak,round(time.monotonic()-start,2),flush=True)
 """
 
 def config(i):
-    return dict(layout['parts'][i],host=hosts[i],file=layout['file'],crc=crcs[i])
+    return dict(layout['parts'][i],host=hosts[i],file=layout['parts'][i].get('source',layout['file']),crc=crcs[i])
 
 def command(i,source,cfg):
     return ssh+[NODES[hosts[i]],shlex.join(['timeout','1800','python3','-I','-B','-u','-c',source,json.dumps(cfg)])]
