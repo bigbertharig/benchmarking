@@ -4,6 +4,13 @@
 
 ## Project 5 ? Current experiment queue
 
+The [dual-worker replay](../results/runtime_experiments/dual_workers_20261213/README.md)
+compared 27B with Qwen4 35B and checked 4B with 7B. Prefer the faster
+eligible deployment until observed queue and service time justify overflow.
+The cache-specific route reduced median time by 13% on changed prompts
+with the same score as 27B alone. Its accuracy improvement on familiar
+questions did not transfer. Treat this as a benchmark hypothesis.
+
 1. Repeat the [warm worker comparison](../results/runtime_experiments/worker_routing_20261213/README.md)
    with unique inputs and alternating order. Compare verified completions
    per minute including failed calls, retries and supervisor effort.
