@@ -92,6 +92,23 @@ context shifting. Report exact input depths separately when replaying older
 experiments. A 65,536-token input plus 3,072 output needs at least 68,608
 positions. The previous 50,000 + 3,000 workload remains a separate baseline.
 
+### Which tests to migrate
+
+| Reused test | Decision |
+|---|---|
+| New placement comparisons, tier replay, shared KV capacity | Select a named ladder profile where the question is input depth or generation length. Keep the matched 2K output control across 32K and 64K. |
+| [Executable agent tasks](../docker/bench-agent/README.md#short-worker-diagnostics) | Opt in to worker-4k and worker-8k. Keep original prompts and separate any clarified assignments. Test two independent lanes before queueing more workers. |
+| Onboarding and diagnostics | Keep short readiness, tool protocol and thermal checks cheap. Use the ladder for optional depth qualification. Record actual slot size and skip unsupported points. |
+| Fractional retrieval in `capacity_run.py` | Keep 10/25/50/75/90 percent and 160 decode tokens. This measures retrieval relative to supported capacity. |
+| Fixed 50K + 3K, transfer timings, 96-token child canary and published suites | Preserve exact settings, scores and historical labels. Add a separately named comparison if the question changes. |
+
+Defer further parked-chat work. Prioritize bounded local assignments supervised
+by a cloud parent. Keep the parent responsible for decomposition, checking the
+returned evidence, retry decisions and the final merge. Restrict workers to
+their own inputs and the least tool access required. Distinguish direct
+benchmark requests from admitted Gateway children and record queue time
+separately from execution before enabling automatic scheduling.
+
 ## 50K input and 3K generation
 
 The [long report trial](../results/runtime_experiments/long50_20261213/README.md)

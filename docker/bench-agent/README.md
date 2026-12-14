@@ -91,3 +91,34 @@ python3 -m unittest tests.test_agent_harness -v
 ```
 
 This validates the harness protocol, not real-model quality or the Docker image.
+
+## Short worker diagnostics
+
+Run from the repository root on a reserved, idle benchmark endpoint. Use a
+fresh results directory per variant. This example assumes the existing local
+server exposes the OpenAI API under /v1 and reports usage and finish reasons.
+
+```sh
+python3 -B docker/bench-agent/run_agent_benchmark.py \
+  --cases-file docker/bench-agent/agent_cases.json --model "$MODEL" \
+  --hardware-id "$LANE" --runtime-base "$BASE" --results-dir "$RESULTS" \
+  --run-name explicit-4k --run-class smoke --no-record \
+  --worker-workload worker-4k --metric-format
+```
+
+Run once without `--metric-format` for the original prompts. That option only
+adds country code and numeric formatting instructions to metric tasks. Leave
+the deterministic tools, expected values and score formula fixed. Repeat at
+`worker-8k` to check output pressure. Both profiles use the
+[workload ladder](../../docs/examples/context_workloads.json) from the checkout.
+The standalone image retains its existing defaults. Worker diagnostics cannot
+publish scores. Keep the private traces on the experiment drive.
+
+Each model response has its own output cap. The prompt check includes all
+history as reported by the server. This is retrospective measurement on an
+already admitted slot. It does not resize the server, fill a window or enforce
+admission. An accepted case needs a perfect legacy score, reported usage in
+budget for every turn, no length finish, a visible final answer and a normal
+stop. Count errors and incomplete loops in the denominator. Treat acceptance
+as a screen since keyword matches alone cannot verify an arbitrary answer.
+The shell exit status reports harness errors. Inspect the case rows separately.

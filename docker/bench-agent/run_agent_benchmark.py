@@ -162,6 +162,43 @@ def record_failure(args: argparse.Namespace, case: dict[str, Any], exc: Exceptio
         raise SystemExit(proc.returncode)
 
 
+def worker_profile(name):
+    # Opt-in repository mode. The legacy standalone image needs no ladder files.
+    root = Path(__file__).resolve().parent.parent.parent
+    sys.path.insert(0, str(root / "scripts/integration"))
+    try:
+        from context_workloads import load, parameters
+    finally:
+        sys.path.pop(0)
+    cases, digest = load()
+    if cases.get(name, {}).get("group") != "worker":
+        raise ValueError("expected a worker workload")
+    return parameters(name, cases, digest)
+
+
+def specify_metric_format(case):
+    if case["id"] == "agent_no_tool_needed":
+        return
+    if any(tool.get("x-executor") in {"lookup_metric", "unstable_lookup"}
+           for tool in case.get("tools", [])):
+        case["prompt"] += (
+            " Use uppercase ISO 3166-1 alpha-3 country codes for locations."
+            " Report numeric values in digits without grouping separators or abbreviations."
+        )
+
+
+def worker_metrics(trace, profile):
+    turns = trace["turns"]
+    within = bool(turns) and all(
+        type(t[k]) is int and 0 <= t[k] <= cap
+        for t in turns for k, cap in (("prompt", profile["prompt"]), ("output", profile["output_cap"]))
+    )
+    truncated = any(t["finish"] == "length" for t in turns)
+    return dict(within_budget=within, truncated=truncated,
+                accepted=within and not truncated and trace["score"] == 1
+                and bool((trace["messages"][-1].get("content") or "").strip()) and turns[-1]["finish"] == "stop")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run executable bench-agent cases.")
     parser.add_argument("--model", required=True)
@@ -179,9 +216,14 @@ def main() -> int:
     parser.add_argument("--scoreboard-output", default="/mnt/shared/plans/shoulders/benchmarking/results/model_library_scoreboard.json")
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--max-steps", type=int, default=8)
-    parser.add_argument("--max-tokens", type=int, default=256)
+    parser.add_argument("--max-tokens", type=int)
+    parser.add_argument("--worker-workload", help="Repository-only worker budget diagnostic")
     parser.add_argument("--no-record", action="store_true")
+    parser.add_argument("--metric-format", action="store_true",
+                        help="Specify country and number formats for worker metric tasks")
     args = parser.parse_args()
+    if args.metric_format and not args.worker_workload:
+        parser.error("--metric-format requires a worker workload")
 
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", args.run_name):
         parser.error("--run-name may contain only letters, digits, dot, underscore, and hyphen")
@@ -191,17 +233,32 @@ def main() -> int:
         parser.error("--limit must be positive")
     if args.max_steps <= 0:
         parser.error("--max-steps must be positive")
+    profile = None
+    if args.worker_workload:
+        if not args.no_record or args.run_class != "smoke" or args.max_tokens is not None:
+            parser.error("worker runs require --no-record --run-class smoke and set their own token cap")
+        try:
+            profile = worker_profile(args.worker_workload)
+        except (ValueError, ImportError, OSError) as exc:
+            parser.error(str(exc))
+        args.max_tokens = profile["output_cap"]
+    elif args.max_tokens is None:
+        args.max_tokens = 256
     if args.max_tokens <= 0:
         parser.error("--max-tokens must be positive")
 
     requested = [value.strip() for value in args.cases.split(",") if value.strip()]
     cases = load_cases(Path(args.cases_file).resolve(), requested, args.limit)
+    if args.metric_format:
+        for case in cases:
+            specify_metric_format(case)
     run_dir = Path(args.results_dir).resolve() / f"bench-agent_{safe_name(args.model)}_{args.run_name}"
     run_dir.mkdir(parents=True, exist_ok=True)
     sandbox_root = run_dir / "sandboxes"
     result_rows: list[dict[str, Any]] = []
     failures = 0
 
+    started_at = datetime.now(timezone.utc).isoformat()
     for case in cases:
         case_id = str(case["id"])
         started = time.monotonic()
@@ -214,6 +271,7 @@ def main() -> int:
                 timeout=args.timeout,
                 max_steps=args.max_steps,
                 max_tokens=args.max_tokens,
+                measure_usage=bool(profile),
             )
             elapsed = time.monotonic() - started
             trace["elapsed_seconds"] = elapsed
@@ -228,13 +286,15 @@ def main() -> int:
                     "score": trace["score"],
                     "scores": trace["scores"],
                     "trace": str(trace_path),
+                    **(worker_metrics(trace, profile) if profile else {}),
                 }
             )
             print(f"{case_id}: {trace['score']:.4f}")
         except Exception as exc:
+            elapsed = time.monotonic() - started
             failures += 1
             record_failure(args, case, exc)
-            result_rows.append({"case_id": case_id, "error": f"{type(exc).__name__}: {exc}"})
+            result_rows.append({"case_id": case_id, "elapsed_seconds": elapsed, "error": f"{type(exc).__name__}: {exc}"})
             print(f"{case_id}: ERROR {type(exc).__name__}: {exc}", file=sys.stderr)
 
     successful_scores = [float(row["score"]) for row in result_rows if "score" in row]
@@ -243,7 +303,9 @@ def main() -> int:
         "model": args.model,
         "run_name": args.run_name,
         "run_class": args.run_class,
-        "started_at": datetime.now(timezone.utc).isoformat(),
+        "started_at": started_at,
+        **({"worker_profile": profile, "max_steps": args.max_steps,
+            "metric_format": args.metric_format} if profile else {}),
         "cases_requested": len(cases),
         "cases_completed": len(successful_scores),
         "harness_failures": failures,
