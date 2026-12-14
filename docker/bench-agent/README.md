@@ -119,6 +119,9 @@ history as reported by the server. This is retrospective measurement on an
 already admitted slot. It does not resize the server, fill a window or enforce
 admission. An accepted case needs a perfect legacy score, reported usage in
 budget for every turn, no length finish, a visible final answer and a normal
-stop. Count errors and incomplete loops in the denominator. Treat acceptance
+stop. Use `task_success` for completed work. It applies the same delivery
+checks to the final task verdict, allowing successful recovery after a fault.
+The `accepted` flag is stricter and requires a perfect average even on the
+deliberately failing first call of the recovery case. Count errors and incomplete loops in the denominator. Treat acceptance
 as a screen since keyword matches alone cannot verify an arbitrary answer.
 The shell exit status reports harness errors. Inspect the case rows separately.

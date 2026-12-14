@@ -230,13 +230,17 @@ class AgentHarnessTests(unittest.TestCase):
             worker_profile("window-32k")
         profile = worker_profile("worker-4k")
         turn = dict(prompt=3840, output=256, finish="stop")
-        trace = dict(turns=[turn], score=1, messages=[{"content": "ok"}])
+        trace = dict(turns=[turn], score=1, scores={"final_task_success": 1}, messages=[{"content": "ok"}])
         self.assertTrue(worker_metrics(trace, profile)["accepted"])
         for field, value in [("prompt", 3841), ("output", 257), ("prompt", None),
                              ("finish", "length"), ("finish", "tool_calls")]:
             changed = dict(trace, turns=[dict(turn, **{field: value})])
             self.assertFalse(worker_metrics(changed, profile)["accepted"])
+        recovered = worker_metrics(dict(trace, score=0.875), profile)
+        self.assertTrue(recovered["task_success"])
+        self.assertFalse(recovered["accepted"])
         trace["messages"] = [{"reasoning_content": "ok"}]
+        self.assertFalse(worker_metrics(trace, profile)["task_success"])
         self.assertFalse(worker_metrics(trace, profile)["accepted"])
 
     def test_worker_cli_is_diagnostic_only(self):

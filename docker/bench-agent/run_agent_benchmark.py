@@ -194,9 +194,11 @@ def worker_metrics(trace, profile):
         for t in turns for k, cap in (("prompt", profile["prompt"]), ("output", profile["output_cap"]))
     )
     truncated = any(t["finish"] == "length" for t in turns)
+    delivered = (within and not truncated and turns[-1]["finish"] == "stop"
+                 and bool((trace["messages"][-1].get("content") or "").strip()))
     return dict(within_budget=within, truncated=truncated,
-                accepted=within and not truncated and trace["score"] == 1
-                and bool((trace["messages"][-1].get("content") or "").strip()) and turns[-1]["finish"] == "stop")
+                task_success=delivered and trace["scores"]["final_task_success"] == 1,
+                accepted=delivered and trace["score"] == 1)
 
 
 def main() -> int:
