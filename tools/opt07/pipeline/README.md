@@ -97,3 +97,19 @@ The Orange Pi Prime workers expose four Cortex-A53 cores each. For a thread swee
 For a live check run `python3 -B sample_cores.py` on each reserved worker during a request. The first line describes online CPUs, affinity and timer resolution. Remaining rows are worker epoch seconds, process CPU seconds per elapsed second across all threads and the instantaneous thread count. Allow for timer rounding at 200 ms. Synchronization and spinning can also consume CPU. Use measured tokens/s to assess performance.
 
 For a two-turn chat check after the three fixed prompts, set `TP_CHAT=1`. The runner asks for 2 + 2 and then asks to add 3 using the cached conversation. Read the separate `chat_check` event for answer correctness and the receipt for worker exit status. Chat uses prompt batches of two. Session peak and pause totals include the chat. Decode rates and peer times cover only the three short probes.
+
+### Six-worker and RAM-backed checks
+
+For the six-board Qwen2.5-Coder 14B Instruct Q4_K_M experiment, use the environment from Reproduction. Make a fresh run folder and pack the original GGUF on the controller.
+
+```bash
+job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-six"
+mkdir "$job"
+src=/media/bryan/shared/models/qwen2.5-coder-14b/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf
+nice -n 15 python3 -B pack_tp.py "$src" "$job/shards" 17,11,10,12,13,14 2x15,2x19,2x14
+TP_CHAT=1 TP_SHARED=0 TP_RAM=0 TP_MHZ=816 CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
+```
+
+`TP_RAM=1` copies complete prepacked shards into temporary Linux memfd files. The decoder inherits a file descriptor and maps it read-only. The kernel can swap these pages. RAM mode and direct shared mapping are mutually exclusive. Leave the swap guard intact. For the six-board 14B plan four workers exceeded the allowed 16 MiB swap increase during RAM staging. Direct shared mapping also incurred long page waits. Both attempts are excluded from throughput rankings. Use fresh run directories and preserve the failure receipts.
+
+For four-way 4B on 10,12,14,11, the checked RAM option ran without cooling pauses at 648 MHz. Use the packed 4B plan with `TP_RAM=1 TP_SHARED=0 TP_MHZ=648 TP_PROMPT_THREADS=4 TP_DECODE_THREADS=4` on the trial command. For an interactive foreground chat use `TP_RAM=1 TP_SHARED=0 CHAT14_PLAN="$job/shards/plan.json" bash start.sh --threads 4 --decode-threads 4 --mhz 648 --context 512` with the **4B** job folder. The performance numbers come from tp_trial.py.

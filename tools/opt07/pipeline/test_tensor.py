@@ -7,6 +7,14 @@ from pack_tp import slice_for
 
 
 class Tensor(unittest.TestCase):
+    def test_storage_modes(self):
+        from chat import storage_modes,worker
+        self.assertEqual(storage_modes({}),(False,False))
+        self.assertEqual(storage_modes({"TP_SHARED":"1"}),(True,False))
+        self.assertEqual(storage_modes({"TP_RAM":"1"}),(False,True))
+        self.assertRaises(ValueError,storage_modes,dict(TP_RAM="1",TP_SHARED="1"))
+        compile(worker,"worker","exec")
+
     def test_shared(self):
         from chat import validate_shared
         part=dict(source="/shared/0.bin",weights=50,ranges=[[0,50]])
