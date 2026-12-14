@@ -10,6 +10,25 @@ clock=time.monotonic
 # Monitor both thermal zones independently of graph execution.
 worker=guard+"""
 import signal,subprocess,tempfile,hashlib
+# Keep the limit scoped to the lifetime of the parent pipe, including SSH loss.
+limit_script = """ + repr("""set -eu
+f=/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+old=$(cat "$f")
+if [ "$old" -le "$1" ]; then echo ready; cat >/dev/null; exit 0; fi
+restore() { if [ "$(cat "$f")" = "$1" ]; then echo "$old" > "$f"; fi; }
+trap 'restore "$1"' EXIT
+trap 'exit 1' HUP INT TERM
+echo "$1" > "$f"
+echo ready
+cat >/dev/null
+""") + """
+limiter=subprocess.Popen(['sudo','-n','sh','-c',limit_script,'chat14',str(cfg['mhz']*1000)],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+if limiter.stdout.readline()!=b'ready\\n':raise RuntimeError('clock limit failed')
+import atexit
+def restore():
+    limiter.stdin.close()
+    limiter.wait(timeout=6)
+atexit.register(restore)
 def health():
     mem={s.split(':')[0]:int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines()}
     if mem['MemAvailable']<192*1024: raise RuntimeError('low memory')
@@ -26,12 +45,12 @@ with tempfile.TemporaryDirectory(prefix='chat14-') as tmp:
     crc=0
     with weights.open('rb') as f:
         while data:=f.read(2**20):
-            if sample()>64:cool(60)
+            if sample()>62:cool(58)
             crc=zlib.crc32(data,crc)
-            time.sleep(.019)
+            time.sleep(.040)
     if crc!=cfg['crc']:raise ValueError('shard checksum')
     cool(60)
-    p=subprocess.Popen([str(binary),str(weights),str(spec),str(cfg['cap']),str(cfg['threads'])])
+    p=subprocess.Popen([str(binary),str(weights),str(spec),str(cfg['cap']),str(cfg['threads']),str(cfg['decode_threads'])])
     paused=False
     pauses=0
     minimum=avail
@@ -42,12 +61,12 @@ with tempfile.TemporaryDirectory(prefix='chat14-') as tmp:
             av,s=health()
             minimum=min(av,minimum)
             if swap-s>16384:raise RuntimeError('swap growth')
-            if not paused and temp>=67:
+            if not paused and temp>=64:
                 p.send_signal(signal.SIGSTOP)
                 paused=True
                 pauses+=1
                 since=time.monotonic()
-            elif paused and temp<60:
+            elif paused and temp<59:
                 p.send_signal(signal.SIGCONT)
                 paused=False
             elif paused and time.monotonic()-since>90:raise RuntimeError('cooldown timeout')
@@ -74,10 +93,13 @@ def turn(text,follow=False):
     return ('<|im_end|>\n' if follow else '')+'<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n'
 
 class Session:
-    def __init__(self,folder,cap=4096,threads=2):
+    def __init__(self,folder,cap=4096,threads=2,mhz=816,decode_threads=None):
+        if mhz not in (648,816,960,1008):raise ValueError("invalid clock")
+        self.mhz=mhz
         self.folder=folder
         self.cap=cap
         self.threads=threads
+        self.decode_threads=decode_threads or threads
         self.procs=[]
         self.pos=0
         self.specs=data["specs"] if custom else json.loads((results/'specs.json').read_text())
@@ -90,11 +112,11 @@ class Session:
         with (self.folder/'events.jsonl').open('a') as f: print(line,file=f)
 
     def open(self):
-        self.emit('start',hosts=hosts,cap=self.cap,threads=self.threads,sha=self.digest)
+        self.emit('start',hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
         with cf.ThreadPoolExecutor(count) as pool:
             list(pool.map(idle,[NODES[h] for h in hosts]))
             for i,h in enumerate(hosts):
-                cfg=dict(config(i),spec=self.specs[i],sha=self.digest,exe=str(self.exe),cap=self.cap,threads=self.threads)
+                cfg=dict(config(i),spec=self.specs[i],sha=self.digest,exe=str(self.exe),cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads)
                 with (self.folder/(h+'.log')).open('wb') as err:
                     self.procs.append(subprocess.Popen(command(i,worker,cfg),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err))
             def ready(i):
@@ -188,10 +210,10 @@ class Session:
                   elapsed=end-start,context=self.pos)
         return result
 
-def run(name,func,cap=4096,threads=2):
+def run(name,func,cap=4096,threads=2,mhz=816,decode_threads=None):
     folder=results/name
     folder.mkdir()
-    sess=Session(folder,cap,threads)
+    sess=Session(folder,cap,threads,mhz,decode_threads)
     code=1
     try:
         with reserve_workers(ROOT,{h:NODES[h] for h in hosts}):

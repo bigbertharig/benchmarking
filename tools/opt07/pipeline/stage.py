@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from probe import NODES, ROOT, idle, reserve_workers
 
-hosts = [f'worker-{i}' for i in (15,11,12,13,14,16,10)]
+hosts = [f'worker-{i}' for i in (17,11,12,13,14,16,10)]
 fit = Path.home()/'big-bertha/project/results/fleet/20261213-seven-fit'
 layout = json.loads((fit/'q14-layout.json').read_text())
 crcs = json.loads((fit/'q14-crcs.json').read_text())
@@ -54,13 +54,13 @@ with open(cfg['file'],'rb',buffering=0) as src,open(tmp,'wb') as dst:
     for a,b in cfg['ranges']:
         src.seek(a)
         while a<b:
-            if sample()>64:cool(60)
+            if sample()>61:cool(57)
             data=src.read(min(1048576,b-a))
             if not data:raise EOFError()
             dst.write(data)
             crc=zlib.crc32(data,crc)
             a+=len(data)
-            time.sleep(.067)
+            time.sleep(.125)
     dst.flush()
     os.fsync(dst.fileno())
 if crc!=cfg['crc'] or tmp.stat().st_size!=cfg['weights']:raise ValueError('corrupt')

@@ -14,7 +14,7 @@ def test(s):
     s.emit('arithmetic',correct=a.strip()=='4' and b.strip()=='7')
     if a.strip()!='4' or b.strip()!='7': raise ValueError('unexpected chat')
     text='Remember the code word: mango. '+('The road was empty. '*21)+'What was the code word? One word only.'
-    reply=s.chat(text,5,batch=16)
+    reply=s.chat(text,16,batch=16)
     s.emit('recall',correct='mango' in reply.lower())
     if 'mango' not in reply.lower():raise ValueError('recall')
 

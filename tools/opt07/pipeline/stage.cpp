@@ -27,14 +27,14 @@ static void send(const void *p, size_t n) {
 }
 
 int main(int argc, char **argv) {
-    require(argc==5);
+    require(argc==6);
     int fd=open(argv[1],O_RDONLY);
     struct stat st;
     require(fd>=0 && fstat(fd,&st)==0);
     auto *base=(char*)mmap(nullptr,st.st_size,PROT_READ,MAP_PRIVATE,fd,0);
     require(base!=MAP_FAILED);
-    int cap=atoi(argv[3]), threads=atoi(argv[4]), first, end;
-    require(cap>0 && cap<=8192 && threads>=1 && threads<=4);
+    int cap=atoi(argv[3]), threads=atoi(argv[4]), decode=atoi(argv[5]), first, end;
+    require(cap>0 && cap<=8192 && threads>=1 && threads<=4 && decode>=1 && decode<=4);
     ifstream spec(argv[2]);
     require(bool(spec>>first>>end) && first>=0 && end<=48 && end>first);
     ggml_cpu_init();
@@ -127,7 +127,7 @@ int main(int argc, char **argv) {
                 logits=ggml_mul_mat(c,w.at("output.weight"),norm(last,w.at("output_norm.weight")));
             }
             ggml_build_forward_expand(g,logits ? logits : out);
-            require(ggml_graph_compute_with_ctx(c,g,threads)==GGML_STATUS_SUCCESS);
+            require(ggml_graph_compute_with_ctx(c,g,n==1 && predict ? decode : threads)==GGML_STATUS_SUCCESS);
             memcpy(h.data(),out->data,4*h.size());
             if(logits) {
                 float *scores=(float*)logits->data;

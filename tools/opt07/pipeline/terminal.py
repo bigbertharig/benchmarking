@@ -35,7 +35,7 @@ def terminal(s):
             s.pos=0
             continue
         if prompt:
-            try:s.chat(prompt,args.tokens,s.pos>0)
+            try:s.chat(prompt,args.tokens,s.pos>0,batch=args.batch)
             except ValueError as exc:print(exc)
 
 if __name__=='__main__':
@@ -43,6 +43,9 @@ if __name__=='__main__':
     parser.add_argument('--tokens',type=int,default=32)
     parser.add_argument('--context',type=int,default=4096)
     parser.add_argument('--threads',type=int,choices=[1,2,3,4],default=2)
+    parser.add_argument('--decode-threads',type=int,choices=[1,2,3,4],default=4)
+    parser.add_argument('--mhz',type=int,choices=[648,816,960,1008],default=816)
+    parser.add_argument('--batch',type=int,choices=range(1,33),default=2)
     args=parser.parse_args()
     if not 1<=args.tokens<=args.context<=8192:parser.error('invalid context or reply length')
-    run('interactive-'+str(time.time_ns()),terminal,args.context,args.threads)
+    run('interactive-'+str(time.time_ns()),terminal,args.context,args.threads,args.mhz,args.decode_threads)
