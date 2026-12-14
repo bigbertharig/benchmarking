@@ -30,6 +30,71 @@ def guarded(cmd,seconds):
             if proc.poll() is None:
                 proc.kill()
 
+# One local limiter per trial, automatically restored on pipe close or signal.
+from contextlib import contextmanager
+import select
+policy=Path('/sys/devices/system/cpu/cpufreq/policy0')
+
+@contextmanager
+def ceiling(mhz):
+    if not mhz:
+        yield
+        return
+    old=int((policy/'scaling_max_freq').read_text())
+    avail=list(map(int,(policy/'scaling_available_frequencies').read_text().split()))
+    if mhz*1000 not in avail or old!=1368000 or mhz*1000>old:
+        raise ValueError('unexpected frequency policy')
+    if (policy/'scaling_governor').read_text().strip()!='ondemand':
+        raise ValueError('unexpected governor')
+    helper="""set -eu
+f=/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+old=$(cat "$f")
+test "$old" = 1368000
+restore() { if [ "$(cat "$f")" = "$1" ]; then echo "$old" > "$f"; fi; }
+trap 'restore "$1"' EXIT
+trap 'exit 1' HUP INT TERM
+echo "$1" > "$f"
+echo ready
+cat >/dev/null
+"""
+    with subprocess.Popen(['sudo','-n','sh','-c',helper,'clock',str(mhz*1000)],
+                          stdin=subprocess.PIPE,stdout=subprocess.PIPE) as limit:
+        try:
+            if limit.stdout.readline().strip()!=b'ready' or int((policy/'scaling_max_freq').read_text())!=mhz*1000:
+                raise RuntimeError('clock setup failed')
+            yield
+        finally:
+            limit.stdin.close()
+            if limit.wait(timeout=6) or int((policy/'scaling_max_freq').read_text())!=old:
+                raise RuntimeError('clock restore failed')
+
+def residency():
+    return dict(tuple(map(int,line.split())) for line in (policy/'stats/time_in_state').read_text().splitlines())
+
+def measured(cmd):
+    rows=[]
+    initial=len(trace)
+    deadline=time.monotonic()+35
+    with subprocess.Popen(cmd,stdout=subprocess.PIPE,bufsize=0) as proc:
+        try:
+            while len(rows)<cfg['tokens']:
+                sample()
+                if time.monotonic()>deadline:raise TimeoutError('decoder')
+                if not select.select([proc.stdout],[],[],.08)[0]:continue
+                line=proc.stdout.readline()
+                if not line:raise RuntimeError('missing token')
+                if not rows:first=residency()
+                rows.append(json.loads(line))
+            last=residency()
+            if proc.wait(timeout=4):raise RuntimeError('decoder error')
+        finally:
+            if proc.poll() is None:proc.kill()
+    delta={k:last[k]-v for k,v in first.items()}
+    ticks=sum(delta.values())
+    if ticks<=0 or min(delta.values())<0:raise RuntimeError('clock sample missing')
+    return rows,dict(ticks=delta,mean_mhz=sum(k*v for k,v in delta.items())/ticks/1000,
+                     peak=max(max(r[1:]) for r in trace[initial:]))
+
 def emit(**data):
     print(json.dumps(data),flush=True)
 
@@ -89,11 +154,16 @@ with open(sys.argv[1],"rb") as src, open(sys.argv[2],"xb") as dst:
             if sample()>65: raise RuntimeError("warm")
             before=counters()
             peers=",".join(f"{ip}:{cfg['port']+i}" for ip in cfg["ips"])
-            result=guarded([str(exe),str(Path(td)/"weights"),peers,cfg["wire"],cfg["prompt"],str(cfg["tokens"])],25)
-            rows=list(map(json.loads,result.splitlines()))
+            cmd=[str(exe),str(Path(td)/"weights"),peers,cfg["wire"],cfg["prompt"],str(cfg["tokens"])]
+            metrics={}
+            if cfg.get('clocks'):
+                with ceiling(cfg['clocks'][i]):
+                    rows,metrics=measured(cmd)
+            else:
+                rows=list(map(json.loads,guarded(cmd,25).splitlines()))
             if len(rows)!=cfg["tokens"] or any(x["rank"]!=rank for x in rows): raise ValueError(rows)
             if int((net/"speed").read_text())!=speed: raise ValueError("link changed")
-            emit(event="result",index=i,rows=rows,rank=rank,peak_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+            emit(event="result",index=i,rows=rows,rank=rank,clock=metrics,peak_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
                  counters_delta=[b-a for a,b in zip(before,counters())])
     finally:
         emit(event="trace",samples=trace)
