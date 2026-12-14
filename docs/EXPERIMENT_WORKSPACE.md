@@ -30,11 +30,11 @@ the original questions. Update the linked owner documents as evidence changes.
 
 | Project | Latest result | Next useful work |
 |---|---|---|
-| 1 ? [Chat memory](https://github.com/bigbertharig/llm_orchestration/blob/main/docs/CHAT_MEMORY.md) | Two warm models served eight workers. CUDA card order is now pinned for numeric multi-card launches. Parking remains paused. | Test distinct inputs, slot release, cancellation and pressure on another rig. |
+| 1 ? [Chat memory](https://github.com/bigbertharig/llm_orchestration/blob/main/docs/CHAT_MEMORY.md) | Two warm models served eight workers. CUDA order is pinned and mixed CUDA/Vulkan placements check actual buffers with and without host layers. Both workers recovered after cancellation. | Repeat under memory pressure on another rig. Parking remains paused. |
 | 2 ? [Routing](https://github.com/bigbertharig/llm-gateway/blob/main/docs/NODE_ROUTING.md) | Live cloud-parent delegation reached a local child. Harness now supports structured results. | Exercise two nodes with the same model, expiry, retry and stable ownership. |
 | 3 ? [Desktop access](https://github.com/bigbertharig/llm-gateway/blob/main/docs/DESKTOP_ACCESS.md) | Per-user profiles and opt-in mobile routing are implemented. | Verify isolated desktop startup and recovery before enabling a second dashboard. |
 | 4 ? [CPU fleet](https://github.com/bigbertharig/llm-gateway/blob/main/docs/CPU_FLEET.md) | Independent shards and cooperative inference have separate runners. | Compare guarded CPU pipeline and single-host performance under matched workloads. |
-| 5 ? [Inference research](INFERENCE_RESEARCH.md) | [Two model pairs compared](../results/runtime_experiments/dual_workers_20261213/README.md). Equal slot occupancy slowed both pairs at width eight. | Repeat with held-out repository tasks, isolated tests and measured supervisor effort. |
+| 5 ? [Inference research](INFERENCE_RESEARCH.md) | [Two model pairs compared](../results/runtime_experiments/dual_workers_20261213/README.md). Equal slot occupancy slowed both pairs at width eight. | [Selective dispatch](../results/runtime_experiments/mixed_workers_20261213/README.md) helped two of three matched mixes. Repeat on held-out repository tasks and measure retries. |
 
 For a new GPU host, start with [Orchestration alone](https://github.com/bigbertharig/llm_orchestration/blob/main/docs/NEW_GPU_RIG.md).
 For local child behavior use [Harness](https://github.com/bigbertharig/llm-harness/blob/main/docs/HARNESS_FRAMEWORK.md).

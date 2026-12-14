@@ -1,0 +1,465 @@
+[
+  {
+    "tag": "14",
+    "layout": "a1n1a0n2",
+    "split": "3,2,2,3",
+    "layers": 49,
+    "gpu_layers": 49,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      2384,
+      1533,
+      1533,
+      2698
+    ],
+    "single": 12.358667671838305,
+    "pair": 20.673967483309937,
+    "cpu_model_mib": 417.66,
+    "image": "eta-1213",
+    "name": "four14",
+    "digests": [
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e"
+    ],
+    "lengths": [
+      32,
+      32,
+      32
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      12.358667671838305,
+      11.499066535453661,
+      11.499241421009485
+    ]
+  },
+  {
+    "tag": "14",
+    "layout": "a1n1a0n2",
+    "split": "3,2,2,3",
+    "layers": 49,
+    "gpu_layers": 36,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      1700,
+      1071,
+      1238,
+      2069
+    ],
+    "single": 5.326536443732788,
+    "pair": 2.230351671064966,
+    "cpu_model_mib": 2487.58,
+    "image": "eta-1213",
+    "name": "fourram14",
+    "digests": [
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e"
+    ],
+    "lengths": [
+      32,
+      32,
+      32
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      5.326536443732788,
+      1.5890378124874895,
+      1.589039523001091
+    ]
+  },
+  {
+    "tag": "14",
+    "layout": "n0a1",
+    "split": "1,1",
+    "layers": 49,
+    "gpu_layers": 49,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      3917,
+      4231
+    ],
+    "single": 30.378018273101276,
+    "pair": 15.218047158534741,
+    "cpu_model_mib": 417.66,
+    "image": "20261202",
+    "name": "full14",
+    "digests": [
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1"
+    ],
+    "lengths": [
+      64,
+      64,
+      64
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      30.378018273101276,
+      7.744142386014522,
+      7.744456536450392
+    ]
+  },
+  {
+    "tag": "27",
+    "layout": "n0a1a0",
+    "split": "6,2,2",
+    "layers": 66,
+    "gpu_layers": 66,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      8264,
+      2730,
+      3681
+    ],
+    "single": 10.41424046547357,
+    "pair": 14.042367854069044,
+    "cpu_model_mib": 682.03,
+    "image": "20261202",
+    "name": "full27",
+    "digests": [
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1"
+    ],
+    "lengths": [
+      64,
+      64,
+      64
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      10.41424046547357,
+      9.467247905596812,
+      9.466971913898641
+    ]
+  },
+  {
+    "tag": "14",
+    "layout": "a1n0a0",
+    "split": "2,5,3",
+    "layers": 49,
+    "gpu_layers": 36,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      1238,
+      2771,
+      2069
+    ],
+    "single": 1.01287689691947,
+    "pair": 1.2968587439821346,
+    "cpu_model_mib": 2487.58,
+    "image": "20261202",
+    "name": "host14",
+    "digests": [
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1"
+    ],
+    "lengths": [
+      64,
+      64,
+      64
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      1.01287689691947,
+      0.652276332581911,
+      0.6527786252674876
+    ]
+  },
+  {
+    "tag": "35",
+    "layout": "n1a1n2a0",
+    "split": "2,3,3,3",
+    "layers": 41,
+    "gpu_layers": 41,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      4194,
+      5388,
+      5453,
+      5594
+    ],
+    "single": 16.513525909455804,
+    "pair": 16.360465092569218,
+    "cpu_model_mib": 13700.85,
+    "image": "eta-1213",
+    "name": "moe35",
+    "digests": [
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e"
+    ],
+    "lengths": [
+      32,
+      32,
+      32
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      16.513525909455804,
+      13.462655895383872,
+      13.462275880248278
+    ]
+  },
+  {
+    "tag": "35",
+    "layout": "n1a1n2a0",
+    "split": "2,3,3,3",
+    "layers": 41,
+    "gpu_layers": 32,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      2965,
+      4440,
+      4441,
+      4118
+    ],
+    "single": 11.662597298039556,
+    "pair": 9.845460513705847,
+    "cpu_model_mib": 18364.9,
+    "image": "eta-1213",
+    "name": "moeram35",
+    "digests": [
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e"
+    ],
+    "lengths": [
+      32,
+      32,
+      32
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      11.662597298039556,
+      7.2117929098770155,
+      7.7634948950012355
+    ]
+  },
+  {
+    "tag": "14",
+    "layout": "n0a1",
+    "split": "1,1",
+    "layers": 49,
+    "gpu_layers": 36,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      2771,
+      3307
+    ],
+    "single": 7.076674987188971,
+    "pair": 11.505595357275013,
+    "cpu_model_mib": 2487.58,
+    "image": "20261202",
+    "name": "partial14",
+    "digests": [
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1"
+    ],
+    "lengths": [
+      64,
+      64,
+      64
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      7.076674987188971,
+      5.931104850918855,
+      5.931103734157011
+    ]
+  },
+  {
+    "tag": "14",
+    "layout": "n1a1",
+    "split": "1,1",
+    "layers": 49,
+    "gpu_layers": 49,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      3917,
+      4231
+    ],
+    "single": 14.031771551895828,
+    "pair": 22.84902579776443,
+    "cpu_model_mib": 417.66,
+    "image": "eta-1213",
+    "name": "pascal14",
+    "digests": [
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e",
+      "d1c3905d7eb33baea9b8c2d8eb0b8cc5e2cd25e94da08ab48990127e12731e6e"
+    ],
+    "lengths": [
+      32,
+      32,
+      32
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      14.031771551895828,
+      12.65907557713134,
+      12.65928752713069
+    ]
+  },
+  {
+    "tag": "27",
+    "layout": "n0a1a0",
+    "split": "6,2,2",
+    "layers": 66,
+    "gpu_layers": 52,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      6662,
+      2189,
+      2983
+    ],
+    "single": 4.750961032693022,
+    "pair": 5.655646157298236,
+    "cpu_model_mib": 3522.41,
+    "image": "20261202",
+    "name": "ram27",
+    "digests": [
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1"
+    ],
+    "lengths": [
+      64,
+      64,
+      64
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      4.750961032693022,
+      3.649698253955389,
+      3.649699522555578
+    ]
+  },
+  {
+    "tag": "14",
+    "layout": "a1n0a0",
+    "split": "2,5,3",
+    "layers": 49,
+    "gpu_layers": 49,
+    "ctx": 8192,
+    "slots": [
+      4096,
+      4096
+    ],
+    "buffers": [
+      1608,
+      3843,
+      2698
+    ],
+    "single": 17.505616385256936,
+    "pair": 5.451938968724877,
+    "cpu_model_mib": 417.66,
+    "image": "20261202",
+    "name": "reverse14",
+    "digests": [
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1",
+      "65963cd6ebb4ccce8ded1a480a0a27409c39ad015e9d3d181e634e2a72a41ed1"
+    ],
+    "lengths": [
+      64,
+      64,
+      64
+    ],
+    "prefix": [
+      true,
+      true,
+      true
+    ],
+    "tt": [
+      17.505616385256936,
+      2.7256742550159005,
+      2.725719774980151
+    ]
+  }
+]
