@@ -1,0 +1,42 @@
+{
+  "model_id": "k2-horizon:36b-a4b",
+  "reviewed_at": "2026-12-14",
+  "decision": "trial",
+  "decision_reason": "Mixture-of-values attention warrants testing long-context retrieval on a sparse worker.",
+  "official_model_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+  "upstream_model_id": "IFM/K2-Horizon-MoVA-36B-A4B",
+  "release_status": "released_weights",
+  "license": "Apache-2.0",
+  "weights_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+  "quant_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+  "quant_file": "K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+  "quant_size_gb": 22.368,
+  "quant_sha256": "513dd78590ac29135a7cea5a99865d57d65291b1f857a8904fb9b1878d4f4cbd",
+  "architecture": "k2-horizon",
+  "native_context_tokens": 524288,
+  "target_lane": "One chat with full offload, managed placement",
+  "fit_estimate": "20.83 GiB of weights before context and scratch. Try one 24 GiB GPU then expand as required.",
+  "local_comparator": "qwen3.8:27b",
+  "test_question": "Does this model catch evidence errors missed by the baseline at acceptable latency?",
+  "public_evidence": [
+    {
+      "benchmark": "Terminal-Bench 2.1",
+      "score": 58.6,
+      "unit": "percent",
+      "source": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+      "notes": "Publisher result on original model. Exact quantization and harness may differ."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+      "kind": "official_model_card",
+      "finding": "Mixture-of-values attention warrants testing long-context retrieval on a sparse worker."
+    },
+    {
+      "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+      "kind": "quant_publisher",
+      "finding": "Pinned GGUF artifact with publisher SHA-256 and header context."
+    }
+  ]
+}
