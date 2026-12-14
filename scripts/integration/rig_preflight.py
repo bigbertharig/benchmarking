@@ -1,4 +1,4 @@
-"""Read-only new rig preflight. Never starts inference or reserves hardware."""
+"""Optional experiment checkout check. Never starts inference or reserves hardware."""
 import argparse
 import json
 from pathlib import Path
@@ -33,22 +33,6 @@ def checkout(path, required):
     return git(path, "rev-parse", "HEAD")
 
 
-def inventory(data):
-    devices = data.get("devices")
-    if data.get("schema") != "accelerator-telemetry/1" or not isinstance(devices, list) or not devices:
-        raise ValueError("No usable telemetry. Run on the GPU node and check the driver.")
-    ids = set()
-    for card in devices:
-        uid = card.get("id")
-        if not isinstance(uid, str) or not uid.strip() or uid in ids:
-            raise ValueError("Missing or duplicate device identity")
-        ids.add(uid)
-        total, used = card.get("memory_total_bytes"), card.get("memory_used_bytes")
-        if type(total) is not int or type(used) is not int or not 0 <= used <= total or not total:
-            raise ValueError("Missing or inconsistent device memory readings")
-    return data
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", action="store_true", help="query the local GPU host")
@@ -63,8 +47,6 @@ def main():
         owner = ROOT.parent / "llm_orchestration"
         result["benchmarking"] = checkout(ROOT, ["scripts/integration/rig_preflight.py",
             "scripts/integration/gpu_qualification.py", "docs/examples/gpu_qualification_plan.example.json"])
-        result["llm_orchestration"] = checkout(owner, ["scripts/accelerator_telemetry.py",
-            "shared/scripts/rig/rig.py", "shared/scripts/rig/experiments/chat_pool/tier_replay.py"])
         qualification.validate(json.loads((ROOT / "docs/examples/gpu_qualification_plan.example.json").read_text()))
         result["example_plan"] = "syntax_only"
         if args.native_source:
@@ -73,13 +55,17 @@ def main():
             if git(source, "rev-parse", "HEAD^{tree}") != ENGINE_TREE:
                 raise ValueError("Wrong prototype source tree. See docs/NEW_GPU_RIG.md")
         if args.inventory:
-            # Use the checked-out owner's local command, never a remote override.
-            raw = subprocess.run([sys.executable, "-B", str(owner/"scripts/accelerator_telemetry.py"),
-                                  "--selection", "all"], check=True, timeout=25,
-                                 capture_output=True, text=True)
-            result["telemetry"] = inventory(json.loads(raw.stdout))
+            raw = subprocess.run([sys.executable, "-B", str(owner/"scripts/rig_preflight.py"),
+                                  "--inventory"], timeout=60, capture_output=True, text=True)
+            if raw.returncode:
+                raise ValueError("Run llm_orchestration/scripts/rig_preflight.py --inventory for details")
+            verified = json.loads(raw.stdout)
+            if verified.get("status") != "inventory_checked" or verified.get("authorized") is not False:
+                raise ValueError("Unexpected Orchestration receipt")
+            result["llm_orchestration"] = verified["llm_orchestration"]
+            result["telemetry"] = verified["telemetry"]
         result["status"] = "inventory_checked" if args.inventory else "checkout_checked"
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+    except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         result["error"] = str(exc)
     result["finished"] = datetime.now(timezone.utc).isoformat()
     body = json.dumps(result, indent=2) + "\n"
