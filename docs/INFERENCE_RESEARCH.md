@@ -112,6 +112,10 @@ cloud-parent Gateway calls. Repeated warm bursts were 1.97x faster with
 eight clients than with one. Confirm on distinct requests before promotion.
 Prefer supervised local edits with checks and deterministic log processing.
 
+For short tool-free delegation, [the response format comparison](../results/runtime_experiments/worker_contract_20261213/README.md)
+supports explicit JSON object or Python expression requests. Check field
+types, variable names and semantics independently even when parsing succeeds.
+
 Defer further parked-chat work. Prioritize bounded local assignments supervised
 by a cloud parent. Keep the parent responsible for decomposition, checking the
 returned evidence, retry decisions and the final merge. Restrict workers to
