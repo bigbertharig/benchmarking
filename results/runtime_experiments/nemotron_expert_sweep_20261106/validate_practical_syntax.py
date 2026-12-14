@@ -4,7 +4,7 @@ import ast
 import json
 import pathlib
 
-root = pathlib.Path("/media/bryan/shared/plans/shoulders/benchmarking/results/runtime_experiments/nemotron_expert_sweep_20261106")
+root = pathlib.Path("/mnt/shared/plans/shoulders/benchmarking/results/runtime_experiments/nemotron_expert_sweep_20261106")
 results = {}
 for label in ("standard6", "standard5", "expert5", "expert4", "expert4_repeat"):
     receipt = json.loads((root / f"{label}_practical.json").read_text())

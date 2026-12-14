@@ -154,7 +154,7 @@ def lease(action, *args):
 
 
 def manager(*args):
-    remote = shlex.join(['python3', '/home/bryan/llm-gateway/tools/rigctl.py', *map(str, args)])
+    remote = shlex.join(['python3', 'llm-gateway/tools/rigctl.py', *map(str, args)])
     result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', 'pi', remote],
                             capture_output=True, text=True, timeout=30)
     if result.returncode:
@@ -201,7 +201,7 @@ def renew_lease(lease_id, owner):
     # The shared shell wrapper intentionally ignores renewal failures for old
     # lanes. This campaign must stop if the Manager cannot renew its claim.
     result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', 'pi',
-                             'python3', '/home/bryan/llm-gateway/tools/rigctl.py',
+                             'python3', 'llm-gateway/tools/rigctl.py',
                              'renew', lease_id, '--owner', owner, '--ttl', '600'],
                             capture_output=True, text=True, timeout=30)
     if result.returncode:

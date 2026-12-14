@@ -1,0 +1,13 @@
+{
+ "start": "2026-12-13T20:27:31.696667+00:00",
+ "finish": "2026-12-13T20:39:58.634699+00:00",
+ "results": {
+  "prose64": "pass",
+  "prose256": "pass",
+  "code256": "pass",
+  "code2048": "pass"
+ },
+ "exit": 0,
+ "restoration": "restored",
+ "error": null
+}

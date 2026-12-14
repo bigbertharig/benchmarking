@@ -1,0 +1,14 @@
+{
+  "schema": "gpu-rig-compatible-set/1",
+  "revisions": {
+    "benchmarking": "214bee5230dd2d127382fa7577e6b7d8fa7119fd",
+    "llm-harness": "a7c11ad86350759c3a5e8ec23f03c04c436334f4",
+    "llm-gateway": "a1c1383ebb2213005b610fe0a72ab400905e78e2",
+    "llm_orchestration": "5af684f41e90fbbcef1409e029879947da9344f6"
+  },
+  "artifacts": {
+    "model-library": "b314d9d0cc7fe7616b852c09e2854b7c4bbf825dad28e29b8b6c21835718ab8a",
+    "tool-catalog": "5d94c30b3229f4358a02875d066f11928c231dc6468dc6bbe1763f99abfe6191"
+  },
+  "note": "Source set with deterministic tests and live B3 owner-guard acceptance on 2026-11-25. Each product remains independently usable. Artifact checks apply only to connected capabilities."
+}

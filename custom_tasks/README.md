@@ -66,10 +66,10 @@ A/B prompt profile switch:
 
 ```bash
 # A profile (baseline)
---prompt-profiles /media/bryan/shared/plans/shoulders/benchmarking/custom_tasks/model_prompt_profiles.json
+--prompt-profiles /mnt/shared/plans/shoulders/benchmarking/custom_tasks/model_prompt_profiles.json
 
 # B profile (failure-tuned variant)
---prompt-profiles /media/bryan/shared/plans/shoulders/benchmarking/custom_tasks/model_prompt_profiles_B.json
+--prompt-profiles /mnt/shared/plans/shoulders/benchmarking/custom_tasks/model_prompt_profiles_B.json
 ```
 
 ## History

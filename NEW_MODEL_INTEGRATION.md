@@ -1,8 +1,8 @@
 # New Model Integration Playbook
 
 The process for taking a new model from research to published scores (Part 1, current), and the log of
-past integrations (Part 2, history). Rewritten 2026-10-23 for how the rig runs now: every load goes
-through the rig manager (llm-gateway), Phases 3-6 run as a lane, and the Phase 9A suite branch as a campaign, both
+past integrations (Part 2, history). Rewritten 2026-10-23 for how the rig runs now: Orchestration owns
+rig admission and loading, Phases 3-6 run as a lane, and the Phase 9A suite branch as a campaign, both
 started as runs in the rig's report.
 
 **Required first step for a new model:** complete [MODEL_RESEARCH_GATE.md](MODEL_RESEARCH_GATE.md)
@@ -13,6 +13,12 @@ models already in the registry keep their existing evidence and can receive retr
 notes without repeating integration.
 
 ## Default path: onboarding, then suites
+
+For new workload measurements after the loading gate, choose [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) by
+intended task. Start with 4K or 8K for a short worker, 16K for a general
+screen and 32K or 64K for a long local conversation. Larger cases are
+optional. Preserve model-specific fit limits, Phase 8 fractional recall
+and published suite budgets. Rig setup itself requires only Orchestration.
 
 Treat these as separate jobs. **Onboarding** establishes an exact model/quant's
 working load profile; **benchmarking** measures its capabilities using that
@@ -774,10 +780,10 @@ Cards: GPU0, RTX 3090 Ti | GGUF: `Qwen4-35B-A3B-Q4_K_M.gguf` (36,007,915,136 byt
 - Phase 7: no A/B run; keep the registered `--reasoning off` baseline for the initial comparison. Revisit settings if full suites confirm a weakness.
 - Phase 8: 188416-token GPU0 load and 10%/90% final-answer recall passed. The 90% probe sent 180281 prompt tokens, recalled the code, and took 84.0 s to first token: `results/runtime_experiments/qwen4_35b_a3b_capacity_g0_ctx188416_20261204.json`.
 - Phase L: `ready_for_benchmark` on GPU0, default 16K and tested solo-card limit 188416. Trained context 1048576 is preserved in the registry and is not a deployment claim. Phase 9 suites, multi-chat admission formula, and Strata/split experiments are independent follow-ups.
-- Phase 9A: full six-block campaign qwen4-35b-phase9a-full-v2-20261204 completed with all blocks successful. The first submission used the wrong rig runner path and exited before any suite; v2 used the rig checkout. Receipt: /home/bryan/llm_orchestration/shared/logs/benchmarks/campaigns/history/qwen4_35b_phase9a_full_20261204/qwen4-35b-phase9a-full-v2-20261204/status.json.
+- Phase 9A: full six-block campaign qwen4-35b-phase9a-full-v2-20261204 completed with all blocks successful. The first submission used the wrong rig runner path and exited before any suite; v2 used the rig checkout. Receipt: /home/riguser/llm_orchestration/shared/logs/benchmarks/campaigns/history/qwen4_35b_phase9a_full_20261204/qwen4-35b-phase9a-full-v2-20261204/status.json.
 - Full Qwen4 scores: GSM8K 0.98/50; BBH 0.897/1350; DROP exact match 0.20, F1 0.3842, flexible contained-answer 0.90/50; IFEval prompt strict 0.80/50; MMLU-Pro 0.7179/280. HumanEval base/plus 0.9329/0.8902 (164); MBPP base/plus 0.8889/0.7593 (378). Pipeline passed all 6 cases; runtime passed all 4 groups. Geoimport averaged 0.8727, below the 0.90 PASS marker because Brazil spine plan scored 0.3636; the other four cases scored 1.00.
 - Qwen3.6 35B-A3B Q4_M validated baseline: GSM8K 0.94, BBH 0.9104, DROP exact 0.82 and flexible 0.88, IFEval prompt strict 0.86, MMLU-Pro 0.7821. HumanEval base/plus 0.9207/0.8902 and MBPP base/plus 0.9074/0.7672. Its Brazil spine plan scored 0.8788. Dates and runtimes differ, so this is directional rather than a paired same-runtime comparison. Qwen4 DROP samples frequently contain correct answers inside longer explanations; 35 of 50 were rescued by the flexible containment check, so investigate concise-answer prompting before treating the exact score as a knowledge failure.
-- Phase 7 diagnostic (2026-12-04): the full geoimport prep-plan response was cut mid-string at the registered profile limit of 512 output tokens; the suite default is 2048. Replaying only GP-001 through the same managed Qwen4 load with max_tokens 2048 and no ledger record produced valid complete JSON, 15/17 concept groups, and score 0.9394 versus 0.3636 at 512. Receipt: /home/bryan/llm_orchestration/shared/logs/benchmarks/bench-geoimport/history/bench-geoimport_qwen4_35b-a3b_qwen4_35b_geo_mt2048_diag_20261204/final_summary.json. This is one case, not a full campaign rescore. The managed load was unloaded and leases cleared.
+- Phase 7 diagnostic (2026-12-04): the full geoimport prep-plan response was cut mid-string at the registered profile limit of 512 output tokens; the suite default is 2048. Replaying only GP-001 through the same managed Qwen4 load with max_tokens 2048 and no ledger record produced valid complete JSON, 15/17 concept groups, and score 0.9394 versus 0.3636 at 512. Receipt: /home/riguser/llm_orchestration/shared/logs/benchmarks/bench-geoimport/history/bench-geoimport_qwen4_35b-a3b_qwen4_35b_geo_mt2048_diag_20261204/final_summary.json. This is one case, not a full campaign rescore. The managed load was unloaded and leases cleared.
 - DROP receipt audit: 50 matched questions used the same system prompt as the Qwen3.6 baseline. Qwen4 answers averaged 14.3 words, Qwen3.6 1.2; Qwen4 exact match 0.20 and flexible containment 0.90. The prompt says to give a short answer when requested, but DROP questions do not explicitly request brevity. Test a stronger answer-span instruction before changing the registry.
 - MMLU-Pro receipt audit: all 280 examples and prompt hashes match the Qwen3.6 run; no empty Qwen4 answers. The 0.7179 versus 0.7821 custom-extract gap is not an obvious dataset or extractor mismatch.
 - Runtime route regression: after the b12977 CUDA promotion and catalog sync, managed AMD-only 7B and NVIDIA+AMD 14B checks passed on their separate pinned images, with observed layer placement, answers, guard ok, and empty leases after unload. This validates routing, not Qwen4 on AMD; see Orchestration docs/MANAGED_AMD_LIFECYCLE_20261202.md.

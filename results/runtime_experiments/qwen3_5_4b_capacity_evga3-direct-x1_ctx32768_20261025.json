@@ -212,7 +212,7 @@
   "card_details": [
     {
       "gpu": 2,
-      "uuid": "GPU-d24dca6a-b19f-2018-57b7-15a79466efdf",
+      "uuid": "GPU-fixture-03",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x61633842",
       "board": "EVGA",

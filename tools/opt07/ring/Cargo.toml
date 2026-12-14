@@ -1,0 +1,7 @@
+[package]
+name = "cpu-ring"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+mesh-engine = {path="../carillon-9f838724/crates/mesh-engine"}

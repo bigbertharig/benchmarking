@@ -22,7 +22,7 @@ def main():
         numbers = "|".join(map(str, layers))
         mapping.append(f"blk[.]({numbers})[.]ffn_(up|down|gate)_exps[.]weight=CUDA{card}")
     argv = [
-        "/home/bryan/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh",
+        "/home/riguser/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh",
         "--name", f"coder-sweep-{a.layout}-{a.port}",
         "--model", "/data/model-hotset/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf",
         "--port", str(a.port),

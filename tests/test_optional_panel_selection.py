@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED = Path("/media/bryan/shared/plans/shoulders/benchmarking")
+SHARED = Path("/mnt/shared/plans/shoulders/benchmarking")
 
 
 def load(path, name):

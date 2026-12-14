@@ -7,9 +7,9 @@ Companion docs:
 - [BENCHMARK_LESSONS_LEARNED.md](BENCHMARK_LESSONS_LEARNED.md) — debugging narratives and tuning histories
 
 Machine-readable sources:
-- generated score ledger: `/media/bryan/shared/logs/benchmarks/MODEL_BENCHMARK_REFERENCE.md`
-- raw records: `/media/bryan/shared/logs/benchmarks/model_benchmark_records.jsonl`
-- scoreboard JSON: `/media/bryan/shared/plans/shoulders/benchmarking/results/model_library_scoreboard.json`
+- generated score ledger: `/mnt/shared/logs/benchmarks/MODEL_BENCHMARK_REFERENCE.md`
+- raw records: `/mnt/shared/logs/benchmarks/model_benchmark_records.jsonl`
+- scoreboard JSON: `/mnt/shared/plans/shoulders/benchmarking/results/model_library_scoreboard.json`
 
 ## Family Summary Tables
 

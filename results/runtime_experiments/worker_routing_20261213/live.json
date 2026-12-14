@@ -1,0 +1,41 @@
+[
+  {
+    "parent_route": "cloud/codex",
+    "child_route": "gpu-rig/harness-qwen38-27b",
+    "child_context": 226048,
+    "child_model": "qwen3.8:27b",
+    "tool_mode": "none",
+    "exit_code": 0,
+    "roster_stable": true,
+    "case": "mcp",
+    "first_line": "if i < 0 or i >= len(xs): return None",
+    "last_line": "Verification: Static analysis of index boundary logic. No runtime tests performed.",
+    "correct_fix": true
+  },
+  {
+    "parent_route": "cloud/codex",
+    "child_route": "gpu-rig/harness-qwen38-27b",
+    "child_context": 226048,
+    "child_model": "qwen3.8:27b",
+    "tool_mode": "none",
+    "exit_code": 0,
+    "roster_stable": true,
+    "case": "cache",
+    "first_line": "if cached is not None: return cached",
+    "last_line": "No code execution environment was available to run the test case; verification is based on static analysis of Python language semantics.",
+    "correct_fix": true
+  },
+  {
+    "parent_route": "cloud/codex",
+    "child_route": "gpu-rig/harness-qwen38-27b",
+    "child_context": 226048,
+    "child_model": "qwen3.8:27b",
+    "tool_mode": "none",
+    "exit_code": 0,
+    "roster_stable": true,
+    "case": "log",
+    "first_line": "a, c, d",
+    "last_line": "Jobs whose last attempt failed are **b** and **c**.",
+    "correct_fix": false
+  }
+]

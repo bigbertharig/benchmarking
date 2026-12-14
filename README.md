@@ -1,5 +1,7 @@
 # Benchmarking
 
+[Five active projects](docs/EXPERIMENT_WORKSPACE.md#five-active-projects) | [Credits and updates](EXTERNAL_REPOS.md#upstream-watch) | [Optional GPU experiments](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md)
+
 Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, roles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
 
 `load_recipes.json` records evidence-linked configurations. Reviewed model profiles become Gateway offers through its explicit offer generator and sync; a research recipe ID alone never launches a runtime.

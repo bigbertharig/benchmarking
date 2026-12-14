@@ -261,7 +261,7 @@ Before building containers:
 - `docker run --gpus all` sees all 6 GPUs (1x 3090 Ti + 5x 1060 6GB)
 - `docker run --gpus "device=1"` correctly isolates a single GTX 1060 (sm_61, 6144 MiB)
 - CUDA 13.0 reported inside container (from host driver 580.126.09)
-- User `bryan` added to `docker` group
+- User `riguser` added to `docker` group
 
 ## Running A Full Benchmark
 

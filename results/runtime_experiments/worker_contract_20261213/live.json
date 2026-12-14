@@ -1,0 +1,20 @@
+[
+  {
+    "child_model": "qwen3.8:27b",
+    "child_route": "gpu-rig/harness-qwen38-27b",
+    "parent_route": "cloud/codex",
+    "result_format": "python_expression",
+    "exit_code": 0,
+    "roster_stable": true,
+    "answer": "cached is not None"
+  },
+  {
+    "child_model": "qwen3.8:27b",
+    "child_route": "gpu-rig/harness-qwen38-27b",
+    "parent_route": "cloud/codex",
+    "result_format": "json_object",
+    "exit_code": 0,
+    "roster_stable": true,
+    "answer": "{\"port\": 8181, \"debug\": false}"
+  }
+]

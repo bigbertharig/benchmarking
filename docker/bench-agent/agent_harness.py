@@ -147,7 +147,7 @@ def execute_tool(tool: dict[str, Any], arguments: dict[str, Any], state: ToolSta
     return {"ok": True, **result}
 
 
-def chat_completion(base_url: str, payload: dict[str, Any], timeout: int) -> dict[str, Any]:
+def chat_completion(base_url: str, payload: dict[str, Any], timeout: int, *, measurements=None) -> dict[str, Any]:
     request = urllib.request.Request(
         f"{base_url.rstrip('/')}/v1/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
@@ -161,6 +161,13 @@ def chat_completion(base_url: str, payload: dict[str, Any], timeout: int) -> dic
     message = choices[0].get("message")
     if not isinstance(message, dict):
         raise RuntimeError("chat completion response missing message")
+    if measurements is not None:
+        usage = decoded.get("usage") or {}
+        measurements.append({
+            "prompt": usage.get("prompt_tokens"),
+            "output": usage.get("completion_tokens"),
+            "finish": choices[0].get("finish_reason"),
+        })
     return message
 
 
@@ -255,6 +262,7 @@ def run_case(
     timeout: int,
     max_steps: int,
     max_tokens: int,
+    measure_usage: bool = False,
 ) -> dict[str, Any]:
     sandbox.mkdir(parents=True, exist_ok=True)
     messages: list[dict[str, Any]] = [
@@ -280,7 +288,11 @@ def run_case(
         if tools:
             payload["tools"] = [public_tool(tool) for tool in tools]
             payload["tool_choice"] = "auto"
-        message = chat_completion(base_url, payload, timeout)
+        if measure_usage:
+            message = chat_completion(base_url, payload, timeout,
+                                      measurements=trace.setdefault("turns", []))
+        else:
+            message = chat_completion(base_url, payload, timeout)
         trace["messages"].append(message)
         calls = parse_tool_calls(message)
         if not calls:

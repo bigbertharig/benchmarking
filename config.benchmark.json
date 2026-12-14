@@ -1,11 +1,4 @@
 {
-  "_generated_by": "setup.py",
-  "_generated_at": "2026-02-11T13:00:43.703028",
-  "_discovery_mode": "standard",
-  "_hardware": {
-    "hostname": "bryan-System-Product-Name",
-    "gpu_count": 5
-  },
   "shared_path": "../",
   "permissions_path": "permissions/",
   "runtime_backend": "llama",

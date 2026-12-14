@@ -1,5 +1,10 @@
 # GPU qualification suite
 
+For comparative inference after qualification, see the
+[context ladder](INFERENCE_RESEARCH.md#context-workload-ladder).
+Keep the thermal phases, timed stress, minimum prompt size and occupied-memory
+thresholds in the hardware plan. Character counts are not token counts.
+
 Benchmarking owns this operator-run workload and its evidence. Orchestration
 owns card admission, device mapping, power policy, runtime launch, and the
 accelerator-telemetry/1 sensor command. The model is a fixed load stimulus.

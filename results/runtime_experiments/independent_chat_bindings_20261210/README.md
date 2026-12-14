@@ -1,7 +1,7 @@
 # Native independent chat bindings — 2026-12-10
 
 This receipt covers the b12977 native prototype in
-`/home/bryan/llama.cpp`, branch `feature/independent-chat-bindings`, based on
+`/home/riguser/llama.cpp`, branch `feature/independent-chat-bindings`, based on
 commit `1579b02545274244eb159d204218d8dfab37baf0`. The model binding remains
 fixed while a second `llama_context` owns its mutable attention, indexer and
 recurrent state on one explicitly selected GGML backend device.

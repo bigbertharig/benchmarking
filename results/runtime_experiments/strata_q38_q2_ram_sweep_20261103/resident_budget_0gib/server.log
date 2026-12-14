@@ -143,7 +143,7 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/data/bench-staging/strata-v0.2.10/control/serve/server.py", line 1241, in __init__
     raise EngineDied(why + (f" (see {log})" if log else "") + note +
-EngineDied: the engine exited before it was ready (see /home/bryan/.local/state/strata/launch/q2_0-8k.engine.log)
+EngineDied: the engine exited before it was ready (see /home/riguser/.local/state/strata/launch/q2_0-8k.engine.log)
 the engine process ended: exit code 2
 the engine log's last lines:
   [strata] 2026-11-03 02:24:37 engine started: /data/bench-staging/strata-v0.2.10/components/engine/0.1.56-linux-x86_64-cuda-cuda13/strata --serve --pack /data/bench-staging/strata-v0.2.10/data/packs/q2_0 --native /data/model-hotset/qwen3.8-flash-next-q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf --ple-gguf /data/model-hotset/qwen3.8-flash-next-q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf --expert-profile /data/bench-staging/strata-v0.2.10/control/data/expert-profile.bin --expert-cache auto --prefill auto --spec 4 --max-context 8192 --resident-experts --resident-budget-gib 0

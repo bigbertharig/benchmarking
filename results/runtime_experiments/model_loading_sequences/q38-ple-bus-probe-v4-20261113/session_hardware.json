@@ -8,7 +8,7 @@
       "name": "NVIDIA GeForce RTX 3090 Ti",
       "root_port": "00:01.0",
       "total_mb": 24564,
-      "uuid": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+      "uuid": "GPU-fixture-01",
       "via": []
     },
     {
@@ -19,7 +19,7 @@
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "root_port": "00:1b.5",
       "total_mb": 6144,
-      "uuid": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
+      "uuid": "GPU-fixture-02",
       "via": []
     },
     {
@@ -30,7 +30,7 @@
       "name": "NVIDIA GeForce GTX 1070",
       "root_port": "00:1b.7",
       "total_mb": 8192,
-      "uuid": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+      "uuid": "GPU-fixture-07",
       "via": []
     },
     {
@@ -41,7 +41,7 @@
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "root_port": "00:1d.0",
       "total_mb": 6144,
-      "uuid": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+      "uuid": "GPU-fixture-04",
       "via": []
     },
     {
@@ -52,7 +52,7 @@
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "root_port": "00:1d.2",
       "total_mb": 6144,
-      "uuid": "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225",
+      "uuid": "GPU-fixture-05",
       "via": []
     },
     {
@@ -63,25 +63,25 @@
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "root_port": "00:1d.3",
       "total_mb": 6144,
-      "uuid": "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57",
+      "uuid": "GPU-fixture-06",
       "via": []
     }
   ],
   "held_gpu_ids": [],
   "observed_at": "2026-11-13T12:33:43",
-  "rig_host": "bryan-GPU-Rig",
+  "rig_host": "riguser-GPU-Rig",
   "roles": {
     "pascal6": {
       "bus": "03:00.0",
       "index": 1,
       "name": "NVIDIA GeForce GTX 1060 6GB",
-      "uuid": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c"
+      "uuid": "GPU-fixture-02"
     },
     "pascal8": {
       "bus": "0D:00.0",
       "index": 2,
       "name": "NVIDIA GeForce GTX 1070",
-      "uuid": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519"
+      "uuid": "GPU-fixture-07"
     }
   },
   "schema": 1,

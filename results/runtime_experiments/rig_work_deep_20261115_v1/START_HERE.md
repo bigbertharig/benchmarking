@@ -6,12 +6,12 @@ Run: `rig_work_deep_20261115_v1`; status: **passed**; observed: 2026-11-15T23:57
 
 | Host GPU | Card | VRAM MiB | PCI bus | UUID |
 |---:|---|---:|---|---|
-| 0 | NVIDIA GeForce RTX 3090 Ti | 24564 | 01:00.0 | `GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb` |
-| 1 | NVIDIA GeForce GTX 1060 6GB | 6144 | 03:00.0 | `GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c` |
-| 2 | NVIDIA GeForce GTX 1070 | 8192 | 0D:00.0 | `GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519` |
-| 3 | NVIDIA GeForce GTX 1060 6GB | 6144 | 10:00.0 | `GPU-6073db94-dca6-ba6c-88fb-61f09ff11436` |
-| 4 | NVIDIA GeForce GTX 1060 6GB | 6144 | 11:00.0 | `GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225` |
-| 5 | NVIDIA GeForce GTX 1060 6GB | 6144 | 12:00.0 | `GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57` |
+| 0 | NVIDIA GeForce RTX 3090 Ti | 24564 | 01:00.0 | `GPU-fixture-01` |
+| 1 | NVIDIA GeForce GTX 1060 6GB | 6144 | 03:00.0 | `GPU-fixture-02` |
+| 2 | NVIDIA GeForce GTX 1070 | 8192 | 0D:00.0 | `GPU-fixture-07` |
+| 3 | NVIDIA GeForce GTX 1060 6GB | 6144 | 10:00.0 | `GPU-fixture-04` |
+| 4 | NVIDIA GeForce GTX 1060 6GB | 6144 | 11:00.0 | `GPU-fixture-05` |
+| 5 | NVIDIA GeForce GTX 1060 6GB | 6144 | 12:00.0 | `GPU-fixture-06` |
 
 ## Measured limits
 

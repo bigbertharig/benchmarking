@@ -11,7 +11,7 @@
   "comparison_group": "powercap-sweep-512gen-v1"
  },
  "tool": "llm-gateway tools/power_cap_sweep.py",
- "raw_output": "/home/bryan/rig_stress/power_cap_20261021_122722",
+ "raw_output": "/home/riguser/rig_stress/power_cap_20261021_122722",
  "setup": {
   "gpu": 0,
   "card": "RTX 3090 Ti",

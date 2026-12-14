@@ -1,5 +1,5 @@
 {
-  "receipt": "/home/bryan/benchmarking/results/vision/local-full48-pix2pix-3090ti-20261120-gpu.jsonl",
+  "receipt": "/home/riguser/benchmarking/results/vision/local-full48-pix2pix-3090ti-20261120-gpu.jsonl",
   "gpu_index": 0,
   "samples": 19,
   "first_sample_at": "2026-11-20T10:52:10.629542+00:00",

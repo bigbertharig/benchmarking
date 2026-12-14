@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-03-05T20:47:27.667029",
-  "catalog_path": "/media/bryan/shared/plans/shoulders/benchmarking/benchmark_catalog.json",
-  "status_path": "/media/bryan/shared/plans/shoulders/benchmarking/benchmark_status.json",
+  "catalog_path": "/mnt/shared/plans/shoulders/benchmarking/benchmark_catalog.json",
+  "status_path": "/mnt/shared/plans/shoulders/benchmarking/benchmark_status.json",
   "counts": {
     "blocked": 8,
     "implemented": 3,

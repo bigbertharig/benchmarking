@@ -1260,7 +1260,7 @@
     "private_control": {
       "family": "internal",
       "origin": "internal",
-      "purpose": "SSH commands to other trusted 10.0.0.0/24 hosts in Full mode",
+      "purpose": "SSH commands to other trusted local hosts in Full mode",
       "source_bundle": "internal",
       "tools": [
         {

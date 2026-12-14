@@ -6,7 +6,7 @@ system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : NEON = 1 | ARM_FMA 
 init: using 5 threads for HTTP server
 start: binding port with default address family
 main: loading model
-srv    load_model: loading model '/media/bryan/shared/models/qwen3.5-4b/Qwen3.5-4B-Q4_K_M.gguf'
+srv    load_model: loading model '/mnt/shared/models/qwen3.5-4b/Qwen3.5-4B-Q4_K_M.gguf'
 common_init_result: fitting params to device memory, for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on
 common_params_fit_impl: getting device memory data for initial parameters:
 common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
@@ -16,7 +16,7 @@ common_params_fit_impl: projected to use 1637 MiB of host memory vs. 8062 MiB of
 common_params_fit_impl: will leave 6425 >= 1024 MiB of system memory, no changes needed
 common_fit_params: successfully fit params to free device memory
 common_fit_params: fitting params to free memory took 1.04 seconds
-llama_model_loader: loaded meta data with 46 key-value pairs and 426 tensors from /media/bryan/shared/models/qwen3.5-4b/Qwen3.5-4B-Q4_K_M.gguf (version GGUF V3 (latest))
+llama_model_loader: loaded meta data with 46 key-value pairs and 426 tensors from /mnt/shared/models/qwen3.5-4b/Qwen3.5-4B-Q4_K_M.gguf (version GGUF V3 (latest))
 llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
 llama_model_loader: - kv   0:                       general.architecture str              = qwen35
 llama_model_loader: - kv   1:                               general.type str              = model

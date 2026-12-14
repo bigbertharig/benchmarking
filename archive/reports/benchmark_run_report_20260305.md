@@ -2,7 +2,7 @@
 
 ## Scope
 - Goal: run individual benchmark tests across loaded models and prep benchmark environment for repeated model swaps.
-- Rig: `10.0.0.3`
+- Rig: `192.0.2.3`
 - Endpoints targeted:
   - Brain: `11434`
   - Single worker: `11436`
@@ -17,7 +17,7 @@
   - Switched to `python -m lm_eval ls tasks`.
   - Updated parser to read table-formatted task output.
 - File:
-  - `/media/bryan/shared/plans/shoulders/benchmarking/run_lm_eval_task.py`
+  - `/mnt/shared/plans/shoulders/benchmarking/run_lm_eval_task.py`
 
 2. `run_lm_eval_task.py` used legacy run invocation assumptions
 - Symptom: harness invocation mismatch and repeated early failures.
@@ -26,7 +26,7 @@
   - Added `--apply-chat-template` pass-through option.
   - Default backend moved to `local-chat-completions`.
 - File:
-  - `/media/bryan/shared/plans/shoulders/benchmarking/run_lm_eval_task.py`
+  - `/mnt/shared/plans/shoulders/benchmarking/run_lm_eval_task.py`
 
 3. Ollama API compatibility gap for loglikelihood/multiple-choice tasks
 - Symptom:
@@ -46,7 +46,7 @@
 
 5. Duplicate model storage consumed root disk
 - Symptom: root filesystem nearly full.
-- Root cause: duplicate blobs in `/usr/share/ollama/.ollama` and `/home/bryan/.ollama`, plus stale import artifact.
+- Root cause: duplicate blobs in `/usr/share/ollama/.ollama` and `/home/riguser/.ollama`, plus stale import artifact.
 - Fix:
   - Removed duplicate root-store blobs that matched user store.
   - Removed stale `/var/lib/ollama-import/qwen2.5-coder-32b`.
@@ -58,9 +58,9 @@
   - Added core/optional requirements split.
   - Kept `requirements.txt` as core wrapper.
 - Files:
-  - `/media/bryan/shared/plans/shoulders/benchmarking/requirements.txt`
-  - `/media/bryan/shared/plans/shoulders/benchmarking/requirements-core.txt`
-  - `/media/bryan/shared/plans/shoulders/benchmarking/requirements-optional.txt`
+  - `/mnt/shared/plans/shoulders/benchmarking/requirements.txt`
+  - `/mnt/shared/plans/shoulders/benchmarking/requirements-core.txt`
+  - `/mnt/shared/plans/shoulders/benchmarking/requirements-optional.txt`
 
 7. Dataset setup needed disk preflight and minor bug fix
 - Symptom: no free-space guard before large dataset pulls; priority repo key typo.
@@ -68,7 +68,7 @@
   - Added `--min-free-gb` preflight (default `20GB`).
   - Fixed priority repo key to `terminal_bench_2`.
 - File:
-  - `/media/bryan/shared/plans/shoulders/benchmarking/setup_benchmark_datasets.py`
+  - `/mnt/shared/plans/shoulders/benchmarking/setup_benchmark_datasets.py`
 
 ## Benchmarks Recorded (This Session)
 

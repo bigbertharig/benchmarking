@@ -135,7 +135,7 @@ All experiments use `json_schema_strict` as the primary canary (13 cases, ~1 min
 
 Quick single-test run command:
 ```bash
-# On rig 10.0.0.3, with model already loaded on target port
+# On rig 192.0.2.3, with model already loaded on target port
 docker run --rm --network host \
   -e BENCHMARK_DISABLE_AUTO_RESERVE=1 \
   -v /mnt/shared:/mnt/shared \

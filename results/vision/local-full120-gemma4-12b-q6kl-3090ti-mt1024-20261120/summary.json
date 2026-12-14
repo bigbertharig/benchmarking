@@ -1,6 +1,6 @@
 {
   "suite": "local-understanding-full-v1",
-  "model": "/home/bryan/model-hotset/gemma-4-12b/gemma-4-12B-it-Q6_K_L.gguf",
+  "model": "/home/riguser/model-hotset/gemma-4-12b/gemma-4-12B-it-Q6_K_L.gguf",
   "max_tokens": 1024,
   "cases": 120,
   "correct": 115,

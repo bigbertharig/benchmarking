@@ -2,7 +2,7 @@
   "started_at": "2026-11-20T10:27:53.318940+00:00",
   "status": "complete",
   "track": "text_to_image",
-  "manifest": "/home/bryan/benchmarking/suites/vision/generation/local-full-v1/cases.jsonl",
+  "manifest": "/home/riguser/benchmarking/suites/vision/generation/local-full-v1/cases.jsonl",
   "manifest_sha256": "b55e62700a15879229a0047834086d2eac7352e2679adbce8700d4dc0fbb2e99",
   "model_dir": "/mnt/shared/models/sdxl-base-1.0",
   "steps": 30,

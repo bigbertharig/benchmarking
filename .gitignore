@@ -51,3 +51,11 @@ Thumbs.db
 !.env.template
 *.key
 *.pem
+
+# Private run workspace may be a directory or a symlink.
+/results/local
+**/repos.local.json
+*.local.env
+
+*.log.gz
+/archive/experiments/20261213/

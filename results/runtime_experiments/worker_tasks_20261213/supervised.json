@@ -1,0 +1,265 @@
+{
+  "audits": [
+    {
+      "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+      "contract": 4,
+      "elapsed": 6.13,
+      "expected": {
+        "errors": [
+          "agent_tool_select",
+          "agent_tool_recovery",
+          "agent_mcp_changed_return",
+          "agent_mcp_ambiguous_names"
+        ],
+        "regressions": []
+      },
+      "accepted": false,
+      "finish": "length",
+      "variant": "audit",
+      "prompt": 427,
+      "output": 256
+    },
+    {
+      "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "contract": 4,
+      "elapsed": 3.73,
+      "expected": {
+        "errors": [
+          "agent_multi_tool"
+        ],
+        "regressions": []
+      },
+      "accepted": false,
+      "finish": "stop",
+      "variant": "audit",
+      "prompt": 402,
+      "output": 32
+    },
+    {
+      "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+      "contract": 4,
+      "elapsed": 1.54,
+      "expected": {
+        "errors": [
+          "agent_tool_select",
+          "agent_tool_recovery",
+          "agent_mcp_changed_return",
+          "agent_mcp_ambiguous_names"
+        ],
+        "regressions": []
+      },
+      "accepted": false,
+      "finish": "stop",
+      "variant": "fast",
+      "prompt": 391,
+      "output": 42
+    },
+    {
+      "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "contract": 4,
+      "elapsed": 3.48,
+      "expected": {
+        "errors": [
+          "agent_multi_tool"
+        ],
+        "regressions": []
+      },
+      "accepted": false,
+      "finish": "stop",
+      "variant": "fast",
+      "prompt": 402,
+      "output": 32
+    },
+    {
+      "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+      "contract": 4,
+      "elapsed": 11.42,
+      "expected": {
+        "errors": [
+          "agent_tool_select",
+          "agent_tool_recovery",
+          "agent_mcp_changed_return",
+          "agent_mcp_ambiguous_names"
+        ],
+        "regressions": []
+      },
+      "accepted": false,
+      "finish": "length",
+      "variant": "retry",
+      "prompt": 427,
+      "output": 512
+    },
+    {
+      "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "contract": 4,
+      "elapsed": 3.52,
+      "expected": {
+        "errors": [
+          "agent_multi_tool"
+        ],
+        "regressions": []
+      },
+      "accepted": false,
+      "finish": "stop",
+      "variant": "retry",
+      "prompt": 402,
+      "output": 32
+    }
+  ],
+  "reviews": {
+    "contract": 4,
+    "elapsed": 12.07,
+    "lanes": [
+      {
+        "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "results": [
+          {
+            "case": "agent_tool_args",
+            "expected": {
+              "id": "agent_tool_args",
+              "forbidden": [],
+              "numeric_match": true
+            },
+            "accepted": false,
+            "finish": "length",
+            "prompt": 444,
+            "output": 256,
+            "queue": 0.0,
+            "seconds": 6.04
+          },
+          {
+            "case": "agent_mcp_ambiguous_names",
+            "expected": {
+              "id": "agent_mcp_ambiguous_names",
+              "forbidden": [
+                "fetch_dataset_metadata"
+              ],
+              "numeric_match": true
+            },
+            "accepted": false,
+            "finish": "length",
+            "prompt": 408,
+            "output": 256,
+            "queue": 6.04,
+            "seconds": 6.03
+          }
+        ]
+      },
+      {
+        "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "results": [
+          {
+            "case": "agent_tool_args",
+            "expected": {
+              "id": "agent_tool_args",
+              "forbidden": [],
+              "numeric_match": true
+            },
+            "accepted": true,
+            "finish": "stop",
+            "prompt": 418,
+            "output": 20,
+            "queue": 0.0,
+            "seconds": 3.01
+          },
+          {
+            "case": "agent_mcp_ambiguous_names",
+            "expected": {
+              "id": "agent_mcp_ambiguous_names",
+              "forbidden": [
+                "fetch_dataset_metadata"
+              ],
+              "numeric_match": true
+            },
+            "accepted": true,
+            "finish": "stop",
+            "prompt": 383,
+            "output": 27,
+            "queue": 3.02,
+            "seconds": 3.23
+          }
+        ]
+      }
+    ]
+  },
+  "brief": {
+    "contract": 4,
+    "elapsed": 6.31,
+    "lanes": [
+      {
+        "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "results": [
+          {
+            "case": "agent_tool_args",
+            "expected": {
+              "id": "agent_tool_args",
+              "forbidden": [],
+              "numeric_match": true
+            },
+            "accepted": true,
+            "finish": "stop",
+            "reasoning_chars": 0,
+            "prompt": 408,
+            "output": 20,
+            "queue": 0.0,
+            "seconds": 1.15
+          },
+          {
+            "case": "agent_mcp_ambiguous_names",
+            "expected": {
+              "id": "agent_mcp_ambiguous_names",
+              "forbidden": [
+                "fetch_dataset_metadata"
+              ],
+              "numeric_match": true
+            },
+            "accepted": true,
+            "finish": "stop",
+            "reasoning_chars": 0,
+            "prompt": 372,
+            "output": 23,
+            "queue": 1.15,
+            "seconds": 1.12
+          }
+        ]
+      },
+      {
+        "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "results": [
+          {
+            "case": "agent_tool_args",
+            "expected": {
+              "id": "agent_tool_args",
+              "forbidden": [],
+              "numeric_match": true
+            },
+            "accepted": true,
+            "finish": "stop",
+            "reasoning_chars": 0,
+            "prompt": 418,
+            "output": 20,
+            "queue": 0.0,
+            "seconds": 3.09
+          },
+          {
+            "case": "agent_mcp_ambiguous_names",
+            "expected": {
+              "id": "agent_mcp_ambiguous_names",
+              "forbidden": [
+                "fetch_dataset_metadata"
+              ],
+              "numeric_match": true
+            },
+            "accepted": true,
+            "finish": "stop",
+            "reasoning_chars": 0,
+            "prompt": 383,
+            "output": 27,
+            "queue": 3.1,
+            "seconds": 3.21
+          }
+        ]
+      }
+    ]
+  }
+}

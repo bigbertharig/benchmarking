@@ -1,5 +1,9 @@
 # Test runner guide for rig experiments
 
+For new model or placement comparisons, select [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) by role. Use the
+same ticket or task fixture and record actual token counts. Preserve the
+original budgets of scored suites, stress tests and historical replays.
+
 Use this guide when a test changes model size, card placement, context depth,
 Strata expert budget, tensor residence, or transfer path. The goal is to put
 the scientific question in a manifest and keep executable code reusable across

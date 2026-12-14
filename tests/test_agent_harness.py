@@ -22,7 +22,7 @@ from agent_harness import (  # noqa: E402
     run_case,
     validate_arguments,
 )
-from run_agent_benchmark import load_cases  # noqa: E402
+from run_agent_benchmark import load_cases, specify_metric_format, worker_metrics, worker_profile  # noqa: E402
 
 
 CASES_PATH = AGENT_DIR / "agent_cases.json"
@@ -71,7 +71,8 @@ class AgentMockHandler(BaseHTTPRequestHandler):
             else:
                 message = {"content": "Observed value: 12.5 celsius"}
 
-        self._send({"choices": [{"message": message}]})
+        self._send({"choices": [{"message": message, "finish_reason": "stop"}],
+                    "usage": {"prompt_tokens": 120, "completion_tokens": 25}})
 
     @staticmethod
     def _tool_call(name: str, arguments: dict, call_id: str) -> dict:
@@ -216,7 +217,48 @@ class AgentHarnessTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=5)
 
+    def test_format_instructions_only_affect_metric_tasks(self):
+        for case in load_cases(CASES_PATH, [], None):
+            before = case["prompt"]
+            specify_metric_format(case)
+            self.assertEqual(before == case["prompt"], case["id"] in {
+                "agent_plan_sequence", "agent_tool_execute", "agent_no_tool_needed"
+            }, case["id"])
+
+    def test_worker_budget_and_visible_answer(self):
+        with self.assertRaises(ValueError):
+            worker_profile("window-32k")
+        profile = worker_profile("worker-4k")
+        turn = dict(prompt=3840, output=256, finish="stop")
+        trace = dict(turns=[turn], score=1, scores={"final_task_success": 1}, messages=[{"content": "ok"}])
+        self.assertTrue(worker_metrics(trace, profile)["accepted"])
+        for field, value in [("prompt", 3841), ("output", 257), ("prompt", None),
+                             ("finish", "length"), ("finish", "tool_calls")]:
+            changed = dict(trace, turns=[dict(turn, **{field: value})])
+            self.assertFalse(worker_metrics(changed, profile)["accepted"])
+        recovered = worker_metrics(dict(trace, score=0.875), profile)
+        self.assertTrue(recovered["task_success"])
+        self.assertFalse(recovered["accepted"])
+        trace["messages"] = [{"reasoning_content": "ok"}]
+        self.assertFalse(worker_metrics(trace, profile)["task_success"])
+        self.assertFalse(worker_metrics(trace, profile)["accepted"])
+
+    def test_worker_cli_is_diagnostic_only(self):
+        cmd = [sys.executable, str(AGENT_DIR / "run_agent_benchmark.py"),
+               "--worker-workload", "worker-8k", "--model", "mock", "--runtime-base", "unused",
+               "--run-name", "probe", "--hardware-id", "mock"]
+        for extra in (["--no-record"], ["--run-class", "smoke"],
+                      ["--no-record", "--run-class", "smoke", "--max-tokens", "99"]):
+            proc = subprocess.run(cmd + extra, capture_output=True, text=True)
+            self.assertIn("worker runs require", proc.stderr)
+
     def test_runner_cli_writes_summary(self) -> None:
+        self.check_summary([])
+
+    def test_worker_cli_writes_summary(self):
+        self.check_summary(["--worker-workload", "worker-8k"])
+
+    def check_summary(self, extra):
         server = ThreadingHTTPServer(("127.0.0.1", 0), AgentMockHandler)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -242,7 +284,7 @@ class AgentHarnessTests(unittest.TestCase):
                         "smoke",
                         "--results-dir",
                         directory,
-                        "--no-record",
+                        "--no-record", *extra,
                     ],
                     check=False,
                     capture_output=True,
@@ -255,6 +297,12 @@ class AgentHarnessTests(unittest.TestCase):
                 self.assertEqual(summary["cases_completed"], 4)
                 self.assertEqual(summary["harness_failures"], 0)
                 self.assertEqual(len(summary["results"]), 4)
+                if extra:
+                    self.assertEqual(summary["worker_profile"]["output_cap"], 512)
+                    self.assertTrue(all(r["within_budget"] for r in summary["results"]))
+                    self.assertTrue(summary["results"][-1]["accepted"])
+                else:
+                    self.assertNotIn("worker_profile", summary)
         finally:
             server.shutdown()
             server.server_close()

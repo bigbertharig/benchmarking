@@ -1,0 +1,13 @@
+--- depth-hostkv.cpp
++++ hostkv.cpp
+@@ -259,7 +259,9 @@
+             ok = !(input >> trailing);
+             if (event=="select") {
+                 int id=-1; std::istringstream value(arg);
+-                ok=ok && !extra.ctx && (value>>id) && value.eof() && id>=0 && id<32;
++                ok=ok && (value>>id) && value.eof() && id>=0 && id<32;
++                // Selection affects the next command only. Keep the live chat intact
++                // so an advanced save can target a separate snapshot.
+                 if(ok) slot=id;
+             } else if(event=="promote") {
+                 ok=ok && extra.ctx && attached=="DEFAULT";

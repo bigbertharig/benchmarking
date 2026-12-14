@@ -27,7 +27,7 @@ def now_stamp() -> str:
 
 
 def default_output_dir() -> str:
-    media_path = Path("/media/bryan/shared/logs/benchmarks")
+    media_path = Path("/mnt/shared/logs/benchmarks")
     if media_path.exists():
         return str(media_path)
     return "/mnt/shared/logs/benchmarks"

@@ -1,0 +1,693 @@
+{
+ "isolate-original": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "453895",
+   "b": "895962"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 32768,
+  "ctx": 33024,
+  "flash": "on",
+  "tokens": 32,
+  "repeat": false,
+  "tests": [
+   [
+    "local0",
+    "local",
+    [
+     32
+    ]
+   ],
+   [
+    "local1",
+    "local",
+    [
+     16,
+     16
+    ]
+   ],
+   [
+    "local2",
+    "local",
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ],
+   [
+    "peer0",
+    "peer",
+    [
+     32
+    ]
+   ],
+   [
+    "peer1",
+    "peer",
+    [
+     16,
+     16
+    ]
+   ],
+   [
+    "peer2",
+    "peer",
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ]
+  ]
+ },
+ "isolate-repeat": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "453895",
+   "b": "895962"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 32768,
+  "ctx": 33024,
+  "flash": "on",
+  "tokens": 32,
+  "repeat": true,
+  "tests": [
+   [
+    "local0",
+    "local",
+    [
+     32
+    ]
+   ],
+   [
+    "local1",
+    "local",
+    [
+     16,
+     16
+    ]
+   ],
+   [
+    "local2",
+    "local",
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ],
+   [
+    "peer0",
+    "peer",
+    [
+     32
+    ]
+   ],
+   [
+    "peer1",
+    "peer",
+    [
+     16,
+     16
+    ]
+   ],
+   [
+    "peer2",
+    "peer",
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ]
+  ]
+ },
+ "extend64": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "453815",
+   "b": "895882"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 65536,
+  "ctx": 65792,
+  "flash": "on",
+  "tokens": 32,
+  "repeat": true,
+  "slot": 0,
+  "tests": [
+   [
+    "four",
+    "local",
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ]
+  ]
+ },
+ "cost4096p10swap0": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425143",
+   "b": "867210"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 56,
+  "repeat": true,
+  "tests": [
+   [
+    "ram4",
+    "ram",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "peer4",
+    "peer",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "ram16",
+    "ram",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "peer16",
+    "peer",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "ram48",
+    "ram",
+    [
+     48,
+     4
+    ]
+   ],
+   [
+    "peer48",
+    "peer",
+    [
+     48,
+     4
+    ]
+   ]
+  ]
+ },
+ "cost4096p90swap0": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425223",
+   "b": "867290"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA3",
+   "b": "CUDA2"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 56,
+  "repeat": true,
+  "tests": [
+   [
+    "peer4",
+    "peer",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "ram4",
+    "ram",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "peer16",
+    "peer",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "ram16",
+    "ram",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "peer48",
+    "peer",
+    [
+     48,
+     4
+    ]
+   ],
+   [
+    "ram48",
+    "ram",
+    [
+     48,
+     4
+    ]
+   ]
+  ]
+ },
+ "cost4096p10swap1": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425143",
+   "b": "867210"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA2",
+   "b": "CUDA3"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 56,
+  "repeat": true,
+  "tests": [
+   [
+    "ram4",
+    "ram",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "peer4",
+    "peer",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "ram16",
+    "ram",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "peer16",
+    "peer",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "ram48",
+    "ram",
+    [
+     48,
+     4
+    ]
+   ],
+   [
+    "peer48",
+    "peer",
+    [
+     48,
+     4
+    ]
+   ]
+  ]
+ },
+ "cost4096p90swap1": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "425223",
+   "b": "867290"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA2",
+   "b": "CUDA3"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 4096,
+  "ctx": 4352,
+  "flash": "on",
+  "tokens": 56,
+  "repeat": true,
+  "tests": [
+   [
+    "peer4",
+    "peer",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "ram4",
+    "ram",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "peer16",
+    "peer",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "ram16",
+    "ram",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "peer48",
+    "peer",
+    [
+     48,
+     4
+    ]
+   ],
+   [
+    "ram48",
+    "ram",
+    [
+     48,
+     4
+    ]
+   ]
+  ]
+ },
+ "cost16384p10swap0": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "437431",
+   "b": "879498"
+  },
+  "pos": 10,
+  "targets": {
+   "a": "CUDA2",
+   "b": "CUDA3"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 16384,
+  "ctx": 16640,
+  "flash": "on",
+  "tokens": 56,
+  "repeat": true,
+  "tests": [
+   [
+    "ram4",
+    "ram",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "peer4",
+    "peer",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "ram16",
+    "ram",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "peer16",
+    "peer",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "ram32",
+    "ram",
+    [
+     32,
+     4
+    ]
+   ],
+   [
+    "peer32",
+    "peer",
+    [
+     32,
+     4
+    ]
+   ]
+  ]
+ },
+ "cost16384p90swap0": {
+  "binary": "/trial/hostkv",
+  "text": "Read the following field notes and remember the observatory code.\n",
+  "pad": "The garden was quiet at dawn. A heron flew over the stream. The archivist recorded light rain and a cool breeze. The western trail reopened after lunch.\n",
+  "markers": {
+   "a": "437511",
+   "b": "879578"
+  },
+  "pos": 90,
+  "targets": {
+   "a": "CUDA2",
+   "b": "CUDA3"
+  },
+  "plans": {
+   "a": [
+    "tiny",
+    "0",
+    ""
+   ],
+   "b": [
+    "ll",
+    "0",
+    ""
+   ]
+  },
+  "depth": 16384,
+  "ctx": 16640,
+  "flash": "on",
+  "tokens": 56,
+  "repeat": true,
+  "tests": [
+   [
+    "peer4",
+    "peer",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "ram4",
+    "ram",
+    [
+     4,
+     4
+    ]
+   ],
+   [
+    "peer16",
+    "peer",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "ram16",
+    "ram",
+    [
+     16,
+     4
+    ]
+   ],
+   [
+    "peer32",
+    "peer",
+    [
+     32,
+     4
+    ]
+   ],
+   [
+    "ram32",
+    "ram",
+    [
+     32,
+     4
+    ]
+   ]
+  ]
+ }
+}

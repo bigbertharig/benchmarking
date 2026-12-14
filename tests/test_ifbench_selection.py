@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "docker/bench-ifbench/run_ifbench.py"
-DATA = Path("/media/bryan/shared/plans/shoulders/benchmarking/repos/ifbench/data/IFBench_test.jsonl")
+DATA = Path("/mnt/shared/plans/shoulders/benchmarking/repos/ifbench/data/IFBench_test.jsonl")
 spec = importlib.util.spec_from_file_location("ifbench_runner", RUNNER)
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)

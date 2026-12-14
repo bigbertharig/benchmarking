@@ -28,7 +28,7 @@ rig. At load completion, the Pi reported 3.75 GiB memory available and about
 first request 18.46 prefill / 2.80 decode tok/s; second 18.57 / 2.83.
 The Pi terminal receipt is `pi_terminal.json` and its server log is
 `pi_server.log`; originals remain in
-`/home/bryan/pi_qwen35_4b_probe_20261027/` on the Pi.
+`/home/riguser/pi_qwen35_4b_probe_20261027/` on the Pi.
 
 The Pi and rig rows are practical placement comparisons, not isolated hardware
 benchmarks. The Pi used an older llama.cpp build and USB hard-drive storage;

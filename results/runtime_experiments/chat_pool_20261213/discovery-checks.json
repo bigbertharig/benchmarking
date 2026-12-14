@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "checks": [
+    "replay",
+    "busy vs capacity",
+    "idle",
+    "reordered and renumbered",
+    "replacement IDs",
+    "empty ID",
+    "duplicate ID",
+    "duplicate PCI",
+    "negative",
+    "impossible",
+    "missing free",
+    "AMD temperature_c=None gives health_exclusion",
+    "AMD temperature_c=85 gives health_exclusion",
+    "AMD backend=other gives no_capacity_match",
+    "AMD model=other gives no_capacity_match",
+    "AMD free_mib=0 gives busy"
+  ],
+  "count": 16,
+  "cases": [
+    "small",
+    "swapped",
+    "cuda14",
+    "mixed14",
+    "hybrid35"
+  ]
+}

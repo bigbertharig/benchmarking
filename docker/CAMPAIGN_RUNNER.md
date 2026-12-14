@@ -81,7 +81,7 @@ repeated LLM status calls:
 
 ```bash
 python3 scripts/integration/wait_for_campaign_completion.py \
-  /media/bryan/shared/logs/benchmarks/campaigns/history/candidate_screen/RUN_ID/status.json
+  /mnt/shared/logs/benchmarks/campaigns/history/candidate_screen/RUN_ID/status.json
 ```
 
 Start the waiter after the run creates its status directory. Gateway does not

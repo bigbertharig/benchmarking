@@ -1,5 +1,5 @@
 {
-  "model_dir": "/home/bryan/model-hotset/step3-vl-10b",
+  "model_dir": "/home/riguser/model-hotset/step3-vl-10b",
   "verified_at": "2026-11-20T10:40:30.015567+00:00",
   "status": "complete",
   "verified_files": [

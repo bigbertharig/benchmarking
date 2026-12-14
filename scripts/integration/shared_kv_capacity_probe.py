@@ -155,7 +155,7 @@ def main() -> int:
     parser.add_argument("--parent-gpu", type=int, default=0)
     parser.add_argument("--worker-gpus", type=parse_ints, default=parse_ints("1,3,4,5"))
     parser.add_argument("--curve-contexts", type=parse_ints,
-                        default=parse_ints("16384,32768,65536,131072,196608,262144"))
+                        help="explicit reservation sizes, default to ladder windows within the cap")
     parser.add_argument("--context-cap", type=int, default=262144)
     parser.add_argument("--worker-reserve-mib", type=int, default=272)
     parser.add_argument("--parent-reserve-mib", type=int, default=512)
@@ -171,6 +171,15 @@ def main() -> int:
         parser.error(f"shared-KV server is missing: {binary}")
     if args.parent_gpu in args.worker_gpus:
         parser.error("parent GPU cannot also be a worker GPU")
+    if args.curve_contexts is None:
+        if __package__:
+            from .context_workloads import capacity_windows
+        else:
+            from context_workloads import capacity_windows
+        try:
+            args.curve_contexts = capacity_windows(args.context_cap)
+        except ValueError as exc:
+            parser.error(str(exc))
     if any(ctx < 16384 or ctx > args.context_cap for ctx in args.curve_contexts):
         parser.error("curve contexts must be within 16384..context-cap")
 

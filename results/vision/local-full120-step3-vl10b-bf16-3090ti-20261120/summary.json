@@ -1,6 +1,6 @@
 {
   "suite": "local-understanding-full-v1",
-  "model": "/home/bryan/model-hotset/step3-vl-10b",
+  "model": "/home/riguser/model-hotset/step3-vl-10b",
   "cases": 120,
   "correct": 108,
   "schema_rate": 0.9833333333333333,

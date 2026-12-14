@@ -27,8 +27,8 @@
     }
   ],
   "host_gpu_uuids": {
-    "0": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
-    "1": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
-    "3": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436"
+    "0": "GPU-fixture-01",
+    "1": "GPU-fixture-02",
+    "3": "GPU-fixture-04"
   }
 }

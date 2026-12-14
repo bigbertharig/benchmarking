@@ -3,7 +3,7 @@
   "observed_at": "2026-11-06T21:07:00.876567+00:00",
   "files": [
     {
-      "path": "/media/bryan/shared/models/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf",
+      "path": "/mnt/shared/models/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf",
       "bytes": 45531949088,
       "tensor_count": 843
     }
