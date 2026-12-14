@@ -122,3 +122,31 @@ Gateway checkout's tools and src directories on PYTHONPATH for tests.
 Set `CPU_BUILD_DIR` to override the directory containing tok14 and stage-qwen
 and `CPU_CHAT_DIR` to select the directory containing specs.json. Include
 llama.cpp's gguf-py on PYTHONPATH and use a Python environment with NumPy.
+
+## Worker-to-worker compression
+
+Rebuild with `bash build.sh` before using this controller. The worker start marker changed to reject an older binary. All workers in a group use the same mode. The controller passes the mode with each step. Set `TP_WIRE` on the controller. Defaults remain `fp32` with the original thread scheduling.
+
+| Mode | Transfer | CPU scheduling |
+|---|---|---|
+| fp32 | Full FP32 partial sums | New threads per graph |
+| fp16 | FP16 partial sums | New threads per graph |
+| q8 | Signed 8-bit blocks with one FP32 scale per 64 elements | New threads per graph |
+| fp32-pool | Full FP32 partial sums | Reuse threads and work buffer |
+| fp16-pool | FP16 partial sums | Reuse threads and work buffer |
+| q8-pool | 8-bit blocks as above | Reuse threads and work buffer |
+| scatter-pool | Exact FP32 reduce-scatter and all-gather | Reuse threads and work buffer |
+
+The network mode leaves GGUF weights and KV storage unchanged. Lossy modes round both local and remote contributions at each reduction step so every peer computes the same result. Token IDs and winning scores stay full precision. FP16 values outside its finite range stop the trial. Use FP32 when token agreement matters.
+
+Use the 4B four-worker plan from Parallel decode above. Start a fresh result directory for each comparison. The optional mode list starts with fp32. The sweep uses 648 MHz ceilings and four threads per phase. It runs one free generation per mode and three matched-history rounds in varying order on the same loaded shards.
+
+```bash
+g++ -O3 -std=c++17 -march=armv8-a -pthread -Wall -Wextra -Werror test_wire.cpp -o "$job/test_wire"
+"$job/test_wire"
+python3 -B -m unittest test_pipeline test_tensor test_wire_report
+TP_RAM=1 CHAT14_PLAN="$job/shards/plan.json" "$py" -B wire_trial.py "$job/wire" fp32 fp16 q8 fp32-pool fp16-pool q8-pool
+python3 -B wire_report.py "$job/wire" > "$job/wire.csv"
+```
+
+For the separate lossless comparison use `fp32 fp32-pool scatter-pool`. The verifier supports the four-way Qwen3 4B and 8B placements. Only use the experiment on a trusted LAN. Check the exclusions at the top of this document before launching.

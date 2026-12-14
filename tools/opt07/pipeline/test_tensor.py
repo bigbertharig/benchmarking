@@ -71,6 +71,7 @@ class Tensor(unittest.TestCase):
 
     def test_peer_disagreement(self):
         s=Session.__new__(Session)
+        s.wire="fp32"
         s.geometry=(2560,32,36,151936)
         s.groups=[[0,1]]
         s.procs=[Mock(),Mock()]
