@@ -229,3 +229,14 @@ with a tie in the third. Short-first 27B had the lowest median of mean
 job completion times in those mixes. On a seeded planner repair, JSON
 mode fixed formatting but missed a zero divisor once. Keep routing
 experimental until held-out tasks verify correctness and retry costs.
+
+## December 14 analyzer review
+
+[Eight repository claims](../results/runtime_experiments/worker_reviews_20261214/README.md)
+showed a shared false verdict even with matching citations. Reading the
+literal in code resolved it. On the remaining seven claims, adaptive
+dispatch reduced median batch time from 9.81 to 8.73 seconds, with one
+wrong citation across four repetitions. The 27B queue had perfect
+citations on that subset. Keep deterministic checks first and retain
+27B as the baseline. Test selective second opinions on unresolved claims
+with measured correction costs before changing service defaults.

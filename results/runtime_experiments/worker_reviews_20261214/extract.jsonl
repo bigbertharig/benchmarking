@@ -1,0 +1,6 @@
+{"job": 0, "role": 0, "wait": 0.00017, "service": 1.04487, "answer": "{\"state\": \"candidate\", \"line\": 75}", "finish": "stop", "tokens": 832, "output": 14}
+{"job": 0, "role": 1, "wait": 0.00051, "service": 3.20779, "answer": "{\"state\": \"candidate\", \"line\": 75}", "finish": "stop", "tokens": 843, "output": 14}
+{"job": 1, "role": 0, "wait": 3.20855, "service": 1.04879, "answer": "{\"state\": \"candidate\", \"line\": 75}", "finish": "stop", "tokens": 838, "output": 14}
+{"job": 1, "role": 1, "wait": 3.20841, "service": 3.21046, "answer": "{\"state\": \"candidate\", \"line\": 75}", "finish": "stop", "tokens": 849, "output": 14}
+{"job": 2, "role": 0, "wait": 6.41915, "service": 1.03552, "answer": "{\"state\": \"candidate\", \"line\": 75}", "finish": "stop", "tokens": 835, "output": 14}
+{"job": 2, "role": 1, "wait": 6.41898, "service": 3.22097, "answer": "{\"state\": \"candidate\", \"line\": 75}", "finish": "stop", "tokens": 846, "output": 14}
