@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
     ggml_threadpool_t pool=nullptr;
     vector<uint8_t> workspace;
     int active=0;
-    int ready=12346;
+    int ready=12347;
     send(&ready,4);
     int hdr[3];
     while (fread(hdr,4,3,stdin)==3) {
@@ -91,8 +91,12 @@ int main(int argc, char **argv) {
         const auto sent=mesh.payload;
         const double reductions=mesh.reduction_seconds;
         int pos=hdr[0], n=hdr[1], predict=hdr[2]&1;
-        require(hdr[2]>=0 && hdr[2]<14);
-        mesh.format=hdr[2]>=12 ? int(WireCodec::SCATTER) : (hdr[2]>>1)%3;
+        static constexpr int formats[]={WireCodec::FP32,WireCodec::FP16,WireCodec::Q8,
+            WireCodec::FP32,WireCodec::FP16,WireCodec::Q8,WireCodec::SCATTER,
+            WireCodec::Q4,WireCodec::Q4_FUSED,WireCodec::Q8_FUSED,
+            WireCodec::Q4_NEON,WireCodec::Q8_NEON};
+        require(hdr[2]>=0 && size_t(hdr[2]>>1)<sizeof(formats)/sizeof(formats[0]));
+        mesh.format=formats[hdr[2]>>1];
         bool reuse=hdr[2]>=6;
         if (reuse && !pool) {
             auto params=ggml_threadpool_params_default(max(threads,decode));

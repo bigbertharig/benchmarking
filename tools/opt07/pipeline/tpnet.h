@@ -57,6 +57,13 @@ struct TPNet {
                 [&](int peerRank,const void *src,void *dst,size_t bytes){
                     exchange(peerRank,src,dst,bytes);
                 });
+        } else if (format==WireCodec::Q4 || format==WireCodec::Q4_FUSED ||
+                   format==WireCodec::Q8 || format==WireCodec::Q8_FUSED ||
+                   format==WireCodec::Q4_NEON || format==WireCodec::Q8_NEON) {
+            codec.butterfly(format,values,elements,width,
+                [&](int bit,const void *src,void *dst,size_t bytes){
+                    exchange(me^bit,src,dst,bytes);
+                });
         } else for (int bit = 1; bit < width; bit <<= 1) {
             if (format) {
                 codec.exchange(format,values,elements,[&](const void *src,void *dst,size_t bytes){

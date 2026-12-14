@@ -124,7 +124,7 @@ def turn(text,follow=False):
     if '<|' in text: raise ValueError('special token')
     return ('<|im_end|>\n' if follow else '')+'<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n'
 
-WIRE_MODES=("fp32","fp16","q8","fp32-pool","fp16-pool","q8-pool","scatter-pool")
+WIRE_MODES=("fp32","fp16","q8","fp32-pool","fp16-pool","q8-pool","scatter-pool","q4-pool","q4-fused","q8-fused","q4-neon","q8-neon")
 
 
 def storage_modes(env):
@@ -216,7 +216,7 @@ class Session:
                 with (self.folder/(h+'.log')).open('wb') as err:
                     self.procs.append(subprocess.Popen(command(i,worker,cfg),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err))
             def ready(i):
-                if self.procs[i].stdout.read(4)!=struct.pack('<i',12346): raise RuntimeError(hosts[i]+' failed to start or needs a rebuild')
+                if self.procs[i].stdout.read(4)!=struct.pack('<i',12347): raise RuntimeError(hosts[i]+' failed to start or needs a rebuild')
                 self.emit('ready',host=hosts[i])
             list(pool.map(ready,range(count)))
 
