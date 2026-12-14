@@ -80,13 +80,26 @@ int main(int argc, char **argv) {
     size_t space=64u<<20;
     void *arena=aligned_alloc(64,space);
     require(arena);
+    ggml_threadpool_t pool=nullptr;
+    vector<uint8_t> workspace;
     int active=0;
-    int ready=12345;
+    int ready=12346;
     send(&ready,4);
     int hdr[3];
     while (fread(hdr,4,3,stdin)==3) {
         double before=mesh.seconds;
-        int pos=hdr[0], n=hdr[1], predict=hdr[2];
+        const auto sent=mesh.payload;
+        const double reductions=mesh.reduction_seconds;
+        int pos=hdr[0], n=hdr[1], predict=hdr[2]&1;
+        require(hdr[2]>=0 && hdr[2]<14);
+        mesh.format=hdr[2]>=12 ? int(WireCodec::SCATTER) : (hdr[2]>>1)%3;
+        bool reuse=hdr[2]>=6;
+        if (reuse && !pool) {
+            auto params=ggml_threadpool_params_default(max(threads,decode));
+            params.poll=0;
+            pool=ggml_threadpool_new(&params);
+            require(pool!=nullptr);
+        }
         require(n>=1 && n<=32 && pos>=0 && pos<=active && pos+n<=cap);
         int len=pos+n;
         vector<float> h(D*n);
@@ -159,7 +172,15 @@ int main(int argc, char **argv) {
                 logits=ggml_mul_mat(c,w.at("output.weight"),norm(last,w.at("output_norm.weight")));
             }
             ggml_build_forward_expand(g,logits ? logits : out);
-            require(ggml_graph_compute_with_ctx(c,g,n==1 && predict ? decode : threads)==GGML_STATUS_SUCCESS);
+            int workers=n==1 && predict ? decode : threads;
+            if (reuse) {
+                auto plan=ggml_graph_plan(g,workers,pool);
+                if (workspace.size()<plan.work_size) workspace.resize(plan.work_size);
+                plan.work_data=workspace.data();
+                require(ggml_graph_compute(g,&plan)==GGML_STATUS_SUCCESS);
+            } else {
+                require(ggml_graph_compute_with_ctx(c,g,workers)==GGML_STATUS_SUCCESS);
+            }
             memcpy(h.data(),out->data,4*h.size());
             if(logits) {
                 require(ggml_nelements(logits)==local_vocab);
@@ -175,8 +196,11 @@ int main(int argc, char **argv) {
             ggml_free(c);
         }
         if (width>1) fprintf(stderr,"collective %d %.6f\n",pos,mesh.seconds-before);
+        if (width>1) fprintf(stderr,"wire %d %d %llu %.6f\n",pos,hdr[2]>>1,
+                (unsigned long long)(mesh.payload-sent),mesh.reduction_seconds-reductions);
         active=len;
         if(end!=layers) send(h.data(),h.size()*4);
         else if(!predict) send(&active,4);
     }
+    if (pool) ggml_threadpool_free(pool);
 }

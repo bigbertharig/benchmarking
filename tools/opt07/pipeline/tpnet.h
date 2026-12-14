@@ -1,4 +1,5 @@
 #pragma once
+#include "wire.h"
 
 // Same-ABI Linux workers, one IPv4 address per rank, identical collective order.
 #include <arpa/inet.h>
@@ -18,6 +19,10 @@
 
 struct TPNet {
     double seconds = 0;
+    double reduction_seconds = 0;
+    uint64_t payload = 0;
+    int format = 0;
+    WireCodec codec;
 
     TPNet(int rank, const std::vector<std::string>& ips, int port)
         : me(rank), width(int(ips.size())) {
@@ -44,12 +49,25 @@ struct TPNet {
 
     void sum(float *values, size_t elements) {
         if (width == 1) return;
-        scratch.resize(elements);
+        const auto start = Clock::now();
+        if (!format || format==WireCodec::SCATTER) scratch.resize(elements);
         setup();
-        for (int bit = 1; bit < width; bit <<= 1) {
-            exchange(me ^ bit, values, scratch.data(), elements * sizeof(float));
-            for (size_t i = 0; i < elements; ++i) values[i] += scratch[i];
+        if (format==WireCodec::SCATTER) {
+            WireCodec::scatter(me,width,values,elements,scratch.data(),
+                [&](int peerRank,const void *src,void *dst,size_t bytes){
+                    exchange(peerRank,src,dst,bytes);
+                });
+        } else for (int bit = 1; bit < width; bit <<= 1) {
+            if (format) {
+                codec.exchange(format,values,elements,[&](const void *src,void *dst,size_t bytes){
+                    exchange(me ^ bit,src,dst,bytes);
+                });
+            } else {
+                exchange(me ^ bit, values, scratch.data(), elements * sizeof(float));
+                for (size_t i = 0; i < elements; ++i) values[i] += scratch[i];
+            }
         }
+        reduction_seconds+=std::chrono::duration<double>(Clock::now()-start).count();
     }
 
     void best(int &id, float &score) {
@@ -181,6 +199,7 @@ private:
     void exchange(int rank, const void *out, void *in, size_t bytes) {
         const auto start = Clock::now(), end = start + std::chrono::seconds(60);
         const int fd = peer[rank].fd;
+        payload+=bytes;
         size_t sent = 0, got = 0;
         // Drain both directions even when a vector exceeds the TCP buffers.
         while (sent < bytes || got < bytes) {

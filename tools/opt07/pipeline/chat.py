@@ -124,6 +124,9 @@ def turn(text,follow=False):
     if '<|' in text: raise ValueError('special token')
     return ('<|im_end|>\n' if follow else '')+'<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n'
 
+WIRE_MODES=("fp32","fp16","q8","fp32-pool","fp16-pool","q8-pool","scatter-pool")
+
+
 def storage_modes(env):
     shared=env.get("TP_SHARED")=="1"
     ram=env.get("TP_RAM")=="1"
@@ -176,6 +179,8 @@ def geometry(info, specs, widths=(1,1)):
 class Session:
     def __init__(self,folder,cap=4096,threads=2,mhz=816,decode_threads=None):
         if mhz not in (648,816,960,1008):raise ValueError("invalid clock")
+        self.wire=os.environ.get("TP_WIRE","fp32")
+        if self.wire not in WIRE_MODES:raise ValueError("unknown wire mode")
         self.shared,self.ram=storage_modes(os.environ)
         if self.shared or self.ram:
             validate_shared(layout["parts"])
@@ -201,7 +206,7 @@ class Session:
     def open(self):
         import secrets
         port=str(30000+secrets.randbelow(12000))
-        self.emit('start',shared=self.shared,ram=self.ram,groups=self.groups,hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
+        self.emit('start',wire=self.wire,shared=self.shared,ram=self.ram,groups=self.groups,hosts=hosts,cap=self.cap,threads=self.threads,mhz=self.mhz,decode_threads=self.decode_threads,sha=self.digest)
         with cf.ThreadPoolExecutor(count) as pool:
             list(pool.map(idle,[NODES[h] for h in hosts]))
             for i,h in enumerate(hosts):
@@ -211,7 +216,7 @@ class Session:
                 with (self.folder/(h+'.log')).open('wb') as err:
                     self.procs.append(subprocess.Popen(command(i,worker,cfg),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err))
             def ready(i):
-                if self.procs[i].stdout.read(4)!=struct.pack('<i',12345): raise RuntimeError(hosts[i]+' failed to start')
+                if self.procs[i].stdout.read(4)!=struct.pack('<i',12346): raise RuntimeError(hosts[i]+' failed to start or needs a rebuild')
                 self.emit('ready',host=hosts[i])
             list(pool.map(ready,range(count)))
 
@@ -229,7 +234,7 @@ class Session:
 
     def stage(self,i,pos,n,predict,data):
         t=clock()
-        packet=struct.pack('<iii',pos,n,predict)+data
+        packet=struct.pack('<iii',pos,n,int(predict)+2*WIRE_MODES.index(self.wire))+data
         for j in self.groups[i]:
             p=self.procs[j]
             p.stdin.write(packet)
