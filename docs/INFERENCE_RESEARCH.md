@@ -30,6 +30,17 @@ servers mostly added queue latency. Repeat on the [next rig](NEW_GPU_RIG.md)
 before changing defaults. Test actual long answers, interrupted processes,
 intermediate turn lengths and multi-slot admission next.
 
+## 50K input and 3K generation
+
+The [long report trial](../results/runtime_experiments/long50_20261213/README.md)
+completed on the two admitted Qwen deployments. A separate Llama 3.2 3B
+replay compared the same 50K checkpoint on the weight GPU, a spare GPU
+and host RAM. Only the host replay matched the weight GPU across all
+3,000 token IDs. The peer diverged during visible output at token 203.
+Keep peer migration out of strict-parity routing. Compare logits at a
+fixed prefix and repeat across devices before attributing a cause.
+The earlier 4-48 token results describe short turns only.
+
 ## Optimization register
 
 | ID | Status and next controlled test | Decision |
