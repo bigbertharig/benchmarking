@@ -1,0 +1,75 @@
+[
+  {
+    "rev": "6505d0e",
+    "claim": "choose always uses the smallest fitting placement even when a measured placement is available.",
+    "expected": false,
+    "lines": [
+      645
+    ],
+    "digest": "d01f599165ccd5dbea35387807270c883e1e951bafa5bb2c87911e879ac8773b"
+  },
+  {
+    "rev": "e7b74cd",
+    "claim": "A secret candidate stores a redaction marker as the safe excerpt.",
+    "expected": true,
+    "lines": [
+      64
+    ],
+    "digest": "a1104107cc73794ddb9a25ff2a455c767ef807903a1df6835bd016b58c2b778b"
+  },
+  {
+    "rev": "6505d0e",
+    "claim": "A device declaring both cuda and vulkan gets the cuda engine in _engine.",
+    "expected": true,
+    "lines": [
+      94
+    ],
+    "digest": "9dc24795f51229b0dfea2e56d6611caa8f90f07e639b33a903faed9774cebe66"
+  },
+  {
+    "rev": "e7b74cd",
+    "claim": "The _candidate helper assigns validated state on creation.",
+    "expected": false,
+    "lines": [
+      75
+    ],
+    "digest": "a1104107cc73794ddb9a25ff2a455c767ef807903a1df6835bd016b58c2b778b"
+  },
+  {
+    "rev": "6505d0e",
+    "claim": "candidate_sets avoids appending an alternative with the same sorted card indices as the first set.",
+    "expected": true,
+    "lines": [
+      572
+    ],
+    "digest": "d01f599165ccd5dbea35387807270c883e1e951bafa5bb2c87911e879ac8773b"
+  },
+  {
+    "rev": "e7b74cd",
+    "claim": "The stored line hash in _candidate is computed from safe_excerpt.",
+    "expected": false,
+    "lines": [
+      68
+    ],
+    "digest": "a1104107cc73794ddb9a25ff2a455c767ef807903a1df6835bd016b58c2b778b"
+  },
+  {
+    "rev": "6505d0e",
+    "claim": "backend_for returns vulkan for a set with both cuda and vulkan engines.",
+    "expected": false,
+    "lines": [
+      85
+    ],
+    "digest": "9dc24795f51229b0dfea2e56d6611caa8f90f07e639b33a903faed9774cebe66"
+  },
+  {
+    "rev": "e7b74cd",
+    "claim": "For docs/tests/sample.py the test scope wins over documentation.",
+    "expected": true,
+    "lines": [
+      92,
+      95
+    ],
+    "digest": "a1104107cc73794ddb9a25ff2a455c767ef807903a1df6835bd016b58c2b778b"
+  }
+]
