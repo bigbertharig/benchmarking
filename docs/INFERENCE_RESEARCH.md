@@ -102,6 +102,10 @@ positions. The previous 50,000 + 3,000 workload remains a separate baseline.
 | Fractional retrieval in `capacity_run.py` | Keep 10/25/50/75/90 percent and 160 decode tokens. This measures retrieval relative to supported capacity. |
 | Fixed 50K + 3K, transfer timings, 96-token child canary and published suites | Preserve exact settings, scores and historical labels. Add a separately named comparison if the question changes. |
 
+The [first supervised worker trial](../results/runtime_experiments/worker_tasks_20261213/README.md)
+found that precise assignments helped at a fixed cap. Both deployments missed
+the full status audit. Keep aggregation deterministic and verify each answer.
+
 Defer further parked-chat work. Prioritize bounded local assignments supervised
 by a cloud parent. Keep the parent responsible for decomposition, checking the
 returned evidence, retry decisions and the final merge. Restrict workers to
