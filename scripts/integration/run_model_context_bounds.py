@@ -38,6 +38,21 @@ def required_fit(model: str, cards: list[int], mode: str) -> dict:
     return plan
 
 
+def reconcile_maximum(row: dict) -> None:
+    """Use the final fit and actual load after the minimum load calibrates memory."""
+    case = row["max_load"]
+    loaded = case["load"]["response"]
+    ctx = int(loaded["ctx"])
+    if (case.get("error") or loaded.get("state") != "ready" or
+            ctx != int(case["max_fit"]["ctx"]) or not row["min_ctx"] <= ctx <= row["trained_ctx"]):
+        raise RuntimeError("maximum load does not match the validated context range")
+    if row["min_load"].get("shared_with_max") and ctx != row["min_ctx"]:
+        raise RuntimeError("shared minimum was not loaded at the fitted context")
+    if row["max_ctx"] != ctx:
+        row["initial_max_fit"] = row["max_fit"]
+    row.update(max_ctx=ctx, max_fit=case["max_fit"])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", help="registered short model id")
@@ -76,6 +91,9 @@ def main() -> int:
     for label, cards in groups:
         row = state["groups"].get(label, {})
         if row.get("status") == "passed":
+            reconcile_maximum(row)
+            maximum.write_json(args.output / "receipts" / f"{label}.json", row)
+            maximum.write_json(checkpoint, state)
             continue
         check_planned_power(args.ceiling_gpus)
         row = {"status": "running", "gpus": cards, "started_at": maximum.stamp()}
@@ -105,6 +123,8 @@ def main() -> int:
             maximum.write_json(checkpoint, state)
             if row["max_load"].get("error"):
                 raise RuntimeError(f"maximum load: {row['max_load']['error']}")
+            reconcile_maximum(row)
+            max_ctx = row["max_ctx"]
             row["status"] = "passed"
             print(f"{label}: passed, ctx {min_ctx}..{max_ctx}", flush=True)
         except Exception as exc:
