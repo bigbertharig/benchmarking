@@ -1,0 +1,120 @@
+[
+  {
+    "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "rows": [
+      {
+        "case": "cache",
+        "ok": true,
+        "finish": "stop",
+        "seconds": 0.672,
+        "prompt": 274,
+        "output": 5,
+        "first_line": "value is not None"
+      },
+      {
+        "case": "bound",
+        "ok": true,
+        "finish": "stop",
+        "seconds": 0.558,
+        "prompt": 280,
+        "output": 8,
+        "first_line": "0 <= i < len(xs)"
+      },
+      {
+        "case": "pages",
+        "ok": true,
+        "finish": "stop",
+        "seconds": 0.593,
+        "prompt": 283,
+        "output": 10,
+        "first_line": "(n + size - 1) // size"
+      },
+      {
+        "case": "suffix",
+        "ok": false,
+        "finish": "stop",
+        "seconds": 0.618,
+        "prompt": 288,
+        "output": 11,
+        "first_line": "[] if n==0 else xs[-n:]"
+      },
+      {
+        "case": "lookup",
+        "ok": true,
+        "finish": "stop",
+        "seconds": 0.584,
+        "prompt": 285,
+        "output": 10,
+        "first_line": "cfg.get(\"port\", 80)"
+      },
+      {
+        "case": "unique",
+        "ok": false,
+        "finish": "stop",
+        "seconds": 0.499,
+        "prompt": 273,
+        "output": 6,
+        "first_line": "dict.fromkeys(xs)"
+      }
+    ]
+  },
+  {
+    "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "rows": [
+      {
+        "case": "cache",
+        "ok": true,
+        "finish": "stop",
+        "seconds": 2.54,
+        "prompt": 285,
+        "output": 5,
+        "first_line": "value is not None"
+      },
+      {
+        "case": "bound",
+        "ok": false,
+        "finish": "stop",
+        "seconds": 6.553,
+        "prompt": 291,
+        "output": 113,
+        "first_line": "0 <= i < len(xs)"
+      },
+      {
+        "case": "pages",
+        "ok": false,
+        "finish": "stop",
+        "seconds": 6.726,
+        "prompt": 294,
+        "output": 115,
+        "first_line": "(n + size - 1) // size"
+      },
+      {
+        "case": "suffix",
+        "ok": false,
+        "finish": "stop",
+        "seconds": 2.138,
+        "prompt": 299,
+        "output": 9,
+        "first_line": "[] if n else xs[-n:]"
+      },
+      {
+        "case": "lookup",
+        "ok": false,
+        "finish": "stop",
+        "seconds": 9.05,
+        "prompt": 296,
+        "output": 173,
+        "first_line": "**Result:**"
+      },
+      {
+        "case": "unique",
+        "ok": true,
+        "finish": "stop",
+        "seconds": 1.985,
+        "prompt": 284,
+        "output": 7,
+        "first_line": "list(dict.fromkeys(xs))"
+      }
+    ]
+  }
+]

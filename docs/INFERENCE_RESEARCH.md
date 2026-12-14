@@ -106,6 +106,12 @@ The [first supervised worker trial](../results/runtime_experiments/worker_tasks_
 found that precise assignments helped at a fixed cap. Both deployments missed
 the full status audit. Keep aggregation deterministic and verify each answer.
 
+The [routing trial](../results/runtime_experiments/worker_routing_20261213/README.md)
+tested four deployments, eight live slots on one 27B load and three live
+cloud-parent Gateway calls. Repeated warm bursts were 1.97x faster with
+eight clients than with one. Confirm on distinct requests before promotion.
+Prefer supervised local edits with checks and deterministic log processing.
+
 Defer further parked-chat work. Prioritize bounded local assignments supervised
 by a cloud parent. Keep the parent responsible for decomposition, checking the
 returned evidence, retry decisions and the final merge. Restrict workers to
