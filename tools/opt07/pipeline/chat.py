@@ -1,0 +1,212 @@
+"""Controller for Qwen2.5-Coder 14B. Workers communicate only over existing SSH."""
+from stage import *
+import contextlib, hashlib, struct, time, threading
+
+base=Path.home()/'big-bertha/campaigns/cooperative-cpu'
+results=Path.home()/'big-bertha/project/results/fleet/20261213-chat14'
+stop={128247,151643,151645,151662,151663,151664}
+clock=time.monotonic
+
+# Monitor both thermal zones independently of graph execution.
+worker=guard+"""
+import signal,subprocess,tempfile,hashlib
+def health():
+    mem={s.split(':')[0]:int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines()}
+    if mem['MemAvailable']<192*1024: raise RuntimeError('low memory')
+    return mem['MemAvailable']//1024,mem['SwapFree']
+avail,swap=health()
+if avail*1048576 < cfg['weights']+cfg['cap']*(cfg['limit']-cfg['first'])*4096+256*1048576: raise RuntimeError('admission memory')
+with tempfile.TemporaryDirectory(prefix='chat14-') as tmp:
+    binary=Path(tmp)/'stage'
+    spec=Path(tmp)/'manifest'
+    shutil.copyfile(cfg['exe'],binary)
+    if hashlib.sha256(binary.read_bytes()).hexdigest()!=cfg['sha']:raise ValueError('exe')
+    binary.chmod(0o700)
+    spec.write_text(cfg['spec'])
+    crc=0
+    with weights.open('rb') as f:
+        while data:=f.read(2**20):
+            if sample()>64:cool(60)
+            crc=zlib.crc32(data,crc)
+            time.sleep(.019)
+    if crc!=cfg['crc']:raise ValueError('shard checksum')
+    cool(60)
+    p=subprocess.Popen([str(binary),str(weights),str(spec),str(cfg['cap']),str(cfg['threads'])])
+    paused=False
+    pauses=0
+    minimum=avail
+    last=time.monotonic()
+    try:
+        while p.poll() is None:
+            temp=sample()
+            av,s=health()
+            minimum=min(av,minimum)
+            if swap-s>16384:raise RuntimeError('swap growth')
+            if not paused and temp>=67:
+                p.send_signal(signal.SIGSTOP)
+                paused=True
+                pauses+=1
+                since=time.monotonic()
+            elif paused and temp<60:
+                p.send_signal(signal.SIGCONT)
+                paused=False
+            elif paused and time.monotonic()-since>90:raise RuntimeError('cooldown timeout')
+            if time.monotonic()-last>10:
+                print('sample',temp,peak,minimum,pauses,file=sys.stderr)
+                last=time.monotonic()
+            time.sleep(.12)
+        if p.returncode:raise RuntimeError(('decoder',p.returncode))
+    finally:
+        if p.poll() is None:
+            p.kill()
+            p.wait()
+        print('closed',peak,minimum,pauses,p.returncode,file=sys.stderr)
+"""
+
+def encode(text):
+    return list(map(int,subprocess.check_output([base/'tok14',layout['file'],'encode'],input=text.encode()).split()))
+
+def decode(ids):
+    return subprocess.check_output([base/'tok14',layout['file'],'decode'],input=' '.join(map(str,ids)).encode()).decode(errors='replace')
+
+def turn(text,follow=False):
+    if '<|' in text: raise ValueError('special token')
+    return ('<|im_end|>\n' if follow else '')+'<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n'
+
+class Session:
+    def __init__(self,folder,cap=4096,threads=2):
+        self.folder=folder
+        self.cap=cap
+        self.threads=threads
+        self.procs=[]
+        self.pos=0
+        self.specs=data["specs"] if custom else json.loads((results/'specs.json').read_text())
+        self.exe=(base/'stage14').resolve()
+        self.digest=hashlib.sha256(self.exe.read_bytes()).hexdigest()
+
+    def emit(self,event,**kw):
+        line=json.dumps(dict(event=event,time=time.time(),**kw),ensure_ascii=False)
+        print(line,flush=True)
+        with (self.folder/'events.jsonl').open('a') as f: print(line,file=f)
+
+    def open(self):
+        self.emit('start',hosts=hosts,cap=self.cap,threads=self.threads,sha=self.digest)
+        with cf.ThreadPoolExecutor(count) as pool:
+            list(pool.map(idle,[NODES[h] for h in hosts]))
+            for i,h in enumerate(hosts):
+                cfg=dict(config(i),spec=self.specs[i],sha=self.digest,exe=str(self.exe),cap=self.cap,threads=self.threads)
+                with (self.folder/(h+'.log')).open('wb') as err:
+                    self.procs.append(subprocess.Popen(command(i,worker,cfg),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err))
+            def ready(i):
+                if self.procs[i].stdout.read(4)!=struct.pack('<i',12345): raise RuntimeError(hosts[i]+' failed to start')
+                self.emit('ready',host=hosts[i])
+            list(pool.map(ready,range(count)))
+
+    def close(self):
+        for p in self.procs:
+            with contextlib.suppress(BrokenPipeError):p.stdin.close()
+        for p in self.procs:
+            try:p.wait(timeout=100)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                p.wait()
+        codes=[p.returncode for p in self.procs]
+        self.emit('closed',codes=codes)
+        return codes
+
+    def stage(self,i,pos,n,predict,data):
+        p=self.procs[i]
+        t=clock()
+        p.stdin.write(struct.pack('<iii',pos,n,predict)+data)
+        p.stdin.flush()
+        size=5120*n*4 if i<count-1 else (8 if predict else 4)
+        data=p.stdout.read(size)
+        if len(data)!=size:raise RuntimeError(hosts[i]+' short output')
+        return data,round(clock()-t,4)
+
+    def forward(self,ids,predict=True):
+        n=len(ids)
+        if not 1<=n<=32 or self.pos+n>self.cap:raise ValueError('batch or context limit')
+        data=struct.pack('<'+'i'*n,*ids)
+        times=[]
+        for i in range(count):
+            data,dt=self.stage(i,self.pos,n,predict,data)
+            times.append(dt)
+        self.pos+=n
+        self.emit('step',pos=self.pos,n=n,stage_s=times)
+        if predict:return struct.unpack('<if',data)
+
+    def prefill(self,ids,batch):
+        if not ids or batch<1 or batch>32 or self.pos+len(ids)>self.cap:
+            raise ValueError('invalid prompt batch')
+        if len(ids)<=batch:return self.forward(ids)
+        # One serial queue per rank. Rank k+1 may consume the previous batch
+        # while rank k processes the next batch at a later cache position.
+        def process(i,prev,pos,n,predict):
+            data,ts=prev.result()
+            data,dt=self.stage(i,pos,n,predict,data)
+            return data,ts+[dt]
+        pending=[]
+        with contextlib.ExitStack() as stack:
+            queues=[stack.enter_context(cf.ThreadPoolExecutor(1)) for _ in self.procs]
+            for a in range(0,len(ids),batch):
+                seq=ids[a:a+batch]
+                n=len(seq)
+                future=cf.Future()
+                future.set_result((struct.pack('<'+'i'*n,*seq),[]))
+                for i,q in enumerate(queues):
+                    future=q.submit(process,i,future,self.pos+a,n,a+n==len(ids))
+                pending.append((n,future))
+            for n,future in pending:
+                data,times=future.result()
+                self.pos+=n
+                self.emit('batch',pos=self.pos,n=n,stage_s=times)
+        return struct.unpack('<if',data)
+
+    def chat(self,text,limit,follow=False,batch=24):
+        if not follow:self.pos=0
+        ids=encode(turn(text,follow))
+        if self.pos+len(ids)+limit>self.cap:raise ValueError('context exhausted')
+        self.emit('prompt',pos=self.pos,ids=ids)
+        start=clock()
+        output=self.prefill(ids,batch)
+        first=clock()
+        answer=[]
+        reached=False
+        for j in range(limit):
+            token,score=output
+            self.emit('token',id=token,logit=score)
+            if token in stop:
+                reached=True
+                break
+            answer.append(token)
+            output=self.forward([token],j+1<limit)
+        end=clock()
+        result=decode(answer)
+        self.emit('reply',text=result,ids=answer,stop=reached,ttft=first-start,
+                  prefill=len(ids)/(first-start),decode=len(answer)/(end-first) if answer else None,
+                  elapsed=end-start,context=self.pos)
+        return result
+
+def run(name,func,cap=4096,threads=2):
+    folder=results/name
+    folder.mkdir()
+    sess=Session(folder,cap,threads)
+    code=1
+    try:
+        with reserve_workers(ROOT,{h:NODES[h] for h in hosts}):
+            try:
+                sess.open()
+                func(sess)
+            finally:
+                codes=sess.close()
+            if any(codes):raise RuntimeError('worker failed')
+        code=0
+    finally:
+        (folder/'receipt.json').write_text(json.dumps(dict(exit_code=code,finish=time.time(),pos=sess.pos)))
+
+if __name__=='__main__':
+    def smoke(s):
+        s.chat("What is 2 + 2? Reply with just the number.",5)
+        s.chat("Add 3 to that. Number only.",5,True)
+    run(sys.argv[1],smoke)
