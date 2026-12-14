@@ -1,0 +1,4 @@
+{"role": 0, "window": 16384, "seconds": 12.389, "prompt": 15246, "output": 35, "cap": 1024, "finish": "stop", "answer": "{\n  \"path\": \"fit.py\",\n  \"function\": \"plan\",\n  \"expression\": \"best // max(1, parallel)\"\n}", "ok": true}
+{"role": 0, "window": 32768, "seconds": 25.434, "prompt": 30603, "output": 36, "cap": 2048, "finish": "stop", "answer": "{\n  \"path\": \"fit.py\",\n  \"function\": \"plan\",\n  \"expression\": \"best // max(parallel, 1)\"\n}", "ok": true}
+{"role": 1, "window": 16384, "seconds": 41.327, "prompt": 15257, "output": 33, "cap": 1024, "finish": "stop", "answer": "```json\n{\"path\": \"fit.py\", \"function\": \"plan\", \"expression\": \"best // max(parallel, 1)\"}\n```", "ok": false}
+{"role": 1, "window": 32768, "seconds": 88.74, "prompt": 30616, "output": 33, "cap": 2048, "finish": "stop", "answer": "```json\n{\"path\": \"fit.py\", \"function\": \"plan\", \"expression\": \"best // max(parallel, 1)\"}\n```", "ok": false}

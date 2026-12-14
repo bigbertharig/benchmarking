@@ -217,3 +217,15 @@ Five-layout screen (`campaigns/20261213-portability/README.md`) passed on CUDA a
 ## Follow-up on December 13
 
 HTTP and depth results (`campaigns/20261213-depth/README.md`) and live rig discovery (`campaigns/20261213-discovery/README.md`). Both small models passed exact retrieval and two checkpoint cycles through 32K. The historical overnight queue still describes different offload configurations. Extend to unrelated document prompts and large models.
+
+### Mixed accelerators and selective worker dispatch
+
+[Placement trials and matched queue replay](../results/runtime_experiments/mixed_workers_20261213/README.md)
+cover NVIDIA plus AMD with and without CPU layers on three models. Host
+layers cost throughput in every timed pair. Separately, all 208 scored
+synthetic review requests passed. The adaptive queue gave Qwen4 one of
+eight jobs per batch. It helped batch completion in two matched mixes,
+with a tie in the third. Short-first 27B had the lowest median of mean
+job completion times in those mixes. On a seeded planner repair, JSON
+mode fixed formatting but missed a zero divisor once. Keep routing
+experimental until held-out tasks verify correctness and retry costs.
