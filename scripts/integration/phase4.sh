@@ -18,6 +18,12 @@ alive() {  # on a dead runtime, say why (exit code, OOM, rig guard action, early
 common=(--rm --network host -e BENCHMARK_DISABLE_AUTO_RESERVE=1
         -v "$locks:/host-lock" -e BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock)  # one EvalPlus scoring at a time
 if [[ -n "${BENCHMARK_SHARED_DATA:-}" ]]; then common+=(-v "$BENCHMARK_SHARED_DATA:/mnt/shared:ro"); fi
+# Installed suite images can write their score ledger and locks under the rig
+# results path. Grant only that subdirectory when the operator supplies it.
+if [[ -n "${BENCHMARK_LEDGER_DIR:-}" ]]; then
+  [[ -d "$BENCHMARK_LEDGER_DIR" ]] || { echo "missing ledger directory" >&2; exit 2; }
+  common+=(-v "$BENCHMARK_LEDGER_DIR:/mnt/shared/plans/shoulders/benchmarking/results:rw")
+fi
 alive pipeline
 docker run "${common[@]}" -v "$logs/bench-pipeline/history:/results" \
   -v "$repo:/benchmark-scripts:ro" \
