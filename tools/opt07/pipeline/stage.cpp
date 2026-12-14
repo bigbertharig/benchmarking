@@ -1,4 +1,4 @@
-// One contiguous stage of the Qwen2.5-Coder 14B decoder. Binary stdio on SSH.
+// One contiguous stage of the dense Qwen2.5 or Qwen3 decoder. Binary stdio on SSH.
 #include "ggml.h"
 #include "ggml-cpu.h"
 #include <algorithm>
@@ -17,7 +17,7 @@
 
 using namespace std;
 using T = ggml_tensor;
-constexpr int D=5120, KV=1024, VOC=152064;
+constexpr int KV=1024;
 static void require(bool ok) {
     if (!ok) { fprintf(stderr,"invalid stage data or graph failure\n"); exit(2); }
 }
@@ -27,7 +27,13 @@ static void send(const void *p, size_t n) {
 }
 
 int main(int argc, char **argv) {
-    require(argc==6);
+    require(argc==10);
+    const int D=atoi(argv[6]), heads=atoi(argv[7]), layers=atoi(argv[8]), VOC=atoi(argv[9]);
+    const bool qwen3=layers==36 || layers==28;
+    require((layers==28 && (D==1024 || D==2048) && heads==16) ||
+            (layers==36 && (D==2560 || D==4096) && heads==32) ||
+            (layers==48 && D==5120 && heads==40));
+    require(VOC>=151000 && VOC<=153000);
     int fd=open(argv[1],O_RDONLY);
     struct stat st;
     require(fd>=0 && fstat(fd,&st)==0);
@@ -36,7 +42,7 @@ int main(int argc, char **argv) {
     int cap=atoi(argv[3]), threads=atoi(argv[4]), decode=atoi(argv[5]), first, end;
     require(cap>0 && cap<=8192 && threads>=1 && threads<=4 && decode>=1 && decode<=4);
     ifstream spec(argv[2]);
-    require(bool(spec>>first>>end) && first>=0 && end<=48 && end>first);
+    require(bool(spec>>first>>end) && first>=0 && end<=layers && end>first);
     ggml_cpu_init();
     auto meta=ggml_init({2<<20,nullptr,true});
     map<string,T*> w;
@@ -51,6 +57,9 @@ int main(int argc, char **argv) {
         used+=sz;
     }
     require(used==size_t(st.st_size));
+    if (first==0 && end==layers && !w.count("output.weight")) {
+        w["output.weight"]=w.at("token_embd.weight");
+    }
     // Allocate KV lazily. A lower position rewinds the active sequence.
     size_t stride=size_t(cap)*KV*2;
     auto *history=(char*)mmap(nullptr,2*stride*(end-first),PROT_READ|PROT_WRITE,
@@ -92,12 +101,14 @@ int main(int argc, char **argv) {
             auto positions=ggml_new_tensor_1d(c,GGML_TYPE_I32,n);
             for(int j=0;j<n;j++) ((int*)positions->data)[j]=pos+j;
             auto project=[&](string key,int heads,bool rotate){
-                auto a=ggml_add(c,mm(key,z),weight(key+".bias"));
+                auto a=mm(key,z);
+                if (!qwen3) a=ggml_add(c,a,weight(key+".bias"));
                 auto b=ggml_reshape_3d(c,a,128,heads,n);
+                if (qwen3 && rotate) b=norm(b,weight(key+"_norm.weight"));
                 return rotate ? ggml_rope_ext(c,b,positions,nullptr,128,GGML_ROPE_TYPE_NEOX,
                                               32768,1e6f,1,0,1,0,0) : b;
             };
-            auto q=ggml_permute(c,project("attn_q",40,true),0,2,1,3);
+            auto q=ggml_permute(c,project("attn_q",heads,true),0,2,1,3);
             auto save=[&](T *a,int slot) {
                 // A leaf backed by persistent external storage, only expose the live prefix.
                 ggml_set_no_alloc(c,true);
@@ -117,12 +128,12 @@ int main(int argc, char **argv) {
                     ((ggml_fp16_t*)mask->data)[j*len+l]=l>pos+j ? 0xfc00 : 0;
             }
             auto att=ggml_flash_attn_ext(c,q,k,v,mask,1.f/sqrtf(128),0,0);
-            auto res=ggml_add(c,mm("attn_output",ggml_reshape_2d(c,att,D,n)),in);
+            auto res=ggml_add(c,mm("attn_output",ggml_reshape_2d(c,att,heads*128,n)),in);
             auto f=norm(res,weight("ffn_norm.weight"));
             auto gate=ggml_silu(c,mm("ffn_gate",f));
             auto out=ggml_add(c,mm("ffn_down",ggml_mul(c,gate,mm("ffn_up",f))),res);
             T *logits=nullptr;
-            if(i==47 && predict) {
+            if(i==layers-1 && predict) {
                 auto last=ggml_view_1d(c,out,D,(n-1)*D*4);
                 logits=ggml_mul_mat(c,w.at("output.weight"),norm(last,w.at("output_norm.weight")));
             }
@@ -130,6 +141,7 @@ int main(int argc, char **argv) {
             require(ggml_graph_compute_with_ctx(c,g,n==1 && predict ? decode : threads)==GGML_STATUS_SUCCESS);
             memcpy(h.data(),out->data,4*h.size());
             if(logits) {
+                require(ggml_nelements(logits)==VOC);
                 float *scores=(float*)logits->data;
                 int best=max_element(scores,scores+VOC)-scores;
                 require(isfinite(scores[best]));
@@ -139,7 +151,7 @@ int main(int argc, char **argv) {
             ggml_free(c);
         }
         active=len;
-        if(end!=48) send(h.data(),h.size()*4);
+        if(end!=layers) send(h.data(),h.size()*4);
         else if(!predict) send(&active,4);
     }
 }
