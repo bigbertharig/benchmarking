@@ -1,5 +1,7 @@
 # CPU swarm transfer compression · December 14, 2026
 
+[Q4, Q8 and NEON comparison](../cpu_q4_wire_20261214/README.md) · Four-bit activation transfers cut another 47% of Q8 traffic. With pooled threads the Q4 and Q8 medians were 1.445 and 1.453 tok/s on 4B, and 0.489 and 0.551 on 8B with repeated cooling pauses. Q8 matched more FP32 predictions. Keep FP32 as the reference.
+
 **For 4B speed use Q8 with thread reuse when different predictions are acceptable. For exact 4B results try FP32 with thread reuse. Keep plain FP32 for 8B on the current cooling setup.** All modes are opt-in through `TP_WIRE`. The default stays `fp32`. The tests cover one short prompt and do not establish general chat quality.
 
 ## Qwen3 4B Q4_K_M
