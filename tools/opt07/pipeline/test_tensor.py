@@ -7,6 +7,18 @@ from pack_tp import slice_for
 
 
 class Tensor(unittest.TestCase):
+    def test_threads(self):
+        import os
+        from unittest.mock import patch
+        from tp_trial import threads
+        with patch.dict(os.environ, {"TP_TEST": "1"}):
+            self.assertEqual(threads("TP_TEST", 4), 1)
+            del os.environ["TP_TEST"]
+            self.assertEqual(threads("TP_TEST", 4), 4)
+            for invalid in ("0", "5", "bad"):
+                os.environ["TP_TEST"]=invalid
+                self.assertRaises(ValueError,threads,"TP_TEST",2)
+
     def test_alignment(self):
         for width in (1,2,4,8):
             for dim in (9728,12288,13824):

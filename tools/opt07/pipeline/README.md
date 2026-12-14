@@ -85,3 +85,9 @@ For the 4B control use `1x7,1x11,1x11,1x7`. Only the tested dense Qwen geometrie
 To measure identical input histories after a divergence, supply a JSON array of the 12 CPU reference token IDs as the second argument to tp_trial.py. Only the first 11 IDs feed decode. The summarizer verifies the reference and labels this replay separately. A matching history does not guarantee matching predictions.
 
 For the lower-clock experiment, prefix the trial command with `TP_MHZ=648`. The default is 816 MHz. Compare identical layouts, rosters and input histories. Count pauses across all workers. Report each request in order to show any slowdown.
+
+### Check CPU use
+
+The Orange Pi Prime workers expose four Cortex-A53 cores each. For a thread sweep, use the same four-way 4B plan, `TP_MHZ=648`, and a new trial directory for each pair of settings. Set `TP_PROMPT_THREADS=2` with `TP_DECODE_THREADS` equal to 1, 2 or 4. Then set both to 4. Defaults remain 2 and 4. The prompt setting applies to batches and non-predicting steps. A one-token prediction uses the decode setting. Each stage only runs when its inputs are ready. A snapshot between graphs can show a single sleeping thread even when all four cores work during evaluation.
+
+For a live check run `python3 -B sample_cores.py` on each reserved worker during a request. The first line describes online CPUs, affinity and timer resolution. Remaining rows are worker epoch seconds, process CPU seconds per elapsed second across all threads and the instantaneous thread count. Allow for timer rounding at 200 ms. Synchronization and spinning can also consume CPU. Use measured tokens/s to assess performance.
