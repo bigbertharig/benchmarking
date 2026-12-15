@@ -1,0 +1,168 @@
+{
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "k2-horizon:36b-a4b",
+  "gpus": [
+    0
+  ],
+  "run_id": "phase9b-k2-20261215",
+  "started_at": "2026-12-15T06:01:12+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 8192,
+      "total_context": 16384,
+      "started_at": "2026-12-15T06:01:12+00:00",
+      "load_seconds": 76.682,
+      "load_response": {
+        "profile": "k2-horizon-36b-a4b-g0",
+        "model": "k2-horizon:36b-a4b",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0
+        ],
+        "lease": "benchmarks-2b00a1b4a7644d1abe80f5aded7d1dc9",
+        "ctx": 16384,
+        "tensor_split": null,
+        "estimate": {
+          "model": "k2-horizon:36b-a4b",
+          "arch": "k2-horizon",
+          "gpus": [
+            0
+          ],
+          "n_ctx_train": 524288,
+          "weights_mb": 20977,
+          "host_mb": 344,
+          "margin_mb": 512,
+          "parallel": 1,
+          "notes": [],
+          "compute_basis": "measured (3 loads, 1 card)",
+          "overhead_mb": [
+            573
+          ],
+          "fits": true,
+          "ctx": 16384,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 16384,
+          "tensor_split": null,
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24545,
+              "layers": 48,
+              "weights_mb": 20977,
+              "kv_mb": 1632,
+              "compute_mb": 150,
+              "projected_mb": 23332,
+              "headroom_mb": 1213
+            }
+          ],
+          "reason": "fits: k2-horizon:36b-a4b on GPU [0] at ctx 16384 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 16384,
+            "max": 23040,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "candidate",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "ac9b73dd88a79baa12e8d9a946e32a30e5cd6de27966ae7da6c57617be3212dc"
+        },
+        "measured": {
+          "n_ctx": 16384,
+          "offloaded": 49,
+          "layers": 49,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 20977,
+              "kv_mb": 1632,
+              "compute_mb": 76,
+              "total_mb": 22685
+            }
+          ],
+          "host_mb": 351,
+          "projection": []
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 23033,
+          "free_mib": 1080
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 6.643,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00MKKHM",
+          "answer": "SLOT00MKKHM",
+          "label_ok": true,
+          "prompt_tokens": 6304,
+          "completion_tokens": 7,
+          "wall_seconds": 3.854,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 1874.407000244113,
+          "generation_tokens_per_second": 12.806966990042582
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01EZSRA",
+          "answer": "SLOT01EZSRA",
+          "label_ok": true,
+          "prompt_tokens": 6304,
+          "completion_tokens": 7,
+          "wall_seconds": 6.617,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 1914.8923890621495,
+          "generation_tokens_per_second": 83.72988738330146
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 23097,
+          "free_mib": 1016
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "phase9b-k2-20261215-2x8192",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "k2-horizon-36b-a4b-g0"
+          ],
+          "leases_released": [
+            "benchmarks-2b00a1b4a7644d1abe80f5aded7d1dc9"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-15T06:02:37+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.8,
+    "max_tokens": 256
+  },
+  "finished_at": "2026-12-15T06:02:37+00:00",
+  "status": "passed"
+}

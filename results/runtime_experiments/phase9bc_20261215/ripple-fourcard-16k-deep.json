@@ -1,0 +1,279 @@
+{
+  "schema": "native-slot-capacity/1",
+  "phase": "9C",
+  "topology": "fixed-startup-native-slots",
+  "model": "ripple:65b-preview",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "run_id": "phase9c-ripple-fourcard-deep-20261215",
+  "started_at": "2026-12-15T06:32:54+00:00",
+  "cases": [
+    {
+      "parallel": 1,
+      "slot_context": 16384,
+      "total_context": 16384,
+      "started_at": "2026-12-15T06:32:54+00:00",
+      "load_seconds": 208.634,
+      "load_response": {
+        "profile": "ripple-65b-preview-g0-1-2-3",
+        "model": "ripple:65b-preview",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lease": "benchmarks-f9b73f35a6614e5ea4352da6639a0763",
+        "ctx": 16384,
+        "tensor_split": "47,10,14,10",
+        "estimate": {
+          "model": "ripple:65b-preview",
+          "arch": "ricursive",
+          "gpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx_train": 2097152,
+          "weights_mb": 36722,
+          "host_mb": 276,
+          "margin_mb": 512,
+          "parallel": 1,
+          "notes": [
+            "sliding window 1024 on 64 layers"
+          ],
+          "compute_basis": "measured (1 load, 4 cards)",
+          "overhead_mb": [
+            573,
+            200,
+            150,
+            200
+          ],
+          "fits": true,
+          "ctx": 16384,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 16384,
+          "tensor_split": "47,10,14,10",
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24545,
+              "layers": 47,
+              "weights_mb": 21259,
+              "kv_mb": 387,
+              "compute_mb": 208,
+              "projected_mb": 22427,
+              "headroom_mb": 2118
+            },
+            {
+              "gpu": 1,
+              "total_mb": 6144,
+              "free_mb": 6140,
+              "layers": 10,
+              "weights_mb": 4434,
+              "kv_mb": 85,
+              "compute_mb": 208,
+              "projected_mb": 4927,
+              "headroom_mb": 1213
+            },
+            {
+              "gpu": 2,
+              "total_mb": 8192,
+              "free_mb": 8186,
+              "layers": 14,
+              "weights_mb": 6303,
+              "kv_mb": 125,
+              "compute_mb": 208,
+              "projected_mb": 6787,
+              "headroom_mb": 1399
+            },
+            {
+              "gpu": 3,
+              "total_mb": 6144,
+              "free_mb": 6140,
+              "layers": 9,
+              "weights_mb": 4726,
+              "kv_mb": 83,
+              "compute_mb": 208,
+              "projected_mb": 5217,
+              "headroom_mb": 923
+            }
+          ],
+          "reason": "fits: ripple:65b-preview on GPU [0, 1, 2, 3] at ctx 16384 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 16384,
+            "max": 95488,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "candidate",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "ac9b73dd88a79baa12e8d9a946e32a30e5cd6de27966ae7da6c57617be3212dc"
+        },
+        "measured": {
+          "n_ctx": 16384,
+          "offloaded": 81,
+          "layers": 81,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 21259,
+              "kv_mb": 407,
+              "compute_mb": 131,
+              "total_mb": 21797
+            },
+            {
+              "gpu": 1,
+              "model_mb": 4434,
+              "kv_mb": 89,
+              "compute_mb": 116,
+              "total_mb": 4640
+            },
+            {
+              "gpu": 2,
+              "model_mb": 6303,
+              "kv_mb": 131,
+              "compute_mb": 116,
+              "total_mb": 6551
+            },
+            {
+              "gpu": 3,
+              "model_mb": 4726,
+              "kv_mb": 87,
+              "compute_mb": 116,
+              "total_mb": 4929
+            }
+          ],
+          "host_mb": 318,
+          "projection": [
+            {
+              "gpu": 0,
+              "total_mb": 24112,
+              "projected_mb": 21800,
+              "free_mb": 2022
+            },
+            {
+              "gpu": 1,
+              "total_mb": 6065,
+              "projected_mb": 4650,
+              "free_mb": 1345
+            },
+            {
+              "gpu": 2,
+              "total_mb": 8107,
+              "projected_mb": 6561,
+              "free_mb": 1453
+            },
+            {
+              "gpu": 3,
+              "total_mb": 6065,
+              "projected_mb": 4939,
+              "free_mb": 1056
+            }
+          ]
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 22147,
+          "free_mib": 1966
+        },
+        "1": {
+          "total_mib": 6144,
+          "used_mib": 4724,
+          "free_mib": 1342
+        },
+        "2": {
+          "total_mib": 8192,
+          "used_mib": 6658,
+          "free_mib": 1450
+        },
+        "3": {
+          "total_mib": 6144,
+          "used_mib": 5012,
+          "free_mib": 1054
+        }
+      },
+      "observed_slots": 1,
+      "concurrent_wall_seconds": 114.21,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00AMVGO",
+          "answer": "SLOT00AMVGO",
+          "label_ok": true,
+          "prompt_tokens": 14144,
+          "completion_tokens": 7,
+          "wall_seconds": 114.181,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 125.02083164910839,
+          "generation_tokens_per_second": 5.830053927998833
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 22179,
+          "free_mib": 1934
+        },
+        "1": {
+          "total_mib": 6144,
+          "used_mib": 4734,
+          "free_mib": 1332
+        },
+        "2": {
+          "total_mib": 8192,
+          "used_mib": 6668,
+          "free_mib": 1440
+        },
+        "3": {
+          "total_mib": 6144,
+          "used_mib": 5022,
+          "free_mib": 1044
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "phase9c-ripple-fourcard-deep-20261215-1x16384",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "ripple-65b-preview-g0-1-2-3"
+          ],
+          "leases_released": [
+            "benchmarks-f9b73f35a6614e5ea4352da6639a0763"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-15T06:38:19+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.9,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-15T06:38:19+00:00",
+  "status": "passed"
+}

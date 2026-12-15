@@ -1,0 +1,164 @@
+{
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "inkling-2:mini",
+  "gpus": [
+    0
+  ],
+  "run_id": "phase9b-inkling-20261215",
+  "started_at": "2026-12-15T05:53:32+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 16384,
+      "total_context": 32768,
+      "started_at": "2026-12-15T05:53:32+00:00",
+      "load_seconds": 59.742,
+      "load_response": {
+        "profile": "inkling-2-mini-g0",
+        "model": "inkling-2:mini",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0
+        ],
+        "lease": "benchmarks-e70300b41bda4846b5616f5376c35143",
+        "ctx": 32768,
+        "tensor_split": null,
+        "estimate": {
+          "model": "inkling-2:mini",
+          "arch": "inkling2_loop",
+          "gpus": [
+            0
+          ],
+          "n_ctx_train": 1048576,
+          "weights_mb": 15360,
+          "host_mb": 469,
+          "margin_mb": 512,
+          "parallel": 1,
+          "notes": [
+            "sliding window 1024 on 20 layers",
+            "loop: 24 physical layers, 48 cache slots"
+          ],
+          "compute_basis": "measured (3 loads, 1 card)",
+          "overhead_mb": [
+            573
+          ],
+          "fits": true,
+          "ctx": 32768,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 32768,
+          "tensor_split": null,
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24545,
+              "layers": 48,
+              "weights_mb": 15360,
+              "kv_mb": 629,
+              "compute_mb": 272,
+              "projected_mb": 16834,
+              "headroom_mb": 7711
+            }
+          ],
+          "reason": "fits: inkling-2:mini on GPU [0] at ctx 32768 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 16384,
+            "max": 349440,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "candidate",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "ac9b73dd88a79baa12e8d9a946e32a30e5cd6de27966ae7da6c57617be3212dc"
+        },
+        "measured": {
+          "n_ctx": 32768,
+          "offloaded": 49,
+          "layers": 49,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 15360,
+              "kv_mb": 756,
+              "compute_mb": 177,
+              "total_mb": 16294
+            }
+          ],
+          "host_mb": 484,
+          "projection": []
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 16645,
+          "free_mib": 7468
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 25.483,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00KTUTF",
+          "answer": "",
+          "label_ok": false,
+          "prompt_tokens": 12603,
+          "completion_tokens": 32,
+          "wall_seconds": 25.443,
+          "prompt_tokens_per_second": 503.5258998612717,
+          "generation_tokens_per_second": 81.06927762043364
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01OLWSU",
+          "answer": "",
+          "label_ok": false,
+          "prompt_tokens": 12604,
+          "completion_tokens": 32,
+          "wall_seconds": 16.997,
+          "prompt_tokens_per_second": 1022.9083091416546,
+          "generation_tokens_per_second": 6.673686236426313
+        }
+      ],
+      "all_labels_ok": false,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 16721,
+          "free_mib": 7392
+        }
+      },
+      "status": "failed",
+      "error": "one or more independent slot labels were not recalled",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "phase9b-inkling-20261215-2x16384",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "inkling-2-mini-g0"
+          ],
+          "leases_released": [
+            "benchmarks-e70300b41bda4846b5616f5376c35143"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-15T05:54:59+00:00"
+    }
+  ],
+  "finished_at": "2026-12-15T05:54:59+00:00",
+  "status": "failed"
+}
