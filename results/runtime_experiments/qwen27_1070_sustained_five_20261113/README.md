@@ -2,7 +2,7 @@
 
 The Qwen3.6 27B Q4_K_M weights stayed on the RTX 3090 Ti. One main chat used its KV cache on the 3090, one agent used the GTX 1070, and four agents used the GTX 1060s. This repeats the saved-state, sustained-overlap method of [the November 9 all-1060 run](../model_loading_sequences/qwen27-main-gpu0-sustained-five-20261109/README.md): 262,144-token Q4 KV capacity per chat, 50K/100K/150K/200K occupied contexts, 512 generated main tokens, and 64 generated tokens per worker. The same five validated worker snapshots were used; agent1 is on the 1070. Each depth ran five workers alone, the main chat alone, and then all six together. The benchmark completed all four depths with exit 0, and the session claim was released.
 
-The campaign used schema 2 hardware roles and the session scan. Host GPU2 was the 1070 (UUID `GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519`), mapped by PCI bus to CUDA1 inside the selected-device container; host GPU0/3090 mapped to CUDA0. The other four agents mapped to physical 1060s. The model load used CUDA0. The replay was compiled against the original b11669 source/runtime libraries into an isolated six-chat build so the validated old build remained intact.
+The campaign used schema 2 hardware roles and the session scan. Host GPU2 was the 1070 (UUID `GPU-fixture-07`), mapped by PCI bus to CUDA1 inside the selected-device container; host GPU0/3090 mapped to CUDA0. The other four agents mapped to physical 1060s. The model load used CUDA0. The replay was compiled against the original b11669 source/runtime libraries into an isolated six-chat build so the validated old build remained intact.
 
 ## All six chats generating
 
@@ -32,4 +32,4 @@ The 1070 advantage persists without a 3090 main chat, while all five agents stil
 
 - Campaign: `campaigns/qwen27_1070_sustained_five_20261113.json`; replay mode `main_gpu0_sustained_five` in `scripts/active/llama_simple_chat_latency.cpp`; isolated build recipe `scripts/integration/build_six_chat_replay.sh`.
 - Sequence receipts: `results/runtime_experiments/model_loading_sequences/qwen27-1070-sustained-five-20261113/`, including `terminal.json` (passed), `session_hardware.json`, and the stage receipt.
-- Derived per-depth metrics: `metrics.csv` beside this README. Raw metrics and placement: `/mnt/shared/experiments/kv-matrix-20261107/qwen27_1070_sustained_five_20261113.log`, `.cuda_map.json`, `.selected_uuids.txt`, and GPU/PCIe telemetry on the rig, shared to the Pi under `/home/bryan/llm_orchestration/shared/experiments/`.
+- Derived per-depth metrics: `metrics.csv` beside this README. Raw metrics and placement: `/mnt/shared/experiments/kv-matrix-20261107/qwen27_1070_sustained_five_20261113.log`, `.cuda_map.json`, `.selected_uuids.txt`, and GPU/PCIe telemetry on the rig, shared to the Pi under `/home/riguser/llm_orchestration/shared/experiments/`.

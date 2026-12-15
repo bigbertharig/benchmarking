@@ -30,7 +30,7 @@ SoC power, not wall-plug energy. The direct test container was stopped.
 
 Gemma 3 4B Q4 started on `/dev/dri/renderD134` and its health endpoint
 reported ready after roughly 30 seconds. The same five-case endpoint run
-started. Before its result returned, the GPU host at 10.0.0.3 stopped
+started. Before its result returned, the GPU host at 192.0.2.3 stopped
 responding to the Pi. Ping lost all packets; `ip neigh` became FAILED.
 The cause is unknown. Do not score the pending run or assume its container
 was stopped. After host recovery, check uptime, kernel journal, Docker state,

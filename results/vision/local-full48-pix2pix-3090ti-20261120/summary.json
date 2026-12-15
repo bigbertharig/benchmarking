@@ -1,6 +1,6 @@
 {
   "track": "image_editing",
-  "model_dir": "/home/bryan/model-hotset/instruct-pix2pix",
+  "model_dir": "/home/riguser/model-hotset/instruct-pix2pix",
   "manifest_sha256": "b55e62700a15879229a0047834086d2eac7352e2679adbce8700d4dc0fbb2e99",
   "planned_outputs": 48,
   "completed_outputs": 48,

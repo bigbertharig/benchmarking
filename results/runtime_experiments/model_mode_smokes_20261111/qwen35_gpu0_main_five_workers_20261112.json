@@ -16,7 +16,7 @@
   "kv_type": "q4_0 K and V",
   "source_states": "qwen35_moe_two_curve_20261109.states; worker1 and worker2 histories alternated across 1060 contexts",
   "scope": "Independent KV allocations and decode streams; workers 3-5 start from cloned histories. Short 64-token simultaneous decode windows.",
-  "log": "/media/bryan/shared/experiments/kv-matrix-20261107/qwen35_gpu0_main_five_workers_20261112.log",
+  "log": "/mnt/shared/experiments/kv-matrix-20261107/qwen35_gpu0_main_five_workers_20261112.log",
   "exit_code": 0,
   "peak_gpu_mib": {
     "0": 23567,

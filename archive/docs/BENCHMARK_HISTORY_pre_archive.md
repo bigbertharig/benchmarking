@@ -80,9 +80,9 @@ What happened:
 
 What changed:
 - scored runs now belong in one ledger:
-  - `/media/bryan/shared/logs/benchmarks/model_benchmark_records.jsonl`
+  - `/mnt/shared/logs/benchmarks/model_benchmark_records.jsonl`
 - human-readable comparison belongs in:
-  - `/media/bryan/shared/logs/benchmarks/MODEL_BENCHMARK_REFERENCE.md`
+  - `/mnt/shared/logs/benchmarks/MODEL_BENCHMARK_REFERENCE.md`
 
 ### 6. The benchmark harness path itself had bugs
 
@@ -245,8 +245,8 @@ The key insight: run each test in the environment it was designed for. The model
 
 ## Historical Notes Worth Keeping
 
-- 7B vs paired 14B tradeoffs were captured in `/media/bryan/shared/plans/shoulders/benchmarking/archive/docs/llm_benchmark_plan.md`
-- the 2026-03-05 execution details were captured in `/media/bryan/shared/plans/shoulders/benchmarking/archive/reports/benchmark_run_report_20260305.md`
+- 7B vs paired 14B tradeoffs were captured in `/mnt/shared/plans/shoulders/benchmarking/archive/docs/llm_benchmark_plan.md`
+- the 2026-03-05 execution details were captured in `/mnt/shared/plans/shoulders/benchmarking/archive/reports/benchmark_run_report_20260305.md`
 
 Keep those as run-specific records.
 Do not use them as the current procedure doc.

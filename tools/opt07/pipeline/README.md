@@ -6,7 +6,7 @@ Run from the controller checkout in ~/benchmarking/tools/opt07/pipeline. This is
 
 ## Interactive use after setup
 
-From the desktop run `ssh -t pi-wifi "bash ~/benchmarking/tools/opt07/pipeline/start.sh --tokens 32"`. Use /reset to discard history or /quit to release the roster. Tokens stream after the prompt. Replies use greedy decoding. Per-turn metrics omit prompt and reply content. Tests under the dated results directory record their fixed public prompts and answers. Keep sessions short. The SSH worker command times out after 30 minutes including warmup.
+From the desktop run `ssh -t controller-wifi "bash ~/benchmarking/tools/opt07/pipeline/start.sh --tokens 32"`. Use /reset to discard history or /quit to release the roster. Tokens stream after the prompt. Replies use greedy decoding. Per-turn metrics omit prompt and reply content. Tests under the dated results directory record their fixed public prompts and answers. Keep sessions short. The SSH worker command times out after 30 minutes including warmup.
 
 ## Reproduction
 
@@ -16,8 +16,8 @@ Use llama.cpp 3376eb34e, the existing controller libllama for vocabulary and a s
 set -eu
 umask 077
 cd ~/benchmarking/tools/opt07/pipeline
-base=~/big-bertha/campaigns/cooperative-cpu
-out=~/big-bertha/project/results/fleet/20261213-chat14
+base=~/benchmarking/results/local/campaigns/cooperative-cpu
+out=~/benchmarking/results/local/fleet/20261213-chat14
 mkdir -p "$out"
 export OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="$HOME/llm-gateway/src:$HOME/llm-gateway/tools:$HOME/llama.cpp/gguf-py"
@@ -61,7 +61,7 @@ CHAT14_PLAN="$plan" "$py" -B decode_trial.py "$new_run_directory"
 
 Temporary plans read exact tensor ranges to automatically cleaned files under the worker cache during startup and verify CRCs. Skip stage.py for those plans. For tied embeddings the last rank gets a replica and the plan records the extra bytes separately. Reserve 512 MiB of free disk beyond the shard. The five prompt IDs generate twelve greedy tokens. Measure from the first token to the last, excluding prefill and including SSH transfers, pauses and controller overhead. An optional second argument supplies a JSON array of 12 reference IDs for a forced-history timing check. These are separate measurements from free generation.
 
-For the dated campaign run `python3 -B summarize_decode.py ~/big-bertha/project/results/fleet/20261213-wide-ratio`. The verifier also reads two adjacent single-Vega receipts. The 8B dual run completed before the 14B startup timeout in the same GPU job. Its evidence is verified per model using full offload, five measured repetitions and reservation release. The 14B data comes from the successful retry.
+For the dated campaign run `python3 -B summarize_decode.py ~/benchmarking/results/local/fleet/20261213-wide-ratio`. The verifier also reads two adjacent single-Vega receipts. The 8B dual run completed before the 14B startup timeout in the same GPU job. Its evidence is verified per model using full offload, five measured repetitions and reservation release. The 14B data comes from the successful retry.
 
 ## Parallel decode on the lab LAN
 
@@ -72,14 +72,14 @@ Use one width per stage. For example, `2x18,2x18` assigns layers 0–17 to the f
 Use the environment and build above. Check the mounted drive, roster and reservations first. Only run on the trusted worker LAN. Each parallel worker temporarily accepts connections from expected peer IPs on a session-selected TCP port (30000–41999). Peer traffic is unencrypted. The controller uses SSH. No service installation or reboot is needed.
 
 ```bash
-mountpoint -q /media/bryan/shared
+mountpoint -q "$SHARED_ROOT"
 python3 -B -m unittest test_pipeline test_tensor
 src="$base/Qwen3-4B-Q4_K_M.gguf"
 job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-cpu"
 mkdir "$job"
 nice -n 12 python3 -B pack_tp.py "$src" "$job/shards" 10,12,14,11 4x36
 TP_SHARED=1 CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
-python3 -B summarize_tp.py "$job/trial" "$HOME/big-bertha/project/results/fleet/20261213-wide-ratio/cpu4"
+python3 -B summarize_tp.py "$job/trial" "$HOME/benchmarking/results/local/fleet/20261213-wide-ratio/cpu4"
 ```
 
 Use a fresh destination for each run. Plans include absolute paths on the shared drive. Verify sufficient space for a native copy plus any replicated head. By default each worker stages a checked shard on disk. With `TP_SHARED=1` it checks the complete prepacked file on the mounted share and maps it read-only. Keep shared files immutable for the entire run. This avoids local weight writes and relies on the network and page cache throughout. Legacy range plans cannot use shared mode. Use the original tokenizer. The three requests share resident weights, reset KV position and decode freely. Compare all 12 token IDs to a same-model CPU receipt. The peer timer includes connection setup on the first step and waits for other ranks. The report excludes the prompt from decode and sums the slowest peer time in each stage per decode step. This is an estimate of time spent synchronizing.
@@ -105,7 +105,7 @@ For the six-board Qwen2.5-Coder 14B Instruct Q4_K_M experiment, use the environm
 ```bash
 job="$HOME/benchmarking/results/local/$(date +%Y%m%dT%H%M%S)-six"
 mkdir "$job"
-src=/media/bryan/shared/models/qwen2.5-coder-14b/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf
+src="$SHARED_ROOT"/models/qwen2.5-coder-14b/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf
 nice -n 15 python3 -B pack_tp.py "$src" "$job/shards" 17,11,10,12,13,14 2x15,2x19,2x14
 TP_CHAT=1 TP_SHARED=0 TP_RAM=0 TP_MHZ=816 CHAT14_PLAN="$job/shards/plan.json" "$py" -B tp_trial.py "$job/trial"
 ```
@@ -113,6 +113,15 @@ TP_CHAT=1 TP_SHARED=0 TP_RAM=0 TP_MHZ=816 CHAT14_PLAN="$job/shards/plan.json" "$
 `TP_RAM=1` copies complete prepacked shards into temporary Linux memfd files. The decoder inherits a file descriptor and maps it read-only. The kernel can swap these pages. RAM mode and direct shared mapping are mutually exclusive. Leave the swap guard intact. For the six-board 14B plan four workers exceeded the allowed 16 MiB swap increase during RAM staging. Direct shared mapping also incurred long page waits. Both attempts are excluded from throughput rankings. Use fresh run directories and preserve the failure receipts.
 
 For four-way 4B on 10,12,14,11, the checked RAM option ran without cooling pauses at 648 MHz. Use the packed 4B plan with `TP_RAM=1 TP_SHARED=0 TP_MHZ=648 TP_PROMPT_THREADS=4 TP_DECODE_THREADS=4` on the trial command. For an interactive foreground chat use `TP_RAM=1 TP_SHARED=0 CHAT14_PLAN="$job/shards/plan.json" bash start.sh --threads 4 --decode-threads 4 --mhz 648 --context 512` with the **4B** job folder. The performance numbers come from tp_trial.py.
+
+Set `SHARED_ROOT` to your local model archive mount point in the examples.
+Use `CPU_FIT_DIR` to select an existing directory of fit inventories,
+including the model layout and CRC manifests. The default is
+`~/benchmarking/results/local/fleet/20261213-seven-fit`. Include the
+Gateway checkout's tools and src directories on PYTHONPATH for tests.
+Set `CPU_BUILD_DIR` to override the directory containing tok14 and stage-qwen
+and `CPU_CHAT_DIR` to select the directory containing specs.json. Include
+llama.cpp's gguf-py on PYTHONPATH and use a Python environment with NumPy.
 
 ## Worker-to-worker compression
 

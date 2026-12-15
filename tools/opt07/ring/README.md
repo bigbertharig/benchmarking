@@ -6,10 +6,10 @@ The converter accepts dense Qwen3 GGUFs with tied output embeddings, Q/K normali
 
 ## Reproduction on the controller
 
-The controller uses ~/big-bertha/campaigns/cooperative-cpu as its base. Carillon is pinned at 9f8387247c3260b1637e5fb9649655f1b4795265 in the carillon-9f838724 sibling. Rust 1.98.1 and cached dependencies live under rust-local. Run from ~/benchmarking/tools/opt07/ring. The build script checks for a clean upstream checkout and stages its executable separately. Install it as $base/cpu-ring after checking its digest and confirming no trials are active.
+The controller uses ~/benchmarking/results/local/campaigns/cooperative-cpu as its base. Carillon is pinned at 9f8387247c3260b1637e5fb9649655f1b4795265 in the carillon-9f838724 sibling. Rust 1.98.1 and cached dependencies live under rust-local. Run from ~/benchmarking/tools/opt07/ring. The build script checks for a clean upstream checkout and stages its executable separately. Install it as $base/cpu-ring after checking its digest and confirming no trials are active.
 
 ```sh
-base=~/big-bertha/campaigns/cooperative-cpu
+base=~/benchmarking/results/local/campaigns/cooperative-cpu
 bash build.sh "$base"
 export PYTHONPATH="$HOME/llama.cpp/gguf-py"
 OPENBLAS_NUM_THREADS=1 python3 -B convert.py "$base/Qwen3-0.6B-Q8_0.gguf" "$base/new06" 1 4 8

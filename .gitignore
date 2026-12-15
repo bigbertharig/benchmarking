@@ -56,3 +56,6 @@ Thumbs.db
 /results/local
 **/repos.local.json
 *.local.env
+
+*.log.gz
+/archive/experiments/20261213/

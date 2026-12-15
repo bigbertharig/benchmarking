@@ -1,8 +1,8 @@
 # Model Benchmark Reference
 
 - Generated at: `2026-11-27T13:16:31.209244+00:00`
-- Canonical records: `/mnt/c/Users/Bryan/Desktop/GPU Rig/benchmarking/results/model_benchmark_records.jsonl`
-- Status file: `/mnt/c/Users/Bryan/Desktop/GPU Rig/benchmarking/benchmark_status.json`
+- Canonical records: `/mnt/c/Users/riguser/Desktop/GPU Rig/benchmarking/results/model_benchmark_records.jsonl`
+- Status file: `/mnt/c/Users/riguser/Desktop/GPU Rig/benchmarking/benchmark_status.json`
 - Total records: `3916`
 - Selected model/test results: `1660`
 

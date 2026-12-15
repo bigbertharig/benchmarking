@@ -146,7 +146,7 @@ def main() -> int:
     names = run("nvidia-smi", "--query-gpu=name", "--format=csv,noheader").stdout.splitlines()
     if len(actual) != len(names):
         raise RuntimeError(f"GPU inventory/power mismatch: {list(zip(names, actual))}")
-    planned = run("python3", "/home/bryan/llm_orchestration/shared/scripts/rig/hw_power.py",
+    planned = run("python3", str(Path.home() / "llm_orchestration/shared/scripts/rig/hw_power.py"),
                   "check", "--gpus", ",".join(map(str, sorted(visible_ids))), check=False)
     if planned.returncode:
         raise RuntimeError(f"power cap differs from discovered card plan: {(planned.stderr or planned.stdout).strip()}")

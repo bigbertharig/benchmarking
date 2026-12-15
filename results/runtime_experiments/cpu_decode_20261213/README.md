@@ -64,7 +64,7 @@ For short 4B chat, try four threads for both phases. A separate RAM-backed run o
 
 Each board exposed cores 0–3, one hardware thread per core. All seven sequential workers reached four active threads. In the four-way 4/4 sample, per-board means of 3.33–3.38 CPU seconds per elapsed second summed to about 13.4 of 16 available cores. The seven-stage 14B sample averaged about 3.2 of 28 combined because the stages wait for each other. The observations span different models, phases and clocks. They describe utilization, not a controlled throughput ratio. Sample windows include waiting, prompt processing and decode. The 8B sample mainly captured its slow first prompt.
 
-[Process samples](cores.csv) use worker-local elapsed time at ~200 ms intervals. Slight peaks above four reflect tick rounding. CPU time can include synchronization. Worker wall clocks differed from the controller by up to about 19 minutes. Avoid aligning raw timestamps across hosts. On the Pi, run `python3 -B cores.py ~/big-bertha/project/results/fleet/20261213-tensor seq14 safe8 threads44` here to rebuild the summary.
+[Process samples](cores.csv) use worker-local elapsed time at ~200 ms intervals. Slight peaks above four reflect tick rounding. CPU time can include synchronization. Worker wall clocks differed from the controller by up to about 19 minutes. Avoid aligning raw timestamps across hosts. On the Pi, run `python3 -B cores.py ~/benchmarking/results/local/fleet/20261213-tensor seq14 safe8 threads44` here to rebuild the summary.
 
 ## Test design and limits
 
@@ -79,7 +79,7 @@ A layout entry gives the number of workers sharing each layer followed by the nu
 
 The replacement runs use 10, 12, 14, 11 for four boards and 17, 11, 10, 12, 13, 14 for six. Default thread counts are two for prefill and four for decode. MHz values are temporary ceilings. The early 4B and 8B runs overlapped low-priority pack preparation on the controller. The tests used a fixed order, one prompt and short bursts. A different continuation changes the history. Replays force the earlier CPU input history while still recording model predictions. Comparisons on matched history reduce this source of variation. Timing alone does not establish output quality, sustained throughput, energy efficiency or a win over a single CPU host.
 
-For reproduction see the [runner instructions](../../../tools/opt07/pipeline/README.md), implementation 00925f2, clock control 80b64cc and thread controls e6b71a0. On the Pi, `python3 -B collect.py ~/big-bertha/project/results/fleet/20261213-tensor` rebuilds [the per-request CSV](trials.csv) from the local receipts. The peer timer includes waiting for other ranks. The reported value sums each group’s slowest peer per decode step, averaged over 33 steps. Minimum available memory includes reclaimable pages.
+For reproduction see the [runner instructions](../../../tools/opt07/pipeline/README.md), implementation 00925f2, clock control 80b64cc and thread controls e6b71a0. On the Pi, `python3 -B collect.py ~/benchmarking/results/local/fleet/20261213-tensor` rebuilds [the per-request CSV](trials.csv) from the local receipts. The peer timer includes waiting for other ranks. The reported value sums each group’s slowest peer per decode step, averaged over 33 steps. Minimum available memory includes reclaimable pages.
 
 ## GPU and seven-stage CPU reference
 

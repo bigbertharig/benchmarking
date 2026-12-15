@@ -6,7 +6,10 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED = Path("/media/bryan/shared/plans/shoulders/benchmarking")
+MOUNT = Path("/media") / Path.home().name / "shared"
+if not MOUNT.is_dir():
+    MOUNT = Path("/mnt/shared")
+SHARED = MOUNT / Path("plans/shoulders/benchmarking")
 
 
 def load(path, name):

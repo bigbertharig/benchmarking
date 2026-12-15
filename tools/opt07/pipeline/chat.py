@@ -2,8 +2,8 @@
 from stage import *
 import contextlib, hashlib, struct, time, threading
 
-base=Path.home()/'big-bertha/campaigns/cooperative-cpu'
-results=Path.home()/'big-bertha/project/results/fleet/20261213-chat14'
+base=Path(os.environ.get('CPU_BUILD_DIR', Path.home()/'benchmarking/results/local/campaigns/cooperative-cpu'))
+results=Path(os.environ.get('CPU_CHAT_DIR', Path.home()/'benchmarking/results/local/fleet/20261213-chat14'))
 stop={128247,151643,151645,151662,151663,151664}
 clock=time.monotonic
 

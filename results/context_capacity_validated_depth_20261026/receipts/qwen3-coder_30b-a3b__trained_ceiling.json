@@ -30,7 +30,7 @@
   "card_details": [
     {
       "gpu": 0,
-      "uuid": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+      "uuid": "GPU-fixture-01",
       "name": "NVIDIA GeForce RTX 3090 Ti",
       "sub_device_id": "0x49813842",
       "board": "EVGA",
@@ -40,7 +40,7 @@
     },
     {
       "gpu": 1,
-      "uuid": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
+      "uuid": "GPU-fixture-02",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x61633842",
       "board": "EVGA",
@@ -50,7 +50,7 @@
     },
     {
       "gpu": 2,
-      "uuid": "GPU-d24dca6a-b19f-2018-57b7-15a79466efdf",
+      "uuid": "GPU-fixture-03",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x61633842",
       "board": "EVGA",
@@ -60,7 +60,7 @@
     },
     {
       "gpu": 3,
-      "uuid": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+      "uuid": "GPU-fixture-04",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x85AC1043",
       "board": "ASUS",
@@ -70,7 +70,7 @@
     },
     {
       "gpu": 4,
-      "uuid": "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225",
+      "uuid": "GPU-fixture-05",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x85B61043",
       "board": "ASUS",

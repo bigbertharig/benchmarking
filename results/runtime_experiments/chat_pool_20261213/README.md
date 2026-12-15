@@ -1,6 +1,6 @@
 # Chat memory, placement and serving | 13 December 2026
 
-This is the measurement record for the first nine study commits ending at 89b95a4. The [workspace guide](../../../docs/EXPERIMENT_WORKSPACE.md) explains the final history import. [Provenance](provenance.json) records each full source ID and the digest of every exported input and result. Run python3 -B verify.py here to verify the export offline. The original native logs, power samples and execution environment remain on the Pi under ~/benchmarking/results/local/20261213/campaigns/20261213-*. The source_manifest_sha256 fields identify their checksum lists. The frozen C++ and HTTP probes are historical measurement fixtures for the independent-chat build and an isolated two-slot server. They are not service entry points.
+This is the measurement record for the first nine study commits. The [workspace guide](../../../docs/EXPERIMENT_WORKSPACE.md) explains evidence retention. [Provenance](provenance.json) records each full source ID and the digest of every exported input and result. Run python3 -B verify.py here to verify the export offline. The original native logs, power samples and execution environment remain on the Pi under ~/benchmarking/results/local/20261213/campaigns/20261213-*. The source_manifest_sha256 fields identify their checksum lists. The frozen C++ and HTTP probes are historical measurement fixtures for the independent-chat build and an isolated two-slot server. They are not service entry points.
 
 ## Evidence
 

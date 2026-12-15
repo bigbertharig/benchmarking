@@ -3,7 +3,7 @@
   "version": "2026-12-04",
   "status": "executable",
   "campaign_registered": true,
-  "source_root": "/media/bryan/shared/plans/shoulders/benchmarking",
+  "source_root": "/mnt/shared/plans/shoulders/benchmarking",
   "run_policy": "optional",
   "receipt_required": [
     "model_id",

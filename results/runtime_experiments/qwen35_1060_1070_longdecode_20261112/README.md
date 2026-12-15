@@ -29,7 +29,7 @@ These data do **not** establish that PCIe x1 alone equalizes the cards. Prior so
 
 - Campaigns: `campaigns/qwen35_1060_1070_longdecode_20261112.json` and `campaigns/qwen35_1070_other1060_20261112.json`. They use schema 2 hardware roles and the session scan rather than fixed GPU indices.
 - Run receipts: `results/runtime_experiments/model_loading_sequences/qwen35-1060-1070-longdecode-20261112/` and `.../qwen35-1070-other1060-20261112/`. Each contains `session_hardware.json`, stage receipts, comparison, and terminal status.
-- Raw logs and telemetry: `/mnt/shared/experiments/kv-matrix-20261107/qwen35_1060_1070_longdecode_20261112_*.{log,cuda_map.json,gpu.csv,gpu_detail.csv,pcie.txt,exit}` on the rig (shared from the Pi under `/home/bryan/llm_orchestration/shared/experiments/`). `GEN_METRIC` and `GEN_AGGREGATE` are the result lines.
+- Raw logs and telemetry: `/mnt/shared/experiments/kv-matrix-20261107/qwen35_1060_1070_longdecode_20261112_*.{log,cuda_map.json,gpu.csv,gpu_detail.csv,pcie.txt,exit}` on the rig (shared from the Pi under `/home/riguser/llm_orchestration/shared/experiments/`). `GEN_METRIC` and `GEN_AGGREGATE` are the result lines.
 - The cross-check's first start failed before measuring because the completed four-stage campaign still held its persistent session claim. That claim was manually released and `rigctl recover` resumed the same run ID; its second attempt passed. The runner now releases an automatically created claim at the end of an all-release campaign.
 
 ## Next measurement

@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 
-root = pathlib.Path("/media/bryan/shared/plans/shoulders/benchmarking/results/runtime_experiments/coder_next_expert_placement_20261105")
+root = pathlib.Path("/mnt/shared/plans/shoulders/benchmarking/results/runtime_experiments/coder_next_expert_placement_20261105")
 results = {}
 for label in ("expert", "standard"):
     receipt = json.loads((root / f"practical_{label}_32k.json").read_text())

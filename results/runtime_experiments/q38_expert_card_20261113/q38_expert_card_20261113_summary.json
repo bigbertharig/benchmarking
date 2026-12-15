@@ -2,9 +2,9 @@
   "schema": "q38-expert-card-comparison/1",
   "experiment": "one real Qwen3.8 Q2_0 layer-0 expert, 20 warmups and 100 timed calls per mode and stage",
   "physical_mapping": {
-    "3090": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
-    "1060": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
-    "1070": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519"
+    "3090": "GPU-fixture-01",
+    "1060": "GPU-fixture-02",
+    "1070": "GPU-fixture-07"
   },
   "stages": {
     "1060_before": {

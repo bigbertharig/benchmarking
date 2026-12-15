@@ -2,7 +2,7 @@
 # Run the custom benchmark tests on two rigs at once from the Pi and monitor both GPUs.
 # Usage: dual_rig_bench.sh   (rig GPU 1 on :11435, desktop 1070 on :11450 through the tunnel)
 # Pre multi-rig: the desktop runtime and the Pi tunnel are started by hand (docs/DESIGN_NOTES.md).
-BENCH=/media/bryan/shared/plans/shoulders/benchmarking
+BENCH=/mnt/shared/plans/shoulders/benchmarking
 # Model: the benchmarking role single_1060 unless MODEL is set (tools/role_model.py).
 MODEL="${MODEL:-$(python3 "$(dirname "$0")/role_model.py")}"
 OUT=~/rig_stress/dual_bench_$(date +%Y%m%d_%H%M%S)
@@ -25,7 +25,7 @@ run_lane() {  # name port
 monitor() {
   echo "time,rig_util,rig_mem_mib,rig_w,rig_c,desk_util,desk_mem_mib,desk_w,desk_c" > "$OUT/gpus.csv"
   while [ ! -f "$OUT/.stop" ]; do
-    r=$(ssh -o BatchMode=yes -o ConnectTimeout=5 bryan@10.0.0.3 \
+    r=$(ssh -o BatchMode=yes -o ConnectTimeout=5 riguser@192.0.2.3 \
       "nvidia-smi -i 1 --query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu --format=csv,noheader,nounits" 2>/dev/null | tr -d " ")
     d=$(ssh -o BatchMode=yes -o ConnectTimeout=5 desktop-rig \
       "nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu --format=csv,noheader,nounits" 2>/dev/null | grep -v systemd | tr -d " ")

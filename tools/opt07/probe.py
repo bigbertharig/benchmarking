@@ -13,8 +13,8 @@ import time
 from run_analyzer_swarm import read_cpu_temperature, reserve_workers
 
 LIMIT = 1e-5
-ROOT = Path("/media/bryan/shared")
-NODES = {f"worker-{n}": f"10.0.0.{n}" for n in range(10, 18)}
+ROOT = Path("/mnt/shared")
+NODES = {f"worker-{n}": f"worker-{n}" for n in range(10, 18)}
 PAIR = [NODES[name] for name in ("worker-16", "worker-13")]
 
 

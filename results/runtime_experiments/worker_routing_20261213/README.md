@@ -74,7 +74,7 @@ The live test covers the existing cloud-parent MCP path. It does not establish
 automatic selection by a desktop chat or simultaneous decoding on the live route.
 
 The first published load conflicted with benchmark mode. Orchestration
-622eea9 fixes a missing busy handler without changing mode exclusivity.
+fixes a missing busy handler without changing mode exclusivity.
 After both idle benchmark profiles were unloaded through the manager, the
 published load worked. The benchmark and interactive modes remain separate.
 
@@ -82,8 +82,8 @@ published load worked. The benchmark and interactive modes remain separate.
 
 Run `python3 -B validate.py` here to check existing sweeps. For a fresh run,
 copy the Python files and Benchmarking's `docs/examples/context_workloads.json`
-to a clean result directory. Make Harness `tools/subagent_contract.py` from
-91b1091 available via PYTHONPATH. With a reserved idle llama.cpp endpoint on
+to a clean result directory. Make Harness `tools/subagent_contract.py`
+available via PYTHONPATH. With a reserved idle llama.cpp endpoint on
 loopback, use `python3 -B probe.py PORT run.jsonl`, optionally adding
 `--structured` or `--workers 1 --widths 8,4,2,1`. The paired replay expects
 eight idle slots on 11434. The patch check needs one idle slot on each of

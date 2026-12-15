@@ -1,6 +1,6 @@
 {
   "suite": "local-understanding-full-v1",
-  "model": "/home/bryan/model-hotset/qwen3.5-9b-q4/Qwen3.5-9B-Q4_K_M.gguf",
+  "model": "/home/riguser/model-hotset/qwen3.5-9b-q4/Qwen3.5-9B-Q4_K_M.gguf",
   "max_tokens": 1024,
   "cases": 120,
   "correct": 76,

@@ -2,7 +2,7 @@
   "name": "baseline_core",
   "generated_at": "2026-03-05T12:49:14.067660",
   "catalog_version": "2026-03-05",
-  "source_catalog": "/media/bryan/shared/plans/shoulders/benchmarking/benchmark_catalog.json",
+  "source_catalog": "/mnt/shared/plans/shoulders/benchmarking/benchmark_catalog.json",
   "selection": {
     "preset": "baseline_core",
     "include_ids": [],

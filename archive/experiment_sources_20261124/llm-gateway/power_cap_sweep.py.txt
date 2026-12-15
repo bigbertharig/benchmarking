@@ -29,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RIGCTL = [sys.executable, str(HERE / "rigctl.py")]
-RIG = "10.0.0.3"
+RIG = "192.0.2.3"
 # A long prompt (prompt processing is measured on it) asking for a long answer (decode).
 PROMPT = ("Here is a log of a lighthouse keeper's week. " * 120 +
           "\n\nWrite a long, detailed continuation of this log, day by day, with dialogue. Do not summarize.")

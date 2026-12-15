@@ -2,7 +2,7 @@
 set -euo pipefail
 root=/mnt/shared/experiments/kv-expert-chat-20261107/matched_placement_20261107
 source=/mnt/shared/models/nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf
-dest_dir=/home/bryan/bench-model-stage
+dest_dir=$HOME/bench-model-stage
 dest="$dest_dir/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf"
 partial="$dest.part"
 mkdir -p "$dest_dir"

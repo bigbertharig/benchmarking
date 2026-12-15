@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from probe import NODES, ROOT, idle, reserve_workers
 
 hosts = [f'worker-{i}' for i in (17,11,12,13,14,16,10)]
-fit = Path.home()/'big-bertha/project/results/fleet/20261213-seven-fit'
+fit = Path(os.environ.get('CPU_FIT_DIR', Path.home()/'benchmarking/results/local/fleet/20261213-seven-fit'))
 layout = json.loads((fit/'q14-layout.json').read_text())
 crcs = json.loads((fit/'q14-crcs.json').read_text())
 custom = os.environ.get("CHAT14_PLAN")

@@ -1,8 +1,8 @@
 # Short worker output formats, 2026-12-13
 
 The normal Harness v4 report asks for evidence and verification even when
-a caller wants only a machine-readable answer. Harness 629d5d5 keeps that
-default and adds a tool-free local `result_format` option. Gateway ab21ba9
+a caller wants only a machine-readable answer. Harness keeps that
+default and adds a tool-free local `result_format` option. Gateway
 imports the schema. Use `json_object` for named fields or `python_expression`
 for a single expression. The supervisor must still verify content.
 

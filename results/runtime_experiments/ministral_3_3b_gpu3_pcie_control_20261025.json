@@ -29,7 +29,7 @@
   "card_details": [
     {
       "gpu": 3,
-      "uuid": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+      "uuid": "GPU-fixture-04",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x85AC1043",
       "board": "ASUS",

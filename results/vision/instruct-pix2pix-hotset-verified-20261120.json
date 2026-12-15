@@ -1,5 +1,5 @@
 {
-  "model_dir": "/home/bryan/model-hotset/instruct-pix2pix",
+  "model_dir": "/home/riguser/model-hotset/instruct-pix2pix",
   "verified_at": "2026-11-20T10:40:48.724723+00:00",
   "status": "complete",
   "verified_files": [

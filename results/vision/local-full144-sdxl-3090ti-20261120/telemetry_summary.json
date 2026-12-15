@@ -1,5 +1,5 @@
 {
-  "receipt": "/home/bryan/benchmarking/results/vision/local-full144-sdxl-3090ti-20261120-gpu.jsonl",
+  "receipt": "/home/riguser/benchmarking/results/vision/local-full144-sdxl-3090ti-20261120-gpu.jsonl",
   "gpu_index": 0,
   "samples": 224,
   "first_sample_at": "2026-11-20T10:27:25.792572+00:00",

@@ -24,18 +24,18 @@ Assumptions:
 ## Canonical Inputs And Outputs
 
 Inputs:
-- model archive: `/media/bryan/shared/models/`
-- benchmark catalog: `/media/bryan/shared/plans/shoulders/benchmarking/benchmark_catalog.json`
-- suite presets: `/media/bryan/shared/plans/shoulders/benchmarking/suite_presets.json`
-- task-profile recommendations: `/media/bryan/shared/plans/shoulders/benchmarking/model_task_library.json`
+- model archive: `/mnt/shared/models/`
+- benchmark catalog: `/mnt/shared/plans/shoulders/benchmarking/benchmark_catalog.json`
+- suite presets: `/mnt/shared/plans/shoulders/benchmarking/suite_presets.json`
+- task-profile recommendations: `/mnt/shared/plans/shoulders/benchmarking/model_task_library.json`
 
 Outputs:
-- raw scored runs: `/media/bryan/shared/plans/shoulders/benchmarking/results/model_benchmark_records.jsonl`
-- living reference: `/media/bryan/shared/plans/shoulders/benchmarking/results/MODEL_BENCHMARK_REFERENCE.md`
-- latest-only machine-readable scoreboard: `/media/bryan/shared/plans/shoulders/benchmarking/results/model_library_scoreboard.json`
-- per-model tuning profiles: `/media/bryan/shared/plans/shoulders/benchmarking/model_tuning_profiles.json`
-- backend/test certification status: `/media/bryan/shared/plans/shoulders/benchmarking/benchmark_status.json`
-- per-run logs and harness outputs: `/media/bryan/shared/logs/benchmarks/`
+- raw scored runs: `/mnt/shared/plans/shoulders/benchmarking/results/model_benchmark_records.jsonl`
+- living reference: `/mnt/shared/plans/shoulders/benchmarking/results/MODEL_BENCHMARK_REFERENCE.md`
+- latest-only machine-readable scoreboard: `/mnt/shared/plans/shoulders/benchmarking/results/model_library_scoreboard.json`
+- per-model tuning profiles: `/mnt/shared/plans/shoulders/benchmarking/model_tuning_profiles.json`
+- backend/test certification status: `/mnt/shared/plans/shoulders/benchmarking/benchmark_status.json`
+- per-run logs and harness outputs: `/mnt/shared/logs/benchmarks/`
 
 ## Operating Rules
 
@@ -73,18 +73,18 @@ ss -ltnp | grep -E ':1143[0-9]|:11440|:11441'
 ## Step 2: Prepare Model Storage
 
 ```bash
-python3 /media/bryan/shared/scripts/manage_model_hotset.py report
-python3 /media/bryan/shared/scripts/manage_model_hotset.py promote-gguf \
-  --gguf /media/bryan/shared/models/<family>/<file>.gguf \
+python3 /mnt/shared/scripts/manage_model_hotset.py report
+python3 /mnt/shared/scripts/manage_model_hotset.py promote-gguf \
+  --gguf /mnt/shared/models/<family>/<file>.gguf \
   --name <model:tag> --host 127.0.0.1:11436
-python3 /media/bryan/shared/scripts/manage_model_hotset.py evict \
+python3 /mnt/shared/scripts/manage_model_hotset.py evict \
   --host 127.0.0.1:11436 --keep <model:tag>
 ```
 
 ## Step 3: Prepare Runtimes Deterministically
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/prepare_benchmark_runtimes.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/prepare_benchmark_runtimes.py \
   --clear-orphan-queue-locks \
   --strict-processing-empty \
   --force-unload-first \
@@ -98,8 +98,8 @@ python3 /media/bryan/shared/plans/shoulders/benchmarking/prepare_benchmark_runti
 ## Step 3B: Measure Worker Context Headroom
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/context_window_benchmark.py \
-  --config /media/bryan/shared/agents/config.benchmark.json \
+python3 /mnt/shared/plans/shoulders/benchmarking/context_window_benchmark.py \
+  --config /mnt/shared/agents/config.benchmark.json \
   --workers gpu-2 \
   --start-words 800 --step-words 800 --max-words 20000
 ```
@@ -107,27 +107,27 @@ python3 /media/bryan/shared/plans/shoulders/benchmarking/context_window_benchmar
 ## Step 4: Choose The Tests
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/certify_benchmark_backend.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/certify_benchmark_backend.py \
   --id gsm8k --model local-chat-completions \
   --model-args "model=qwen2.5:7b,base_url=http://localhost:11436/v1/chat/completions,api_key=ollama"
 ```
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/run_lm_eval_task.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/run_lm_eval_task.py \
   --id gsm8k --model local-chat-completions \
   --model-args "model=qwen2.5-coder:7b,base_url=http://localhost:11435/v1/chat/completions,api_key=ollama,eos_string=<|im_end|>" \
   --apply-chat-template
 ```
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/run_local_custom_task.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/run_local_custom_task.py \
   --id custom_command_safety --model qwen2.5:7b --base-url http://localhost:11436
 ```
 
 ## Step 5: Record Results
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/record_benchmark_result.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/record_benchmark_result.py \
   --model qwen2.5-coder:14b --test-id gsm8k --score 0.721 \
   --metric exact_match --harness lm_eval --suite baseline_core
 ```
@@ -135,15 +135,15 @@ python3 /media/bryan/shared/plans/shoulders/benchmarking/record_benchmark_result
 ## Step 6: Review The Living Results
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/build_model_library_scoreboard.py
+python3 /mnt/shared/plans/shoulders/benchmarking/build_model_library_scoreboard.py
 ```
 
 ## Step 7: Feed Results Back Into Plans
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/recommend_plan_models.py \
-  --plan /media/bryan/shared/plans/arms/<plan_name>/plan.md \
-  --output /media/bryan/shared/logs/benchmarks/<plan_name>_model_recommendations.json
+python3 /mnt/shared/plans/shoulders/benchmarking/recommend_plan_models.py \
+  --plan /mnt/shared/plans/arms/<plan_name>/plan.md \
+  --output /mnt/shared/logs/benchmarks/<plan_name>_model_recommendations.json
 ```
 
 ## Recovery Rules

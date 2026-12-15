@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo=/mnt/shared/plans/shoulders/benchmarking
 map="$repo/results/runtime_experiments/coder_next_chat_20261111/coder_experts_12345_prep.tsv"
-runtime=/home/bryan/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh
+runtime=$HOME/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh
 model=/data/model-hotset/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf
 overrides=()
 while IFS=$'\t' read -r gpu pattern; do

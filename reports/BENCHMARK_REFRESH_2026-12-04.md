@@ -1,6 +1,6 @@
 # Benchmark refresh: four optional suites (2026-12-04)
 
-The Pi checkout at `/home/bryan/benchmarking` is the record of this review. Upstream source and evaluation data are on the large shared drive at `/media/bryan/shared/plans/shoulders/benchmarking/`. Four optional campaign suites are implemented. One-case Qwen4 smokes are adapter checks, not model comparisons; no score from these smokes was added to the model benchmark ledger. The older benchmark suites and scores remain unchanged.
+The Pi checkout at `/home/riguser/benchmarking` is the record of this review. Upstream source and evaluation data are on the large shared drive at `/mnt/shared/plans/shoulders/benchmarking/`. Four optional campaign suites are implemented. One-case Qwen4 smokes are adapter checks, not model comparisons; no score from these smokes was added to the model benchmark ledger. The older benchmark suites and scores remain unchanged.
 
 ## Acquired sources and data
 
@@ -47,7 +47,7 @@ Do not promote the one-case adapter smokes into model-selection scoreboards. Cho
 
 The frozen selections are `suites/ifbench_v1.json`, `suites/bfcl_v4_selected_v1.json`, `suites/ruler_practical_v1.json`, and `suites/livecodebench_v6_lite_v1.json`. Their executable containers are under `docker/bench-ifbench`, `docker/bench-bfcl`, `docker/bench-ruler`, and `docker/bench-livecodebench`. Each is registered in `docker/suite_contracts.json` and `benchmark_methodologies.json`. The documented authoring sequence is in `docker/SUITE_CREATION.md`.
 
-The Pi builds the portable campaign package; the rig image build contexts are deployed copies on shared storage. The verified rig package is `/home/bryan/benchmarking-campaign-20261204-v2/benchmarking-campaign`. `scripts/active/run_campaign.py` now treats all four as direct-record suites, so non-smoke package runs write reviewable campaign-local ledgers rather than the canonical model score ledger.
+The Pi builds the portable campaign package; the rig image build contexts are deployed copies on shared storage. The verified rig package is `/home/riguser/benchmarking-campaign-20261204-v2/benchmarking-campaign`. `scripts/active/run_campaign.py` now treats all four as direct-record suites, so non-smoke package runs write reviewable campaign-local ledgers rather than the canonical model score ledger.
 
 Validation completed: suite contract and profile tests; 49 campaign regression tests; image label and CLI checks; scheduler dry run showing all four Docker commands and isolated record paths; official IFBench scorer on all 300 frozen inputs with synthetic answers; official BFCL AST checker positive/negative fixtures; one-case RULER generation for all four practical tasks; scratch-ledger recorder calls for all four suites. Reusing completed one-case run names against an unreachable endpoint succeeded for all four suites, confirming case-level resume without model calls. RULER aggregate progress counting was corrected after the four-task smoke and its summary was refreshed through that resume path.
 

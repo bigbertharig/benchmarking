@@ -1,6 +1,6 @@
 # Optional suite 10/100 policy (2026-12-05)
 
-The Pi benchmarking checkout is authoritative. Versioned changes to all four optional suite runners are registered in `benchmark_methodologies.json`. Portable campaign package v6 and rebuilt IFBench/RULER images ran the first Qwen4 campaign. Package v7 is verified on the rig at `/home/bryan/benchmarking-campaign-20261205-v7/benchmarking-campaign`; rebuilt BFCL and LiveCodeBench images completed the second Qwen4 campaign. The RULER image was rebuilt again after the first campaign with a resume-plan guard and corrected preset labeling.
+The Pi benchmarking checkout is authoritative. Versioned changes to all four optional suite runners are registered in `benchmark_methodologies.json`. Portable campaign package v6 and rebuilt IFBench/RULER images ran the first Qwen4 campaign. Package v7 is verified on the rig at `/home/riguser/benchmarking-campaign-20261205-v7/benchmarking-campaign`; rebuilt BFCL and LiveCodeBench images completed the second Qwen4 campaign. The RULER image was rebuilt again after the first campaign with a resume-plan guard and corrected preset labeling.
 
 ## Presets and counting
 

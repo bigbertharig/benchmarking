@@ -31,7 +31,7 @@ errors. There is no original-prompt 8K comparison. The follow-up preserved
 errors and continued after checking both slots. [Case data](matrix.json)
 include every attempt. Missing turn data for HTTP failures stay unknown.
 The final task and perfect execution checks were recomputed from saved traces
-using d85550d. Both require visible output, a normal stop, no length finish
+using the original scoring code. Both require visible output, a normal stop, no length finish
 and measured usage within budget. Perfect execution additionally needs all
 scored dimensions to pass. The induced failure on the recovery task makes a
 perfect score impossible there.

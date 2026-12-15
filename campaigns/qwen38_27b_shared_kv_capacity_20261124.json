@@ -21,7 +21,7 @@
       "gpus": ["{gpu:parent}", "{gpu:worker_a}", "{gpu:worker_b}", "{gpu:worker_c}", "{gpu:worker_d}"],
       "command": [
         "python3",
-        "/home/bryan/qwen38_gate_benchmarking/scripts/integration/shared_kv_capacity_probe.py",
+        "/home/riguser/qwen38_gate_benchmarking/scripts/integration/shared_kv_capacity_probe.py",
         "--model",
         "/data/model-hotset/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "--parent-gpu",
@@ -41,10 +41,10 @@
         "--turn-tokens",
         "48",
         "--output",
-        "/home/bryan/benchmarking/results/runtime_experiments/qwen38_27b_shared_kv_capacity_20261124.json"
+        "/home/riguser/benchmarking/results/runtime_experiments/qwen38_27b_shared_kv_capacity_20261124.json"
       ],
       "outputs": [
-        "/home/bryan/benchmarking/results/runtime_experiments/qwen38_27b_shared_kv_capacity_20261124.json"
+        "/home/riguser/benchmarking/results/runtime_experiments/qwen38_27b_shared_kv_capacity_20261124.json"
       ]
     }
   ]

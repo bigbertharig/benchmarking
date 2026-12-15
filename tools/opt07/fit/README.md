@@ -10,10 +10,11 @@ Use a new results directory on the mounted drive. The controller needs the local
 set -euo pipefail
 umask 077
 fit=$HOME/benchmarking/tools/opt07/fit
-models=/media/bryan/shared/models
+models=/mnt/shared/models
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=$HOME/llama.cpp/gguf-py
 (cd "$fit" && python3 -B -m unittest -v test_fit)
-cd "$(mktemp -d "$HOME/big-bertha/campaigns/fit-XXXXXXXX")"
+mkdir -p "$HOME/benchmarking/results/local/campaigns"
+cd "$(mktemp -d "$HOME/benchmarking/results/local/campaigns/fit-XXXXXXXX")"
 python3 -B "$fit/catalog.py" "$HOME/benchmarking/model_library_export.json" "$models" library.csv
 python3 -B "$fit/inventory.py" "$models"/qwen2.5-coder-14b/*Q4_K_M.gguf "$models"/gpt-oss-20b/*mxfp4.gguf
 python3 -B "$fit/plan.py" qwen2.5-coder-14b.json 7 > q14-layout.json

@@ -23,7 +23,7 @@ def main():
         for card, layers in enumerate(groups, 1)
     )
     argv = [
-        "/home/bryan/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh",
+        "/home/riguser/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh",
         "--name", f"nemotron-experts-{a.cards}-{a.port}",
         "--model", "/data/model-hotset/nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
         "--port", str(a.port),

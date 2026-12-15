@@ -18,7 +18,7 @@ registry tracks model files and sources. The runtime review was on 2026-11-15 an
 These are cached upstream suites. Their local revisions are snapshots; do not
 silently replace them under an existing scored campaign.
 
-Paths below are under `/media/bryan/shared/plans/shoulders/benchmarking/` on the Pi.
+Paths below are under `/mnt/shared/plans/shoulders/benchmarking/` on the Pi.
 See the [benchmark refresh receipt](reports/BENCHMARK_REFRESH_2026-12-04.md) for validation and comparison with existing suites.
 
 | Upstream | Local checkout on shared benchmark storage | Recorded snapshot |
@@ -49,9 +49,9 @@ the new source revision and the validation receipt here when adopting it.
   Recheck reduction correctness and matched ARM throughput after changes.
 - [Basalt at 986919fe](https://github.com/jesdga95/basalt/tree/986919fed406afd71213e02418ae85f9875cac50)
   informed pool and reclaim design. [TensorFold at 3accfe34](https://github.com/aktor-lab/TensorFold/commit/3accfe344afd72063d806594301e9d293e14a0a8)
-  is a representation reference. Preserve the [original comparison notes](archive/experiments/20261213/Big-Bertha-20261212/sources/09_HARDWARE_AND_INFERENCE_OPTIMIZATION_RESEARCH.md).
+  is a representation reference. See [research notes](docs/INFERENCE_RESEARCH.md).
 - The Pi llama.cpp branch `feature/independent-chat-bindings` adds local
-  3376eb34e022 on top of 1579b0254. See the [saved patch](archive/experiments/20261213/Big-Bertha-20261212/3376eb34e.patch).
+  3376eb34e022 on top of 1579b0254. The original patch remains in the private archive.
   Likewise m10dis 71c69e3a2296 is a local research branch. Compare the
   upstream branch first and preserve local commits in a separate worktree.
 - Keep published suite snapshots fixed. Record revised data, runner and

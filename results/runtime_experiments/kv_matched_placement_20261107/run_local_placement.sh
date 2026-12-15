@@ -2,7 +2,7 @@
 set -euo pipefail
 base=/mnt/shared/experiments/kv-expert-chat-20261107
 root="$base/matched_placement_20261107"
-model=/home/bryan/bench-model-stage/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf
+model=$HOME/bench-model-stage/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf
 python3 "$root/validate_layout.py"
 [ "$(stat -c %s "$model")" -eq 39027158016 ]
 date -u +%FT%TZ > "$root/local_campaign.start"

@@ -2,7 +2,7 @@
 """
 Download and cache benchmark datasets to shared storage.
 
-Run this on the GPU rig (10.0.0.3) to pre-fetch datasets before benchmark runs.
+Run this on the GPU rig to pre-fetch datasets before benchmark runs.
 Datasets are cached under /mnt/shared/plans/shoulders/benchmarking/ for offline use.
 
 Usage:

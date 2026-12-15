@@ -4,7 +4,7 @@
     "python3",
     "scripts/integration/run_ram_offload_comparison.py",
     "--output",
-    "/media/bryan/shared/plans/shoulders/benchmarking/results/runtime_experiments/qwen25coder7b_1060_1070_solo_20261112/1060_a",
+    "/mnt/shared/plans/shoulders/benchmarking/results/runtime_experiments/qwen25coder7b_1060_1070_solo_20261112/1060_a",
     "--model",
     "/data/model-hotset/qwen2.5-coder-7b/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
     "--ctx",

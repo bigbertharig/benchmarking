@@ -2,10 +2,10 @@
 
 Start in this checkout. Benchmarking owns the recipes, reusable measurements, comparisons and reviewed results. Use the [runner guide](../TEST_RUNNER_GUIDE.md), [inference research brief](INFERENCE_RESEARCH.md) and [chat-pool measurements](../results/runtime_experiments/chat_pool_20261213/README.md).
 
-On the Pi, results/local is a local link to /media/bryan/shared/experiments/benchmarking on the external drive. Check the mount before writing. Store raw logs, models, host snapshots, private operator files and large receipts outside Git. For a new experiment, use a fresh dated run ID. Promote reproducible definitions and reviewed evidence to this repository. Never commit a live controller claim or copy an old machine's device ordinals into a new deployment.
+On the Pi, results/local is a local link to /mnt/shared/experiments/benchmarking on the external drive. Check the mount before writing. Store raw logs, models, host snapshots, private operator files and large receipts outside Git. For a new experiment, use a fresh dated run ID. Promote reproducible definitions and reviewed evidence to this repository. Never commit a live controller claim or copy an old machine's device ordinals into a new deployment.
 
     cd ~/benchmarking
-    mountpoint -q /media/bryan/shared && readlink -e results/local
+    mountpoint -q /mnt/shared && readlink -e results/local
     git status -sb
     python3 -B results/runtime_experiments/chat_pool_20261213/verify.py
 
@@ -46,7 +46,7 @@ Use the owning register for [Benchmarking](../EXTERNAL_REPOS.md),
 [Orchestration](https://github.com/bigbertharig/llm_orchestration/blob/main/EXTERNAL_REPOS.md),
 [Gateway](https://github.com/bigbertharig/llm-gateway/blob/main/EXTERNAL_REPOS.md)
 or [Harness](https://github.com/bigbertharig/llm-harness/blob/main/EXTERNAL_REPOS.md).
-The [original references](../archive/experiments/20261213/Big-Bertha-20261212/sources/07_EXTERNAL_PROJECT_REFERENCES.md)
+The [source register](../EXTERNAL_REPOS.md) and [research notes](INFERENCE_RESEARCH.md)
 explain the early design choices. A new dependency or borrowed design needs
 a credit, canonical source and role. For imported code add its exact revision,
 paths, notices and local modifications. Preserve the upstream attribution in
@@ -94,6 +94,11 @@ comparison. Production services do not need the experiment checkout.
 
 ## December 13 evidence
 
-All ten study commits through 443b2a6 are ancestors of Benchmarking master via f8f89d4. The exact tracked tree is frozen in archive/experiments/20261213. Earlier start guides, instructions to commit there and machine-specific runners are historical. Do not run the old Windows collector. Use git show 443b2a6:PRODUCT_REVISIONS_20261213.json for the first product handoff.
+The original study history, host logs and raw receipts are retained privately. Public summaries use anonymized device labels and illustrative paths. Original hashes identify the private inputs and may differ from sanitized files.
 
-The raw evidence tree is results/local/20261213 on the Pi, visible to the rig under /mnt/shared/experiments/benchmarking/20261213. Earlier paths remain aliases for dated receipts. Keep new work out of that directory. To check the original source tree, compare git rev-parse 443b2a6^{tree} with git rev-parse f8f89d4:archive/experiments/20261213.
+Store new raw evidence under ignored results/local/ and review summaries before sharing.
+
+Historical compressed logs are held privately. Device labels such as
+GPU-fixture-01 preserve comparisons within this export. Paths and network
+addresses in historical examples are illustrative. Recheck model paths,
+worker aliases, mounts and inventory before reusing a campaign.

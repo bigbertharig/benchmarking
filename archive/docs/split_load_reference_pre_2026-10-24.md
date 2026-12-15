@@ -22,7 +22,7 @@ Consolidated reference for running models across multiple GPUs via tensor splitt
 docker run --rm --detach \
   --name llama-brain-split \
   --runtime=nvidia \
-  -e NVIDIA_VISIBLE_DEVICES=GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb,GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c \
+  -e NVIDIA_VISIBLE_DEVICES=GPU-fixture-01,GPU-fixture-02 \
   --oom-score-adj 500 --memory 20g --memory-swap 24g \
   --network host \
   -v /mnt/shared/models/qwen3.6-27b:/mnt/shared/models/qwen3.6-27b:ro \
@@ -39,7 +39,7 @@ docker run --rm --detach \
 docker run --rm --detach \
   --name llama-brain-split \
   --runtime=nvidia \
-  -e NVIDIA_VISIBLE_DEVICES=GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb,GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c,GPU-d24dca6a-b19f-2018-57b7-15a79466efdf \
+  -e NVIDIA_VISIBLE_DEVICES=GPU-fixture-01,GPU-fixture-02,GPU-fixture-03 \
   --oom-score-adj 500 --memory 20g --memory-swap 24g \
   --network host \
   -v /mnt/shared/models/qwen3.6-27b:/mnt/shared/models/qwen3.6-27b:ro \
@@ -67,9 +67,9 @@ bash /mnt/shared/scripts/llama_runtime/run_runtime.sh \
 ### GPU UUIDs (for when `--gpus device=N,M` fails)
 
 ```
-GPU 0: GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb  (3090 Ti)
-GPU 4: GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c  (1060 6GB)
-GPU 5: GPU-d24dca6a-b19f-2018-57b7-15a79466efdf  (1060 6GB)
+GPU 0: GPU-fixture-01  (3090 Ti)
+GPU 4: GPU-fixture-02  (1060 6GB)
+GPU 5: GPU-fixture-03  (1060 6GB)
 ```
 
 Obtain fresh UUIDs with: `nvidia-smi -L 2>/dev/null | grep UUID`

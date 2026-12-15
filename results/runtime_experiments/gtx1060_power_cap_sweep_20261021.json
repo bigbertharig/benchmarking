@@ -16,7 +16,7 @@
    "experiment_id": "gtx1060_120w_board_cap_sweep_20261021",
    "recorded_at": "2026-10-21T12:42:41-07:00",
    "purpose": "Measure decode and prompt-processing throughput, power and energy per token of the GTX 1060 6GB (120 W default) at a series of board-power caps.",
-   "raw_output": "/home/bryan/rig_stress/power_cap_20261021_124014",
+   "raw_output": "/home/riguser/rig_stress/power_cap_20261021_124014",
    "setup": {
     "gpu": 1,
     "card": "GTX 1060 6GB (120 W default)",
@@ -108,7 +108,7 @@
    "experiment_id": "gtx1060_156w_board_cap_sweep_20261021",
    "recorded_at": "2026-10-21T12:45:17-07:00",
    "purpose": "Measure decode and prompt-processing throughput, power and energy per token of the GTX 1060 6GB (156 W factory-overclocked) at a series of board-power caps.",
-   "raw_output": "/home/bryan/rig_stress/power_cap_20261021_124241",
+   "raw_output": "/home/riguser/rig_stress/power_cap_20261021_124241",
    "setup": {
     "gpu": 5,
     "card": "GTX 1060 6GB (156 W factory-overclocked)",

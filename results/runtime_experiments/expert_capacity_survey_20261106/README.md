@@ -11,7 +11,7 @@ Reproduce from the benchmarking repo, substituting the paths on the relevant mac
 
 ```sh
 python3 scripts/analysis/snapshot_expert_hardware.py --output results/runtime_experiments/expert_capacity_survey_20261106/hardware_rig.json
-python3 scripts/analysis/inspect_expert_gguf.py --gguf /media/bryan/shared/models/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf --gguf-py /path/to/llama.cpp/gguf-py --output results/runtime_experiments/expert_capacity_survey_20261106/coder_next_model.json
+python3 scripts/analysis/inspect_expert_gguf.py --gguf /mnt/shared/models/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf --gguf-py /path/to/llama.cpp/gguf-py --output results/runtime_experiments/expert_capacity_survey_20261106/coder_next_model.json
 python3 scripts/analysis/summarize_expert_capacity.py --hardware results/runtime_experiments/expert_capacity_survey_20261106/hardware_rig.json --model results/runtime_experiments/expert_capacity_survey_20261106/coder_next_model.json --ram-budget-gb 26 --output results/runtime_experiments/expert_capacity_survey_20261106/coder_next_capacity_bound.json
 ```
 

@@ -42,7 +42,7 @@ which tests and suites we run, how to run them, and where results live.
 - Methodology registry: `benchmark_methodologies.json`
 - Controlled runtime/config definitions: `runtime_matrices/`
 - Generated unified-runner campaigns: `campaigns/*_matrix.json`
-- Per-run harness outputs (includes prompt snapshots): `/media/bryan/shared/logs/benchmarks/`
+- Per-run harness outputs (includes prompt snapshots): `/mnt/shared/logs/benchmarks/`
 - Per-suite run histories: `docker/bench-*/BENCH_*_HISTORY.md`
 
 ### Datasets
@@ -127,9 +127,9 @@ If docs mention `/mnt/shared/scripts/status.py` or a similar shared status helpe
 Worker runtime ports such as `11435+` are rig-local operator ports.
 
 That means:
-- direct probes like `curl http://127.0.0.1:11435/...` should be run on `10.0.0.3`
+- direct probes like `curl http://127.0.0.1:11435/...` should be run on `192.0.2.3`
 - benchmark/custom harnesses that talk directly to worker ports should run on the rig side
-- calling `http://10.0.0.3:11435/...` from the laptop is not the normal supported path unless you deliberately set up a proxy or tunnel
+- calling `http://192.0.2.3:11435/...` from the laptop is not the normal supported path unless you deliberately set up a proxy or tunnel
 
 Preflight helper:
 
@@ -166,7 +166,7 @@ Different tests require different inference backends. Run each test in the envir
 Why multiple backends: the host llama chat runtime matches how workers normally serve
 generation tasks. The llama.cpp gguf container exists because MC/loglikelihood tasks
 need a direct completions/logprob path. Results are comparable because model weights
-come from the same GGUF files under `/media/bryan/shared/models/`.
+come from the same GGUF files under `/mnt/shared/models/`.
 
 ### Chat Template Standardization
 
@@ -201,9 +201,9 @@ Rules:
 Build a suite file:
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/build_benchmark_suite.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/build_benchmark_suite.py \
   --preset baseline_core \
-  --output /media/bryan/shared/plans/shoulders/benchmarking/suites/baseline_core.json
+  --output /mnt/shared/plans/shoulders/benchmarking/suites/baseline_core.json
 ```
 
 ### Environment Setup Priority
@@ -229,8 +229,8 @@ Function/tool calling accuracy: simple, parallel, multi-turn, multi-step. Metric
 
 ## Model Inventory
 
-Shared archive: `/media/bryan/shared/models/`
-Hot-set management: `/media/bryan/shared/scripts/manage_model_hotset.py`
+Shared archive: `/mnt/shared/models/`
+Hot-set management: `/mnt/shared/scripts/manage_model_hotset.py`
 
 ### 6GB worker tier
 
@@ -295,11 +295,11 @@ for Gemma 4 until the runtime container is rebuilt with Gemma 4 support.
 - do not leave benchmark leftovers sprawled across endpoints
 
 ```bash
-python3 /media/bryan/shared/scripts/manage_model_hotset.py report
-python3 /media/bryan/shared/scripts/manage_model_hotset.py dedupe --prune-imports
-python3 /media/bryan/shared/scripts/manage_model_hotset.py promote-gguf \
-  --gguf /media/bryan/shared/models/<family>/<file>.gguf --name <model:tag> --host 127.0.0.1:11436
-python3 /media/bryan/shared/scripts/manage_model_hotset.py evict \
+python3 /mnt/shared/scripts/manage_model_hotset.py report
+python3 /mnt/shared/scripts/manage_model_hotset.py dedupe --prune-imports
+python3 /mnt/shared/scripts/manage_model_hotset.py promote-gguf \
+  --gguf /mnt/shared/models/<family>/<file>.gguf --name <model:tag> --host 127.0.0.1:11436
+python3 /mnt/shared/scripts/manage_model_hotset.py evict \
   --host 127.0.0.1:11436 --keep <model:tag>
 ```
 
@@ -323,7 +323,7 @@ Canonical machine-readable definitions:
 Certify backend/test combinations before assuming a suite is runnable.
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/certify_benchmark_backend.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/certify_benchmark_backend.py \
   --id gsm8k \
   --model local-chat-completions \
   --model-args "model=qwen2.5:7b,base_url=http://localhost:11436/v1/chat/completions,api_key=ollama"
@@ -332,7 +332,7 @@ python3 /media/bryan/shared/plans/shoulders/benchmarking/certify_benchmark_backe
 Catalog audit:
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/audit_benchmark_catalog.py
+python3 /mnt/shared/plans/shoulders/benchmarking/audit_benchmark_catalog.py
 ```
 
 Backend profiles to certify separately:
@@ -372,16 +372,16 @@ ss -ltnp | grep -E ':1143[0-9]|:11440|:11441'
 ### Step 2: Prepare model storage
 
 ```bash
-python3 /media/bryan/shared/scripts/manage_model_hotset.py report
-python3 /media/bryan/shared/scripts/manage_model_hotset.py promote-gguf \
-  --gguf /media/bryan/shared/models/<family>/<file>.gguf \
+python3 /mnt/shared/scripts/manage_model_hotset.py report
+python3 /mnt/shared/scripts/manage_model_hotset.py promote-gguf \
+  --gguf /mnt/shared/models/<family>/<file>.gguf \
   --name <model:tag> --host 127.0.0.1:11436
 ```
 
 ### Step 3: Prepare runtimes deterministically
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/prepare_benchmark_runtimes.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/prepare_benchmark_runtimes.py \
   --clear-orphan-queue-locks \
   --strict-processing-empty \
   --force-unload-first \
@@ -400,13 +400,13 @@ and verifies each endpoint. Do not replace this with manual runtime launches.
 Use immediately after runtime prep when tuning ctx_size for the loaded model.
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/context_window_benchmark.py \
-  --config /media/bryan/shared/agents/config.benchmark.json \
+python3 /mnt/shared/plans/shoulders/benchmarking/context_window_benchmark.py \
+  --config /mnt/shared/agents/config.benchmark.json \
   --workers gpu-2 \
   --start-words 800 --step-words 800 --max-words 20000
 ```
 
-Outputs: `/media/bryan/shared/logs/benchmarks/context_window_benchmark_<timestamp>.{csv,json}`
+Outputs: `/mnt/shared/logs/benchmarks/context_window_benchmark_<timestamp>.{csv,json}`
 
 Current persisted context policy (6GB worker tier):
 - `qwen3.5:4b`: `ctx_size=16384`
@@ -432,7 +432,7 @@ Use direct single-task commands below when you are:
 Run one lm-eval test:
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/run_lm_eval_task.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/run_lm_eval_task.py \
   --id gsm8k \
   --model local-chat-completions \
   --model-args "model=qwen2.5-coder:7b,base_url=http://localhost:11435/v1/chat/completions,api_key=ollama,eos_string=<|im_end|>" \
@@ -442,7 +442,7 @@ python3 /media/bryan/shared/plans/shoulders/benchmarking/run_lm_eval_task.py \
 Run one custom test:
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/run_local_custom_task.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/run_local_custom_task.py \
   --id custom_command_safety \
   --model qwen2.5:7b \
   --base-url http://localhost:11436
@@ -466,7 +466,7 @@ Scored runs land in:
 Manual record:
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/record_benchmark_result.py \
+python3 /mnt/shared/plans/shoulders/benchmarking/record_benchmark_result.py \
   --model qwen2.5-coder:14b --test-id gsm8k --score 0.721 \
   --metric exact_match --run-class validated --sample-count 100 \
   --harness lm_eval --suite baseline_core \
@@ -488,7 +488,7 @@ Rules:
 Refresh the scoreboard:
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/build_model_library_scoreboard.py
+python3 /mnt/shared/plans/shoulders/benchmarking/build_model_library_scoreboard.py
 ```
 
 Update per-suite history files in `docker/bench-*/BENCH_*_HISTORY.md`.
@@ -497,9 +497,9 @@ Update latest scores in [MODEL_SELECTION.md](MODEL_SELECTION.md).
 ### Step 7: Feed results back into plans
 
 ```bash
-python3 /media/bryan/shared/plans/shoulders/benchmarking/recommend_plan_models.py \
-  --plan /media/bryan/shared/plans/arms/<plan_name>/plan.md \
-  --output /media/bryan/shared/logs/benchmarks/<plan_name>_model_recommendations.json
+python3 /mnt/shared/plans/shoulders/benchmarking/recommend_plan_models.py \
+  --plan /mnt/shared/plans/arms/<plan_name>/plan.md \
+  --output /mnt/shared/logs/benchmarks/<plan_name>_model_recommendations.json
 ```
 
 ### End of run

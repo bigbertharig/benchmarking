@@ -2,7 +2,7 @@
   "name": "fast_smoke",
   "generated_at": "2026-03-05T19:35:54.339804",
   "catalog_version": "2026-03-05",
-  "source_catalog": "/media/bryan/shared/plans/shoulders/benchmarking/benchmark_catalog.json",
+  "source_catalog": "/mnt/shared/plans/shoulders/benchmarking/benchmark_catalog.json",
   "selection": {
     "preset": "fast_smoke",
     "include_ids": [],

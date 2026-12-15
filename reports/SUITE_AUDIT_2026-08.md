@@ -37,7 +37,7 @@ and its result semantics map cleanly into a versioned comparison group.
 
 ## Rig Snapshot
 
-Audit host: `bryan-GPU-Rig` (`10.0.0.3`), Docker 28.2.2.
+Audit host: `riguser-GPU-Rig` (`192.0.2.3`), Docker 28.2.2.
 
 At audit time the rig had older images for code, reasoning, knowledge,
 pipeline, and DaedalMap. Agent, data-import, routing, and runtime images were

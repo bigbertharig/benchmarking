@@ -26,7 +26,7 @@ if [[ $# -eq 3 ]]; then
 else
   set --
 fi
-runtime=/home/bryan/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh
+runtime=/home/riguser/llm_orchestration/shared/scripts/llama_runtime/run_runtime.sh
 model=/data/model-hotset/qwen3-coder-next/Qwen3-Coder-Next-Q4_K_S.gguf
 exec "$runtime" \
   --name "$name" \

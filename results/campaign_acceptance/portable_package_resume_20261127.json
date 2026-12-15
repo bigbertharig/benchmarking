@@ -20,7 +20,7 @@
     "manager_attempts": 2,
     "recovery": "stopped after pipeline completed; reasoning restarted; pipeline skipped and retained log path and runtime identity",
     "score_rows": 12,
-    "status_receipt": "/media/bryan/shared/logs/benchmarks/campaigns/history/portable_package_acceptance_20261126/portable-package-acceptance-v2-20261127/status.json"
+    "status_receipt": "/mnt/shared/logs/benchmarks/campaigns/history/portable_package_acceptance_20261126/portable-package-acceptance-v2-20261127/status.json"
   },
   "raw_receipts": {
     "pipeline_stage_updates_each": 6,
@@ -28,7 +28,7 @@
       "bbh"
     ],
     "runtime_summary_present": true,
-    "suite_root": "/media/bryan/shared/logs/benchmarks"
+    "suite_root": "/mnt/shared/logs/benchmarks"
   },
   "schema": "benchmark-portable-campaign-acceptance/1",
   "source_commit": "d2744f3e599a67134281ff0c342c1e38cdd9301d",
@@ -37,7 +37,7 @@
     "id": "source-control-acceptance-20261127",
     "manager_attempts": 1,
     "score_rows": 12,
-    "status_receipt": "/media/bryan/shared/logs/benchmarks/campaigns/history/portable_package_acceptance_20261126/source-control-acceptance-20261127/status.json"
+    "status_receipt": "/mnt/shared/logs/benchmarks/campaigns/history/portable_package_acceptance_20261126/source-control-acceptance-20261127/status.json"
   },
   "source_tree_archive_sha256": "4953a492c0e460932d4e3a38528c909487ae24545a290e94be432df861e038bb",
   "verified_at": "2026-11-27T03:47:42.172539+00:00"

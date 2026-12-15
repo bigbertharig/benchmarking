@@ -32,7 +32,7 @@
   "card_details": [
     {
       "gpu": 0,
-      "uuid": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+      "uuid": "GPU-fixture-01",
       "name": "NVIDIA GeForce RTX 3090 Ti",
       "sub_device_id": "0x49813842",
       "board": "EVGA",
@@ -42,7 +42,7 @@
     },
     {
       "gpu": 1,
-      "uuid": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
+      "uuid": "GPU-fixture-02",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "sub_device_id": "0x61633842",
       "board": "EVGA",

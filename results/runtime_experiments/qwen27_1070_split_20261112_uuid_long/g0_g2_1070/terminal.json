@@ -23,32 +23,32 @@
   ],
   "gpu_inventory": {
     "0": {
-      "uuid": "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
+      "uuid": "GPU-fixture-01",
       "name": "NVIDIA GeForce RTX 3090 Ti",
       "total_mib": 24564
     },
     "1": {
-      "uuid": "GPU-fd82a1a6-06aa-3ec2-1786-ae7b4474105c",
+      "uuid": "GPU-fixture-02",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "total_mib": 6144
     },
     "2": {
-      "uuid": "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519",
+      "uuid": "GPU-fixture-07",
       "name": "NVIDIA GeForce GTX 1070",
       "total_mib": 8192
     },
     "3": {
-      "uuid": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+      "uuid": "GPU-fixture-04",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "total_mib": 6144
     },
     "4": {
-      "uuid": "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225",
+      "uuid": "GPU-fixture-05",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "total_mib": 6144
     },
     "5": {
-      "uuid": "GPU-8d1110ae-1936-9251-92a8-ceebc6f39b57",
+      "uuid": "GPU-fixture-06",
       "name": "NVIDIA GeForce GTX 1060 6GB",
       "total_mib": 6144
     }
@@ -67,8 +67,8 @@
       "started_at": "2026-11-13T00:24:38+00:00",
       "gpu_visible": "0,2",
       "gpu_uuids": [
-        "GPU-409c0fe8-38ef-14ad-dbc6-a0437261e9cb",
-        "GPU-cc6bc379-2f59-ec6e-00cf-4a9f02d57519"
+        "GPU-fixture-01",
+        "GPU-fixture-07"
       ],
       "gpu_layers_requested": "all",
       "status": "passed",
