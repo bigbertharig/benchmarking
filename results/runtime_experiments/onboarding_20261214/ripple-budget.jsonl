@@ -1,0 +1,4 @@
+{"task": 2, "setting": 768, "finish": "length", "seconds": 142.71, "tokens": 768, "final_chars": 0, "syntax": false}
+{"task": 2, "setting": 1536, "finish": "length", "seconds": 287.52, "tokens": 1536, "final_chars": 0, "syntax": false}
+{"task": 7, "setting": 768, "finish": "stop", "seconds": 106.61, "tokens": 570, "final_chars": 465, "syntax": true}
+{"task": 7, "setting": 1536, "finish": "stop", "seconds": 106.61, "tokens": 570, "final_chars": 465, "syntax": true}

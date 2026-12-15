@@ -766,6 +766,17 @@ Cards: <group> | GGUF: <file> (<size>, SHA-256 checked) | Source: <url>
 
 # Part 2: Integration Log
 
+## Integration: three Q4 candidates (2026-12-14)
+
+[Phase 8 results and reproducible checks](results/runtime_experiments/onboarding_20261214/README.md)
+cover Inkling 2 Mini, K2 Horizon MoVA 36B and Ripple 65B Preview.
+All three passed the loading gate for single-chat benchmarks with a 16,384-token
+default. Each of the five tested placements recalled the code at both depths.
+The deepest successful inputs were 317,167, 74,090 and 113,891 tokens respectively.
+K2 led the short code smoke at 47/50 on HumanEval base and plus. Review the empty
+code and reasoning extraction failures for Inkling and Ripple before comparing
+capability. All three remain candidates. Phase 9A, 9B and 9C are pending.
+
 ## Integration: qwen4:35b-a3b (2026-12-04)
 
 Cards: GPU0, RTX 3090 Ti | GGUF: `Qwen4-35B-A3B-Q4_K_M.gguf` (36,007,915,136 bytes; SHA-256 `064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea`) | Source: ggml-org/Qwen4-35B-A3B-GGUF
