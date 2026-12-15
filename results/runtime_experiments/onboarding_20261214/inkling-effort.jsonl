@@ -1,0 +1,10 @@
+{"task": 0, "setting": "default", "finish": "length", "seconds": 8.94, "tokens": 768, "final_chars": 0, "syntax": false}
+{"task": 0, "setting": "none", "finish": "length", "seconds": 8.91, "tokens": 768, "final_chars": 565, "syntax": false}
+{"task": 1, "setting": "default", "finish": "length", "seconds": 8.95, "tokens": 768, "final_chars": 861, "syntax": false}
+{"task": 1, "setting": "none", "finish": "stop", "seconds": 8.18, "tokens": 699, "final_chars": 1171, "syntax": true}
+{"task": 2, "setting": "default", "finish": "length", "seconds": 8.86, "tokens": 768, "final_chars": 0, "syntax": false}
+{"task": 2, "setting": "none", "finish": "stop", "seconds": 8.18, "tokens": 708, "final_chars": 441, "syntax": true}
+{"task": 3, "setting": "default", "finish": "stop", "seconds": 5.7, "tokens": 483, "final_chars": 670, "syntax": true}
+{"task": 3, "setting": "none", "finish": "stop", "seconds": 4.9, "tokens": 410, "final_chars": 660, "syntax": true}
+{"task": 4, "setting": "default", "finish": "length", "seconds": 8.93, "tokens": 768, "final_chars": 48, "syntax": false}
+{"task": 4, "setting": "none", "finish": "stop", "seconds": 5.66, "tokens": 480, "final_chars": 685, "syntax": true}
