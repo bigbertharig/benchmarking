@@ -123,7 +123,7 @@ class CampaignRequestTests(unittest.TestCase):
             (root / "docker").mkdir()
             (root / "model_registry.json").write_text(json.dumps(REGISTRY), encoding="utf-8")
             (root / "docker/suite_contracts.json").write_text(json.dumps(CONTRACTS), encoding="utf-8")
-            (root / "model_library_export.json").write_text(json.dumps({"schema": "gpu-rig-model-library/1"}), encoding="utf-8")
+            (root / "model_library_export.json").write_text(json.dumps({"schema": "gpu-rig-model-library/2"}), encoding="utf-8")
             request = root / "request.json"
             request.write_text(json.dumps({"name": "stale", "models": ["model:a"],
                                            "tests": ["bench-reasoning"]}), encoding="utf-8")

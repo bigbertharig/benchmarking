@@ -15,6 +15,8 @@ class ModelExportContractTest(unittest.TestCase):
     def test_export_is_deterministic_and_covers_every_profile(self):
         first = exporter.build()
         self.assertEqual(first, exporter.build())
+        self.assertEqual(first["schema"], "gpu-rig-model-library/2")
+        self.assertNotIn("roles", first)
         payload = {key: value for key, value in first.items() if key != "source_sha256"}
         self.assertEqual(first["source_sha256"], hashlib.sha256(exporter.canonical_bytes(payload)).hexdigest())
         self.assertEqual(set(first["registry"]["models"]), set(first["resolved_profiles"]))
@@ -69,15 +71,14 @@ class ModelExportContractTest(unittest.TestCase):
             registry = {"models": {"m:9b": {"status": "active", "profiles": {"default": {}},
                                                 "schedule": {"placement": "single_gpu", "tier": 1}},
                                    "old:7b": {"status": "archived", "profiles": {"default": {}}}}}
-            roles = {"roles": {"single_1060": {"model": "m:9b"}}}
             original = exporter.ROOT
             try:
                 exporter.ROOT = root
-                result = exporter.summary(registry, roles)
+                result = exporter.summary(registry)
             finally:
                 exporter.ROOT = original
             first = result["models"][0]
-            self.assertEqual(first["roles"], ["single_1060"])
+            self.assertNotIn("roles", first)
             self.assertEqual(first["scores"]["bbh"]["score"], 0.80)
             self.assertEqual(first["scores"]["drop"]["score"], 0.2)
             self.assertEqual(first["scores"]["drop"]["run_class"], "smoke")
@@ -108,8 +109,7 @@ class ModelExportContractTest(unittest.TestCase):
             try:
                 exporter.ROOT = root
                 result = exporter.summary(
-                    {"models": {"m:9b": {"status": "active", "profiles": {}}}},
-                    {"roles": {}})
+                    {"models": {"m:9b": {"status": "active", "profiles": {}}}})
             finally:
                 exporter.ROOT = original
             model = result["models"][0]
@@ -147,8 +147,7 @@ class ModelExportContractTest(unittest.TestCase):
             original = exporter.ROOT
             try:
                 exporter.ROOT = root
-                model = exporter.summary({"models": {"m:9b": {"status": "active", "profiles": {}}}},
-                                         {"roles": {}})["models"][0]
+                model = exporter.summary({"models": {"m:9b": {"status": "active", "profiles": {}}}})["models"][0]
             finally:
                 exporter.ROOT = original
             self.assertEqual(model["pipeline"], 0.583)

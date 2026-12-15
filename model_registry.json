@@ -1641,7 +1641,7 @@
         },
         "interactive": {
           "runtime": {
-            "ctx_size": 32768,
+            "ctx_size": 16384,
             "batch_size": 64,
             "parallel": 1
           },
@@ -1917,7 +1917,7 @@
         "interactive": {
           "good_for": ["chatbot"],
           "runtime": {
-            "ctx_size": 65536,
+            "ctx_size": 16384,
             "batch_size": 512,
             "parallel": 1
           },

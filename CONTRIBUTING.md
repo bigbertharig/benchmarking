@@ -83,7 +83,6 @@ artifacts:
 
 - `model_registry.json`;
 - `load_recipes.json`;
-- `model_roles.json`;
 - `results/model_benchmark_records.jsonl`;
 - `models.catalog.json`;
 - `model_tuning_profiles.json`;

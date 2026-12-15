@@ -65,14 +65,15 @@ independently and can be run in any order.
 
 ## Scope and status
 
-Benchmarking owns candidate research, the model registry and roles, benchmark suites, and result evidence. Gateway's current Manager handles some admission, placement, and ready routes; orchestration enforces rig-side hardware rules. Complete reservations and placement are moving to orchestration. The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the published catalog and live-state handoff.
-
-Part 1 below is the current integration procedure; Part 2 is a historical log. Current job assignments come from `model_roles.json`, and measured scores come from the result ledger and its generated references. A candidate, fit estimate, or proposed placement does not by itself mean a model is validated, assigned, loaded, or available as a ready route. Complete the stated gates and publish explicit registry or role changes for those transitions.
+Benchmarking owns candidate research, profiles, suites and result evidence.
+Orchestration owns roles, offers, placement and admission. The
+[model-library contract](MODEL_LIBRARY_CONTRACT.md) describes the handoff.
+Part 1 covers current integration. Part 2 records earlier work.
 
 What is current where:
 - How a model loads and which settings it uses: [model_registry.json](model_registry.json) (the one
   source of truth), resolved by [scripts/active/model_library.py](scripts/active/model_library.py).
-  Which model each job uses: [model_roles.json](model_roles.json).
+  Which model each job uses: Orchestration’s `model_policy.json`.
 - Scores: [results/MODEL_BENCHMARK_REFERENCE.md](results/MODEL_BENCHMARK_REFERENCE.md) and
   `results/model_library_scoreboard.json`, regenerated on every recorded result.
 - Model choices, statuses and settings written in Part 2 are history; the registry wins where they differ.
@@ -588,7 +589,7 @@ mixed lifecycle checks in the Orchestration
 | Status `candidate` -> `active` once it completed the gates (roles may only point at active models); `tuning.status` and `last_tuned_at` | `model_registry.json`, then `model_library.py export` |
 | What was learned: chosen settings and why, known limits, speed | the profile `notes` in the registry |
 | An integration entry: phases, settings, known limits, run names | Part 2 of this file (template below) |
-| A role, if it is the best at a job | `model_roles.json` |
+| A role, if it is the best at a job | Orchestration’s `model_policy.json` |
 | Runtime notes worth keeping | the named profile's `notes` in `model_registry.json` |
 | A debugging story worth keeping | `BENCHMARK_LESSONS_LEARNED.md` |
 

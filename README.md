@@ -2,7 +2,7 @@
 
 [Five active projects](docs/EXPERIMENT_WORKSPACE.md#five-active-projects) | [Contributing benchmark evidence](CONTRIBUTING.md) | [Credits and updates](EXTERNAL_REPOS.md#upstream-watch) | [Optional GPU experiments](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md)
 
-Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, roles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
+Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, profiles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
 
 `load_recipes.json` records evidence-linked configurations. Reviewed model profiles become Gateway offers through its explicit offer generator and sync; a research recipe ID alone never launches a runtime.
 
@@ -21,12 +21,16 @@ telemetry from Orchestration's `accelerator-telemetry/1` command. Missing sensor
 measurements remain null in its result. The older CUDA survey and model-loading
 lane still need their execution paths migrated.
 
+Benchmarking publishes measured profiles and evidence. Orchestration assigns roles
+and stable routes in its own `model_policy.json`. Gateway can display the export
+directly using `GATEWAY_MODEL_LIBRARY` or read the controller’s summary.
+
 The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exported artifact.
 
 ## Read this repo
 
-- [New model integration](NEW_MODEL_INTEGRATION.md): registry, roles, validation gates, and evidence status.
-- [Model selection](MODEL_SELECTION.md): one guide to the current registry, roles, scores, and recipes.
+- [New model integration](NEW_MODEL_INTEGRATION.md): registry, profiles, validation gates, and evidence status.
+- [Model selection](MODEL_SELECTION.md): one guide to the current registry, profiles, scores, and recipes.
 - [model-library contract](MODEL_LIBRARY_CONTRACT.md): what evidence is exported and what live state belongs elsewhere.
 - [Benchmark reference](results/MODEL_BENCHMARK_REFERENCE.md): generated model scores and their source records.
 
@@ -92,9 +96,8 @@ and `scripts/active/export_model_library.py sync` (and `check` for both):
 - `model_registry.json`: every tested model: status, archive GGUF, source URL, scheduling, named profiles
   (`default` = benchmark settings, `interactive` = gateway use, `orchestration`, and optional variants such
   as `thinking`)
-- `model_roles.json`: which model and profile per rig lane and job (what other repos read)
 - `load_recipes.json`: passive, evidence-linked experimental and validated load
-  layouts imported by the gateway; they are not executable Manager offers
+  layouts imported by Orchestration; they are not executable Manager offers
 
 The model's GGUF and runtime options are load requirements. Each current model's
 default profile also records `context_bounds.min` (a provisional planning floor)

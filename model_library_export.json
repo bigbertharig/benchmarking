@@ -1,6 +1,6 @@
 {
-  "source_sha256": "9312e5bbaf5d9fd4014a673a5df9e0b619ebfd9ebf681a3f6f4d0802d5ff5401",
-  "schema": "gpu-rig-model-library/1",
+  "source_sha256": "e826db9265785029f133a875aa94aa42418d6784cffcdd6323d191ab37100c06",
+  "schema": "gpu-rig-model-library/2",
   "registry": {
     "schema": "model-registry/1",
     "updated": "2026-12-15",
@@ -1650,7 +1650,7 @@
           },
           "interactive": {
             "runtime": {
-              "ctx_size": 32768,
+              "ctx_size": 16384,
               "batch_size": 64,
               "parallel": 1
             },
@@ -1928,7 +1928,7 @@
               "chatbot"
             ],
             "runtime": {
-              "ctx_size": 65536,
+              "ctx_size": 16384,
               "batch_size": 512,
               "parallel": 1
             },
@@ -2960,243 +2960,6 @@
         }
       }
     }
-  },
-  "roles": {
-    "schema": "model-roles/1",
-    "updated": "2026-11-27",
-    "about": "Quick reference: the model and profile to use for each rig lane and job. Other repos read this (through model_library.py) instead of choosing models themselves. Change a role only after a benchmark review; 'evidence' names the campaign behind it.",
-    "roles": {
-      "brain": {
-        "model": "qwen3.6:27b",
-        "profile": "default",
-        "lane": "3090",
-        "why": "Running brain model; Qwen3.8-27B is the next candidate.",
-        "good_for": [
-          "general",
-          "planning",
-          "orchestration_brain"
-        ],
-        "evidence": "20260813_limit5_all provisional review; operator choice 2026-10-15"
-      },
-      "brain_code": {
-        "model": "qwen3-coder:30b-a3b",
-        "profile": "default",
-        "lane": "3090",
-        "why": "Leads MBPP+ base 87.8% vs 85.7%; code-only brain work.",
-        "good_for": [
-          "coding",
-          "code_review",
-          "orchestration_brain"
-        ],
-        "evidence": "20260813_limit5_all full EvalPlus"
-      },
-      "split_quality": {
-        "model": "ministral-3:14b",
-        "profile": "default",
-        "lane": "2x1060",
-        "why": "Split-worker quality and code; current full HumanEval+ base 87.8%, plus 82.3%, and BBH flexible 37.2%.",
-        "good_for": [
-          "data_preparation",
-          "coding",
-          "split_worker"
-        ],
-        "evidence": "ministral14b-full-gap-20261127; exact commands and scores in results/model_benchmark_records.jsonl"
-      },
-      "split_speed": {
-        "model": "ministral-3:8b",
-        "profile": "default",
-        "lane": "2x1060",
-        "why": "Faster split lane for parallel import prep and code work; 20.39 generation tok/s versus 14B at 13.60 on the measured runtime task.",
-        "good_for": [
-          "data_preparation",
-          "small_coding",
-          "split_worker"
-        ],
-        "evidence": "role-bbh-ministral8b-20261127; role-runtime-full-gap-20261127; full code 2026-10-18; exact commands in results/model_benchmark_records.jsonl"
-      },
-      "single_1060": {
-        "model": "ornith-1.5:9b",
-        "profile": "default",
-        "lane": "1x1060",
-        "why": "General single-1060 worker: structured extraction, document prep, QA. Provisional; leads qwen2.5-coder:7b on reasoning, ambiguity, orchestration and long context.",
-        "good_for": [
-          "structured_extraction",
-          "document_preparation",
-          "question_answering"
-        ],
-        "evidence": "smoke suites 2026-10-19 (full code and l50 reasoning pending); switched 2026-10-20"
-      },
-      "single_1060_code": {
-        "model": "qwen2.5-coder:7b",
-        "profile": "default",
-        "lane": "1x1060",
-        "why": "Code on one 1060: HumanEval+ base 88.4%, plus 84.1%; current BBH flexible 69.3% and runtime 22.57 generation tok/s.",
-        "good_for": [
-          "coding",
-          "small_coding",
-          "single_gpu_worker"
-        ],
-        "evidence": "role-bbh-qwen7b-retry-20261127; role-runtime-full-gap-20261127; full code 2026-10-18; exact commands in results/model_benchmark_records.jsonl"
-      },
-      "single_1060_compact": {
-        "model": "ministral-3:3b",
-        "profile": "default",
-        "lane": "1x1060",
-        "why": "Compact speed option at 38.62 generation tok/s; BBH flexible 10.5% limits it to small tasks.",
-        "good_for": [
-          "compact_worker",
-          "small_tasks"
-        ],
-        "evidence": "role-bbh-ministral3b-20261127; role-runtime-full-gap-20261127; full code 2026-10-18; exact commands in results/model_benchmark_records.jsonl"
-      },
-      "text_extraction": {
-        "model": "gemma-4:e2b-q8",
-        "profile": "default",
-        "lane": "1x1060",
-        "why": "Text extraction and reading comprehension; current BBH flexible 76.0% and runtime 31.58 generation tok/s; code remains secondary.",
-        "good_for": [
-          "document_qa",
-          "reading_comprehension",
-          "text_extraction"
-        ],
-        "evidence": "role-bbh-gemmae2b-retry-20261127; role-runtime-full-gap-20261127; full code 2026-10-18; exact commands in results/model_benchmark_records.jsonl"
-      },
-      "safe_tool_use": {
-        "model": "phi-4:14b",
-        "profile": "default",
-        "lane": "2x1060",
-        "why": "Command safety and tool sequencing; not for complex reasoning.",
-        "good_for": [
-          "tool_sequencing",
-          "command_safety"
-        ],
-        "evidence": "model_task_library 2026-04-28"
-      }
-    },
-    "jobs": [
-      {
-        "id": "country_import_coordinator",
-        "role": "brain",
-        "keywords": [
-          "country import",
-          "coordinate import"
-        ]
-      },
-      {
-        "id": "geometry_preparation",
-        "role": "brain",
-        "keywords": [
-          "geometry",
-          "boundary",
-          "admin spine"
-        ]
-      },
-      {
-        "id": "agent_orchestration",
-        "role": "brain",
-        "keywords": [
-          "orchestrate",
-          "plan tasks",
-          "agent"
-        ]
-      },
-      {
-        "id": "data_preparation",
-        "role": "split_quality",
-        "keywords": [
-          "data prep",
-          "prepare source",
-          "convert"
-        ]
-      },
-      {
-        "id": "code_generation",
-        "role": "split_quality",
-        "keywords": [
-          "generate code",
-          "write code",
-          "implement",
-          "patch",
-          "fix bug"
-        ]
-      },
-      {
-        "id": "code_review",
-        "role": "split_quality",
-        "keywords": [
-          "review",
-          "diagnose",
-          "debug",
-          "refactor"
-        ]
-      },
-      {
-        "id": "deep_reasoning",
-        "role": "split_quality",
-        "keywords": [
-          "score",
-          "judge",
-          "reason",
-          "rank",
-          "decide",
-          "tradeoff"
-        ]
-      },
-      {
-        "id": "fast_import_prep",
-        "role": "split_speed",
-        "keywords": [
-          "bulk prep",
-          "parallel prep"
-        ]
-      },
-      {
-        "id": "structured_extraction",
-        "role": "single_1060",
-        "keywords": [
-          "extract",
-          "json",
-          "schema",
-          "parse",
-          "triage",
-          "plan_searches"
-        ]
-      },
-      {
-        "id": "general_qa",
-        "role": "single_1060",
-        "keywords": [
-          "summarize",
-          "answer",
-          "qa",
-          "question"
-        ]
-      },
-      {
-        "id": "text_extraction",
-        "role": "text_extraction",
-        "keywords": [
-          "document qa",
-          "evidence",
-          "quote",
-          "passage",
-          "reading",
-          "extract facts"
-        ]
-      },
-      {
-        "id": "safe_tool_use",
-        "role": "safe_tool_use",
-        "keywords": [
-          "safety",
-          "command",
-          "shell",
-          "tool use",
-          "risk",
-          "dangerous"
-        ]
-      }
-    ]
   },
   "load_recipes": {
     "schema_version": 1,
@@ -7150,7 +6913,7 @@
           "max_tokens": 512
         },
         "runtime": {
-          "ctx_size": 32768,
+          "ctx_size": 16384,
           "batch_size": 64,
           "parallel": 1,
           "n_gpu_layers": 999
@@ -7526,7 +7289,7 @@
           "max_tokens": 512
         },
         "runtime": {
-          "ctx_size": 65536,
+          "ctx_size": 16384,
           "batch_size": 512,
           "parallel": 1,
           "n_gpu_layers": 999
@@ -10647,7 +10410,6 @@
           "default",
           "interactive"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -10999,7 +10761,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/bartowski/gemma-4-12B-it-GGUF/resolve/main/gemma-4-12B-it-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -11403,7 +11164,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -11809,7 +11569,6 @@
           "interactive",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -12212,9 +11971,6 @@
         "tier": 1,
         "profiles": [
           "default"
-        ],
-        "roles": [
-          "text_extraction"
         ],
         "source_url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q8_0.gguf",
         "superseded_by": null,
@@ -13024,7 +12780,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -13428,7 +13183,6 @@
           "default",
           "interactive"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
         "superseded_by": null,
         "scores": {
@@ -13832,7 +13586,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
         "superseded_by": null,
         "scores": {},
@@ -13851,7 +13604,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {},
@@ -13870,7 +13622,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -14271,9 +14022,6 @@
         "profiles": [
           "default",
           "orchestration"
-        ],
-        "roles": [
-          "split_quality"
         ],
         "source_url": "https://huggingface.co/unsloth/Ministral-3-14B-Instruct-2512-GGUF/resolve/main/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
         "superseded_by": null,
@@ -15194,9 +14942,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [
-          "single_1060_compact"
-        ],
         "source_url": "https://huggingface.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -16005,9 +15750,6 @@
         "profiles": [
           "default",
           "orchestration"
-        ],
-        "roles": [
-          "split_speed"
         ],
         "source_url": "https://huggingface.co/unsloth/Ministral-3-8B-Instruct-2512-GGUF/resolve/main/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
         "superseded_by": null,
@@ -16821,7 +16563,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
         "superseded_by": null,
         "scores": {
@@ -17570,7 +17311,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF/resolve/main/Ornith-1.5-35B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -17911,9 +17651,6 @@
         "profiles": [
           "default",
           "thinking"
-        ],
-        "roles": [
-          "single_1060"
         ],
         "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf",
         "superseded_by": null,
@@ -18663,7 +18400,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Phi-4-mini-reasoning-GGUF/resolve/main/Phi-4-mini-reasoning-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -19057,9 +18793,6 @@
         "tier": 2,
         "profiles": [
           "default"
-        ],
-        "roles": [
-          "safe_tool_use"
         ],
         "source_url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q4_K_M.gguf",
         "superseded_by": null,
@@ -19864,7 +19597,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -19904,9 +19636,6 @@
           "default",
           "interactive",
           "orchestration"
-        ],
-        "roles": [
-          "single_1060_code"
         ],
         "source_url": "https://huggingface.co/unsloth/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
         "superseded_by": null,
@@ -20745,9 +20474,6 @@
           "interactive",
           "orchestration"
         ],
-        "roles": [
-          "brain_code"
-        ],
         "source_url": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -21497,7 +21223,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF/resolve/main/Qwen3.5-27B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -21739,9 +21464,6 @@
           "default",
           "interactive",
           "orchestration"
-        ],
-        "roles": [
-          "brain"
         ],
         "source_url": "https://huggingface.co/ggml-org/Qwen3.6-27B-GGUF/resolve/main/Qwen3.6-27B-Q4_K_M.gguf",
         "superseded_by": null,
@@ -22493,7 +22215,6 @@
           "interactive",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
         "superseded_by": null,
         "scores": {
@@ -23237,7 +22958,6 @@
           "default",
           "interactive"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -23983,7 +23703,6 @@
           "default",
           "tools_thinking"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {},
@@ -24002,7 +23721,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {},
@@ -24021,7 +23739,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/SmolLM3-3B-GGUF/resolve/main/SmolLM3-3B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -24461,7 +24178,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/cturan/K2-V2-Instruct-GGUF/resolve/main/k2v2-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -24783,7 +24499,6 @@
           "default",
           "thinking"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/resolve/main/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -25135,7 +24850,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -25488,7 +25202,6 @@
           "default",
           "interactive"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/bartowski/nex-agi_Nex-N2.5-mini-GGUF/resolve/main/nex-agi_Nex-N2.5-mini-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -25829,7 +25542,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q4_K_S.gguf",
         "superseded_by": null,
         "scores": {
@@ -26178,7 +25890,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/tree/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0",
         "superseded_by": null,
         "scores": {
@@ -27179,7 +26890,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -27218,7 +26928,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -27258,7 +26967,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -27297,7 +27005,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ggml-org/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf",
         "superseded_by": "gemma-4:12b",
         "scores": {
@@ -27336,7 +27043,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf",
         "superseded_by": "gemma-4:e4b",
         "scores": {},
@@ -27355,7 +27061,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {},
@@ -27375,7 +27080,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/bartowski/Mistral-7B-Instruct-v0.3-GGUF/resolve/main/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -27441,7 +27145,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q4_K_M.gguf",
         "superseded_by": "phi-4:14b",
         "scores": {
@@ -27480,7 +27183,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen2.5-Coder-32B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf",
         "superseded_by": "qwen3.6:27b",
         "scores": {
@@ -27519,7 +27221,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-Q4_K_M.gguf",
         "superseded_by": "qwen3.6:35b-a3b",
         "scores": {},
@@ -27539,7 +27240,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
         "superseded_by": "gemma-4:e4b",
         "scores": {
@@ -27606,7 +27306,6 @@
           "default",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q3_K_M.gguf",
         "superseded_by": "qwen3.6:27b",
         "scores": {
@@ -27647,7 +27346,6 @@
           "interactive",
           "orchestration"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -27989,7 +27687,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {
@@ -28028,7 +27725,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/ggml-org/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q4_K_M.gguf",
         "superseded_by": null,
         "scores": {},
@@ -28047,7 +27743,6 @@
         "profiles": [
           "default"
         ],
-        "roles": [],
         "source_url": "https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf",
         "superseded_by": "qwen3.6:27b",
         "scores": {
@@ -28078,17 +27773,6 @@
         "pipeline_evidence": {},
         "runtime": null
       }
-    ],
-    "roles": {
-      "brain": "qwen3.6:27b",
-      "brain_code": "qwen3-coder:30b-a3b",
-      "split_quality": "ministral-3:14b",
-      "split_speed": "ministral-3:8b",
-      "single_1060": "ornith-1.5:9b",
-      "single_1060_code": "qwen2.5-coder:7b",
-      "single_1060_compact": "ministral-3:3b",
-      "text_extraction": "gemma-4:e2b-q8",
-      "safe_tool_use": "phi-4:14b"
-    }
+    ]
   }
 }

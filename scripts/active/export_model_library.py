@@ -17,7 +17,7 @@ from benchmark_records import best_by_model_test_group, latest_successful_by_mod
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "model_library_export.json"
-SCHEMA = "gpu-rig-model-library/1"
+SCHEMA = "gpu-rig-model-library/2"
 KEY_TESTS = (("bbh", "bbh_flexible"), ("gsm8k", "gsm8k_flexible"),
              ("drop", "drop_flexible"), ("ifeval", "ifeval_prompt_level_strict_acc_none"),
              ("mmlu-pro", "mmlu_pro_flexible"), ("humaneval+", "humaneval_plus"),
@@ -28,7 +28,7 @@ def read(name: str) -> dict:
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
-def summary(registry: dict, roles: dict) -> dict:
+def summary(registry: dict) -> dict:
     records = ROOT / "results/model_benchmark_records.jsonl"
     measurements = []
     if records.is_file():
@@ -116,16 +116,12 @@ def summary(registry: dict, roles: dict) -> dict:
         rows.append({"model": mid, "status": entry.get("status"),
                      "placement": sched.get("placement"), "tier": sched.get("tier"),
                      "profiles": sorted((entry.get("profiles") or {}).keys()),
-                     "roles": sorted(name for name, spec in roles["roles"].items()
-                                     if isinstance(spec, dict) and spec.get("model") == mid),
                      "source_url": entry.get("source_url"), "superseded_by": entry.get("superseded_by"),
                      "scores": scores, "score_groups": score_groups,
                      "pipeline": pipeline, "pipeline_tests": pipeline_tests,
                      "pipeline_by_group": pipeline_by_group, "pipeline_evidence": pipeline_evidence, "runtime": runtime})
     rows.sort(key=lambda row: ({"active": 0, "candidate": 1}.get(row["status"], 2), row["model"]))
-    return {"key_tests": [label for label, _ in KEY_TESTS], "models": rows,
-            "roles": {key: value.get("model") for key, value in roles["roles"].items()
-                      if isinstance(value, dict)}}
+    return {"key_tests": [label for label, _ in KEY_TESTS], "models": rows}
 
 
 def canonical_bytes(value: dict) -> bytes:
@@ -173,12 +169,11 @@ def validate_subagents(document: dict, registry: dict, evidence_root: Path | Non
 
 def build() -> dict:
     registry = read("model_registry.json")
-    roles = read("model_roles.json")
     recipes = read("load_recipes.json")
     catalog = read("models.catalog.json")
     subagents = read("subagent_catalog.json")
     tuning_profiles = read("model_tuning_profiles.json")
-    problems = model_library.validate(registry, roles) + model_library.generated_drift(registry)
+    problems = model_library.validate(registry) + model_library.generated_drift(registry)
     if problems:
         raise ValueError("invalid benchmarking model library: " + "; ".join(problems[:8]))
     if recipes.get("schema_version") != 1 or not isinstance(recipes.get("recipes"), dict):
@@ -189,19 +184,16 @@ def build() -> dict:
     for name, recipe in recipes["recipes"].items():
         if recipe.get("model") not in registry["models"]:
             raise ValueError(f"recipe {name} names unknown model")
-    for name, spec in roles["roles"].items():
-        if spec.get("model") not in registry["models"]:
-            raise ValueError(f"role {name} names unknown model")
     resolved = {mid: {profile: model_library.resolve(mid, profile, registry)
                       for profile in entry["profiles"]}
                 for mid, entry in registry["models"].items()}
     resolved_tuning = {key: model_profiles.resolve_profile(tuning_profiles["models"], key)[1]
                        for key in tuning_profiles["models"]}
-    payload = {"schema": SCHEMA, "registry": registry, "roles": roles,
+    payload = {"schema": SCHEMA, "registry": registry,
                "load_recipes": recipes, "models_catalog": catalog,
                "subagent_catalog": subagents, "tuning_profiles": tuning_profiles,
                "resolved_profiles": resolved, "resolved_tuning_profiles": resolved_tuning,
-               "summary": summary(registry, roles)}
+               "summary": summary(registry)}
     return {"source_sha256": hashlib.sha256(canonical_bytes(payload)).hexdigest(), **payload}
 
 

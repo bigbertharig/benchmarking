@@ -8,8 +8,7 @@ application and harness tests decide whether it is useful here.
 
 ## Current comparison pool
 
-The source of truth is `model_registry.json` and `model_roles.json`, not a copied
-leaderboard. At the 2026-11-08 review the registry held 46 entries: 23 active,
+Use `model_registry.json` for model status and profiles. Orchestration assigns runtime roles. At the 2026-11-08 review the registry held 46 entries: 23 active,
 7 candidate, 15 archived, and 1 invalid. Select at least one **active model in
 the intended rig lane** as the candidate's local comparator. Relevant baselines
 include `qwen2.5-coder:7b` on one 1060, `ministral-3:14b` on a worker pair,

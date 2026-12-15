@@ -8,14 +8,15 @@
     ]
   },
   "model_library": {
-    "purpose": "Canonical model registry, profiles, exports, role routing, campaign requests, and imported tool provenance",
+    "purpose": "Canonical model registry, profiles, exports, evidence selection, campaign requests, and imported tool provenance",
     "tests": [
       "tests/test_model_library.py",
       "tests/test_model_profiles.py",
       "tests/test_export_model_library.py",
       "tests/test_routing_pareto.py",
       "tests/test_build_campaign_request.py",
-      "tests/test_tool_catalog_sync.py"
+      "tests/test_tool_catalog_sync.py",
+      "tests/test_upstream_watch.py"
     ]
   },
   "campaigns": {
@@ -27,7 +28,9 @@
       "tests/test_suggest_p45.py",
       "tests/test_suite_contract.py",
       "tests/test_run_lm_eval_target.py",
-      "tests/test_runtime_campaign_boundary.py"
+      "tests/test_runtime_campaign_boundary.py",
+      "tests/test_campaign_bundle.py",
+      "tests/test_rig_preflight.py"
     ]
   },
   "capacity": {
@@ -37,7 +40,9 @@
       "tests/test_context_capacity_matrix.py",
       "tests/test_hardware_inventory.py",
       "tests/test_shared_kv_capacity_probe.py",
-      "tests/test_orchestration_client.py"
+      "tests/test_orchestration_client.py",
+      "tests/test_context_reconcile.py",
+      "tests/test_gpu_qualification.py"
     ]
   },
   "evaluation_suites": {
@@ -49,7 +54,10 @@
       "tests/test_geoimport_suite.py",
       "tests/test_knowledge_suite.py",
       "tests/test_runtime_suite.py",
-      "tests/test_endpoint_suite.py"
+      "tests/test_endpoint_suite.py",
+      "tests/test_ifbench_selection.py",
+      "tests/test_ifbench_settings.py",
+      "tests/test_optional_panel_selection.py"
     ]
   },
   "test_infrastructure": {
