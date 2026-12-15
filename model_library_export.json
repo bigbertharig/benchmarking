@@ -1,9 +1,9 @@
 {
-  "source_sha256": "219a9565c15eae2c0a68c9a63cbbe991ba7d1c91d02860bc81d63b48c0a39579",
+  "source_sha256": "9312e5bbaf5d9fd4014a673a5df9e0b619ebfd9ebf681a3f6f4d0802d5ff5401",
   "schema": "gpu-rig-model-library/1",
   "registry": {
     "schema": "model-registry/1",
-    "updated": "2026-12-14",
+    "updated": "2026-12-15",
     "about": "Every model the rig has tested, with its archive GGUF, status, scheduling placement, and named profiles. The only place model settings are edited. models.catalog.json, model_tuning_profiles.json and custom_tasks/model_prompt_profiles.json are generated from this file by scripts/active/model_library.py.",
     "archive_root": "/mnt/shared/models",
     "runtime_image": "llama-runtime:b12977",
@@ -2692,9 +2692,9 @@
       "inkling-2:mini": {
         "gguf": "inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf",
         "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
-        "status": "candidate",
-        "in_testing": true,
-        "status_note": "Phase 8 plus targeted Phase 9B/9C capacity work complete. Testing candidate only. See results/runtime_experiments/onboarding_20261214/README.md and results/runtime_experiments/phase9bc_20261215/README.md.",
+        "status": "active",
+        "in_testing": false,
+        "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
@@ -2770,9 +2770,9 @@
       "k2-horizon:36b-a4b": {
         "gguf": "k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
-        "status": "candidate",
-        "in_testing": true,
-        "status_note": "Phase 8 plus targeted Phase 9B/9C capacity work complete. Testing candidate only. See results/runtime_experiments/onboarding_20261214/README.md and results/runtime_experiments/phase9bc_20261215/README.md.",
+        "status": "active",
+        "in_testing": false,
+        "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
@@ -2847,9 +2847,9 @@
       "ripple:65b-preview": {
         "gguf": "ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
         "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
-        "status": "candidate",
-        "in_testing": true,
-        "status_note": "Phase 8 plus targeted Phase 9B/9C capacity work complete. Testing candidate only. See results/runtime_experiments/onboarding_20261214/README.md and results/runtime_experiments/phase9bc_20261215/README.md.",
+        "status": "active",
+        "in_testing": false,
+        "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
         "schedule": {
           "tier": 3,
           "placement": "split_gpu",
@@ -3859,7 +3859,6 @@
         "tier": 3,
         "placement": "single_gpu",
         "gguf_path": "/mnt/shared/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf",
-        "in_testing": true,
         "tags": [
           "capacity_candidate",
           "moe"
@@ -3870,7 +3869,6 @@
         "tier": 3,
         "placement": "single_gpu",
         "gguf_path": "/mnt/shared/models/k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
-        "in_testing": true,
         "tags": [
           "capacity_candidate",
           "moe"
@@ -3881,7 +3879,6 @@
         "tier": 3,
         "placement": "split_gpu",
         "gguf_path": "/mnt/shared/models/ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
-        "in_testing": true,
         "split_groups": [
           {
             "id": "all_gpus_capacity",
@@ -4036,7 +4033,7 @@
     }
   },
   "tuning_profiles": {
-    "version": "2026-12-14",
+    "version": "2026-12-15",
     "notes": "Generated from model_registry.json by scripts/active/model_library.py export. Do not edit.",
     "models": {
       "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf": {
@@ -8404,8 +8401,7 @@
       "default": {
         "model": "inkling-2:mini",
         "profile": "default",
-        "status": "candidate",
-        "in_testing": true,
+        "status": "active",
         "gguf_path": "/mnt/shared/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
@@ -8448,8 +8444,7 @@
       "default": {
         "model": "k2-horizon:36b-a4b",
         "profile": "default",
-        "status": "candidate",
-        "in_testing": true,
+        "status": "active",
         "gguf_path": "/mnt/shared/models/k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
@@ -8492,8 +8487,7 @@
       "default": {
         "model": "ripple:65b-preview",
         "profile": "default",
-        "status": "candidate",
-        "in_testing": true,
+        "status": "active",
         "gguf_path": "/mnt/shared/models/ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
@@ -13829,6 +13823,44 @@
           "file": "gpt-oss_20b_runtime_characterization_20261020.json",
           "at": "20261020"
         }
+      },
+      {
+        "model": "inkling-2:mini",
+        "status": "active",
+        "placement": "single_gpu",
+        "tier": 3,
+        "profiles": [
+          "default"
+        ],
+        "roles": [],
+        "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
+        "superseded_by": null,
+        "scores": {},
+        "score_groups": {},
+        "pipeline": null,
+        "pipeline_tests": 0,
+        "pipeline_by_group": [],
+        "pipeline_evidence": {},
+        "runtime": null
+      },
+      {
+        "model": "k2-horizon:36b-a4b",
+        "status": "active",
+        "placement": "single_gpu",
+        "tier": 3,
+        "profiles": [
+          "default"
+        ],
+        "roles": [],
+        "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+        "superseded_by": null,
+        "scores": {},
+        "score_groups": {},
+        "pipeline": null,
+        "pipeline_tests": 0,
+        "pipeline_by_group": [],
+        "pipeline_evidence": {},
+        "runtime": null
       },
       {
         "model": "llama3.2:3b",
@@ -23963,6 +23995,25 @@
         "runtime": null
       },
       {
+        "model": "ripple:65b-preview",
+        "status": "active",
+        "placement": "split_gpu",
+        "tier": 3,
+        "profiles": [
+          "default"
+        ],
+        "roles": [],
+        "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
+        "superseded_by": null,
+        "scores": {},
+        "score_groups": {},
+        "pipeline": null,
+        "pipeline_tests": 0,
+        "pipeline_by_group": [],
+        "pipeline_evidence": {},
+        "runtime": null
+      },
+      {
         "model": "smollm3:3b",
         "status": "active",
         "placement": "single_gpu",
@@ -24401,44 +24452,6 @@
           "file": "smollm3_3b_runtime_characterization_20261021.json",
           "at": "20261021"
         }
-      },
-      {
-        "model": "inkling-2:mini",
-        "status": "candidate",
-        "placement": "single_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
-        ],
-        "roles": [],
-        "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
-        "superseded_by": null,
-        "scores": {},
-        "score_groups": {},
-        "pipeline": null,
-        "pipeline_tests": 0,
-        "pipeline_by_group": [],
-        "pipeline_evidence": {},
-        "runtime": null
-      },
-      {
-        "model": "k2-horizon:36b-a4b",
-        "status": "candidate",
-        "placement": "single_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
-        ],
-        "roles": [],
-        "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
-        "superseded_by": null,
-        "scores": {},
-        "score_groups": {},
-        "pipeline": null,
-        "pipeline_tests": 0,
-        "pipeline_by_group": [],
-        "pipeline_evidence": {},
-        "runtime": null
       },
       {
         "model": "k2-v2-instruct:70b",
@@ -27156,25 +27169,6 @@
             }
           }
         },
-        "runtime": null
-      },
-      {
-        "model": "ripple:65b-preview",
-        "status": "candidate",
-        "placement": "split_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
-        ],
-        "roles": [],
-        "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
-        "superseded_by": null,
-        "scores": {},
-        "score_groups": {},
-        "pipeline": null,
-        "pipeline_tests": 0,
-        "pipeline_by_group": [],
-        "pipeline_evidence": {},
         "runtime": null
       },
       {
