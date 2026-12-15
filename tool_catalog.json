@@ -1,5 +1,5 @@
 {
-  "imported_at": "2026-12-10T02:24:27+00:00",
+  "imported_at": "2026-12-15T19:54:26+00:00",
   "schema_version": 1,
   "servers": {
     "gateway_reset": {
@@ -1168,6 +1168,15 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "result_format": {
+                "description": "Default report. For tool-free local children request json_object or python_expression. Only syntax is checked. Verify content before use.",
+                "enum": [
+                  "report",
+                  "json_object",
+                  "python_expression"
+                ],
+                "type": "string"
+              },
               "task": {
                 "description": "One bounded, self-contained goal. Include relevant paths, constraints, and the desired output.",
                 "maxLength": 4000,
@@ -1205,7 +1214,7 @@
             ],
             "type": "object"
           },
-          "input_schema_sha256": "c4f9ad5889fc2cec258b1af756b61a90d40630311b0d1d0c2375c9359b7ba55a",
+          "input_schema_sha256": "249bcdfcde8ab28e8e0bc7f0f2963239442747f52b80306c9ab2b9fdcca9f3d7",
           "name": "delegate_task"
         }
       ]
@@ -2395,6 +2404,6 @@
       ]
     }
   },
-  "source_sha256": "2585cdaef0743ed14ac961d3838cbf956d01c7796a2647e53d7a7e79afb0e7d2",
+  "source_sha256": "83ff80676af01e8552ce2ff498bf8592a1781904ee5a8150a699204882757fb1",
   "tool_contract_schema": "harness-tool-contract/1"
 }
