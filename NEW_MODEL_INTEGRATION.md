@@ -40,9 +40,9 @@ versus parallel execution.
    `validated`, and `full` blocks require `ready_for_benchmark`. A blocked
    model cannot enter a campaign request.
 3. Once Phase L records the baseline one-chat load as ready, choose any of
-   three independent Phase 9 branches: benchmark suites (9A), shared-weight
-   multi-chat capacity (9B), or advanced Strata/split-load research (9C).
-   None of these branches requires either of the others. The suite branch uses
+   four independent Phase 9 branches. Use 9A for published benchmarks,
+   9B for shared-weight chat capacity, 9C for runtime research and 9D for
+   application trials. Each can run independently. The suite branch uses
    `scripts/active/submit_campaign_request.py` to compile and start the
    existing managed, resumable campaign; see `docker/CAMPAIGN_RUNNER.md`.
 4. Review each branch's receipts and deliberately update registry status,
@@ -115,13 +115,14 @@ was run. Use the existing managed placement experiments for complex models.
 | 3 | First load | the lane (`rigctl load-model` through the manager) | the model serves, every layer on the GPUs |
 | 4 | Litmus | the lane (`litmus.py`) | the 3 checks pass, or each failure is documented |
 | 5 | Runtime characterization | the lane (`runtime_char.py`) | a `results/runtime_experiments/` record |
-| 6 | Smoke (limit 10) | the lane (`phase4.sh`) | every suite scores; raw answers read |
-| 7 | Settings experiments (optional) | operator's choice after reading Phase 6: the lane's thinking A/B or structured answer comparison, experiments by hand | each Phase 6 problem tried against the options that could fix it |
+| 6 | Chat readiness | `chat_readiness.py` | review 20 turns, missing answers and open responses |
+| 7 | Settings experiments (optional) | operator's choice after reading Phase 6: compare chat or structured settings | each Phase 6 problem tried against the options that could fix it |
 | 8 | Depth check | `capacity_run.py` at the validated compact and ceiling contexts | 10%/90% final-answer recall and speed recorded; deep-context claims only after a passing result |
 | L (ready) | Baseline one-chat loading decision | `MODEL_LOADING_GATE.md`; summarize the working recipe and tested context in the registry | a useful load method and context limit are known; Phase 9 branches can begin independently |
-| 9A (optional) | Benchmark suites | a managed campaign | requested blocks complete and scores recorded |
+| 9A (optional) | Published benchmark protocols | a managed campaign | record exact task, sample scope, prompt and scorer |
 | 9B (optional) | Shared-weight multi-chat capacity | `shared_kv_capacity_probe.py` plus concurrent saturation checks | measured per-chat memory curve, parent and worker reserves, safe chat count and speed before a multi-chat offer |
 | 9C (optional) | Advanced loading research | separate managed Strata, split-load, or tier-placement cases on the exact artifact | each new runtime/placement gets its own fit, answer, context, speed and receipt before being called ready |
+| 9D (optional) | Application trials | local suites and workload replays | compare actual task outcomes on held-out examples |
 | 10 | Finalize | registry status and notes, integration log | the model is discoverable with its settings |
 
 For simple llama.cpp models, Phases 2-5 and 8 establish the loading and context decision without
@@ -131,7 +132,7 @@ settings before the loading decision is finalized; Phase L establishes baseline
 one-chat loading readiness. Do not infer that one quant or runtime validates
 another. Phase 2 sizes context before the lane, Phase 7 is a separate settings
 decision, and Phase 8 checks depth before Phase L. After L, Phase 9A suites,
-Phase 9B multi-chat capacity, and Phase 9C advanced loading research are
+Phase 9B multi-chat capacity, Phase 9C advanced loading research and Phase 9D application trials are
 independent choices. The manager
 does placement: say which cards a lane uses, and it checks the fit and picks context and split.
 
@@ -327,7 +328,7 @@ rigctl run-start --run lanes-<slug> -- /bin/bash \
 `<group>` is the cards: `0` (the 3090), `1` (one 1060), `1+2` (a 1060 pair), `0+1+2+3+4+5` (every card,
 for capacity models). Several groups and models in one command share a queue: `run_worker_lanes.sh 0,1+2
 modelA modelB`. Options (`--env K=V` on run-start): `LANE_STOP_AFTER=5` (stop after runtime characterization),
-`LANE_START_AT=7` (the thinking A/B, started by the operator after reading the smoke, for a model whose
+`LANE_START_AT=7` (chat calibration after reviewing the diagnostic, for a model whose
 Phases 3-6 already ran), `LANE_RUN_SUFFIX=_r2` (fresh run names for a re-run after a settings fix).
 
 The lane claims its cards for its whole run, then for each model:
@@ -337,13 +338,12 @@ The lane claims its cards for its whole run, then for each model:
 | 3 | `rigctl load-model <id> --gpus <group> --use benchmark --wait`: the manager fits it, the rig loads it and refuses a load not fully on the GPUs | lane log: profile, ctx, split, VRAM per card, the end of the chat template |
 | 4 | `litmus.py`: 15 x 37 (expect 555, no think tags), an exact Alice/age JSON object, a Python function | lane log and `/mnt/shared/logs/benchmarks/phase3_<run>_litmus.txt` |
 | 5 | `runtime_char.py`: sustained decode with Orchestration accelerator telemetry | `results/runtime_experiments/<slug>_runtime_characterization_<date>.json` |
-| 6 | `phase4.sh`: bench-pipeline (whole), bench-code (first 50 HumanEval), bench-reasoning limit 10 with raw samples | the records ledger; suite logs `/mnt/shared/logs/benchmarks/phase4_<run>_*.log` |
-| 6 (end) | `suggest_p45.py`: what Phase 6 showed and what might fix it; then the lane pauses: the model stays loaded and the lane ends | lane log (`PAUSED` line names the profile) |
-| 7 (only with `LANE_START_AT=7`) | the thinking on vs off A/B when the template has a thinking control | lane log; runs `<slug>_w_p45_off` / `_w_p45_think` in the ledger |
+| 6 | `chat_readiness.py` runs 20 turns in 12 conversations | `<slug>_readiness.json` beside the lane queue |
+| 6 (end) | The lane pauses and leaves the managed model loaded | The log names the profile and report |
 
 Watch it: `rigctl runs`, the lane log (`/mnt/shared/logs/benchmarks/worker_lanes_<time>/lane_gpu<cards>.log`, cards joined with `-`),
 the dashboard. The lane pauses after Phase 6 with the model still loaded; unload it (`rigctl unload <profile>`)
-or go on to Phase 7 as a separate step.
+before launching another lane.
 
 Debug-only, by hand (a first look at a model that misbehaves): `rigctl load-model <id> --gpus <cards>`, then
 `python3 scripts/integration/litmus.py <port>` on the rig, then `rigctl unload <profile>`. Never start a
@@ -357,70 +357,47 @@ why in the lane log (won't fit, out of memory, unknown architecture): see the de
 All 3 checks pass, or each failure is understood and documented in the registry notes (a fenced JSON
 answer fails the raw-JSON check but is read fine by the suites).
 
-### Phase 6: reading the smoke
-Every suite must produce a score. Then read the results, not just the numbers:
+### Phase 6 chat readiness
 
-- The reasoning rows that count are the lenient ones (`bbh_flexible`, `gsm8k_flexible`, `drop_flexible`,
-  `mmlu_pro_flexible`, and `ifeval` strict). Each flexible row records how many answers could not be read
-  at all (`extractor_failure_count`, notes `rescued N; unreadable M`): a high unreadable count is a format
-  problem, not a capability one.
-- The lane's suggestions (`SUGGEST ...` lines, or `NOTHING TO FIX`) name the problem and the options.
-- Read 2-3 raw answers of any task that looks wrong (`/mnt/shared/logs/benchmarks/bench-reasoning/history/`).
+The lane sends 20 turns to the loaded model at temperature zero with a
+512-token response budget. Four conversations test memory, corrections,
+follow-up arithmetic and revisions. Eight fresh conversations test instructions,
+reasoning, missing information, JSON, extraction, summarization, a conversational
+reply and a clarifying question. There is no worker system prompt.
 
-**Gate**: every suite scores, raw answers have been read, and format problems are noted for Phase 7.
+Inspect the report's attempted, skipped and passed checks. A missing or
+truncated answer ends that conversation. Read the three open answers for
+relevance and accuracy. Automated checks only verify selected constraints.
+A completed diagnostic can have mismatches. Record any limitations before
+accepting a chat profile. No diagnostic promotes a model or contributes
+to a public benchmark average.
 
-## Phase 7: Settings Experiments
+### Phase 7 chat settings
 
-Phase 6 proves the model works. Phase 7 looks for the model's best settings before hours of full runs.
-Every model behaves differently; do not inherit a family default because it passed Phase 6.
+When a response is missing or unreliable, unload the paused profile and
+compare settings on the same GPU group.
 
-Phase 7 is a menu, not a checklist (operator, 2026-10-22), and never automatic: the lane stops after
-the Phase 6 smoke, and the operator reads the results and decides whether Phase 7 runs and with which
-experiments (operator, 2026-10-23). It is optional: a model whose Phase 6 results
-show nothing to fix can go straight to Phase 8 and L, and a model only tries the options that bear on what Phase 6
-showed. Pick experiments from the symptoms:
+```bash
+rigctl run-start --run chat-settings-<slug> --env LANE_START_AT=7 \
+  --env LANE_REPEATS=2 -- /bin/bash \
+  /mnt/shared/plans/shoulders/benchmarking/scripts/integration/run_worker_lanes.sh <group> <short-id>
+```
 
-| Phase 6 symptom | Options to try |
-|---|---|
-| A task's answers unreadable or cut off (`unreadable` count in the flexible rows, empty or one-line samples) | system prompt; output budget; thinking off |
-| Answers wrapped in JSON or markdown the task did not ask for | system prompt (one that does not talk about formats) |
-| Thinking model: empty answers, or very slow | thinking on vs off; reasoning budget |
-| Scores fine, but slow for its intended use | thinking off; context and batch size (speed only: they do not move benchmark scores) |
-| Template quirks in litmus (think tags, missing generation prompt) | template switches |
+The lane tests the baseline plus one change at a time. It tries controls
+named by the chat template, a larger output budget, a concise system prompt
+and temperature 0.3. The lane writes `<slug>_chat.json` beside its queue.
+A candidate must pass all automated checks on every repeat. A passing
+baseline within 5% of the fastest time wins the tie. Review the final texts,
+verify on fresh conversations and record the chosen profile and evidence
+before adoption. A template can ignore a keyword. Confirm that a switch
+changes behavior before crediting it. Repeat with the intended runtime,
+context and prompt after changing any of them.
 
-Example: phi-4:14b (2026-10-22) answered every DROP question as multi-line JSON, so DROP's newline stop cut
-all 50 answers to `{` or a fenced `json` line, while its other tasks scored normally. Its system prompt is
-mostly JSON formatting rules; the experiment is a system prompt without them, A/B on the smoke set.
+The [Qwen4 pilot](results/runtime_experiments/chat_readiness_20261215/README.md) illustrates how to interpret these checks.
 
-The lane runs the thinking A/B when started for it: `rigctl run-start --run lanes-<slug>-p45 --env
-LANE_START_AT=7 -- /bin/bash .../run_worker_lanes.sh <group> <short-id>`. For the others, change the registry profile (a new named
-profile, or the `default` once it wins) and re-run the smoke with a suffix:
-`rigctl run-start --run lanes-<slug>-r2 --env LANE_RUN_SUFFIX=_r2 -- /bin/bash
-.../run_worker_lanes.sh <group> <short-id>`. A one-off system prompt: bench-reasoning `--system-prompt-override`.
-Then compare the two runs (`python3 scripts/integration/suggest_p45.py <id> <run>` on each).
-(`p45.sh` and `smoke_reasoning.sh` predate the manager and start runtimes themselves: do not use them while
-anything else runs on the rig.)
-
-For each experiment, change one setting at a time against the Phase 6 configuration, at smoke size, on the
-suites that setting can move:
-
-| Setting | How to vary it | Measure on |
-|---|---|---|
-| Thinking / reasoning mode | `extra_args` (`--reasoning on/off`, `--reasoning-budget N`, template kwargs such as `reasoning_effort`); thinking runs need `--gen-kwargs "max_gen_toks=4096,until=</s>"` (the lane passes this): task stop sequences fire inside thinking text and return empty answers | bbh, gsm8k, drop, ifeval |
-| System prompt | registry `system_prompt`, or `--system-prompt-override` for a one-off | pipeline, bbh, drop, ifeval |
-| Output budget | registry `inference.max_tokens` | pipeline and custom suites with long structured output (geoimport) |
-| Template switches | `--chat-template-kwargs` (read the template's `add_generation_prompt` block) | litmus and the suite that exposed the issue |
-
-Rules:
-- Read raw outputs for every experiment; a score change without a visible cause is noise at limit 10.
-- Change the model's registry profile for model behavior; change the harness only for defects that hit
-  every model.
-- Keep the speed/quality trade-off explicit: record wall time next to each A/B (thinking on can cost 5-10x
-  the time for a few points).
-
-**Gate**: every setting changed from the Phase 6 configuration has an A/B result behind it, and each Phase 6
-problem was either fixed or recorded as a known limit. A model with no Phase 6 problems passes with no
-experiments.
+The earlier `phase4.sh` smoke and `suggest_p45.py` analyzer remain available
+for historical campaign reproduction. Coding, subject knowledge, tool use
+and domain accuracy belong in selected Phase 9 runs.
 
 ### Phase 7 for structured answers
 
@@ -485,11 +462,14 @@ fits in memory; passing Phase 8 says it can use that context for retrieval. Summ
 context in `loading_stage` at Phase L. If deep recall fails, record the lower tested context that works;
 Phase 9 branches may still run there. Do not publish an untested ceiling as the usable context limit.
 
-## Phase 9A: Benchmark suites
+## Phase 9A public benchmarks
 
-Reasoning at limit 50 (gsm8k, bbh, drop, ifeval), MMLU-Pro at limit 20, the full code suite (HumanEval +
-MBPP, 542 problems), geoimport, pipeline and runtime, with the Phase 7 settings. Run it as a campaign:
-one manifest, any number of models, started as a run so a reboot is recoverable.
+Choose [campaign groups](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group)
+to match a published comparison. Start with a smoke to confirm the adapter
+works. Before comparing scores, check the dataset release, evaluation split,
+sample count, prompt, shots, decoding, scorer and metric. A partial panel
+supports a comparison only against the same panel. Custom extraction,
+application trials and historical campaigns remain separate.
 
 ```bash
 # Manifest: one block per suite per model. Omit gpus for manager placement.
@@ -517,13 +497,10 @@ The wait reacts to the campaign's atomic status update and prints a `CAMPAIGN_CO
 Placement: omit it and the rig manager picks the cards (the fewest that hold the model at its profile's
 context, across the 3090 and the 1060s alike), or pin them with `gpus: [0, 1, 2, 3]` (`brain` is GPU 0).
 The campaign puts the rig in bench mode; busy cards are waited for. `--max-active-models` caps how many
-models run at once. See [CAMPAIGN_RUNNER.md](docker/CAMPAIGN_RUNNER.md) and
-[CAMPAIGN_RUNNER.md](docker/CAMPAIGN_RUNNER.md).
+models run at once. See [CAMPAIGN_RUNNER.md](docker/CAMPAIGN_RUNNER.md).
 
-Time to expect (2026-10-22, at the standing power caps): mixture-of-experts models on the 3090 about 1-1.5 h;
-dense 24-31B on the 3090 2.5-4.5 h; 12-14B models on a 1060 pair 5.5 h (MoE) to 17 h (dense).
-
-**Gate**: all blocks complete (`rigctl runs`, the campaign status), scores recorded.
+Check each finished block and the actual number of scored samples.
+An uncapped public run can take much longer than the old limited campaign.
 
 ## Capacity run
 
@@ -630,6 +607,31 @@ actual layer/buffer placement, a short answer, power-guard state, and clean
 lease release. Before using a newly built mixed image, repeat the AMD-only and
 mixed lifecycle checks in the Orchestration
 `docs/MANAGED_AMD_LIFECYCLE_20261202.md` process and retain its image identity.
+
+## Phase 9D application trials
+
+Run the relevant local group, then replay representative prompts with the
+application's own format and validator. Keep tuning cases separate from
+held-out checks. For example, an analyzer must distinguish an unsupported
+claim from a contradiction, cite valid lines and finish its JSON. Check the
+answer against known facts. Record missing answers separately from errors
+in completed answers. Compare latency only at equal scope.
+
+A reviewed application can reference an existing named profile in its model's
+`model_registry.json` entry. For example, after measuring an interactive
+profile, the following illustrates the shape of a reviewed choice.
+
+```json
+{"application_profiles":{"chat":{"profile":"interactive","evidence":"results/path/to/review.json"}}}
+```
+
+The model library validates the profile name and requires a nonempty evidence
+reference. The reviewer verifies the receipt and documents the tested cases,
+tradeoffs and remaining limits. The export includes reviewed mappings. A
+campaign can request `"application":"chat"` to resolve that choice for each
+model. Named runtime profiles control the managed load. Each suite still
+owns its prompts, request options and scoring. Check those explicitly in
+application replays. Keep deployment and role decisions in Orchestration.
 
 ## Phase 10: Finalize
 

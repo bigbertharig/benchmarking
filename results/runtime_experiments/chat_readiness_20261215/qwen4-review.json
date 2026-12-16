@@ -1,0 +1,277 @@
+{
+  "schema": "chat-readiness/1",
+  "model": "qwen4:35b-a3b",
+  "profile": "qwen4-35b-a3b-g0",
+  "context": 16384,
+  "runtime": "b12977-1579b0254",
+  "repeats": 1,
+  "template_sha256": "32f281fe8dda4d01939d4e09d77804c507b5217f341525ec1b1e495638e9c64b",
+  "cases_sha256": "14be917614def98d6fbe34b8f16b59f8e48663124913258fd40d11e57074d59f",
+  "planned_per_variant": 20,
+  "variants": [
+    {
+      "name": "baseline",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512
+      },
+      "system": "",
+      "checks": [
+        {
+          "case": "reasoning",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.128,
+          "review": "**Cal**"
+        },
+        {
+          "case": "summary",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.203,
+          "review": "The market relocated from Park Hall to Elm Hall on Sunday."
+        },
+        {
+          "case": "conversation",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.286,
+          "review": "Pre-warm your mug with hot water before brewing, then use a lid or cover to trap heat and slow cooling."
+        },
+        {
+          "case": "clarification",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.18,
+          "review": "What day and time would you like your table?"
+        }
+      ],
+      "passed": 18,
+      "skipped": 0,
+      "seconds": 3.092
+    },
+    {
+      "name": "reasoning_effort",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "chat_template_kwargs": {
+          "reasoning_effort": "none"
+        }
+      },
+      "system": "",
+      "checks": [
+        {
+          "case": "correction",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "request_error",
+          "http_status": 500,
+          "seconds": 0.004
+        }
+      ],
+      "passed": 0,
+      "skipped": 19,
+      "seconds": 0.004
+    },
+    {
+      "name": "enable_thinking",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "system": "",
+      "checks": [
+        {
+          "case": "reasoning",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.124,
+          "review": "**Cal**"
+        },
+        {
+          "case": "summary",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.201,
+          "review": "The market relocated from Park Hall to Elm Hall on Sunday."
+        },
+        {
+          "case": "conversation",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.29,
+          "review": "Pre-warm your mug with hot water before brewing, then use a lid or cover to trap heat and slow cooling."
+        },
+        {
+          "case": "clarification",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.185,
+          "review": "What day and time would you like your table?"
+        }
+      ],
+      "passed": 18,
+      "skipped": 0,
+      "seconds": 2.881
+    },
+    {
+      "name": "larger_budget",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 2048
+      },
+      "system": "",
+      "checks": [
+        {
+          "case": "reasoning",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.124,
+          "review": "**Cal**"
+        },
+        {
+          "case": "summary",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.198,
+          "review": "The market relocated from Park Hall to Elm Hall on Sunday."
+        },
+        {
+          "case": "conversation",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.283,
+          "review": "Pre-warm your mug with hot water before brewing, then use a lid or cover to trap heat and slow cooling."
+        },
+        {
+          "case": "clarification",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.177,
+          "review": "What day and time would you like your table?"
+        }
+      ],
+      "passed": 18,
+      "skipped": 0,
+      "seconds": 2.879
+    },
+    {
+      "name": "concise",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512
+      },
+      "system": "Give a concise final answer. Follow the requested format exactly.",
+      "checks": [
+        {
+          "case": "summary",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.177,
+          "review": "The market moved to Sunday at Elm Hall."
+        },
+        {
+          "case": "conversation",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.286,
+          "review": "Pre-warm your mug with hot water before brewing, then use a lid or cover to trap heat and slow cooling."
+        },
+        {
+          "case": "clarification",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.178,
+          "review": "What day and time would you like your table?"
+        }
+      ],
+      "passed": 20,
+      "skipped": 0,
+      "seconds": 2.891
+    },
+    {
+      "name": "sampling",
+      "request": {
+        "temperature": 0.3,
+        "max_tokens": 512
+      },
+      "system": "",
+      "checks": [
+        {
+          "case": "reasoning",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "mismatch",
+          "finish": "stop",
+          "seconds": 0.124,
+          "review": "**Cal**"
+        },
+        {
+          "case": "summary",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.194,
+          "review": "The market is now held on Sundays at Elm Hall."
+        },
+        {
+          "case": "conversation",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.284,
+          "review": "Pre-warm your mug with hot water before brewing, then use a lid or cover to trap heat and slow cooling."
+        },
+        {
+          "case": "clarification",
+          "turn": 0,
+          "repeat": 0,
+          "outcome": "pass",
+          "finish": "stop",
+          "seconds": 0.176,
+          "review": "What day and time would you like your table?"
+        }
+      ],
+      "passed": 19,
+      "skipped": 0,
+      "seconds": 2.889
+    }
+  ],
+  "candidate": "concise"
+}

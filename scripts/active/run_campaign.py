@@ -564,6 +564,12 @@ def validate_resolved_blocks(blocks: Dict[str, BlockState]) -> None:
             errors.append(f"{bid}: suite_args contains runner-managed flags: {', '.join(conflicts)}")
         if cfg.get("limit") is not None and not spec.get("limit_supported"):
             errors.append(f"{bid}: {suite} does not support bounded --limit runs")
+        if "--upstream-lm-eval" in suite_args:
+            try:
+                upstream_command(cfg, 1, "preflight")
+            except ValueError as exc:
+                errors.append(f"{bid}: {exc}")
+            continue
         profile = _lookup_tuning(cfg["model"])
         policy = spec.get("profile_policy")
         if policy in {"required", "task_prompt_plus_profile"} and profile is None:
@@ -608,6 +614,30 @@ def suite_container_name(block: BlockState) -> str:
     """Scope suite containers to the run so concurrent campaigns cannot stop each other."""
     run_id = str(block.config.get("_run_id", "unknown"))
     return f"bench-{block.suite.replace('bench-', '')}-campaign-{run_id}-{block.block_id}"
+
+
+def upstream_command(cfg: Dict, port: int, run_name: str) -> List[str]:
+    """Run the installed lm-eval CLI directly, bypassing local prompt and scorer patches."""
+    args = cfg.get("suite_args", [])
+    if not args or args[0] != "--upstream-lm-eval":
+        raise ValueError("missing upstream protocol selector")
+    args = args[1:]
+    if (cfg["suite"] != "bench-reasoning" or len(args) != 2 or args[0] != "--tasks"
+            or not set(args[1].split(",")) <= {"gsm8k", "bbh", "drop", "mmlu_pro", "ifeval"}):
+        raise ValueError("upstream lm-eval requires a registered public task list")
+    limit = cfg.get("limit")
+    if cfg["run_class"] == "smoke" and limit is None:
+        raise ValueError("upstream smoke requires a positive sample limit")
+    if limit is not None and (type(limit) is not int or limit < 1 or cfg["run_class"] == "full"):
+        raise ValueError("use a bounded smoke or an uncapped full upstream run")
+    model = cfg["model"]
+    safe = model.replace(":", "_").replace("/", "_")
+    model_args = {"model": model, "base_url": f"http://localhost:{port}/v1/chat/completions",
+                  "num_concurrent": 1, "max_retries": 3, "tokenized_requests": False}
+    return ["--entrypoint", "lm_eval", "bench-reasoning", "--model", "local-chat-completions",
+            "--model_args", json.dumps(model_args, separators=(",", ":")),
+            "--apply_chat_template", "--batch_size", "1", "--log_samples",
+            "--output_path", f"/results/upstream_{safe}_{run_name}", *args, *resolve_limit(cfg)]
 
 
 def build_suite_cmd(block: BlockState, runtime: Runtime) -> List[str]:
@@ -670,32 +700,35 @@ def build_suite_cmd(block: BlockState, runtime: Runtime) -> List[str]:
             cmd.extend(["--gpus", docker_gpu_spec])
         if spec.get("env_file_supported") and cfg.get("env_file"):
             cmd.extend(["--env-file", str(cfg["env_file"])])
-        cmd.extend([
-            suite,
-            "--model", model_id,
-            "--runtime-base", f"http://localhost:{port}",
-            "--run-name", run_name,
-            "--run-class", run_class,
-            "--results-dir", "/results",
-        ])
-        if spec.get("profile_policy") in {"required", "task_prompt_plus_profile"}:
+        if "--upstream-lm-eval" in suite_args:
+            cmd.extend(upstream_command(cfg, port, run_name))
+        else:
             cmd.extend([
-                "--scripts-dir", "/benchmark-scripts",
-                "--tuning-profiles", "/benchmark-scripts/model_tuning_profiles.json",
+                suite,
+                "--model", model_id,
+                "--runtime-base", f"http://localhost:{port}",
+                "--run-name", run_name,
+                "--run-class", run_class,
+                "--results-dir", "/results",
             ])
-        if spec.get("hardware_id_required"):
-            cmd.extend(["--hardware-id", hardware_id])
-        if suite == "bench-runtime":
-            # NVIDIA_VISIBLE_DEVICES is renumbered from zero inside the suite
-            # container. Preserve host IDs in hardware_id, but query telemetry
-            # using the container-local namespace.
-            local_gpu_spec = ",".join(str(i) for i in range(len(runtime.gpu_ids)))
-            cmd.extend(["--gpu-ids", local_gpu_spec])
-        cmd.extend(suite_args)
-        if portable_outputs and suite in DIRECT_RECORD_SUITES:
-            cmd.extend(["--records", portable_outputs["records"],
-                        "--reference-output", portable_outputs["reference"],
-                        "--scoreboard-output", portable_outputs["scoreboard"]])
+            if spec.get("profile_policy") in {"required", "task_prompt_plus_profile"}:
+                cmd.extend([
+                    "--scripts-dir", "/benchmark-scripts",
+                    "--tuning-profiles", "/benchmark-scripts/model_tuning_profiles.json",
+                ])
+            if spec.get("hardware_id_required"):
+                cmd.extend(["--hardware-id", hardware_id])
+            if suite == "bench-runtime":
+                # NVIDIA_VISIBLE_DEVICES is renumbered from zero inside the suite
+                # container. Preserve host IDs in hardware_id, but query telemetry
+                # using the container-local namespace.
+                local_gpu_spec = ",".join(str(i) for i in range(len(runtime.gpu_ids)))
+                cmd.extend(["--gpu-ids", local_gpu_spec])
+            cmd.extend(suite_args)
+            if portable_outputs and suite in DIRECT_RECORD_SUITES:
+                cmd.extend(["--records", portable_outputs["records"],
+                            "--reference-output", portable_outputs["reference"],
+                            "--scoreboard-output", portable_outputs["scoreboard"]])
 
     else:
         raise ValueError(f"Unsupported suite: {suite}")

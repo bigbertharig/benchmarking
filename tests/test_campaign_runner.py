@@ -619,5 +619,46 @@ class CampaignRunnerTests(unittest.TestCase):
         self.assertIn("not the registry's", wrong["_gguf_mismatch"])
 
 
+class UpstreamRunnerTests(unittest.TestCase):
+    def test_direct_lm_eval_bypasses_local_patches(self):
+        for run_class in ("full", "smoke"):
+            cfg = dict(model="m:a", suite="bench-reasoning", run_class=run_class,
+                       suite_args=["--upstream-lm-eval", "--tasks", "bbh,drop"], _run_id="demo")
+            if run_class == "smoke":
+                cfg["limit"] = 10
+            cmd = RUNNER.build_suite_cmd(RUNNER.BlockState("a", cfg), runtime())
+            self.assertEqual(cmd[cmd.index("--entrypoint") + 1], "lm_eval")
+            self.assertNotIn("--system_instruction", cmd)
+            self.assertNotIn("--tuning-profiles", cmd)
+            self.assertEqual("--limit" in cmd, run_class == "smoke")
+            self.assertIn("/results/upstream_m_a_campaign_a_demo", cmd)
+            self.assertIn("--log_samples", cmd)
+
+    def test_reject_mislabeled_scope(self):
+        cfg = dict(suite="bench-reasoning", suite_args=["--upstream-lm-eval", "--tasks", "bbh"])
+        for changes in (dict(run_class="full", limit=10), dict(run_class="smoke"),
+                        dict(run_class="full", suite_args=["--upstream-lm-eval", "--tasks","foo"])):
+            with self.assertRaises(ValueError):
+                RUNNER.upstream_command({**cfg, **changes}, 1234, "test")
+
+
+def test_public_comparison_requires_matching_scope():
+    from scripts.active.compare_lm_eval import compare
+    result = {"model_name": "m", "results": {"gsm8k": {"accuracy": 0.8, "accuracy_stderr": 0.03}},
+              "n-samples": {"gsm8k": {"original": 100, "effective": 100}},
+              "configs": {"gsm8k": {"dataset_path": "gsm8k", "test_split": "test"}},
+              "n-shot": {"gsm8k": 5}, "versions": {"gsm8k": 3}, "task_hashes": {"gsm8k": "x"},
+              "lm_eval_version": "0.4.11", "fewshot_as_multiturn": True,
+              "chat_template_sha": None, "system_instruction_sha": None,
+              "system_instruction": None, "chat_template": None}
+    report = compare(result, result)
+    assert len(report) == 1 and report[0]["score_delta"] == 0
+    for change in [{"n-shot": {"gsm8k": 0}}, {"task_hashes": {}},
+                   {"n-samples": {"gsm8k": {"original": 100, "effective": 10}}},
+                   {"results": {"gsm8k": {"flexible": 0.9}}}]:
+        row = compare(result, {**result, **change})[0]
+        assert row["issues"] and "score_delta" not in row
+
+
 if __name__ == "__main__":
     unittest.main()

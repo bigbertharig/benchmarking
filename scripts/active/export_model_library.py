@@ -116,6 +116,8 @@ def summary(registry: dict) -> dict:
         rows.append({"model": mid, "status": entry.get("status"),
                      "placement": sched.get("placement"), "tier": sched.get("tier"),
                      "profiles": sorted((entry.get("profiles") or {}).keys()),
+                     **({"application_profiles": entry["application_profiles"]}
+                        if entry.get("application_profiles") else {}),
                      "source_url": entry.get("source_url"), "superseded_by": entry.get("superseded_by"),
                      "scores": scores, "score_groups": score_groups,
                      "pipeline": pipeline, "pipeline_tests": pipeline_tests,

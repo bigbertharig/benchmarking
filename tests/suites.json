@@ -27,6 +27,7 @@
       "tests/test_runtime_matrix.py",
       "tests/test_suggest_p45.py",
       "tests/test_structured_answers.py",
+      "tests/test_chat_readiness.py",
       "tests/test_suite_contract.py",
       "tests/test_run_lm_eval_target.py",
       "tests/test_runtime_campaign_boundary.py",

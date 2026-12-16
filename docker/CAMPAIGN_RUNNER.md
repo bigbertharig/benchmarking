@@ -37,6 +37,86 @@ package recording for that suite requires the revised image. The clean-package
 stop/recover and source-tree comparison is recorded in the
 [portable acceptance receipt](../results/campaign_acceptance/portable_package_resume_20261127.json).
 
+## Choosing a benchmark group
+
+Run `python3 scripts/active/build_campaign_request.py --list-groups` from
+the repo root. The [suite contract](suite_contracts.json) defines the
+choices. Save a request like this one as `request.json`.
+
+```json
+{
+  "name": "general_screen",
+  "models": ["qwen4:35b-a3b"],
+  "groups": ["reasoning", "instructions"],
+  "run_class": "smoke"
+}
+```
+
+```bash
+python3 scripts/active/build_campaign_request.py request.json --output campaign.json
+```
+
+Inspect the expanded blocks, then use the submit command below with the
+original request. Keep each request in one phase. Use either `groups` or
+explicit `tests`. Smoke is the default. It asks for ten examples per task,
+category or length where supported. A task like BBH has many subtasks.
+The local pipeline and runtime suites run their built-in checks. A
+`full` request removes the smoke limit within the scope listed below.
+Check the cost and hardware fit before submitting.
+
+| Phase | Group | Scope of a full run |
+|---|---|---|
+| 9A | `reasoning` | lm-eval GSM8K, BBH and DROP |
+| 9A | `knowledge` | lm-eval MMLU-Pro |
+| 9A | `instructions` | lm-eval IFEval |
+| 9A | `ifbench` | IFBench, all 300 prompts |
+| 9A | `coding` | EvalPlus HumanEval and MBPP, base and plus metrics |
+| 9A | `livecoding` | LiveCodeBench code_generation_lite test6, 175 questions |
+| 9A | `tools` | BFCL V4 simple Python, parallel and irrelevance categories |
+| 9A | `context` | Original RULER, four tasks at 8K, 100 per task |
+| 9C | `runtime` | Local stability, latency and telemetry |
+| 9D | `structured`, `agents`, `routing` | Worker JSON, tool recovery and execution tier selection |
+| 9D | `knowledge_local`, `data`, `geometry`, `mapping` | Local knowledge, import and mapping cases |
+
+Phase 9B concurrency, additional 9C placement experiments, the separate
+vision suite and application replays such as repository review use their
+[own runners](../NEW_MODEL_INTEGRATION.md). Specify a custom manifest for
+other RULER lengths and reserve enough context for the output.
+
+Use `profile` for an explicit named runtime profile across models, or
+`application` to resolve a reviewed profile per model. Omit both for
+the existing benchmark load. These choices affect runtime loading. Suite
+prompts and inference settings still follow their own contracts.
+
+### Comparing public results
+
+Use the same revision of the campaign tools on the controller and rig.
+An older runner will forward the `--upstream-lm-eval` selector to the local
+wrapper, which rejects it. Update the runner before retrying.
+
+The three lm-eval groups invoke the pinned `lm_eval` CLI in the existing
+reasoning image directly. This keeps upstream filters, task defaults and
+the chat interface, bypassing the historical system prompt, BBH and DROP
+patches, local flexible extraction and implicit 150-example limit. Explicit
+`tests` requests for `bench-reasoning` retain that historical methodology.
+Native outputs stay under the reasoning history directory in
+`upstream_<model>_<run>/`. Keep the native JSON and samples separate from
+the normalized local ledger. The campaign runner owns block-level recovery.
+
+```bash
+python3 scripts/active/compare_lm_eval.py results_LOCAL.json --reference results_OTHER.json
+```
+
+Omit the reference to inspect the measured protocol. The comparison tool
+reports original and effective counts. It withholds score differences when
+counts are incomplete or task, metric or recorded protocol checks fail.
+For a published number without raw results, check those fields manually.
+Also verify quantization, model revision, chat template, reasoning settings,
+sampling, output budget and any server defaults that the result omits.
+A matching task name alone does not establish comparability. Keep official
+strict and flexible filters separate. Label slices, categories and context
+lengths in every comparison. Do not extrapolate a subset to a leaderboard total.
+
 ## Simple model-and-suite request
 
 Use the Benchmarking request compiler when you want a set of registered models

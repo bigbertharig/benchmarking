@@ -78,5 +78,16 @@ class ModelLibraryTests(unittest.TestCase):
         registry["models"]["qwen3.6:27b"]["profiles"]["default"]["image"] = "llama-runtime:old"
         self.assertTrue(any("sets image" in e for e in ML.validate(registry)))
 
+def test_application_profiles_need_registered_settings_and_evidence():
+    registry = ML.load_registry()
+    entry = registry["models"]["qwen3.6:27b"]
+    choice = {"profile": "interactive", "evidence": "results/chat.json"}
+    entry["application_profiles"] = {"chat": choice}
+    assert not ML.validate(registry)
+    for bad in [{"profile": "missing"}, {"evidence": ""}]:
+        entry["application_profiles"]["chat"] = {**choice, **bad}
+        assert any("application_profiles" in error for error in ML.validate(registry))
+
+
 if __name__ == "__main__":
     unittest.main()

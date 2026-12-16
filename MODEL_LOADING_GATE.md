@@ -4,7 +4,7 @@ Use [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-ca
 test still targets the actual intended profile. Do not round a verified
 hardware ceiling up to a ladder value or require a deep sweep for readiness.
 
-Phase L records whether we found a workable way to load an **exact model quant** and what context it can use before the full benchmark campaign. It summarizes the context-fit and depth work from Phases 2 and 8 in [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md). The small Phase 6 smoke may be used to diagnose settings first. The registry's `status` remains the deployment decision; `loading_stage.state` only describes loading readiness. A model can be `candidate` and `ready_for_benchmark` at the same time.
+Phase L records whether we found a workable way to load an **exact model quant** and what context it can use before the full benchmark campaign. It summarizes the context-fit and depth work from Phases 2 and 8 in [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md). Review the Phase 6 conversation checks, any Phase 7 settings comparison and the final answers from Phase 8. Record limitations separately from the load result. A successful load alone says nothing about conversational quality. The registry's `status` remains the deployment decision; `loading_stage.state` only describes loading readiness. A model can be `candidate` and `ready_for_benchmark` at the same time.
 
 ## What to record
 

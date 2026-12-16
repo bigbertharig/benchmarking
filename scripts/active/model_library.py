@@ -214,6 +214,16 @@ def validate(registry: dict[str, Any], archive_root: Path | None = None) -> list
             for key in ("system_prompt", "inference", "runtime"):
                 if key not in d:
                     errors.append(f"{mid}: default profile has no {key}")
+        applications = entry.get("application_profiles", {})
+        if not isinstance(applications, dict):
+            errors.append(f"{mid}: application_profiles must be an object")
+        else:
+            for task, choice in applications.items():
+                if (not GOOD_FOR_TAG.fullmatch(task) or not isinstance(choice, dict)
+                        or not isinstance(choice.get("profile"), str)
+                        or choice["profile"] not in entry.get("profiles", {})
+                        or not isinstance(choice.get("evidence"), str) or not choice["evidence"].strip()):
+                    errors.append(f"{mid}/{task}: application_profiles requires a named profile and evidence")
         sup = entry.get("superseded_by")
         if sup and sup not in models:
             errors.append(f"{mid}: superseded_by {sup} is not in the registry")

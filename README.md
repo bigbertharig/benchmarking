@@ -6,6 +6,14 @@ Benchmarking owns evaluation tasks, comparative experiments and reproducible evi
 
 `load_recipes.json` records evidence-linked configurations. Reviewed model profiles become Gateway offers through its explicit offer generator and sync; a research recipe ID alone never launches a runtime.
 
+## Choose a model evaluation
+
+[Onboard a model for chat](NEW_MODEL_INTEGRATION.md) through Phase 8 and
+record its working load at Phase L. Then choose [public benchmark groups](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group)
+for published comparisons (9A), concurrent chat capacity (9B), runtime
+tuning (9C) or local application trials (9D). List the campaign choices
+with `python3 scripts/active/build_campaign_request.py --list-groups`.
+
 ## Product boundary
 
 Benchmarking owns evaluation tasks, experiment definitions, comparative measurements and

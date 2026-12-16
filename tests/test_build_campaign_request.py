@@ -152,5 +152,46 @@ class CampaignRequestTests(unittest.TestCase):
             run.assert_not_called()
 
 
+class BenchmarkGroupTests(unittest.TestCase):
+    contracts = json.loads((Path(__file__).resolve().parents[1] / "docker/suite_contracts.json").read_text())
+
+    def test_all_suites_have_a_group_and_compile(self):
+        groups = self.contracts["groups"]
+        self.assertEqual({v["suite"] for v in groups.values()}, set(self.contracts["suites"]))
+        for group, spec in groups.items():
+            for size in ["smoke", "full"]:
+                with self.subTest(group=group, size=size):
+                    request = dict(name="check", models=["model:b"], groups=[group], run_class=size)
+                    block = compile_request(request, REGISTRY, self.contracts)["blocks"][0]
+                    self.assertEqual(block["phase"], spec["phase"])
+                    if size == "full":
+                        self.assertNotIn("limit", block)
+                    elif self.contracts["suites"][block["suite"]]["limit_supported"]:
+                        self.assertEqual(block["limit"], 10)
+
+    def test_public_and_local_are_separate(self):
+        request = dict(name="run", models=["model:b"], groups=["instructions", "ifbench"])
+        blocks = compile_request(request, REGISTRY, self.contracts)["blocks"]
+        self.assertEqual(blocks[0]["suite_args"], ["--upstream-lm-eval", "--tasks", "ifeval"])
+        self.assertNotIn("--upstream-lm-eval", blocks[1].get("suite_args", []))
+        for extra in [dict(groups=["tools","agents"]), dict(groups=["coding","coding"]),
+                      dict(tests=["bench-code"]), dict(groups=["missing"]), dict(profile="unknown")]:
+            with self.assertRaises(ValueError):
+                compile_request({**request, **extra}, REGISTRY, self.contracts)
+
+    def test_application_resolves_per_model_only_when_requested(self):
+        registry = {"models": {m: dict(loading_stage={"state": "ready_for_benchmark"},
+                    profiles={p: {}}, application_profiles={"review": {"profile": p, "evidence": "receipt"}})
+                    for m, p in [("left", "fast"), ("right", "careful")]}}
+        req = dict(name="run", models=["left", "right"], groups=["structured"])
+        bare = compile_request(req, registry, self.contracts)
+        self.assertNotIn("profile", bare["blocks"][0])
+        blocks = compile_request(dict(req, application="review"), registry, self.contracts)["blocks"]
+        self.assertEqual([b["profile"] for b in blocks], ["fast", "careful"])
+        for extra in [dict(application="other"), dict(application="review", profile="fast")]:
+            with self.assertRaises(ValueError):
+                compile_request({**req, **extra}, registry, self.contracts)
+
+
 if __name__ == "__main__":
     unittest.main()

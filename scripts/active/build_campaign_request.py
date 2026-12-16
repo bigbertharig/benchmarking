@@ -22,17 +22,49 @@ def _id(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
 
 
+def expand_groups(request, contracts):
+    names = request["groups"]
+    if "tests" in request or not isinstance(names, list) or not names:
+        raise ValueError("supply either tests or a nonempty list of groups")
+    available = contracts["groups"]
+    if any(not isinstance(name, str) or name not in available for name in names):
+        raise ValueError("unknown group, choose from " + ", ".join(available))
+    if len(set(names)) != len(names):
+        raise ValueError("duplicate benchmark group")
+    if len({available[name]["phase"] for name in names}) != 1:
+        raise ValueError("use separate requests for public, runtime and application results")
+    run_class = request.get("run_class", "smoke")
+    if run_class not in ("smoke", "full"):
+        raise ValueError("groups support smoke or full. Use tests for custom panels")
+    tests = []
+    for name in names:
+        item = available[name]
+        test = {key: item[key] for key in ("suite", "tasks") if key in item}
+        if run_class == "smoke" and contracts["suites"][item["suite"]]["limit_supported"]:
+            test["limit"] = 10
+        tests.append(test)
+    return tests
+
+
 def compile_request(request: dict, registry: dict, contracts: dict) -> dict:
     if not isinstance(request, dict):
         raise ValueError("request must be an object")
-    if set(request) - {"name", "models", "tests", "run_class"}:
-        raise ValueError("unknown request fields: " + ", ".join(sorted(set(request) - {"name", "models", "tests", "run_class"})))
+    unknown_fields = set(request) - {"name", "models", "tests", "run_class", "groups", "profile", "application"}
+    if unknown_fields:
+        raise ValueError("unknown request fields: " + ", ".join(sorted(unknown_fields)))
+    application = request.get("application")
+    if "application" in request and ("profile" in request or not isinstance(application, str)
+                                     or not application.strip()):
+        raise ValueError("choose one named application or profile")
     name = request.get("name")
     if not isinstance(name, str) or not _id(name):
         raise ValueError("name must be nonempty text")
     name = _id(name)
     models = request.get("models")
-    tests = request.get("tests")
+    tests = expand_groups(request, contracts) if "groups" in request else request.get("tests")
+    profile = request.get("profile")
+    if "profile" in request and (not isinstance(profile, str) or not profile.strip()):
+        raise ValueError("profile must be a named runtime profile")
     if not isinstance(models, list) or not models or any(not isinstance(m, str) or not m for m in models):
         raise ValueError("models must be a nonempty list of model IDs")
     if len(models) != len(set(models)):
@@ -46,7 +78,16 @@ def compile_request(request: dict, registry: dict, contracts: dict) -> dict:
     unknown = [model for model in models if model not in known_models]
     if unknown:
         raise ValueError("unknown registry model(s): " + ", ".join(unknown))
+    selected = {}
     for model in models:
+        if application:
+            choice = known_models[model].get("application_profiles", {}).get(application)
+            if not choice or not choice.get("profile") or not choice.get("evidence"):
+                raise ValueError(f"{model}: missing reviewed application profile for {application}")
+            profile = choice["profile"]
+        selected[model] = profile
+        if profile and profile not in known_models[model].get("profiles", {}):
+            raise ValueError(f"{model}: unknown runtime profile {profile}")
         stage = known_models[model].get("loading_stage")
         if not isinstance(stage, dict):
             raise ValueError(f"{model}: loading_stage is required before a campaign request")
@@ -83,10 +124,23 @@ def compile_request(request: dict, registry: dict, contracts: dict) -> dict:
         for test_index, test in enumerate(normalized):
             block = {"id": f"m{model_index + 1}_t{test_index + 1}_{_id(test['suite'])}",
                      "model": model, "suite": test["suite"]}
+            if selected[model]:
+                block["profile"] = selected[model]
+            if application:
+                block["application"] = application
+            if "groups" in request:
+                key = request["groups"][test_index]
+                entry = contracts["groups"][key]
+                block["benchmark_group"] = key
+                block["phase"] = entry["phase"]
+                block["scope"] = entry["scope"] if run_class == "full" else "Diagnostic sample"
             if len(normalized) > 1:
                 block["runtime_group"] = group
             if test["tasks"] is not None:
                 block["suite_args"] = [suite_specs[test["suite"]]["task_selector"], ",".join(test["tasks"])]
+            if block.get("phase") == "9A" and test["suite"] == "bench-reasoning":
+                # Older campaign runners forward this switch to the wrapper, which rejects it.
+                block["suite_args"].insert(0, "--upstream-lm-eval")
             if test["limit"] is not None:
                 block["limit"] = test["limit"]
             blocks.append(block)
@@ -116,13 +170,20 @@ def compile_gateway_plan(campaign: dict) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("request", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("request", type=Path, nargs="?")
+    parser.add_argument("--list-groups", action="store_true")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--gateway-plan-output", type=Path,
                         help="also write the read-only Gateway campaign planning projection")
     parser.add_argument("--registry", type=Path, default=ROOT / "model_registry.json")
     parser.add_argument("--contracts", type=Path, default=ROOT / "docker" / "suite_contracts.json")
     args = parser.parse_args()
+    if args.list_groups:
+        for name, group in json.loads(args.contracts.read_text())["groups"].items():
+            print(group["phase"], name, group["scope"])
+        return 0
+    if not args.request or not args.output:
+        parser.error("supply a request and --output or use --list-groups")
     if args.output.resolve() == args.request.resolve():
         parser.error("output must differ from the request")
     try:

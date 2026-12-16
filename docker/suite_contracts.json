@@ -20,7 +20,7 @@
     },
     "bench-code": {
       "runtime_mode": "external",
-      "limit_supported": false,
+      "limit_supported": true,
       "task_selector": "--tasks",
       "profile_policy": "fixed_evalplus_prompt",
       "hardware_id_required": false
@@ -110,6 +110,108 @@
       "task_selector": "--tasks",
       "profile_policy": "fixed_suite_prompt",
       "hardware_id_required": false
+    }
+  },
+  "groups": {
+    "reasoning": {
+      "phase": "9A",
+      "suite": "bench-reasoning",
+      "scope": "lm-eval task defaults and original scoring",
+      "tasks": [
+        "gsm8k",
+        "bbh",
+        "drop"
+      ]
+    },
+    "knowledge": {
+      "phase": "9A",
+      "suite": "bench-reasoning",
+      "scope": "lm-eval MMLU-Pro",
+      "tasks": [
+        "mmlu_pro"
+      ]
+    },
+    "instructions": {
+      "phase": "9A",
+      "suite": "bench-reasoning",
+      "scope": "lm-eval IFEval",
+      "tasks": [
+        "ifeval"
+      ]
+    },
+    "ifbench": {
+      "phase": "9A",
+      "suite": "bench-ifbench",
+      "scope": "IFBench official 300 prompts"
+    },
+    "coding": {
+      "phase": "9A",
+      "suite": "bench-code",
+      "scope": "EvalPlus HumanEval and MBPP, base and plus",
+      "tasks": [
+        "humaneval",
+        "mbpp"
+      ]
+    },
+    "livecoding": {
+      "phase": "9A",
+      "suite": "bench-livecodebench",
+      "scope": "LiveCodeBench code_generation_lite test6 slice, 175 questions"
+    },
+    "tools": {
+      "phase": "9A",
+      "suite": "bench-bfcl",
+      "scope": "BFCL V4 selected categories",
+      "tasks": [
+        "simple_python",
+        "parallel",
+        "irrelevance"
+      ]
+    },
+    "context": {
+      "phase": "9A",
+      "suite": "bench-ruler",
+      "scope": "Original RULER, four tasks at 8192 target tokens, 100 per task"
+    },
+    "runtime": {
+      "phase": "9C",
+      "suite": "bench-runtime",
+      "scope": "Local latency, stability and telemetry"
+    },
+    "structured": {
+      "phase": "9D",
+      "suite": "bench-pipeline",
+      "scope": "Worker reliability"
+    },
+    "agents": {
+      "phase": "9D",
+      "suite": "bench-agent",
+      "scope": "Tool execution and recovery"
+    },
+    "routing": {
+      "phase": "9D",
+      "suite": "bench-routing",
+      "scope": "Tier selection"
+    },
+    "knowledge_local": {
+      "phase": "9D",
+      "suite": "bench-knowledge",
+      "scope": "Local multiple-choice panel"
+    },
+    "data": {
+      "phase": "9D",
+      "suite": "bench-dataimport",
+      "scope": "Data import"
+    },
+    "geometry": {
+      "phase": "9D",
+      "suite": "bench-geoimport",
+      "scope": "Geometry import"
+    },
+    "mapping": {
+      "phase": "9D",
+      "suite": "bench-daedalmap",
+      "scope": "Mapping tasks"
     }
   }
 }
