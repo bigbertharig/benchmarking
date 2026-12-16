@@ -14,6 +14,14 @@ for published comparisons (9A), concurrent chat capacity (9B), runtime
 tuning (9C) or local application trials (9D). List the campaign choices
 with `python3 scripts/active/build_campaign_request.py --list-groups`.
 
+## Big Bertha hardware plans
+
+The [December 15 hardware upgrade plan](docs/hardware_upgrades.md) starts with
+a modular drive shelf on the Pi 5. Upgrade networking independently, then
+move storage to a combined EPYC storage and inference server. The Pi remains
+the gateway. The plan records measured transfer speeds, prototype dimensions
+and budget estimates. These are optional home-lab plans.
+
 ## Product boundary
 
 Benchmarking owns evaluation tasks, experiment definitions, comparative measurements and

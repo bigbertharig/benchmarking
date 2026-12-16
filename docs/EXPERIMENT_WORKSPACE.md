@@ -9,6 +9,15 @@ On the Pi, results/local is a local link to /mnt/shared/experiments/benchmarking
     git status -sb
     python3 -B results/runtime_experiments/chat_pool_20261213/verify.py
 
+## Hardware planning
+
+Use the [home infrastructure plan](hardware_upgrades.md) for the measured
+storage baseline, modular drive bank, network options and future EPYC server.
+The [implementation order](hardware_upgrades.md#implementation-order) puts
+storage and recovery first. The older GPU and Threadripper proposals are
+linked under the combined server design. Keep historical USD prices separate
+from the current CAD planning estimates.
+
 ## Pi and desktop workflow
 
 Work in the four Pi checkouts. Run experiments and tests there, commit in
