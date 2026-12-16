@@ -110,9 +110,20 @@ finish() {
 trap finish EXIT
 trap 'exit 143' TERM INT   # stop_all / operator: still run finish (model unloaded, claim released)
 
+lane_status=0
 while MODEL=$(next_model) && [ -n "$MODEL" ]; do
   slug=$(echo "$MODEL" | tr ':.' '__' | tr -cd 'A-Za-z0-9_-')
   eval "$(python3 "$HERE/resolve_model.py" "$MODEL")"   # EXTRA, BASE_EXTRA (registry args); THINK_TOKS below
+  if [ "${LANE_START_AT:-3}" = "7" ] && [ "${LANE_EXPERIMENT:-thinking}" = "structured" ]; then
+    say "== $MODEL: Phase 7 structured answers"
+    if ! load ""; then say "LOAD FAILED $MODEL: $LOAD_ERR"; lane_status=1; continue; fi
+    report="$(dirname "$QUEUE")/${slug}_structured.json"
+    say "Structured answer report: $report"
+    python3 "$HERE/structured_answers.py" --port "$PORT" --model "$MODEL" --profile "$PROFILE" \
+      --out "$report" --repeats "${LANE_REPEATS:-1}" || lane_status=1
+    unload
+    continue
+  fi
   if [ "${LANE_START_AT:-3}" = "7" ] || [ "${LANE_START_AT:-3}" = "4.5" ]; then
     say "== $MODEL: Phase 7 only (LANE_START_AT=${LANE_START_AT})"
     if ! load "--reasoning off"; then say "LOAD FAILED $MODEL: $LOAD_ERR"; continue; fi
@@ -141,6 +152,7 @@ while MODEL=$(next_model) && [ -n "$MODEL" ]; do
   say "Phase 7 suggestions (from this model's Phase 6)"
   python3 "$HERE/suggest_p45.py" "$MODEL" "$SMOKE_RUN" --litmus "$LITMUS" \
     --thinking-template "$thinking_capable" 2>&1 | sed "s/^/    /"
+  say "For JSON workloads, test final answers with LANE_START_AT=7 LANE_EXPERIMENT=structured"
   # Breakpoint after Phase 6: leave the model loaded and end the lane; the next step is chosen separately.
   say "== $MODEL PAUSED after Phase 6: $PROFILE stays loaded on GPU $GPUS (port $PORT)"
   PROFILE=""
@@ -164,3 +176,4 @@ while MODEL=$(next_model) && [ -n "$MODEL" ]; do
   say "== $MODEL done"
 done
 say LANE_DONE
+exit "$lane_status"

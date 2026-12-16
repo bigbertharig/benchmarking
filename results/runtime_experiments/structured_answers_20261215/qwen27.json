@@ -1,0 +1,236 @@
+{
+  "schema": "structured-answers/1",
+  "model": "qwen3.8:27b",
+  "profile": "qwen3.8-27b-g0",
+  "context": 16384,
+  "runtime": "b12977-1579b0254",
+  "repeats": 1,
+  "template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+  "variants": [
+    {
+      "name": "baseline",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "82f0c31dc0e0771f5704cffb6bb37de881b7a5632163c56cdc6ad2e8901f92dd",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 245,
+          "completion_tokens": 328,
+          "seconds": 7.265
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "af16212cb21a5e9975efc765a6c4bed9c5b0fa8e8a75c7348ae2d4b7bc54b7e2",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 261,
+          "completion_tokens": 415,
+          "seconds": 8.917
+        },
+        {
+          "case": "transfer",
+          "prompt_sha256": "dd64e352d131832630d7a2384f101a206d0f995b9f4c29222bdedccf8bcba9a1",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 321,
+          "completion_tokens": 464,
+          "seconds": 9.964
+        }
+      ],
+      "passed": true,
+      "seconds": 26.146
+    },
+    {
+      "name": "reasoning_effort",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_object"
+        },
+        "chat_template_kwargs": {
+          "reasoning_effort": "none"
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "outcome": "template_error",
+          "http_status": 500,
+          "seconds": 0.001
+        }
+      ],
+      "passed": false,
+      "seconds": 0.001
+    },
+    {
+      "name": "enable_thinking",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_object"
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "8c31cc6cc27a8e2de85047bf64832132e54668e2568be88a6bec13db1c0f222b",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 245,
+          "completion_tokens": 100,
+          "seconds": 2.425
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "13b86f8290243c2c7b657f6270dda390cbabb3f6169c0f603e313dd9d5edb59e",
+          "outcome": "wrong_answer",
+          "finish": "stop",
+          "final_chars": 254,
+          "completion_tokens": 100,
+          "seconds": 2.298
+        }
+      ],
+      "passed": false,
+      "seconds": 4.723
+    },
+    {
+      "name": "schema",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "inspection",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "checks"
+              ],
+              "properties": {
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "item",
+                      "status",
+                      "line"
+                    ],
+                    "properties": {
+                      "item": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      },
+                      "line": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "82f0c31dc0e0771f5704cffb6bb37de881b7a5632163c56cdc6ad2e8901f92dd",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 245,
+          "completion_tokens": 328,
+          "seconds": 7.26
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "af16212cb21a5e9975efc765a6c4bed9c5b0fa8e8a75c7348ae2d4b7bc54b7e2",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 261,
+          "completion_tokens": 415,
+          "seconds": 8.943
+        },
+        {
+          "case": "transfer",
+          "prompt_sha256": "dd64e352d131832630d7a2384f101a206d0f995b9f4c29222bdedccf8bcba9a1",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 321,
+          "completion_tokens": 464,
+          "seconds": 10.006
+        }
+      ],
+      "passed": true,
+      "seconds": 26.209
+    },
+    {
+      "name": "larger_budget",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 2048,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "82f0c31dc0e0771f5704cffb6bb37de881b7a5632163c56cdc6ad2e8901f92dd",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 245,
+          "completion_tokens": 328,
+          "seconds": 7.131
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "af16212cb21a5e9975efc765a6c4bed9c5b0fa8e8a75c7348ae2d4b7bc54b7e2",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 261,
+          "completion_tokens": 415,
+          "seconds": 8.964
+        },
+        {
+          "case": "transfer",
+          "prompt_sha256": "dd64e352d131832630d7a2384f101a206d0f995b9f4c29222bdedccf8bcba9a1",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 321,
+          "completion_tokens": 464,
+          "seconds": 10.028
+        }
+      ],
+      "passed": true,
+      "seconds": 26.123
+    }
+  ],
+  "candidate": "larger_budget"
+}

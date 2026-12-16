@@ -1,0 +1,87 @@
+{
+  "case": "deployment-evidence",
+  "source_revision": "0063882dce4c1e1932c455f6b97f4dd86ab84747",
+  "prompt_sha256": "9a3d84db988834a02eabab41194d9d15f776b5c669e1025db9ece033fb0046a5",
+  "context": 16384,
+  "profile": "default",
+  "gpu": "RTX 3090 Ti",
+  "temperature": 0,
+  "trials": [
+    {
+      "model": "inkling-2:mini",
+      "max_tokens": 2048,
+      "chat_template_kwargs": {},
+      "completion_tokens": 2048,
+      "finish": "length",
+      "seconds": 33.588,
+      "final_chars": 0,
+      "valid_json": false,
+      "validation_errors": null,
+      "conclusion": null
+    },
+    {
+      "model": "inkling-2:mini",
+      "max_tokens": 4096,
+      "chat_template_kwargs": {},
+      "completion_tokens": 3495,
+      "finish": "stop",
+      "seconds": 50.518,
+      "final_chars": 3218,
+      "valid_json": true,
+      "validation_errors": 0,
+      "conclusion": "partial"
+    },
+    {
+      "model": "inkling-2:mini",
+      "max_tokens": 2048,
+      "chat_template_kwargs": {
+        "reasoning_effort": "none"
+      },
+      "completion_tokens": 1480,
+      "finish": "stop",
+      "seconds": 26.697,
+      "final_chars": 2569,
+      "valid_json": true,
+      "validation_errors": 0,
+      "conclusion": "partial"
+    },
+    {
+      "model": "qwen3.8:27b",
+      "max_tokens": 2048,
+      "chat_template_kwargs": {},
+      "completion_tokens": 2048,
+      "finish": "length",
+      "seconds": 51.565,
+      "final_chars": 0,
+      "valid_json": false,
+      "validation_errors": null,
+      "conclusion": null
+    },
+    {
+      "model": "qwen3.8:27b",
+      "max_tokens": 4096,
+      "chat_template_kwargs": {},
+      "completion_tokens": 4096,
+      "finish": "length",
+      "seconds": 97.982,
+      "final_chars": 0,
+      "valid_json": false,
+      "validation_errors": null,
+      "conclusion": null
+    },
+    {
+      "model": "qwen3.8:27b",
+      "max_tokens": 2048,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "completion_tokens": 922,
+      "finish": "stop",
+      "seconds": 26.572,
+      "final_chars": 3323,
+      "valid_json": true,
+      "validation_errors": 0,
+      "conclusion": "partial"
+    }
+  ]
+}

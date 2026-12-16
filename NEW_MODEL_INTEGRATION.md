@@ -116,7 +116,7 @@ was run. Use the existing managed placement experiments for complex models.
 | 4 | Litmus | the lane (`litmus.py`) | the 3 checks pass, or each failure is documented |
 | 5 | Runtime characterization | the lane (`runtime_char.py`) | a `results/runtime_experiments/` record |
 | 6 | Smoke (limit 10) | the lane (`phase4.sh`) | every suite scores; raw answers read |
-| 7 | Settings experiments (optional) | operator's choice after reading Phase 6: the lane's thinking A/B (`LANE_START_AT=7`), experiments by hand | each Phase 6 problem tried against the options that could fix it |
+| 7 | Settings experiments (optional) | operator's choice after reading Phase 6: the lane's thinking A/B or structured answer comparison, experiments by hand | each Phase 6 problem tried against the options that could fix it |
 | 8 | Depth check | `capacity_run.py` at the validated compact and ceiling contexts | 10%/90% final-answer recall and speed recorded; deep-context claims only after a passing result |
 | L (ready) | Baseline one-chat loading decision | `MODEL_LOADING_GATE.md`; summarize the working recipe and tested context in the registry | a useful load method and context limit are known; Phase 9 branches can begin independently |
 | 9A (optional) | Benchmark suites | a managed campaign | requested blocks complete and scores recorded |
@@ -335,7 +335,7 @@ The lane claims its cards for its whole run, then for each model:
 | Phase | What the lane does | Where the output goes |
 |---|---|---|
 | 3 | `rigctl load-model <id> --gpus <group> --use benchmark --wait`: the manager fits it, the rig loads it and refuses a load not fully on the GPUs | lane log: profile, ctx, split, VRAM per card, the end of the chat template |
-| 4 | `litmus.py`: 15 x 37 (expect 555, no think tags), a JSON object, a Python function | lane log and `/mnt/shared/logs/benchmarks/phase3_<run>_litmus.txt` |
+| 4 | `litmus.py`: 15 x 37 (expect 555, no think tags), an exact Alice/age JSON object, a Python function | lane log and `/mnt/shared/logs/benchmarks/phase3_<run>_litmus.txt` |
 | 5 | `runtime_char.py`: sustained decode with Orchestration accelerator telemetry | `results/runtime_experiments/<slug>_runtime_characterization_<date>.json` |
 | 6 | `phase4.sh`: bench-pipeline (whole), bench-code (first 50 HumanEval), bench-reasoning limit 10 with raw samples | the records ledger; suite logs `/mnt/shared/logs/benchmarks/phase4_<run>_*.log` |
 | 6 (end) | `suggest_p45.py`: what Phase 6 showed and what might fix it; then the lane pauses: the model stays loaded and the lane ends | lane log (`PAUSED` line names the profile) |
@@ -421,6 +421,55 @@ Rules:
 **Gate**: every setting changed from the Phase 6 configuration has an A/B result behind it, and each Phase 6
 problem was either fixed or recorded as a known limit. A model with no Phase 6 problems passes with no
 experiments.
+
+### Phase 7 for structured answers
+
+Run this comparison for a model intended to return JSON, even when the simple
+Phase 4 check passes. After the Phase 6 pause, unload the listed profile before
+starting a fresh lane. Use the same GPU group and model ID as the smoke run.
+
+```bash
+rigctl run-start --run structured-<slug> --env LANE_START_AT=7 \
+  --env LANE_EXPERIMENT=structured --env LANE_REPEATS=2 -- /bin/bash \
+  /mnt/shared/plans/shoulders/benchmarking/scripts/integration/run_worker_lanes.sh <group> <short-id>
+```
+
+The lane prints the path to `<slug>_structured.json` in its run log directory.
+For one already managed runtime, run the probe directly on its host instead.
+
+```bash
+python3 scripts/integration/structured_answers.py --model <short-id> --profile <loaded-profile> \
+  --port <port> --budget 512 --larger 2048 --repeats 2 --out <fresh-report-path>
+```
+
+The baseline requests a JSON object at temperature zero. Each comparison changes
+one setting. The probe tries template controls named in the loaded template,
+a constrained JSON schema, and a larger output budget. The lane defaults to one
+attempt per case. A trial stops at the first failure for that setting, so compare
+total time only between settings that finished every case.
+
+The three cases test mixed records, missing evidence and a new set of records.
+Each answer must finish normally, parse as one object, match the required fields
+and types, give the correct conclusions in order and cite the correct lines.
+The report records the runtime, template and prompt hashes, request settings,
+final length, finish reason, timing and outcome. A template switch that leaves
+the first rendered prompt unchanged cannot win. The fastest passing setting is
+a **candidate for workload replay**. Keep a passing baseline within 5% of the
+fastest time to avoid switching on small timing differences. This tolerance is
+a selection policy, not a statistical confidence interval. No passing setting leaves the candidate
+empty and returns a nonzero exit code. Check the report before retrying.
+
+1. For an empty final at the token limit, compare the same prompt with a larger
+   budget and then with a supported template control at the original budget.
+   Check the prompt and output fit the loaded context. An empty final has no
+   answer to grade.
+2. For invalid JSON or wrong fields, compare schema enforcement. For incorrect
+   evidence or citations, review the final answer against the supplied records.
+   A schema can enforce structure without fixing the conclusion.
+3. Replay a representative failing workload and a separate unseen case with
+   the actual task schema. Keep the original baseline, record elapsed time and
+   check the evidence by hand. Repeat before promoting a task-specific setting
+   into the model library. Leave other workloads and published scores unchanged.
 
 ## Phase 8: Depth at the validated context bounds
 

@@ -1,4 +1,4 @@
-"""NEW_MODEL_INTEGRATION Phase 3 litmus: reasoning (555), JSON, code. No system prompt, temperature 0."""
+"""NEW_MODEL_INTEGRATION Phase 4 litmus: reasoning (555), JSON, code. No system prompt, temperature 0."""
 import json, sys, urllib.request
 
 PORT = sys.argv[1] if len(sys.argv) > 1 else "11434"
@@ -15,7 +15,8 @@ c, r = chat("What is 15 * 37? Reply with ONLY the number.")
 checks.append(("reasoning", "555" in c and "<think>" not in c, c, r))
 c, r = chat('Return a JSON object with keys "name" and "age" for a 30-year-old named Alice. Output ONLY valid JSON, no explanation.')
 try:
-    ok = isinstance(json.loads(c), dict)
+    answer = json.loads(c)
+    ok = answer == {"name": "Alice", "age": 30} and type(answer["age"]) is int
 except Exception:
     ok = False
 checks.append(("json", ok, c, r))

@@ -1,0 +1,195 @@
+{
+  "schema": "structured-answers/1",
+  "model": "inkling-2:mini",
+  "profile": "inkling-2-mini-g0",
+  "context": 16384,
+  "runtime": "b12977-1579b0254",
+  "repeats": 1,
+  "template_sha256": "a04653367fbabaf38e91c426b8572ec18b1342dee6675caa8ce9564b6877da94",
+  "variants": [
+    {
+      "name": "baseline",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "4254d4126c09f1d7e614788e5c8663c6aa9c0abfc50f4cd2c841dd60035923d8",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 135,
+          "completion_tokens": 439,
+          "seconds": 5.386
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "19495176032dcfca89fd2c3597686367cc71896f6659369adb967a316cacbea8",
+          "outcome": "budget_without_final",
+          "finish": "length",
+          "final_chars": 0,
+          "completion_tokens": 512,
+          "seconds": 5.87
+        }
+      ],
+      "passed": false,
+      "seconds": 11.256
+    },
+    {
+      "name": "reasoning_effort",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_object"
+        },
+        "chat_template_kwargs": {
+          "reasoning_effort": "none"
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "61d6a70ab90d546da768b34d0077950c20c2c4448b799fa1ae32a332a3f3f7b7",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 135,
+          "completion_tokens": 265,
+          "seconds": 3.176
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "c6d4e4b2d05330f0fb669b4e80d3aa48220f0d3c6180facb1983aa583162b621",
+          "outcome": "budget_without_final",
+          "finish": "length",
+          "final_chars": 0,
+          "completion_tokens": 512,
+          "seconds": 5.861
+        }
+      ],
+      "passed": false,
+      "seconds": 9.037
+    },
+    {
+      "name": "schema",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "inspection",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "checks"
+              ],
+              "properties": {
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "item",
+                      "status",
+                      "line"
+                    ],
+                    "properties": {
+                      "item": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      },
+                      "line": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "4254d4126c09f1d7e614788e5c8663c6aa9c0abfc50f4cd2c841dd60035923d8",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 135,
+          "completion_tokens": 439,
+          "seconds": 5.145
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "19495176032dcfca89fd2c3597686367cc71896f6659369adb967a316cacbea8",
+          "outcome": "budget_without_final",
+          "finish": "length",
+          "final_chars": 0,
+          "completion_tokens": 512,
+          "seconds": 5.855
+        }
+      ],
+      "passed": false,
+      "seconds": 11.0
+    },
+    {
+      "name": "larger_budget",
+      "request": {
+        "temperature": 0,
+        "max_tokens": 2048,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "trials": [
+        {
+          "case": "mixed",
+          "prompt_sha256": "4254d4126c09f1d7e614788e5c8663c6aa9c0abfc50f4cd2c841dd60035923d8",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 135,
+          "completion_tokens": 439,
+          "seconds": 5.039
+        },
+        {
+          "case": "missing",
+          "prompt_sha256": "19495176032dcfca89fd2c3597686367cc71896f6659369adb967a316cacbea8",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 151,
+          "completion_tokens": 868,
+          "seconds": 9.907
+        },
+        {
+          "case": "transfer",
+          "prompt_sha256": "accb23dc7e3bcd1f0aa3453a7a903d813d2fc81711e4aaa0ae1fea937e11a6f3",
+          "outcome": "pass",
+          "finish": "stop",
+          "final_chars": 177,
+          "completion_tokens": 775,
+          "seconds": 8.839
+        }
+      ],
+      "passed": true,
+      "seconds": 23.785
+    }
+  ],
+  "candidate": "larger_budget"
+}

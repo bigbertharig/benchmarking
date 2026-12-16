@@ -47,6 +47,10 @@ python3 -u "$TREE/scripts/startup_thermal_monitor.py" --output "$LOGDIR/thermal.
   --interval 2 --abort-cpu-c 95 --abort-pid $$ --fast-gpu-ms 500 > /dev/null 2>&1 &
 monitor=$!
 echo "queue: $# models -> $QUEUE; logs: $LOGDIR; monitor pid $monitor"
-wait "${pids[@]}"
+status=0
+for pid in "${pids[@]}"; do
+  wait "$pid" || status=1
+done
 kill "$monitor" 2>/dev/null
-echo "$(date +%T) ALL_LANES_DONE"
+echo "$(date +%T) ALL_LANES_DONE status=$status"
+exit "$status"
