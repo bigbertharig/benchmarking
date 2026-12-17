@@ -1,0 +1,75 @@
+{
+  "worker_seconds": 19.475,
+  "total_seconds": 25.985,
+  "observed": [
+    [],
+    [
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2
+    ]
+  ],
+  "cleanup": [
+    {
+      "id_slot": 2,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 1,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 1,
+      "n_erased": 3397
+    },
+    {
+      "id_slot": 2,
+      "n_erased": 3797
+    },
+    {
+      "id_slot": 0,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 0,
+      "n_erased": 1471
+    }
+  ],
+  "sources": [
+    {
+      "path": "pyproject.toml",
+      "line": 14,
+      "sha256": "21f82e530afa418131da7e6defaf7432e1de4d81e61be27c825414a578938dff",
+      "in_lead": true
+    },
+    {
+      "path": "pyproject.toml",
+      "line": 27,
+      "sha256": "21f82e530afa418131da7e6defaf7432e1de4d81e61be27c825414a578938dff",
+      "in_lead": true
+    },
+    {
+      "path": "SECURITY.md",
+      "line": 3,
+      "sha256": "b1603d6b0c5adbdf3c8a7105a21c902da36865e51a24b4b622b5548e93e53416",
+      "in_lead": true
+    },
+    {
+      "path": "SECURITY.md",
+      "line": 4,
+      "sha256": "b1603d6b0c5adbdf3c8a7105a21c902da36865e51a24b4b622b5548e93e53416",
+      "in_lead": true
+    },
+    {
+      "path": "SECURITY.md",
+      "line": 11,
+      "sha256": "b1603d6b0c5adbdf3c8a7105a21c902da36865e51a24b4b622b5548e93e53416",
+      "in_lead": true
+    }
+  ]
+}

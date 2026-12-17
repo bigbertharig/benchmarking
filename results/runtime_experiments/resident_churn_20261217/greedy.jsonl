@@ -1,0 +1,7 @@
+{"load_and_parent_ms":3533.230}
+{"device":"CUDA0","prompt_tokens":9,"attach_ms":27.604,"prefill_ms":56.108,"decode_ms":125.506,"detach_ms":11.322,"parent_step_ms":9.920,"parent_used":6,"ids":[25,220,16,11,220,16,11,220,17,11,220,18,11,220,20,11]}
+{"device":"CUDA1","prompt_tokens":9,"attach_ms":115.327,"prefill_ms":874.253,"decode_ms":6541.127,"detach_ms":6.697,"parent_step_ms":7.757,"parent_used":7,"ids":[393,16,11,220,16,11,220,17,11,220,18,11,220,20,11,220]}
+{"device":"CUDA1","prompt_tokens":9,"attach_ms":35.344,"prefill_ms":867.913,"decode_ms":6541.004,"detach_ms":6.671,"parent_step_ms":0.939,"parent_used":8,"ids":[393,16,11,220,16,11,220,17,11,220,18,11,220,20,11,220]}
+{"device":"CUDA0","prompt_tokens":9,"attach_ms":22.919,"prefill_ms":28.485,"decode_ms":122.665,"detach_ms":11.135,"parent_step_ms":0.980,"parent_used":9,"ids":[25,220,16,11,220,16,11,220,17,11,220,18,11,220,20,11]}
+{"device":"CUDA0","prompt_tokens":9,"attach_ms":22.822,"prefill_ms":24.693,"decode_ms":117.284,"detach_ms":11.151,"parent_step_ms":0.965,"parent_used":10,"ids":[25,220,16,11,220,16,11,220,17,11,220,18,11,220,20,11]}
+{"device":"CUDA1","prompt_tokens":9,"attach_ms":29.262,"prefill_ms":866.606,"decode_ms":6534.318,"detach_ms":6.666,"parent_step_ms":0.925,"parent_used":11,"ids":[393,16,11,220,16,11,220,17,11,220,18,11,220,20,11,220]}

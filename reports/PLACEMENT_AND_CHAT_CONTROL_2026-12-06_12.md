@@ -42,3 +42,5 @@ Reuse the managed loading sequence for cold, resident and restart cases. Reuse t
 Reject wrong identity, output, isolation or cleanup. Among passing layouts compare first token and foreground tail latency, queue wait, total job time and throughput at matched concurrency. Include attach, prefill, restore and eviction when incurred. Publish distinct low-latency and capacity choices when the winner depends on demand. Missing or mismatched samples stay unranked. Never promote other models' KV coefficients, bare device ordinals or peak slot counts into scheduling defaults.
 
 [December 17 follow-up](../results/runtime_experiments/native_chat_churn_20261217/README.md) covers Qwen4 slot churn, a failed overlap gate and two repository-reading agents.
+
+[Resident Qwen4 attach and detach](../results/runtime_experiments/resident_churn_20261217/README.md) measures the cost and prediction differences when moving a child context between the weight card and a spare.
