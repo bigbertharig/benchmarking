@@ -1,0 +1,104 @@
+{
+  "schema": "placement-trials/1",
+  "model": "qwen2.5-coder:7b",
+  "profile": "interactive",
+  "workload": "interactive",
+  "comparison_id": "coder7b-1217-warm",
+  "gguf": "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
+  "profile_sha256": "76568d799511c8f56d797977cda8d10eab0cf93768bddef4dd7455af18d71c6b",
+  "runtime_image": "llama-runtime:b12977",
+  "inventory_generation": "sha256:e7a23bf08cf34ae8a7da837b6799c48b9a8ed167a0b7dda319643f0fae384d70",
+  "ctx": 16384,
+  "ubatch": 64,
+  "parallel": 1,
+  "layouts": [
+    {
+      "backend": "cuda",
+      "device_uids": [
+        "sha256:78e6c4188c39f4797fddd1febe4e0a8165c920520b1770585ac97d9aadf19e84"
+      ],
+      "tensor_split": null,
+      "samples": [
+        {
+          "input_sha256": "401c6967cb235f3b90814dfefdd033d9d8fbe4e9c97596fd80cafccc7314f631",
+          "output_sha256": "6f943458264a2e5b9136549a82127f03c161bd91afbe0f93e807e35f9cb1e7ca",
+          "elapsed_ms": 31.707,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "6b4a0d7bf846e1b841cea72d7e76d03d72cf89a65c5743484b92b9674140b39e",
+          "output_sha256": "cbb9c3af98f318ab6093ac36766e3c41f66b96c998bb6fda2e902467019910ac",
+          "elapsed_ms": 44.856,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "8c04d0616ae63d7106db55c88bfe2df2c7285a48d1506a6753e8a1121591ccd7",
+          "output_sha256": "6bab44e9d3f87bf04f61efa800fa762db9e06f358bc27ce1c00e336206fae56e",
+          "elapsed_ms": 31.674,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "38a88aee50081f523fc893c7d930dde7cf4f47eb68467f9ff798531b1f766c29",
+          "output_sha256": "f17399cf20739916e2b685fc017cda925da6b5791f22d4d437c2b665ceb8cfac",
+          "elapsed_ms": 31.824,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "4b85e5c5dd6e85ad08922529b5862c305d8f281c8b05e28a3da2df8707a26af5",
+          "output_sha256": "34abf9bac01e8ac6699b8968c1767041ea36380131a53a2f3491e46ff27c93f3",
+          "elapsed_ms": 37.981,
+          "quality": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "backend": "cuda",
+      "device_uids": [
+        "sha256:c301da936b60f50b4a2d9d53dc164c0660b858a9eb420874cee2523845441ab6"
+      ],
+      "tensor_split": null,
+      "samples": [
+        {
+          "input_sha256": "401c6967cb235f3b90814dfefdd033d9d8fbe4e9c97596fd80cafccc7314f631",
+          "output_sha256": "6f943458264a2e5b9136549a82127f03c161bd91afbe0f93e807e35f9cb1e7ca",
+          "elapsed_ms": 160.672,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "6b4a0d7bf846e1b841cea72d7e76d03d72cf89a65c5743484b92b9674140b39e",
+          "output_sha256": "cbb9c3af98f318ab6093ac36766e3c41f66b96c998bb6fda2e902467019910ac",
+          "elapsed_ms": 213.153,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "8c04d0616ae63d7106db55c88bfe2df2c7285a48d1506a6753e8a1121591ccd7",
+          "output_sha256": "6bab44e9d3f87bf04f61efa800fa762db9e06f358bc27ce1c00e336206fae56e",
+          "elapsed_ms": 149.428,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "38a88aee50081f523fc893c7d930dde7cf4f47eb68467f9ff798531b1f766c29",
+          "output_sha256": "f17399cf20739916e2b685fc017cda925da6b5791f22d4d437c2b665ceb8cfac",
+          "elapsed_ms": 149.848,
+          "quality": true,
+          "cleanup": true
+        },
+        {
+          "input_sha256": "4b85e5c5dd6e85ad08922529b5862c305d8f281c8b05e28a3da2df8707a26af5",
+          "output_sha256": "34abf9bac01e8ac6699b8968c1767041ea36380131a53a2f3491e46ff27c93f3",
+          "elapsed_ms": 181.193,
+          "quality": true,
+          "cleanup": true
+        }
+      ]
+    }
+  ]
+}

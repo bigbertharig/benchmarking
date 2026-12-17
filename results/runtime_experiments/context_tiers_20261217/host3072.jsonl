@@ -1,0 +1,7 @@
+{"load_and_parent_ms":3398.106}
+{"device":"CUDA0","prompt_tokens":3072,"attach_ms":24.860,"prefill_ms":4445.402,"decode_ms":143.561,"detach_ms":10.682,"parent_step_ms":13.417,"parent_used":6,"ids":[426,11,469,11,462,11,353,11,604,11,710,11,436,11,380,11]}
+{"device":"host","prompt_tokens":3072,"attach_ms":89.330,"prefill_ms":17696.472,"decode_ms":737.070,"detach_ms":15.095,"parent_step_ms":8.922,"parent_used":7,"ids":[426,11,469,11,462,11,353,11,604,11,710,11,436,11,380,11]}
+{"device":"host","prompt_tokens":3072,"attach_ms":87.536,"prefill_ms":17689.917,"decode_ms":734.601,"detach_ms":14.429,"parent_step_ms":7.888,"parent_used":8,"ids":[426,11,469,11,462,11,353,11,604,11,710,11,436,11,380,11]}
+{"device":"CUDA0","prompt_tokens":3072,"attach_ms":25.256,"prefill_ms":4470.161,"decode_ms":132.826,"detach_ms":6.645,"parent_step_ms":7.930,"parent_used":9,"ids":[426,11,469,11,462,11,353,11,604,11,710,11,436,11,380,11]}
+{"device":"CUDA0","prompt_tokens":3072,"attach_ms":23.376,"prefill_ms":4468.246,"decode_ms":132.101,"detach_ms":6.703,"parent_step_ms":7.879,"parent_used":10,"ids":[426,11,469,11,462,11,353,11,604,11,710,11,436,11,380,11]}
+{"device":"host","prompt_tokens":3072,"attach_ms":82.539,"prefill_ms":17665.630,"decode_ms":758.333,"detach_ms":13.834,"parent_step_ms":7.896,"parent_used":11,"ids":[426,11,469,11,462,11,353,11,604,11,710,11,436,11,380,11]}

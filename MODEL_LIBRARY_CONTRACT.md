@@ -53,3 +53,56 @@ For managed campaigns, the scheduler passes the exact suite Docker launch argv t
 recording process through `BENCHMARK_REPRODUCE_COMMAND_JSON`; an explicit
 `--reproduce-command-json` still overrides it. Direct runs must supply a replay argv
 if they want one displayed. Historical records without a command remain unknown.
+
+## Matched interactive placement trials
+
+The optional export field `registry.placement_evidence` carries whole-model
+placement timing summaries. Orchestration receives these through the same
+hashed library snapshot as the resolved profiles. A warm chat binding trial
+with fixed weights, short recall probe, throughput estimate or capacity-only
+fit cannot establish the relative costs of placing the weights themselves.
+
+Collect one comparison under `results/runtime_experiments/<campaign>/`. Keep
+the trial JSON, an adjacent README.md, measured runtime mappings and cleanup
+receipts together. Record the hardware and runtime versions, launch arguments,
+power settings, warmup, timing boundary, prompt and output checks, trial order,
+observed load and release, free memory before and after, and any exceptions.
+Use only Orchestration-managed hardware. Never publish credentials, prompt
+contents or private identifiers from an unreviewed run.
+
+The input schema `placement-trials/1` uses these fields.
+
+| Field | Meaning |
+|---|---|
+| `comparison_id`, `model`, `profile`, `workload` | Unique campaign ID, canonical active model ID, named profile and literal `interactive`. |
+| `profile_sha256` | Hex SHA-256 of the exported `resolved_profiles[model][profile]` using the canonical JSON encoding above. |
+| `runtime_image`, `gguf` | Exact registry runtime image and filename from the resolved GGUF path. |
+| `inventory_generation` | Orchestration's `gpu_scan.generation` with its `sha256:` prefix. Use the same inventory across layouts. |
+| `ctx`, `ubatch`, `parallel` | Positive integer total context, microbatch size and slot count observed for this runtime shape. |
+| `layouts` | At least two distinct verified model placements. Each has `backend`, `device_uids` in the observed backend order, `tensor_split` and `samples`. The portable runner stores each stable physical UID as `sha256:` followed by its UTF-8 SHA-256 hex digest for local matching. A single card has a null split. Multiple cards use comma-separated positive layer counts. The current Orchestration selector uses CUDA layouts. |
+| `samples` | At least three distinct requests per layout. Each includes `input_sha256`, `output_sha256`, positive `elapsed_ms`, `quality` and `cleanup`. Both gates must be true. Hash the complete request including settings and history. Hash comparable output, excluding transport IDs and timing fields. Time the complete request under identical warm and concurrency conditions. Confirm cleanup before setting its gate. |
+
+Run the following from Benchmarking. The first command prints a review pin,
+without modifying an export or changing a live placement.
+
+```sh
+python3 scripts/active/placement_evidence.py results/runtime_experiments/<campaign>/placement.json
+```
+
+A reviewer can include the printed receipt entry in the repository-root
+`placement_evidence.json` document, which has `schema` equal to
+`placement-review/1` and a `receipts` array of objects containing `path` and
+`sha256`. Keep other approved campaigns in that array. Pin only after checking
+the underlying records. The tool checks the source bytes and comparison
+structure. It cannot independently observe a historical cleanup, verify a
+grader or authenticate the operator. An absent manifest leaves the export
+unchanged. A changed pin, unmatched request set, output difference, failed
+gate or stale profile blocks publication of the new snapshot. Re-review
+changed trials or remove stale pins explicitly.
+
+Run the existing model library sync and check, then the Orchestration refresh
+documented above. Each layout carries the comparison identity, ordered
+binding, sample count, minimum, median and maximum complete request time,
+quality gates, source receipt digest and evidence path. Orchestration owns
+the live fit, eligibility checks and decision. The trial has no executable
+command and conveys no allocation authority.

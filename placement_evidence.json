@@ -1,0 +1,9 @@
+{
+  "schema": "placement-review/1",
+  "receipts": [
+    {
+      "path": "results/runtime_experiments/interactive_placement_20261217/placement.json",
+      "sha256": "586830d4261319ecf888ac1f823e0a5c8131843af4fd5c72174e949999d582d0"
+    }
+  ]
+}

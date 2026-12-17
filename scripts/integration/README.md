@@ -10,6 +10,30 @@ sibling-script calls must become supported operations; managed failures must not
 fall back to unleased execution. See [implementation status](../../README.md#implementation-status).
 Endpoint-only evaluation and hardware experiments have separate prerequisites and receipts.
 
+## Matched warm placement
+
+Use a rigctl-compatible controller command and a host with `rig observe`,
+Docker and Python 3. The local controller and remote observations must refer
+to the same machine. Select two or more eligible CUDA cards after checking
+current inventory. Each trial holds only its own managed deployment and
+releases it before trying the next. The example uses Bash variables and
+requires a fresh output directory.
+
+```sh
+python3 scripts/integration/interactive_placement.py \
+  --control-json '["rigctl"]' --rig-host "$RIG_SSH_ALIAS" \
+  --library model_library_export.json --model qwen2.5-coder:7b \
+  --comparison-id "$RUN_ID" --gpus "$FIRST_GPU" "$SECOND_GPU" \
+  --output "results/runtime_experiments/$RUN_ID"
+```
+
+Use `--rig-host local` when the controller runs directly on the rig. A
+different executable or wrapper can be supplied as a JSON argument array.
+No managed-load failure falls back to a direct launch. Verify the output
+and save a README.md describing the run before following the
+[review and export contract](../../MODEL_LIBRARY_CONTRACT.md#matched-interactive-placement-trials).
+The runner records experimental measurements and cannot publish them.
+
 Small tools for NEW_MODEL_INTEGRATION.md Phases 4-7, written during the October 2026 brain
 candidate integration. Run them on the rig (they talk to rig-local runtime ports and read
 `/mnt/shared`). Model loads go through `run_runtime.sh`, which holds the rig-wide load lock; the

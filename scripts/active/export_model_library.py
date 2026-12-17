@@ -13,6 +13,7 @@ from pathlib import Path
 
 import model_library
 import model_profiles
+import placement_evidence
 from benchmark_records import best_by_model_test_group, latest_successful_by_model_test
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -191,6 +192,9 @@ def build() -> dict:
                 for mid, entry in registry["models"].items()}
     resolved_tuning = {key: model_profiles.resolve_profile(tuning_profiles["models"], key)[1]
                        for key in tuning_profiles["models"]}
+    placements = placement_evidence.reviewed(ROOT, registry, resolved)
+    if placements:
+        registry = {**registry, "placement_evidence": placements}
     payload = {"schema": SCHEMA, "registry": registry,
                "load_recipes": recipes, "models_catalog": catalog,
                "subagent_catalog": subagents, "tuning_profiles": tuning_profiles,

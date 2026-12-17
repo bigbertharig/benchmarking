@@ -1,0 +1,123 @@
+{
+  "metrics": [
+    {
+      "slot": 0,
+      "elapsed_ms": 5403.1,
+      "prompt_tokens": 8250,
+      "output_tokens": 29
+    },
+    {
+      "slot": 1,
+      "elapsed_ms": 8526.7,
+      "prompt_tokens": 8249,
+      "output_tokens": 27
+    },
+    {
+      "slot": 2,
+      "elapsed_ms": 11924.3,
+      "prompt_tokens": 8250,
+      "output_tokens": 30
+    },
+    {
+      "slot": 3,
+      "elapsed_ms": 13788.2,
+      "prompt_tokens": 8250,
+      "output_tokens": 34
+    },
+    {
+      "slot": 3,
+      "elapsed_ms": 3758.8,
+      "prompt_tokens": 8251,
+      "output_tokens": 31
+    },
+    {
+      "slot": 0,
+      "elapsed_ms": 4207.5,
+      "prompt_tokens": 8250,
+      "output_tokens": 29
+    }
+  ],
+  "filler_tokens": 8192,
+  "capacity": {
+    "0": 16384,
+    "1": 16384,
+    "2": 16384,
+    "3": 16384
+  },
+  "observed": [
+    [],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3
+    ]
+  ],
+  "canaries": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "refused_extra": true,
+  "refused_stale": true,
+  "replaced": true,
+  "cleanup": [
+    {
+      "id_slot": 0,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 1,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 2,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 8283
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 8281
+    },
+    {
+      "id_slot": 2,
+      "n_erased": 8279
+    },
+    {
+      "id_slot": 1,
+      "n_erased": 8275
+    },
+    {
+      "id_slot": 0,
+      "n_erased": 8278
+    }
+  ],
+  "released": true,
+  "passed": true
+}
