@@ -1,5 +1,7 @@
 # Model loading and chat placement
 
+[December 6–12 placement and chat-control evidence](reports/PLACEMENT_AND_CHAT_CONTROL_2026-12-06_12.md) covers the false unified memory pool, single-model reuse and multi-model tradeoffs.
+
 This is the entry point for open-ended experiments with model components and
 independent chats across the RTX 3090 Ti, GTX 1070, four GTX 1060s, host
 RAM, and local storage. The broad goal is to load larger models and make them useful at better

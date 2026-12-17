@@ -1,0 +1,84 @@
+{
+  "capacity": {
+    "0": 16384,
+    "1": 16384,
+    "2": 16384,
+    "3": 16384
+  },
+  "observed": [
+    [],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      3
+    ]
+  ],
+  "canaries": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "refused_extra": true,
+  "refused_stale": true,
+  "replaced": true,
+  "cleanup": [
+    {
+      "id_slot": 0,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 1,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 2,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 81
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 0
+    },
+    {
+      "id_slot": 3,
+      "n_erased": 86
+    },
+    {
+      "id_slot": 2,
+      "n_erased": 82
+    },
+    {
+      "id_slot": 1,
+      "n_erased": 75
+    },
+    {
+      "id_slot": 0,
+      "n_erased": 85
+    }
+  ],
+  "released": true,
+  "passed": true
+}

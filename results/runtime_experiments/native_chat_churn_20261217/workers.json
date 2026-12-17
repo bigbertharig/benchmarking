@@ -1,0 +1,201 @@
+[
+  {
+    "scan": "status",
+    "serial": false,
+    "observed": [
+      [],
+      [
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "worker_seconds": 12.893,
+    "total_seconds": 18.739,
+    "lead_answer": true,
+    "cleanup": [
+      {
+        "id_slot": 1,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 2,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 1,
+        "n_erased": 3214
+      },
+      {
+        "id_slot": 2,
+        "n_erased": 2908
+      },
+      {
+        "id_slot": 0,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 0,
+        "n_erased": 1104
+      }
+    ],
+    "workers": [
+      {
+        "slot": 1,
+        "calls": [
+          "find_workspace_files",
+          "read_workspace_document_chunk"
+        ],
+        "errors": 0,
+        "model_attempts": 3,
+        "answered": true
+      },
+      {
+        "slot": 2,
+        "calls": [
+          "find_workspace_files",
+          "read_workspace_document_chunk"
+        ],
+        "errors": 0,
+        "model_attempts": 3,
+        "answered": true
+      }
+    ]
+  },
+  {
+    "scan": "status",
+    "serial": true,
+    "observed": [
+      [],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "worker_seconds": 26.164,
+    "total_seconds": 31.4,
+    "lead_answer": true,
+    "cleanup": [
+      {
+        "id_slot": 1,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 1,
+        "n_erased": 4037
+      },
+      {
+        "id_slot": 2,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 2,
+        "n_erased": 2950
+      },
+      {
+        "id_slot": 0,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 0,
+        "n_erased": 1034
+      }
+    ],
+    "workers": [
+      {
+        "slot": 1,
+        "calls": [
+          "find_workspace_files",
+          "read_workspace_file",
+          "search_workspace_text",
+          "search_workspace_text"
+        ],
+        "errors": 0,
+        "model_attempts": 5,
+        "answered": true
+      },
+      {
+        "slot": 2,
+        "calls": [
+          "find_workspace_files",
+          "read_workspace_document_chunk"
+        ],
+        "errors": 0,
+        "model_attempts": 3,
+        "answered": true
+      }
+    ]
+  },
+  {
+    "scan": "coalesced_fresh",
+    "serial": false,
+    "observed": [
+      [],
+      [
+        1,
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "worker_seconds": 15.108,
+    "total_seconds": 22.55,
+    "lead_answer": true,
+    "cleanup": [
+      {
+        "id_slot": 1,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 2,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 1,
+        "n_erased": 3164
+      },
+      {
+        "id_slot": 2,
+        "n_erased": 3012
+      },
+      {
+        "id_slot": 0,
+        "n_erased": 0
+      },
+      {
+        "id_slot": 0,
+        "n_erased": 1116
+      }
+    ],
+    "workers": [
+      {
+        "slot": 1,
+        "calls": [
+          "find_workspace_files",
+          "read_workspace_document_chunk"
+        ],
+        "errors": 0,
+        "model_attempts": 3,
+        "answered": true
+      },
+      {
+        "slot": 2,
+        "calls": [
+          "find_workspace_files",
+          "read_workspace_document_chunk"
+        ],
+        "errors": 0,
+        "model_attempts": 3,
+        "answered": true
+      }
+    ]
+  }
+]
