@@ -14,6 +14,7 @@ from pathlib import Path
 import model_library
 import model_profiles
 import placement_evidence
+import scenario_evidence
 from benchmark_records import best_by_model_test_group, latest_successful_by_model_test
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -199,6 +200,7 @@ def build() -> dict:
                "load_recipes": recipes, "models_catalog": catalog,
                "subagent_catalog": subagents, "tuning_profiles": tuning_profiles,
                "resolved_profiles": resolved, "resolved_tuning_profiles": resolved_tuning,
+               "scenario_library": scenario_evidence.build(ROOT, registry, resolved),
                "summary": summary(registry)}
     return {"source_sha256": hashlib.sha256(canonical_bytes(payload)).hexdigest(), **payload}
 

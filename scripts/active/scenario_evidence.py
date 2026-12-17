@@ -1,0 +1,156 @@
+"""Derive portable task scores and independent capacity facts from reviewed receipts."""
+import csv
+import io
+import json
+import re
+from pathlib import Path
+
+from placement_evidence import digest, fields, strict_json
+
+
+def check(ok, why):
+    if not ok:
+        raise ValueError("scenario evidence: " + why)
+
+
+def positive(n):
+    return type(n) is int and n > 0
+
+
+def row(pin, model, slots, context, verified, status, *, score=None, suffix=None, layout="single_gpu"):
+    check(status in ("qualified", "failed", "incomplete"), "invalid result")
+    gpu = pin.get("gpu_name")
+    if layout == "single_gpu" and status != "incomplete":
+        check(isinstance(gpu, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,95}", gpu), "GPU name")
+    else:
+        check(gpu is None, "GPU outside single-device evidence")
+    return dict(model=model, profile=pin["profile"], task="code_analysis" if score is not None else "recall",
+                slots=slots, context_per_slot=context, verified_input_tokens=verified, status=status,
+                evidence_id=pin["id"] + "_" + (suffix or str(slots)), evidence_sha256=pin["sha256"],
+                score=score, comparison_group="blind_26930d3_grounded_24" if score is not None else None,
+                gpu_name=pin.get("gpu_name"),
+                layout=layout)
+
+
+def blind(pin, data):
+    names = {"qwen3.8:27b": "qwen38", "qwen4:35b-a3b": "qwen4",
+             "k2-horizon:36b-a4b": "k2", "inkling-2:mini": "inkling"}
+    questions = {f"{prefix}{i:02d}" for prefix in "GS" for i in range(1, 13)}
+    results = {mid: {} for mid in names}
+    try:
+        records = iter(list(csv.reader(io.StringIO(data.decode("utf-8")), strict=True)))
+    except csv.Error as exc:
+        raise ValueError("invalid blind score file") from exc
+    check(next(records, None) == ["model", "task", "correct", "covered", "grounded", "cutoff"],
+          "invalid blind evaluation columns")
+    for mid, task, correct, covered, grounded, cutoff in records:
+        check(mid in names and task in questions and task not in results[mid], "unknown or repeated question")
+        check({correct, covered, grounded, cutoff} <= {"True", "False"}, "invalid grade")
+        passed = correct == covered == "True"
+        check(passed == (grounded == "True") and not (passed and cutoff == "True"), "inconsistent grade")
+        results[mid][task] = passed
+    for mid, answers in results.items():
+        check(answers.keys() == questions, "incomplete blind evaluation")
+        yield row(pin, mid, 0, 0, 0, "qualified", score=sum(answers.values()) / len(answers),
+                  suffix=names[mid], layout="model_only")
+
+
+def native(pin, receipt, config):
+    model = pin["model"]
+    check(receipt["schema"] == "native-slot-capacity/1" and receipt["model"] == model
+          and receipt["topology"] == "fixed-startup-native-slots" and receipt["cases"], "native identity")
+    for case in receipt["cases"]:
+        n, cap = case["parallel"], case["slot_context"]
+        load, cleanup = case["load_response"], case["cleanup"]
+        estimate, measured = load["estimate"], load["measured"]
+        check(positive(n) and positive(cap) and n == case["observed_slots"] == len(case["replies"])
+              and n * cap == case["total_context"] == load["ctx"] == measured["n_ctx"], "slot accounting")
+        check(load["state"] == "ready" and load["model"] == model and load["gpus"] == receipt["gpus"]
+              and load["gpus"] and measured["layers"] == measured["offloaded"]
+              and estimate["registry_profile"] == pin["profile"]
+              and Path(estimate["gguf_path"]).name == Path(config["gguf_path"]).name
+              and estimate["ubatch"] == config["runtime"]["batch_size"], "runtime mismatch")
+        released = cleanup["response"]
+        check(cleanup["exit_code"] == 0 and released["errors"] == []
+              and load["lease"] in released["leases_released"]
+              and load["profile"] in released["profiles_unloaded"], "incomplete native cleanup")
+        replies = case["replies"]
+        check(sorted(r["slot"] for r in replies) == list(range(n))
+              and len({r["code"] for r in replies}) == n, "slot isolation")
+        check(all(positive(r["prompt_tokens"]) and r["prompt_tokens"] <= cap for r in replies), "invalid depth")
+        passed = all(r["label_ok"] is True and r["answer"] == r["code"] for r in replies)
+        outcome = "passed" if passed else "failed"
+        check(case["all_labels_ok"] is passed and case["status"] == receipt["status"] == outcome,
+              "native recall disagrees with receipt")
+        yield row(pin, model, n, cap, min(r["prompt_tokens"] for r in replies) if passed else 0,
+                  "qualified" if passed else "failed",
+                  layout="single_gpu" if len(load["gpus"]) == 1 else "multi_gpu")
+
+
+def churn(pin, record):
+    check(record["capacity"] == {str(i): 16384 for i in range(4)} and [0, 1, 2, 3] in record["observed"]
+          and all(record[k] is True for k in ("passed", "released", "refused_stale", "refused_extra", "replaced"))
+          and len(record["canaries"]) == 6 and all(x is True for x in record["canaries"]), "churn gates")
+    check({r["id_slot"] for r in record["cleanup"] if positive(r["n_erased"])} == set(range(4)),
+          "churn cleanup")
+    metrics = record["metrics"]
+    check(len(metrics) == 6 and {r["slot"] for r in metrics[:4]} == set(range(4))
+          and all(8192 <= r["prompt_tokens"] <= 16384 for r in metrics), "churn depth")
+    yield row(pin, pin["model"], 4, 16384, min(r["prompt_tokens"] for r in metrics), "qualified")
+
+
+def legacy(pin, record):
+    chats = record["chats"]
+    check(record["parallel"] == len(chats) == 8 and record["ctx_total"] == 8 * record["ctx_per_slot"]
+          and record["load_rc"] == record["runtime_cleanup_rc"] == record["lease_cleanup_rc"] == 0
+          and record["all_correct"] is True and len({v["code"] for v in chats}) == 8
+          and all(v["code"] in v["answer"] and 0 < v["prompt_tokens"] <= record["ctx_per_slot"]
+                  for v in chats), "legacy receipt")
+    # No exact runtime profile was captured, even though all eight answers passed.
+    yield row(pin, pin["model"], 8, record["ctx_per_slot"], min(v["prompt_tokens"] for v in chats),
+              "incomplete")
+
+
+def build(root, registry, resolved):
+    manifest = root / "scenario_evidence.json"
+    check(manifest.is_file() and not manifest.is_symlink(), "missing or linked scenario manifest")
+    policy = strict_json(manifest.read_bytes())
+    fields(policy, "schema receipts", "scenario manifest")
+    check(policy["schema"] == "scenario-review/1" and isinstance(policy["receipts"], list), "manifest")
+    rows, seen = [], set()
+    for pin in policy["receipts"]:
+        kind = pin["kind"]
+        check(kind in {"native", "churn", "blind", "legacy"}, "unknown receipt kind")
+        named = kind in {"native", "churn"}
+        fields(pin, "kind model profile path id sha256" + (" runtime_image profile_sha256 gpu_name" if named else ""),
+               "scenario review")
+        check(re.fullmatch(r"[a-z0-9_-]{1,80}", pin["id"]) and
+              re.fullmatch(r"[a-z0-9_-]+/[a-z0-9_-]+[.](json|csv)", pin["path"]), "invalid receipt reference")
+        relative = Path("results/runtime_experiments") / pin["path"]
+        path = root / relative
+        check(path.resolve() == root.resolve() / relative and path.is_file(), "missing or linked receipt")
+        data = path.read_bytes()
+        check(digest(data) == pin["sha256"] and pin["sha256"] not in seen, "changed or repeated receipt")
+        seen.add(pin["sha256"])
+        if named:
+            cfg = resolved[pin["model"]][pin["profile"]]
+            fingerprint = digest(json.dumps(cfg, sort_keys=True, separators=(",", ":")).encode())
+            check(pin["profile_sha256"] == fingerprint and pin["runtime_image"] == registry["runtime_image"],
+                  "profile or runtime drift")
+        else:
+            check(pin["profile"] == "*", "unexpected profile")
+        if kind == "blind":
+            rows.extend(blind(pin, data))
+        else:
+            record = strict_json(data)
+            if kind == "native":
+                rows.extend(native(pin, record, cfg))
+            elif kind == "churn":
+                rows.extend(churn(pin, record))
+            else:
+                rows.extend(legacy(pin, record))
+    check(len({r["evidence_id"] for r in rows}) == len(rows), "duplicate scenario ID")
+    for r in rows:
+        entry = registry["models"].get(r["model"], {})
+        check(entry.get("status") == "active" and not entry.get("in_testing"), "inactive model")
+    return {"schema": "model-scenarios/1", "rows": rows}

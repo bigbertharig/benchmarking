@@ -1,0 +1,73 @@
+{
+  "started_at": "2026-12-04T20:00:59.586909+00:00",
+  "parallel": 8,
+  "ctx_total": 131072,
+  "ctx_per_slot": 16384,
+  "filler_repetitions": 2000,
+  "load_rc": 0,
+  "memory_loaded": "23481, 633",
+  "chats": [
+    {
+      "i": 0,
+      "code": "DEEP00K1207",
+      "answer": "DEEP00K1207",
+      "prompt_tokens": 14055,
+      "seconds": 10.93
+    },
+    {
+      "i": 1,
+      "code": "DEEP01K1236",
+      "answer": "Your secret code is **DEEP01K1236**.\n\nThe repeated phrase \"blue river meadow",
+      "prompt_tokens": 14055,
+      "seconds": 37.71
+    },
+    {
+      "i": 2,
+      "code": "DEEP02K1265",
+      "answer": "Your secret code is **DEEP02K1265**.",
+      "prompt_tokens": 14055,
+      "seconds": 26.86
+    },
+    {
+      "i": 3,
+      "code": "DEEP03K1294",
+      "answer": "Based on the text you provided, your secret code is **DEEP03K1294**.",
+      "prompt_tokens": 14055,
+      "seconds": 21.97
+    },
+    {
+      "i": 4,
+      "code": "DEEP04K1323",
+      "answer": "Your secret code is **DEEP04K1323**.",
+      "prompt_tokens": 14055,
+      "seconds": 32.06
+    },
+    {
+      "i": 5,
+      "code": "DEEP05K1352",
+      "answer": "Your secret code is **DEEP05K1352**.",
+      "prompt_tokens": 14055,
+      "seconds": 6.1
+    },
+    {
+      "i": 6,
+      "code": "DEEP06K1381",
+      "answer": "Your secret code is **DEEP06K1381**.",
+      "prompt_tokens": 14055,
+      "seconds": 16.39
+    },
+    {
+      "i": 7,
+      "code": "DEEP07K1410",
+      "answer": "Your secret code is **DEEP07K1410**.",
+      "prompt_tokens": 14055,
+      "seconds": 41.71
+    }
+  ],
+  "wall_s": 41.72,
+  "all_correct": true,
+  "memory_after": "23535, 579",
+  "runtime_cleanup_rc": 0,
+  "lease_cleanup_rc": 0,
+  "finished_at": "2026-12-04T20:01:51.763496+00:00"
+}

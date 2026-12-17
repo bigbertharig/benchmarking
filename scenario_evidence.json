@@ -1,0 +1,76 @@
+{
+  "schema": "scenario-review/1",
+  "receipts": [
+    {
+      "kind": "native",
+      "path": "phase9bc_20261215/inkling-native-slots.json",
+      "model": "inkling-2:mini",
+      "profile": "default",
+      "id": "inkling_512",
+      "sha256": "fd7dda018d9e6614dd20d9977991ef71bcf9b22a1b773be1de1092e3b97b1308",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "846673911b739f46ceace1875ba914c71876743f490c7c2c1759c81fff53e3f7",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti"
+    },
+    {
+      "kind": "native",
+      "path": "phase9bc_20261215/inkling-native-slots-32token-failure.json",
+      "model": "inkling-2:mini",
+      "profile": "default",
+      "id": "inkling_32",
+      "sha256": "96754b62ae8c5a3ddffa808b52f771dcfa898fad5973d7954f2ffca94c1d8d12",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "846673911b739f46ceace1875ba914c71876743f490c7c2c1759c81fff53e3f7",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti"
+    },
+    {
+      "kind": "native",
+      "path": "phase9bc_20261215/k2-native-slots.json",
+      "model": "k2-horizon:36b-a4b",
+      "profile": "default",
+      "id": "k2_256",
+      "sha256": "41d02437cf9756114dea5a42f05afe5d466d488016bdc6d34e1bcf3100bd13b1",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "5b6a6040fc5cf43cb87c143eeb1f9fa91996c948f3615cd32b5d383b46f04218",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti"
+    },
+    {
+      "kind": "native",
+      "path": "phase9bc_20261215/ripple-native-slots.json",
+      "model": "ripple:65b-preview",
+      "profile": "default",
+      "id": "ripple_512",
+      "sha256": "bccc52695021ef2bfba95d091f0879ddf1402495d1119f2c06db98a780514fd7",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "cc9ebf59fc781aae7d23e9d9c446f882d311422fd4ce97ad37fc31953540b685",
+      "gpu_name": null
+    },
+    {
+      "kind": "churn",
+      "path": "context_tiers_20261217/parallel8192.json",
+      "model": "qwen4:35b-a3b",
+      "profile": "tools_thinking",
+      "id": "qwen4_churn",
+      "sha256": "4dc2583c4b710a8a49c2f482b9a892ba7bc32a8ba5e50e3f5f45931b3afeac53",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "3ff74c809f73a51e931c7bfedf036475385538193f84cd81788b364af3ba28ef",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti"
+    },
+    {
+      "kind": "legacy",
+      "path": "scenarios_20261217/qwen4-depth-20261204.json",
+      "model": "qwen4:35b-a3b",
+      "profile": "*",
+      "id": "qwen4_depth",
+      "sha256": "63ddccdc165bee2b30ad786ad7530ce6acbff28a0deabd9b44f056477b430fa9"
+    },
+    {
+      "kind": "blind",
+      "path": "scenarios_20261217/blind-scores-20261216.csv",
+      "model": "*",
+      "profile": "*",
+      "id": "blind_26930d3",
+      "sha256": "61e3869612c462decba7e42c0f6821bd7b84864ec5d0f651cd73faa01eba0fe2"
+    }
+  ]
+}

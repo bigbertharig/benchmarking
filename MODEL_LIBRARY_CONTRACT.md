@@ -134,3 +134,30 @@ Keep the following evidence with the decisions it measures.
 | [Ripple, Inkling and K2](results/runtime_experiments/phase9bc_20261215/README.md) | Retain batch 128 on the measured Inkling and K2 shapes. Inkling recall required the 512-token allowance. Ripple's four-card split improved deep recall latency. | Ripple has two depths, one run per depth and divergent shallow output lengths of 7 and 80 tokens. Neither layout meets the three-request parity gate. |
 | [Mixed placements](results/runtime_experiments/mixed_workers_20261213/README.md) | Preserve physical order, verify offload, and distinguish single and paired throughput. | Host layers changed within each pair. Combined throughput and single-stream decode use different timing boundaries. |
 | [Parallel groups](results/runtime_experiments/gpu_overlap_20261213/README.md) and [replay](results/runtime_experiments/gpu_replay_20261213/README.md) | Independent warm groups benefited from concurrent dispatch. | Model placements remained fixed across serial and concurrent runs. |
+
+## Scenario facts for task and capacity selection
+
+Benchmarking retains [the reviewed inputs](scenario_evidence.json) and
+[scoring rules](scripts/active/scenario_evidence.py). Running
+`python3 scripts/active/export_model_library.py sync` derives
+`scenario_library` under schema `model-scenarios/1`. Its rows carry
+model, profile, task, layout, GPU name when known, slots, context per slot,
+verified input tokens, status, score, comparison group and evidence ID
+and SHA-256. The outer export digest covers this section. See the
+[December 17 source notes](results/runtime_experiments/scenarios_20261217/README.md).
+
+A qualified model_only row compares focused code analysis within one
+comparison group. Its wildcard profile and zero capacities carry no
+authority to launch. A qualified recall row describes a measured layout
+and has no task score. Neither the maximum allocated size nor the number
+of tested slots establishes a safe runtime maximum. Consumers must
+independently check the local profile, admission policy and available
+resources. Incomplete and failed observations are diagnostic only.
+
+To add evidence, archive the source, review its provenance and grading,
+then add a pin with its exact file digest and applicable identity metadata.
+Native and churn evidence also pins the resolved profile and runtime image.
+A qualified row applies to the recorded settings only. The importer must
+never interpret evidence identifiers as commands. A changed source or
+profile requires review before republishing. To retire a receipt, remove
+its pin and rebuild the export while retaining the historical evidence.
