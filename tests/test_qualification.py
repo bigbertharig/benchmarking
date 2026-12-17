@@ -74,3 +74,11 @@ def test_slot_probe_forwards_named_profile_and_always_cleans_up():
     assert args[args.index("--profile")+1] == "tools_thinking"
     assert args[args.index("--ctx")+1] == "65536"
     assert cli.call_args_list[1].args[:2] == ("cancel-owner", "test-4x16384")
+
+
+@pytest.mark.parametrize("args,window", [([], 65536), (["--context-tokens", "16384"], 16384)])
+def test_repository_report_window(monkeypatch, capsys, args, window):
+    monkeypatch.setattr(sys, "argv", ["qualification.py", "report", "--json", *args])
+    monkeypatch.setattr(q.export, "build", lambda: DOC)
+    q.main()
+    assert json.loads(capsys.readouterr().out)["request"]["context_tokens"] == window

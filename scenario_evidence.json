@@ -142,6 +142,39 @@
       "path": "ready17/mini.csv",
       "sha256": "53fdc2c4b722696fd08147397a621a8ff3cf76e7eda142396db24cb53939a396",
       "profile": "*"
+    },
+    {
+      "kind": "native",
+      "model": "qwen3.8:27b",
+      "id": "work64_q38",
+      "path": "working64_20261217/q38.json",
+      "sha256": "050175bc32bf0063a28b276eb36523c685f8453f5e6c81ed4d2daeba9d8e0f0f",
+      "profile": "interactive",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "157f53a834ea515aa7ef168d8dfa0106034a822186cdb9e5907aee43ec6bb6fc"
+    },
+    {
+      "kind": "native",
+      "model": "qwen4:35b-a3b",
+      "id": "work64_q4",
+      "path": "working64_20261217/q4.json",
+      "sha256": "5c89bebcb34e8512dd88858d0519d2a87f4c63fe9ad31bb6b19d710d1fffc326",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "fe8cead518c9edf6858fd45d4e9f92758de3a1dbbdb311f1f2e43860f0ddd97b"
+    },
+    {
+      "kind": "native",
+      "model": "inkling-2:mini",
+      "id": "work64_ink",
+      "path": "working64_20261217/ink.json",
+      "sha256": "bcab9294fc1ed039452e5f604a7a994dfb4b9f4e83f50e19dcb2b0acac5e9474",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "846673911b739f46ceace1875ba914c71876743f490c7c2c1759c81fff53e3f7"
     }
   ]
 }

@@ -15,9 +15,9 @@ notes without repeating integration.
 ## Default path: onboarding, then suites
 
 For new workload measurements after the loading gate, choose [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) by
-intended task. Start with 4K or 8K for a short worker, 16K for a general
-screen and 32K or 64K for a long local conversation. Larger cases are
-optional. Preserve model-specific fit limits, Phase 8 fractional recall
+intended task. Start repository agents and substantial local conversations
+at 64K per chat. Try 128K and larger when more evidence or history is needed.
+Use smaller windows for onboarding, matched controls or genuinely short jobs. Preserve model-specific fit limits, Phase 8 fractional recall
 and published suite budgets. Rig setup itself requires only Orchestration.
 
 Treat these as separate jobs. **Onboarding** establishes an exact model/quant's
@@ -288,7 +288,7 @@ reject a suite result after generation even when the model answered correctly.
 
 ## Phase 2: Context bounds before smoke
 
-The intended **minimum deployment profile** uses the fewest cards that fully load the model at a deliberately chosen compact working context. Use provisional minimum-useful targets of 8K for small models, 16K for roughly 30B-class models, and 32K for roughly 70B+ models. These are workload-facing targets, not hard GGUF limits; choose an exception from the task and measured context behavior. Parameter count alone is not a memory-sizing formula. The intended **maximum deployment profile** uses the fewest allowed cards that load and pass deep recall at the model's trained context ceiling. Do not add cards after the ceiling is reached merely to call the placement a maximum. If the rig cannot reach the trained ceiling, leave the maximum profile unvalidated or unavailable and separately report the highest context that did load and pass recall. A giant model can therefore have only a validated minimum profile even when all available cards are needed for its weights.
+The intended **minimum deployment profile** uses the fewest cards that fully load the model at a deliberately chosen compact working context. Use provisional load-screen targets of 8K for small models, 16K for roughly 30B-class models, and 32K for roughly 70B+ models. These are initial probes. Use 64K per chat as the working floor for repository analysis and sustained conversations, including on split placements. For other work, choose an exception from the task and measured context behavior. Parameter count alone is not a memory-sizing formula. The intended **maximum deployment profile** uses the fewest allowed cards that load and pass deep recall at the model's trained context ceiling. Do not add cards after the ceiling is reached merely to call the placement a maximum. If the rig cannot reach the trained ceiling, leave the maximum profile unvalidated or unavailable and separately report the highest context that did load and pass recall. A giant model can therefore have only a validated minimum profile even when all available cards are needed for its weights.
 
 The registry's `context_bounds.min` and `context_bounds.max` are a planning floor and a GGUF trained limit, **not** these measured deployment profiles or saved layer splits. The current `run_model_context_bounds.py` measures capacity bounds on two selected groups (`compact-gpus` and `ceiling-gpus`); its compact/ceiling maxima are evidence for profile selection, not the deployment profiles themselves. Choose the smallest fitting groups with manager plans, then verify real loads; a fit projection alone is insufficient. Keep worker-only and brain-only choices distinct when both are useful, and use a mixed group when needed to reach the requested ceiling. The runner checks the manager's context floor and ceiling on each distinct group, then
 loads and unloads both contexts with full GPU offload and the standing 350 W / 100 W power caps. It writes
@@ -571,7 +571,7 @@ other speed and PCIe tools, are in [RIG_PERFORMANCE.md](RIG_PERFORMANCE.md).
 
 Keep three measurements separate when selecting a deployment.
 
-1. **Starting context.** Phase 2 starts near 8K for small models, 16K for
+1. **Compact diagnostic.** Phase 2 starts near 8K for small models, 16K for
    roughly 30B and 32K for 70B+ by total parameters. Record a measured
    exception when needed, such as Nemo 74B at 16K.
 2. **Largest usable single chat.** Find the largest real load on the chosen
@@ -579,7 +579,11 @@ Keep three measurements separate when selecting a deployment.
    ceiling, configured capacity and actual prompt length separate.
 3. **Maximum concurrent chats (9B).** For each topology try full-size
    chats first, then a separate ladder at the working context. Hold per-chat
-   capacity fixed as count rises. Record the last successful count and the
+   capacity fixed as count rises. For repository work, try 64K and larger
+   on one card and on viable splits. When memory is tight, prefer fewer
+   agents or queue tasks before reducing context. Compare grounded results
+   and completed answers before speed. Never transfer a limit between a
+   fixed split and dynamically attached KV workers. Record the last successful count and the
    first refusal or failure, narrowing gaps when safe. If a test stops
    early, report only a lower bound. Record smaller gap-fill chats separately.
    Verify concurrent answers, memory reserves and cleanup. State how much

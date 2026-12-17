@@ -1,0 +1,173 @@
+{
+  "profile": "interactive",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "qwen3.8:27b",
+  "gpus": [
+    0
+  ],
+  "run_id": "working64-q38",
+  "started_at": "2026-12-17T19:50:40+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 65536,
+      "total_context": 131072,
+      "started_at": "2026-12-17T19:50:40+00:00",
+      "load_seconds": 60.443,
+      "load_response": {
+        "profile": "qwen3.8-27b-g0",
+        "model": "qwen3.8:27b",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0
+        ],
+        "lease": "benchmarks-55e424c213e9468eaab777b277dd9070",
+        "ctx": 131072,
+        "tensor_split": null,
+        "estimate": {
+          "model": "qwen3.8:27b",
+          "arch": "qwen35",
+          "gpus": [
+            0
+          ],
+          "n_ctx_train": 262144,
+          "weights_mb": 14674,
+          "host_mb": 682,
+          "margin_mb": 512,
+          "parallel": 2,
+          "notes": [
+            "1 next-token-prediction layer(s) not loaded",
+            "hybrid: full attention every 4 layers"
+          ],
+          "compute_basis": "measured (6 loads, 1 card)",
+          "overhead_mb": [
+            573
+          ],
+          "fits": true,
+          "ctx": 131072,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 65536,
+          "tensor_split": null,
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24094,
+              "layers": 65,
+              "weights_mb": 14674,
+              "kv_mb": 4651,
+              "compute_mb": 690,
+              "projected_mb": 20589,
+              "headroom_mb": 3505
+            }
+          ],
+          "reason": "fits: qwen3.8:27b on GPU [0] at ctx 131072 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 65536,
+            "max": 226048,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "interactive",
+          "status": "active",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "96b74cf2646abad6c3ec7f156d7010afb5652c97e582f682a1c538816d4a174a"
+        },
+        "measured": {
+          "n_ctx": 131072,
+          "offloaded": 66,
+          "layers": 66,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 14674,
+              "kv_mb": 4352,
+              "compute_mb": 553,
+              "total_mb": 19579
+            }
+          ],
+          "host_mb": 708,
+          "projection": []
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 20225,
+          "free_mib": 3888
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 101.711,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00YONSV",
+          "answer": "SLOT00YONSV",
+          "label_ok": true,
+          "prompt_tokens": 56539,
+          "completion_tokens": 8,
+          "wall_seconds": 101.634,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 1099.2430467613315,
+          "generation_tokens_per_second": 32.47476247030879
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01VWAMO",
+          "answer": "SLOT01VWAMO",
+          "label_ok": true,
+          "prompt_tokens": 56539,
+          "completion_tokens": 8,
+          "wall_seconds": 51.565,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 1117.0854704836656,
+          "generation_tokens_per_second": 7.935482261929863
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 20263,
+          "free_mib": 3850
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "working64-q38-2x65536",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "qwen3.8-27b-g0"
+          ],
+          "leases_released": [
+            "benchmarks-55e424c213e9468eaab777b277dd9070"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-17T19:53:25+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.9,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-17T19:53:25+00:00",
+  "status": "passed"
+}

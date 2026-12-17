@@ -67,7 +67,9 @@ either role. A large document can need a long window for a single short task.
   first useful output, completed correct tasks per minute, peak memory and
   release on completion, cancellation and failure. Reject cross-task leakage.
   Include bounded tool loops. Do not require a saved worker checkpoint.
-- **Main conversations.** Use 32K and 64K for local multi-turn workloads.
+- **Main conversations.** Start substantial local conversations and repository
+  agents at 64K per chat. Keep 32K as a matched control. Check answer quality
+  and actual input usage before increasing concurrency.
   Preserve history separately from any inference cache. Compare replay from
   history with checkpoint restore only for a local session likely to resume
   after eviction. Measure save, restore, replay, cache memory and correctness.

@@ -1,5 +1,5 @@
 {
-  "source_sha256": "96b74cf2646abad6c3ec7f156d7010afb5652c97e582f682a1c538816d4a174a",
+  "source_sha256": "85a642f2f65856986485c5aacfb75a3592ebf05b22364f4119d73a2f48281020",
   "schema": "gpu-rig-model-library/2",
   "registry": {
     "schema": "model-registry/1",
@@ -10754,6 +10754,51 @@
         "comparison_group": "blind_26930d3_grounded_24",
         "gpu_name": null,
         "layout": "model_only"
+      },
+      {
+        "model": "qwen3.8:27b",
+        "profile": "interactive",
+        "task": "recall",
+        "slots": 2,
+        "context_per_slot": 65536,
+        "verified_input_tokens": 56539,
+        "status": "qualified",
+        "evidence_id": "work64_q38_2",
+        "evidence_sha256": "050175bc32bf0063a28b276eb36523c685f8453f5e6c81ed4d2daeba9d8e0f0f",
+        "score": null,
+        "comparison_group": null,
+        "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+        "layout": "single_gpu"
+      },
+      {
+        "model": "qwen4:35b-a3b",
+        "profile": "default",
+        "task": "recall",
+        "slots": 2,
+        "context_per_slot": 65536,
+        "verified_input_tokens": 56550,
+        "status": "qualified",
+        "evidence_id": "work64_q4_2",
+        "evidence_sha256": "5c89bebcb34e8512dd88858d0519d2a87f4c63fe9ad31bb6b19d710d1fffc326",
+        "score": null,
+        "comparison_group": null,
+        "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+        "layout": "single_gpu"
+      },
+      {
+        "model": "inkling-2:mini",
+        "profile": "default",
+        "task": "recall",
+        "slots": 4,
+        "context_per_slot": 65536,
+        "verified_input_tokens": 56644,
+        "status": "qualified",
+        "evidence_id": "work64_ink_4",
+        "evidence_sha256": "bcab9294fc1ed039452e5f604a7a994dfb4b9f4e83f50e19dcb2b0acac5e9474",
+        "score": null,
+        "comparison_group": null,
+        "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+        "layout": "single_gpu"
       }
     ]
   },

@@ -70,7 +70,7 @@ def main():
     view = commands.add_parser("report")
     view.add_argument("--model")
     view.add_argument("--agents", type=int, default=1)
-    view.add_argument("--context-tokens", type=int, default=16384)
+    view.add_argument("--context-tokens", type=int, default=65536, help="per-agent capacity (default 65536)")
     view.add_argument("--input-tokens", type=int, default=0)
     view.add_argument("--json", action="store_true")
     add = commands.add_parser("propose")

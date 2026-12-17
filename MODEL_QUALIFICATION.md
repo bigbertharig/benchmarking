@@ -1,10 +1,14 @@
 # How a model qualifies for an agent workload
 
-Start with a request. For six code-analysis agents, each with 16,384 tokens
-of context and 8,000 input tokens, run this from the Benchmarking root.
+Start repository analysis at **65,536 positions per agent**. For two
+agents with 49,152 tokens of actual input each, run this from Benchmarking.
+Increase the count only after checking useful depth. The remaining space
+allows tool results and generation. Supply the real expected input when
+known. The report defaults to 64K capacity and leaves input depth unfiltered
+unless specified.
 
 ```sh
-python3 scripts/active/qualification.py report --agents 6 --context-tokens 16384 --input-tokens 8000
+python3 scripts/active/qualification.py report --agents 2 --context-tokens 65536 --input-tokens 49152
 ```
 
 Add `--model qwen4:35b-a3b` to focus on one model. Add `--json` for the
@@ -59,8 +63,8 @@ and a fresh run ID. Never overwrite an older run.
 ```sh
 RUN_ID="qwen4_slots_$(date -u +%Y%m%d_%H%M%S)"
 python3 scripts/integration/native_slot_capacity.py qwen4:35b-a3b \
-  --profile tools_thinking --gpus 0 --case 2x16384 --case 4x16384 --case 8x16384 \
-  --depth-fraction 0.8 --max-tokens 512 --run-id "$RUN_ID" \
+  --profile default --gpus 0 --case 2x65536 \
+  --depth-fraction 0.9 --max-tokens 512 --run-id "$RUN_ID" \
   --output "results/runtime_experiments/$RUN_ID/slots.json"
 ```
 
@@ -89,7 +93,15 @@ extra arguments are excluded. Keep tuning experiments in 9C.
 
 ## Run 9D for another model
 
-The current group `blind_26930d3_grounded_24` measures independent
+For a 64K comparison, use GitHub Analyzer's `blind_review.py` and
+`score_blind_review.py` with `--wide64 --only <model>` on a fresh copy
+of the frozen inputs. This arm uses six times the retrieval text per
+round with unchanged round and answer limits. Record peak usage, tool
+coverage, final-answer completion and output cutoffs. Keep these scores
+separate from the legacy CSV importer and preserve its comparison group.
+See the [working-context trials](results/runtime_experiments/working64_20261217/README.md).
+
+The historical group `blind_26930d3_grounded_24` measures independent
 retrieval on [one frozen source revision](https://github.com/gary23w/f-ck_data_brokers/tree/26930d3a5a6e4f106cdb40789b8dee218d26d287).
 Use the existing GitHub Analyzer blind review fixture, CPU retrieval
 tools, 16K context, task order and separate answer key. Retain the
@@ -198,7 +210,7 @@ python3 tools/sync_model_library.py query --task code_analysis
    authenticated Orchestration controller for a read-only plan.
 
 ```sh
-rig-control request agents.plan --arguments '{"task":"code_analysis","agents":6,"context_tokens":16384,"input_tokens":8000}'
+rig-control request agents.plan --arguments '{"task":"code_analysis","agents":2,"context_tokens":65536,"input_tokens":49152}'
 ```
 
 Inspect the recommendation, exclusions, evidence IDs and reported
@@ -216,12 +228,10 @@ Re-run the report before spending rig time. For maximum capacity follow the
 
 | Existing observation | Next useful work |
 |---|---|
-| Qwen3.8 interactive passed six 16K slots | Check higher concurrency separately from the historical shared-worker layout. |
-| Qwen4 default passed eight 16K slots | Test deeper prompts with complete identity. Keep tools_thinking separate. |
-| Nemo passed two 8K slots across four GPUs | Retain as multi-GPU evidence. Test occupied depth separately on the historical expert placement. |
-| Ministral 3B missed exact labels at two 8K and two 4K slots | Check structured output and short deterministic tasks before scaling out. |
-| Inkling has 13/24 and eight 16K slots with 12,604 verified input tokens | Use the existing shape for a six-agent preview. Test deeper input separately when needed. Preserve the 32-token failure and 512-token success. |
-| K2 Horizon has 8/24 and two 8K slots | Test a different size only if the aggregate context fits its approved limits. |
+| Qwen4, Qwen3.8 and Inkling | Use the [64K trials](results/runtime_experiments/working64_20261217/README.md) for repository planning. Keep each profile separate. |
+| K2 Horizon passed 83,456 on a 3090 Ti plus a GTX 1070 | The 23,040 solo limit still applies in Manager. Validate the ordered split before offering long chats. |
+| Nemo passed two 8K slots across four GPUs | Verify occupied depth separately on the historical expert placement. |
+| Ministral 3B missed exact labels at two 8K and two 4K slots | Limit further short trials to structured, verifiable tasks. |
 | Ripple has two and four slots on a five-card layout | Preserve those results. Multi-GPU planning needs ordered device and split validation plus a consumer before it can use them. |
 
 Reusing a live model, combining models, queueing versus parallel execution
