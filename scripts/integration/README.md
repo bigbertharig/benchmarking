@@ -12,6 +12,10 @@ Endpoint-only evaluation and hardware experiments have separate prerequisites an
 
 ## Matched warm placement
 
+Use `--profile` to select a registered single-slot profile. The default
+is `interactive`. Use the [qualification guide](../../MODEL_QUALIFICATION.md)
+for fixed-slot testing, task scores and promotion into the model library.
+
 Use a rigctl-compatible controller command and a host with `rig observe`,
 Docker and Python 3. The local controller and remote observations must refer
 to the same machine. Select two or more eligible CUDA cards after checking

@@ -36,7 +36,7 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(library, self.export["scenario_library"])
         by_id = {r["evidence_id"]: r for r in library["rows"]}
         scores = [r for r in by_id.values() if r["task"] == "code_analysis"]
-        self.assertEqual({r["model"]: r["score"] for r in scores}, {
+        self.assertEqual({r["model"]: r["score"] for r in scores if r["evidence_id"].startswith("blind_26930d3_")}, {
             "qwen3.8:27b": 19/24, "qwen4:35b-a3b": 17/24,
             "inkling-2:mini": 13/24, "k2-horizon:36b-a4b": 8/24})
         self.assertTrue(all(r["layout"] == "model_only" and r["profile"] == "*"

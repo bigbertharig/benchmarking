@@ -39,15 +39,16 @@ def test_remote_argv_and_payload():
 
 
 @pytest.mark.parametrize('fault', [None, 'timeout', 'missing_cleanup', 'changed_pin'])
-def test_owner_cleanup_and_export(tmp_path, fault):
+@pytest.mark.parametrize('profile', ['interactive', 'tools_thinking'])
+def test_owner_cleanup_and_export(tmp_path, fault, profile):
     config = dict(gguf_path='/test/m.gguf', runtime=dict(parallel=1, ctx_size=16384, batch_size=64))
     registry = dict(runtime_image='runtime', models={'m': {'status': 'active'}})
     lib = dict(schema='gpu-rig-model-library/2', registry=registry,
-               resolved_profiles={'m': {'interactive': config}})
+               resolved_profiles={'m': {profile: config}})
     lib['source_sha256'] = trial.digest(trial.canonical(lib))
     library = tmp_path / 'model_library_export.json'
     library.write_text(json.dumps(lib))
-    args = SimpleNamespace(model='m', comparison_id='test', control_json='["fixture"]',
+    args = SimpleNamespace(model='m', profile=profile, comparison_id='test', control_json='["fixture"]',
                            rig_host='test', gpus=[0, 3], ctx=None, library=library,
                            output=tmp_path/'results/runtime_experiments/test')
     owners, cancelled = [], []
@@ -65,10 +66,11 @@ def test_owner_cleanup_and_export(tmp_path, fault):
 
     def cli(argv, **kwargs):
         if argv[1] == 'load-model':
+            assert argv[argv.index('--profile')+1] == profile
             owners.append(argv[argv.index('--owner')+1])
             return json.dumps(dict(state='ready', lease='L', profile='p', port=11000,
                                    model='m', ctx=16384, gpus=[int(argv[4])],
-                                   estimate=dict(parallel=1, ubatch=64,
+                                   estimate=dict(registry_profile=profile, parallel=1, ubatch=64,
                                                  source_sha256=lib['source_sha256'])))
         if argv[1] == 'cancel-owner':
             cancelled.append(argv[2])

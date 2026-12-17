@@ -35,18 +35,28 @@ def row(pin, model, slots, context, verified, status, *, score=None, suffix=None
 def blind(pin, data):
     names = {"qwen3.8:27b": "qwen38", "qwen4:35b-a3b": "qwen4",
              "k2-horizon:36b-a4b": "k2", "inkling-2:mini": "inkling"}
+    # Preserve the original four-model cohort. New files grade one named
+    # model against the same frozen questions without rewriting prior results.
+    if pin["model"] != "*":
+        names = {pin["model"]: "score"}
     questions = {f"{prefix}{i:02d}" for prefix in "GS" for i in range(1, 13)}
     results = {mid: {} for mid in names}
     try:
         records = iter(list(csv.reader(io.StringIO(data.decode("utf-8")), strict=True)))
     except csv.Error as exc:
         raise ValueError("invalid blind score file") from exc
-    check(next(records, None) == ["model", "task", "correct", "covered", "grounded", "cutoff"],
+    columns = ["model", "task", "correct", "covered", "grounded", "cutoff"]
+    if pin["model"] != "*":
+        columns.append("seen_evidence")
+    check(next(records, None) == columns,
           "invalid blind evaluation columns")
-    for mid, task, correct, covered, grounded, cutoff in records:
+    for record in records:
+        check(len(record) == len(columns), "invalid grade columns")
+        mid, task, correct, covered, grounded, cutoff = record[:6]
+        valid = record[6] if len(record) == 7 else "True"
         check(mid in names and task in questions and task not in results[mid], "unknown or repeated question")
-        check({correct, covered, grounded, cutoff} <= {"True", "False"}, "invalid grade")
-        passed = correct == covered == "True"
+        check({correct, covered, grounded, cutoff, valid} <= {"True", "False"}, "invalid grade")
+        passed = correct == covered == valid == "True"
         check(passed == (grounded == "True") and not (passed and cutoff == "True"), "inconsistent grade")
         results[mid][task] = passed
     for mid, answers in results.items():
@@ -59,6 +69,13 @@ def native(pin, receipt, config):
     model = pin["model"]
     check(receipt["schema"] == "native-slot-capacity/1" and receipt["model"] == model
           and receipt["topology"] == "fixed-startup-native-slots" and receipt["cases"], "native identity")
+    check(receipt.get("profile", pin["profile"]) == pin["profile"], "native profile mismatch")
+    check(not receipt.get("settings", {}).get("extra_args"), "unregistered native overrides")
+    check(isinstance(receipt["gpus"], list) and receipt["gpus"]
+          and all(type(g) is int and g >= 0 for g in receipt["gpus"])
+          and len(set(receipt["gpus"])) == len(receipt["gpus"]), "invalid native GPU order")
+    check(receipt["status"] == ("passed" if all(c["status"] == "passed" for c in receipt["cases"])
+                                else "failed"), "inconsistent aggregate status")
     for case in receipt["cases"]:
         n, cap = case["parallel"], case["slot_context"]
         load, cleanup = case["load_response"], case["cleanup"]
@@ -66,7 +83,7 @@ def native(pin, receipt, config):
         check(positive(n) and positive(cap) and n == case["observed_slots"] == len(case["replies"])
               and n * cap == case["total_context"] == load["ctx"] == measured["n_ctx"], "slot accounting")
         check(load["state"] == "ready" and load["model"] == model and load["gpus"] == receipt["gpus"]
-              and load["gpus"] and measured["layers"] == measured["offloaded"]
+              and positive(measured["layers"]) and measured["layers"] == measured["offloaded"]
               and estimate["registry_profile"] == pin["profile"]
               and Path(estimate["gguf_path"]).name == Path(config["gguf_path"]).name
               and estimate["ubatch"] == config["runtime"]["batch_size"], "runtime mismatch")
@@ -78,9 +95,10 @@ def native(pin, receipt, config):
         check(sorted(r["slot"] for r in replies) == list(range(n))
               and len({r["code"] for r in replies}) == n, "slot isolation")
         check(all(positive(r["prompt_tokens"]) and r["prompt_tokens"] <= cap for r in replies), "invalid depth")
+        check(all(isinstance(r["code"], str) and r["code"].strip() for r in replies), "empty label")
         passed = all(r["label_ok"] is True and r["answer"] == r["code"] for r in replies)
         outcome = "passed" if passed else "failed"
-        check(case["all_labels_ok"] is passed and case["status"] == receipt["status"] == outcome,
+        check(case["all_labels_ok"] is passed and case["status"] == outcome,
               "native recall disagrees with receipt")
         yield row(pin, model, n, cap, min(r["prompt_tokens"] for r in replies) if passed else 0,
                   "qualified" if passed else "failed",
@@ -111,14 +129,14 @@ def legacy(pin, record):
               "incomplete")
 
 
-def build(root, registry, resolved):
+def build(root, registry, resolved, *, proposed=None):
     manifest = root / "scenario_evidence.json"
     check(manifest.is_file() and not manifest.is_symlink(), "missing or linked scenario manifest")
     policy = strict_json(manifest.read_bytes())
     fields(policy, "schema receipts", "scenario manifest")
     check(policy["schema"] == "scenario-review/1" and isinstance(policy["receipts"], list), "manifest")
     rows, seen = [], set()
-    for pin in policy["receipts"]:
+    for pin in policy["receipts"] + ([proposed] if proposed is not None else []):
         kind = pin["kind"]
         check(kind in {"native", "churn", "blind", "legacy"}, "unknown receipt kind")
         named = kind in {"native", "churn"}
@@ -153,4 +171,6 @@ def build(root, registry, resolved):
     for r in rows:
         entry = registry["models"].get(r["model"], {})
         check(entry.get("status") == "active" and not entry.get("in_testing"), "inactive model")
+    scores = [(r["model"], r["task"], r["comparison_group"]) for r in rows if r["score"] is not None]
+    check(len(set(scores)) == len(scores), "duplicate task score in comparison group")
     return {"schema": "model-scenarios/1", "rows": rows}

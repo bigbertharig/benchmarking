@@ -120,7 +120,7 @@ was run. Use the existing managed placement experiments for complex models.
 | 8 | Depth check | `capacity_run.py` at the validated compact and ceiling contexts | 10%/90% final-answer recall and speed recorded; deep-context claims only after a passing result |
 | L (ready) | Baseline one-chat loading decision | `MODEL_LOADING_GATE.md`; summarize the working recipe and tested context in the registry | a useful load method and context limit are known; Phase 9 branches can begin independently |
 | 9A (optional) | Published benchmark protocols | a managed campaign | record exact task, sample scope, prompt and scorer |
-| 9B (optional) | Shared-weight multi-chat capacity | `shared_kv_capacity_probe.py` plus concurrent saturation checks | measured per-chat memory curve, parent and worker reserves, safe chat count and speed before a multi-chat offer |
+| 9B (optional) | Multi-chat capacity | `native_slot_capacity.py` for fixed slots or `shared_kv_capacity_probe.py` for dynamic workers | per-slot context and recall, or measured worker and parent reserves with saturation checks |
 | 9C (optional) | Advanced loading research | separate managed Strata, split-load, or tier-placement cases on the exact artifact | each new runtime/placement gets its own fit, answer, context, speed and receipt before being called ready |
 | 9D (optional) | Application trials | local suites and workload replays | compare actual task outcomes on held-out examples |
 | 10 | Finalize | registry status and notes, integration log | the model is discoverable with its settings |
@@ -539,6 +539,11 @@ other speed and PCIe tools, are in [RIG_PERFORMANCE.md](RIG_PERFORMANCE.md).
 
 ## Phase 9B: Shared-weight chat capacity
 
+Choose the topology first. For fixed startup slots, follow the
+[native slot ladder and review](MODEL_QUALIFICATION.md#run-9b-for-a-named-profile).
+For dynamic attachments use the procedure below. Passing either topology
+leaves the other unverified.
+
 A split load that adds a worker card to reach the trained context ceiling is not evidence for multiple
 independent chats. For a model intended to serve several chats from one weight load, complete this hardware
 check after Phase L and before making a multi-chat offer:
@@ -610,6 +615,10 @@ mixed lifecycle checks in the Orchestration
 
 ## Phase 9D application trials
 
+The [code-analysis qualification procedure](MODEL_QUALIFICATION.md#run-9d-for-another-model)
+defines the frozen repository workload, grading columns and review command.
+A public coding benchmark alone cannot qualify the agent planner.
+
 Run the relevant local group, then replay representative prompts with the
 application's own format and validator. Keep tuning cases separate from
 held-out checks. For example, an analyzer must distinguish an unsupported
@@ -634,6 +643,10 @@ owns its prompts, request options and scoring. Check those explicitly in
 application replays. Keep deployment and role decisions in Orchestration.
 
 ## Phase 10: Finalize
+
+Run the [per-model report and publication checklist](MODEL_QUALIFICATION.md#publish-and-verify).
+Record each qualified configuration, missing test and failed case separately.
+Only the capabilities supported by reviewed evidence are offered to consumers.
 
 | What | Where |
 |---|---|

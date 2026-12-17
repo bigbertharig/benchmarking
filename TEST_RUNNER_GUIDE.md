@@ -1,5 +1,8 @@
 # Test runner guide for rig experiments
 
+Use the [model qualification guide](MODEL_QUALIFICATION.md) to check
+what is already tested, choose a missing test and verify the consumer update.
+
 For new model or placement comparisons, select [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) by role. Use the
 same ticket or task fixture and record actual token counts. Preserve the
 original budgets of scored suites, stress tests and historical replays.

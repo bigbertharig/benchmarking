@@ -4,9 +4,14 @@
 
 Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, profiles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
 
-`load_recipes.json` records evidence-linked configurations. Reviewed model profiles become Gateway offers through its explicit offer generator and sync; a research recipe ID alone never launches a runtime.
+`load_recipes.json` records evidence-linked configurations. Orchestration imports reviewed profiles and owns live offers. Gateway imports its own descriptive view. A research recipe ID alone never launches a runtime.
 
 ## Choose a model evaluation
+
+[Check what a model qualifies for](MODEL_QUALIFICATION.md) before running
+another campaign. For example, use
+`python3 scripts/active/qualification.py report --agents 6 --context-tokens 16384`
+to find missing code-analysis scores and fixed-slot capacity results.
 
 [Onboard a model for chat](NEW_MODEL_INTEGRATION.md) through Phase 8 and
 record its working load at Phase L. Then choose [public benchmark groups](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group)
@@ -65,7 +70,7 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 |---|---|
 | [EXTERNAL_REPOS.md](EXTERNAL_REPOS.md) | outside runtimes and source projects, local revisions, and update checks |
 | [MODEL_LOADING_AND_CHAT_PLACEMENT.md](MODEL_LOADING_AND_CHAT_PLACEMENT.md) | GPU/RAM/storage model placement, independent chat state, measured layouts, and promotion to Manager |
-| [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | model validation phases from download to full run (2 load, 3 litmus, 3.5 runtime, 4 smoke, 4.5 optional settings experiments, 5 full run, 6 finalize), with decision trees for common failures |
+| [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | current onboarding phases, working load, optional Phase 9 trials and Phase 10 publication |
 | [MODEL_SELECTION.md](MODEL_SELECTION.md) | current selection entry point and source map |
 | [results/MODEL_BENCHMARK_REFERENCE.md](results/MODEL_BENCHMARK_REFERENCE.md) | every model's scores (generated from the records) |
 | [docker/README.md](docker/README.md) | the main evaluation suites; each `docker/bench-*/` has its README and run history |

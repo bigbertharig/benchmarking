@@ -1,0 +1,198 @@
+# How a model qualifies for an agent workload
+
+Start with a request. For six code-analysis agents, each with 16,384 tokens
+of context and 8,000 input tokens, run this from the Benchmarking root.
+
+```sh
+python3 scripts/active/qualification.py report --agents 6 --context-tokens 16384 --input-tokens 8000
+```
+
+Add `--model qwen4:35b-a3b` to focus on one model. Add `--json` for the
+evidence IDs, profile, comparison group, device, source digest and placement
+comparisons. The command rebuilds the evidence in memory. **Export pending**
+means the displayed source and published artifact differ. It never loads a
+model, changes an approval or reserves hardware.
+
+| Report finding | Next action |
+|---|---|
+| activation | Complete [onboarding](NEW_MODEL_INTEGRATION.md) through the working load and review status. Candidate models can run explicit trials. Routine selection requires active status with testing cleared. |
+| 9B | Obtain a matching single-GPU fixed-slot recall result. Check slot count, context per slot and verified prompt depth separately. |
+| 9D | Run the same frozen repository questions as the comparison group and submit scored grades. |
+| check live fit | Both historical requirements are met. Sync consumers and ask Orchestration to plan against the current rig. |
+| failed or incomplete | Inspect that evidence ID. Preserve the receipt. Correct the failure or recover missing provenance before retesting. |
+| qualified multi_gpu | A working split is documented. The current group planner only imports single-GPU recall shapes. |
+
+The report covers the **code-analysis group planner**. A dash means no
+corresponding evidence in this projection. A zero score is a measured
+result. Neither general chat availability nor hardware capacity follows
+from a task score.
+
+## What each test unlocks
+
+| Phase and test | Evidence required | Effect of passing |
+|---|---|---|
+| 0–8 and L, [model integration](NEW_MODEL_INTEGRATION.md) | Research, exact model and profile, managed load, valid answers, cleanup, context and depth checks | Reviewed working profile and tested limits. Activation remains a registry decision. |
+| 9A, [public campaigns](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group) | Successful suite with sample scope, method and scorer | Comparable score in that suite. Public coding scores do not replace the repository task. |
+| 9B, [native slots](scripts/integration/native_slot_capacity.py) | One managed load, observed slot count, matching total context, independent exact answers and successful release | A reviewed single-GPU result supplies a specific slot configuration. The minimum observed prompt length supplies the depth bound. |
+| 9B, [slot churn](scripts/integration/native_chat_churn.py) | Observe overlap, refuse excess and stale handles, erase, replace, verify sibling and cleanup | The reviewed four-slot Qwen4 adapter supplies recall evidence. Lifecycle results remain separate from authorization to attach dynamic workers. |
+| 9B, [dynamic workers](scripts/integration/shared_kv_capacity_probe.py) | Measured parent and worker costs, reserves, saturation, isolation and return of memory after detach | Input to a separately reviewed shared-service recipe and admission policy. No automatic conversion from fixed slots. |
+| 9C, [interactive placement](scripts/integration/README.md#matched-warm-placement) | At least two feasible layouts and three distinct matched requests per layout. Verify output parity, quality, identity and cleanup. | Reviewed placement evidence may change automatic ranking when the live control matches and the winner's worst time beats every alternative's best time. Independent Orchestration approval applies. |
+| 9C, tuning, splits, tables, offload and cache tiers | Match model, runtime, depth and workloads. Record physical mappings, high-water memory, correctness, latency and cleanup. | Evidence for profile or recipe review. Analytical results cannot set runtime flags or authorize migration. |
+| 9D, [grounded repository answers](results/runtime_experiments/scenarios_20261217/README.md) | Complete all 24 frozen grades under one method. Count missing answers as misses. | A model-level score for this task and comparison group. The planner needs separate 9B evidence and live fit. |
+
+**Qualification is per result.** Passing two and four slots and failing eight
+retains the two successful configurations when all three cases have complete
+accounting and cleanup. An invalid receipt, missing release or contradictory
+status blocks publication. Separate incomplete hardware runs from valid
+receipts. Keep the raw evidence for every attempt.
+
+## Run 9B for a named profile
+
+This example is a **hardware test**. Run it on the managed NVIDIA rig
+after checking `rig observe` and the [session procedure](BENCHMARK_HARDWARE_SESSIONS.md).
+The adapter uses local llama.cpp endpoints and NVIDIA telemetry. It calls
+`~/llm-gateway/tools/rigctl.py` through the rig's SSH alias `pi`. Confirm
+that connection and model availability first. It waits for the specified
+cards. Substitute the approved model, named profile, current device index
+and a fresh run ID. Never overwrite an older run.
+
+```sh
+RUN_ID="qwen4_slots_$(date -u +%Y%m%d_%H%M%S)"
+python3 scripts/integration/native_slot_capacity.py qwen4:35b-a3b \
+  --profile tools_thinking --gpus 0 --case 2x16384 --case 4x16384 --case 8x16384 \
+  --depth-fraction 0.8 --max-tokens 512 --run-id "$RUN_ID" \
+  --output "results/runtime_experiments/$RUN_ID/slots.json"
+```
+
+Use a separate run for each per-slot context at the same concurrency.
+The runner stops on the first failure. Each case requests total context
+equal to slots times context per slot. Verify the profile, GGUF filename,
+runtime, microbatch, offload, actual slot count, token usage, distinct
+answers and release of the exact profile and lease. Check the device name
+against the recorded inventory. The requested fill fraction is a target.
+Submit actual measured token counts. Independently check simultaneous
+processing with the churn probe when making overlap claims.
+
+Bring the reviewed receipt back to the authoritative Benchmarking checkout,
+preserving its path. From that checkout, preview the proposed manifest entry.
+
+```sh
+python3 scripts/active/qualification.py propose native "$RUN_ID/slots.json" \
+  --id "$RUN_ID" --model qwen4:35b-a3b --gpu-name "NVIDIA GeForce RTX 3090 Ti"
+```
+
+Use the actual GPU name for one card. Omit it for a multi-card receipt.
+The preview checks the current registered settings. Review the original
+launch metadata before pinning. A profile change since the run requires
+fresh evidence or recovery of the matching configuration. Unregistered
+extra arguments are excluded. Keep tuning experiments in 9C.
+
+## Run 9D for another model
+
+The current group `blind_26930d3_grounded_24` measures independent
+retrieval on [one frozen source revision](https://github.com/gary23w/f-ck_data_brokers/tree/26930d3a5a6e4f106cdb40789b8dee218d26d287).
+Use the existing GitHub Analyzer blind review fixture, CPU retrieval
+tools, 16K context, task order and separate answer key. Retain the
+fixture hashes, model settings, tool receipts and cleanup with the run.
+The original analyzer CLI targets the original finalists. For a new model,
+use an equivalent reviewed adapter and the same scorer. The importer
+accepts additional models. It cannot recreate the private fixture or
+validate the source citations from grades alone.
+
+Export one CSV per additional canonical model. Retain exactly G01–G12
+and S01–S12 once each. Use literal True or False and this header.
+
+```csv
+model,task,correct,covered,grounded,cutoff,seen_evidence
+```
+
+The scorer checks the verdict, explanation and unique citations to lines
+actually returned by the tools. Every required reference span must be
+covered. A grounded answer requires correct, covered and seen_evidence.
+A cutoff cannot earn grounded credit. Divide grounded answers by 24.
+The historical six-column file is supported for the original cohort only.
+Keep a changed task set, scoring method or repository in a distinct group
+with its own validator. Never relabel different grades as this group.
+
+```sh
+python3 scripts/active/qualification.py propose blind "$RUN_ID/grades.csv" \
+  --id "${RUN_ID}_code" --model "$MODEL"
+```
+
+Use the review run's own ID and model here. A validated score may be low
+or zero. It provides ranking evidence without granting a particular slot
+count, context, tools or general coding endorsement.
+
+## Publish and verify
+
+1. Review the original evidence and the preview's derived rows. The
+   `propose` command is read-only. Add just the reviewed `proposed_pin`
+   object to `receipts` in [scenario_evidence.json](scenario_evidence.json).
+   Use lowercase letters, digits, underscores and hyphens for receipt
+   folders, file stems and unique IDs. Use a regular file one folder below
+   `results/runtime_experiments`. Preserve previous files. Replace the
+   reviewed pin explicitly when superseding a score for the same group.
+2. For a 9C placement result use the [separate placement review](MODEL_LIBRARY_CONTRACT.md#matched-interactive-placement-trials).
+   The runner accepts `--profile` for any registered single-slot profile.
+   The workload is still interactive. Review the raw receipt and the
+   independent Orchestration projection approval. Slot awards and task
+   scores do not change this trust boundary.
+3. Run the offline checks below in Benchmarking. Review the export diff,
+   especially removed evidence and changed profile identities. Publish
+   the same export to the configured source location for each consumer.
+
+```sh
+python3 -m pytest -q tests/test_qualification.py tests/test_scenario_evidence.py tests/test_export_model_library.py tests/test_interactive_placement.py tests/test_placement_evidence.py
+python3 scripts/active/export_model_library.py what-new
+python3 scripts/active/export_model_library.py sync
+python3 scripts/active/export_model_library.py check
+```
+
+4. Run the following from **each Orchestration checkout** on the controller
+   and rig. Then run the Gateway commands from **Gateway**.
+
+```sh
+python3 shared/scripts/sync_model_library.py what-new
+python3 shared/scripts/sync_model_library.py sync
+python3 shared/scripts/sync_model_library.py check
+```
+
+```sh
+python3 tools/sync_model_library.py what-new
+python3 tools/sync_model_library.py sync
+python3 tools/sync_model_library.py check
+python3 tools/sync_model_library.py query --task code_analysis
+```
+
+5. Confirm matching source digests and no pending changes. Ask the
+   authenticated Orchestration controller for a read-only plan.
+
+```sh
+rig-control request agents.plan --arguments '{"task":"code_analysis","agents":6,"context_tokens":16384,"input_tokens":8000}'
+```
+
+Inspect the recommendation, exclusions, evidence IDs and reported
+parallelism. Planning checks fresh guards, GPU type, live fit and profile.
+Reservation and verification at execution remain mandatory. A plan
+does not launch agents. To withdraw an award, remove its approval,
+republish and sync both consumers. Retain the original records.
+
+## Next tests to prioritize
+
+The [December 17 evidence](results/runtime_experiments/scenarios_20261217/README.md)
+gives a concrete order for closing gaps. Re-run the report before spending
+rig time.
+
+| Existing observation | Next useful work |
+|---|---|
+| Qwen3.8 has 19/24 grounded answers and no qualifying single-GPU layout | Run a 9B ladder at the intended per-agent context. |
+| Qwen4 has 17/24 and four verified 16K slots | Recover the missing profile and model identity for the older eight-slot trial or repeat it with complete provenance. |
+| Inkling has 13/24 and eight 16K slots with 12,604 verified input tokens | Use the existing shape for a six-agent preview. Test deeper input separately when needed. Preserve the 32-token failure and 512-token success. |
+| K2 Horizon has 8/24 and two 8K slots | Test a different size only if the aggregate context fits its approved limits. |
+| Ripple has two and four slots on a five-card layout | Preserve those results. Multi-GPU planning needs ordered device and split validation plus a consumer before it can use them. |
+
+Reusing a live model, combining models, queueing versus parallel execution
+and automatic dispatch need separate tests and Orchestration support.
+For each new capability, define the receipt and failure conditions, add a
+validator with passing and failing fixtures, document what a consumer
+may infer, then test import and live refusal on incompatible hardware.

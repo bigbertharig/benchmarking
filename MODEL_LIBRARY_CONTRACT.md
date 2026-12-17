@@ -6,6 +6,8 @@ a requirement to install Benchmarking to run a local model or an external provid
 Benchmarking's registry is authoritative for its evidence; consumers own their executable
 configuration and keep explicit local changes separate from imported measurements.
 
+See [how to qualify a model](MODEL_QUALIFICATION.md) for test criteria, receipt review and consumer checks.
+
 ## Model knowledge artifact
 
 Benchmarking runs `python3 scripts/active/export_model_library.py sync`. The exporter validates its own registry and writes one atomic JSON file. The top level contains:
@@ -19,6 +21,7 @@ Benchmarking runs `python3 scripts/active/export_model_library.py sync`. The exp
   "models_catalog": {"schema_version": 1, "models": []},
   "subagent_catalog": {"schema_version": 1, "candidates": {}},
   "tuning_profiles": {"models": {}},
+  "scenario_library": {"schema": "model-scenarios/1", "rows": []},
   "resolved_profiles": {},
   "resolved_tuning_profiles": {},
   "summary": {"key_tests": [], "models": []}
@@ -34,7 +37,7 @@ Consumers verify `schema` and `source_sha256`, validate the fields they use, and
 | Consumer | How to refresh | What it reads |
 |---|---|---|
 | Orchestration | Run `python3 shared/scripts/sync_model_library.py sync --source /path/to/export-directory`, then repeat with `check` | Resolved profiles, tuning, evidence, candidates and recipes. Its own `model_policy.json` assigns roles and publishes routes. |
-| Gateway | Set `GATEWAY_MODEL_LIBRARY` to a copy of the JSON file and restart Gateway, or use the connected controller’s summary | Models and Benchmarks display evidence. Only the controller supplies live offers. |
+| Gateway | Run `python3 tools/sync_model_library.py sync --source /path/to/model_library_export.json`, then repeat with `check`. Display clients can also use the controller summary | Models and Benchmarks display evidence. Only the controller supplies live offers. |
 | Harness | Run `python3 tools/sync_model_library.py sync --source /path/to/model_library_export.json` | Planning identities, capabilities, context, candidates and recipes. |
 
 ## Version 2

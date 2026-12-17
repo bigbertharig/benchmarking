@@ -112,7 +112,7 @@ def one_chat(port: int, index: int, slot_context: int, depth_fraction: float,
     timings = response.get("timings") or {}
     usage = response.get("usage") or {}
     return {"slot": index, "code": code, "answer": content[:200],
-            "label_ok": code in content, "prompt_tokens": usage.get("prompt_tokens", prompt_tokens),
+            "label_ok": code == content, "prompt_tokens": usage.get("prompt_tokens", prompt_tokens),
             "completion_tokens": usage.get("completion_tokens"), "wall_seconds": round(wall, 3),
             "reasoning_tokens_visible": bool(reasoning), "reasoning_characters": len(reasoning),
             "prompt_tokens_per_second": timings.get("prompt_per_second"),
@@ -120,13 +120,13 @@ def one_chat(port: int, index: int, slot_context: int, depth_fraction: float,
 
 
 def run_case(model: str, gpus: list[int], parallel: int, slot_context: int,
-             depth_fraction: float, max_tokens: int, extra_args: str, run_id: str) -> dict:
+             depth_fraction: float, max_tokens: int, extra_args: str, run_id: str, profile: str = "default") -> dict:
     total_context = parallel * slot_context
     owner = f"{run_id}-{parallel}x{slot_context}"[:64]
     row = {"parallel": parallel, "slot_context": slot_context,
            "total_context": total_context, "started_at": stamp()}
     args = ["load-model", model, "--gpus", ",".join(map(str, gpus)),
-            "--ctx", str(total_context), "--use", "benchmark", "--profile", "default",
+            "--ctx", str(total_context), "--use", "benchmark", "--profile", profile,
             "--args", " ".join(part for part in (f"--parallel {parallel}", extra_args) if part),
             "--wait", "forever", "--owner", owner, "--json"]
     try:
@@ -142,6 +142,9 @@ def run_case(model: str, gpus: list[int], parallel: int, slot_context: int,
             row["observed_slots"] = len(json.load(slots))
         except Exception as exc:
             row["slot_observation_error"] = f"{type(exc).__name__}: {exc}"
+            raise
+        if row["observed_slots"] != parallel:
+            raise RuntimeError("server slot count differs from requested parallelism")
         started = time.monotonic()
         with concurrent.futures.ThreadPoolExecutor(max_workers=parallel) as pool:
             replies = list(pool.map(
@@ -170,6 +173,7 @@ def run_case(model: str, gpus: list[int], parallel: int, slot_context: int,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model")
+    parser.add_argument("--profile", default="default", help="registered runtime profile")
     parser.add_argument("--gpus", type=parse_gpus, required=True)
     parser.add_argument("--case", type=parse_case, action="append", required=True,
                         help="repeatable PARALLELxSLOT_CONTEXT, for example 4x16384")
@@ -185,7 +189,11 @@ def main() -> int:
         parser.error("--depth-fraction must be between 0.1 and 0.9")
     if args.max_tokens < 1:
         parser.error("--max-tokens must be positive")
-    receipt = {"schema": "native-slot-capacity/1", "phase": args.phase,
+    if args.output.exists():
+        parser.error("use a new output path to preserve prior evidence")
+    if len({count for count, _ in args.case}) != len(args.case):
+        parser.error("use a separate receipt per context when repeating a slot count")
+    receipt = {"profile": args.profile, "schema": "native-slot-capacity/1", "phase": args.phase,
                "topology": "fixed-startup-native-slots", "model": args.model,
                "gpus": args.gpus, "run_id": args.run_id, "started_at": stamp(), "cases": []}
     receipt["settings"] = {"depth_fraction": args.depth_fraction, "max_tokens": args.max_tokens,
@@ -193,7 +201,7 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for parallel, slot_context in args.case:
         row = run_case(args.model, args.gpus, parallel, slot_context,
-                       args.depth_fraction, args.max_tokens, args.extra_args, args.run_id)
+                       args.depth_fraction, args.max_tokens, args.extra_args, args.run_id, args.profile)
         receipt["cases"].append(row)
         args.output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
         if row["status"] != "passed":

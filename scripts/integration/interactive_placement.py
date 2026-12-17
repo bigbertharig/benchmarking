@@ -104,7 +104,7 @@ def run(args):
     require(snapshot['schema'] == 'gpu-rig-model-library/2' and snapshot['source_sha256'] ==
             digest(canonical({k: v for k, v in snapshot.items() if k != 'source_sha256'})),
             'unverified model library')
-    config = snapshot['resolved_profiles'][args.model]['interactive']
+    config = snapshot['resolved_profiles'][args.model][args.profile]
     runtime = config['runtime']
     ctx = args.ctx if args.ctx is not None else runtime['ctx_size']
     require(ctx > 0 and runtime.get('parallel', 1) == 1, 'requires a single interactive slot')
@@ -115,7 +115,7 @@ def run(args):
         require(pin['identity_stable'] is True and pin['device_uid']
                 and 'cuda' in pin['runtime_backends'], 'unverified CUDA device')
     args.output.mkdir(parents=True, exist_ok=False)
-    receipt = dict(schema='placement-trials/1', model=args.model, profile='interactive',
+    receipt = dict(schema='placement-trials/1', model=args.model, profile=args.profile,
                    workload='interactive', comparison_id=args.comparison_id,
                    gguf=Path(config['gguf_path']).name, profile_sha256=digest(canonical(config)),
                    runtime_image=snapshot['registry']['runtime_image'],
@@ -130,12 +130,12 @@ def run(args):
         print(f'GPU {gpu}, trial owner {owner}', flush=True)
         try:
             result = cli('load-model', args.model, '--gpus', str(gpu), '--use', 'chat',
-                         '--profile', 'interactive', '--ctx', str(ctx), '--owner', owner, '--json')
+                         '--profile', args.profile, '--ctx', str(ctx), '--owner', owner, '--json')
             fit = result['estimate']
             require(result['state'] == 'ready' and result['gpus'] == [gpu]
                     and result['ctx'] == ctx and result['model'] == args.model
                     and result.get('tensor_split') is None and fit.get('placement', 'gpu') == 'gpu'
-                    and fit['parallel'] == 1 and fit['ubatch'] == receipt['ubatch']
+                    and fit['registry_profile'] == args.profile and fit['parallel'] == 1 and fit['ubatch'] == receipt['ubatch']
                     and fit['source_sha256'] == snapshot['source_sha256'], 'unexpected load')
             rows = on_rig(args.rig_host, dict(
                 gpu=gpu, generation=scan['generation'], lease=result['lease'], port=result['port'],
@@ -165,6 +165,7 @@ def main():
     parser.add_argument('--library', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True, help='New experiment directory')
     parser.add_argument('--model', required=True)
+    parser.add_argument('--profile', default='interactive', help='registered single-slot profile')
     parser.add_argument('--comparison-id', required=True)
     parser.add_argument('--ctx', type=int)
     parser.add_argument('--gpus', nargs='+', required=True, type=int)

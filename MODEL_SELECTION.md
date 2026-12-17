@@ -1,5 +1,8 @@
 # Select a model
 
+Use the [model qualification guide](MODEL_QUALIFICATION.md) to check
+what is already tested, choose a missing test and verify the consumer update.
+
 This is the current entry point for model choice. Model facts and decisions live in JSON, not in this guide.
 
 | Question | Source |
