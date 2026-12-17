@@ -13,8 +13,10 @@ another campaign. For example, use
 `python3 scripts/active/qualification.py report --agents 6 --context-tokens 16384`
 to find missing code-analysis scores and fixed-slot capacity results.
 
-[Onboard a model](NEW_MODEL_INTEGRATION.md) through Phase 8. **Phase R
-(Ready)** publishes the baseline to the model library. You can stop here.
+[Gate 8](NEW_MODEL_INTEGRATION.md#gate-8-library-update) verifies depth
+and publishes the baseline. **Passing Gate 8 completes onboarding.**
+The model is now in Phase 9, ready for basic work and advanced testing.
+No advanced test is required.
 
 Choose any optional path in any order. Each ends with its own
 [library update](MODEL_QUALIFICATION.md#publish-and-verify). Use
@@ -74,7 +76,7 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 |---|---|
 | [EXTERNAL_REPOS.md](EXTERNAL_REPOS.md) | outside runtimes and source projects, local revisions, and update checks |
 | [MODEL_LOADING_AND_CHAT_PLACEMENT.md](MODEL_LOADING_AND_CHAT_PLACEMENT.md) | GPU/RAM/storage model placement, independent chat state, measured layouts, and promotion to Manager |
-| [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | Ready baseline and independent Phase 9 paths with library updates |
+| [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | Gate 8 baseline and independent Phase 9 paths with library updates |
 | [MODEL_SELECTION.md](MODEL_SELECTION.md) | current selection entry point and source map |
 | [results/MODEL_BENCHMARK_REFERENCE.md](results/MODEL_BENCHMARK_REFERENCE.md) | every model's scores (generated from the records) |
 | [docker/README.md](docker/README.md) | the main evaluation suites; each `docker/bench-*/` has its README and run history |

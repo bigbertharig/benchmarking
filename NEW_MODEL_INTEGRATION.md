@@ -39,9 +39,10 @@ versus parallel execution.
    `in_progress` model may run diagnostic `smoke` blocks; `provisional`,
    `validated`, and `full` blocks require `ready_for_benchmark`. A blocked
    model cannot enter a campaign request.
-3. After Phase 8, [Phase R — Ready](#phase-r--ready) publishes the
-   baseline one-chat recipe, limits and deployment decision. A model can
-   finish onboarding here.
+3. [Close Gate 8](#gate-8-library-update) by publishing and verifying the
+   one-chat profile, tested limits and deployment decision. Onboarding is
+   complete. The model is now in Phase 9, ready for basic work and advanced
+   testing within those limits.
 4. Choose zero or more independent paths in any order. Each ends with its
    own **Library update**. Publish the reviewed result before closing that
    path. A later run can add another capability without repeating onboarding.
@@ -57,8 +58,9 @@ reuse this request shape and the existing runner rather than create another
 scheduler. The detailed phases below remain the evidence procedures for each
 stage, not a fixed requirement to run every experiment on every model.
 
-**Research gate → 0–8 → R (Ready) → baseline library update.**
-From Ready, choose only the work the model needs. For instance, a model
+**Research gate → 0–8 (including baseline publication) → 9 (ready for basic work and advanced testing).**
+
+In Phase 9, choose only the work the model needs. For instance, a model
 intended for repository review can take 9D first and 9B later if several
 agents will share it. Either result is publishable on its own.
 
@@ -95,7 +97,7 @@ model-free work-class costs. Put its receipt path and the initial fit reasoning
 in the research record's `fit_estimate` for a new candidate when relevant.
 The survey is a per-rig starting point, not another model gate. The research gate still
 decides whether to trial a specific model; Phase 1 `rigctl fit`, Phase 2 real
-context loads, and Phase R establish its actual loading recipe. Existing
+context loads, and Gate 8 establish its actual loading recipe. Existing
 models do not need to repeat research or import merely because a new rig scan
 was run. Use the existing managed placement experiments for complex models.
 
@@ -116,8 +118,8 @@ was run. Use the existing managed placement experiments for complex models.
 | 5 | Runtime characterization | the lane (`runtime_char.py`) | a `results/runtime_experiments/` record |
 | 6 | Chat readiness | `chat_readiness.py` | review 20 turns, missing answers and open responses |
 | 7 | Settings experiments (optional) | operator's choice after reading Phase 6: compare chat or structured settings | each Phase 6 problem tried against the options that could fix it |
-| 8 | Depth check | `capacity_run.py` at the validated compact and ceiling contexts | 10%/90% final-answer recall and speed recorded; deep-context claims only after a passing result |
-| R (Ready) | Publish baseline | [Ready checklist](#phase-r--ready) | One-chat profile, limits and status published and verified. Onboarding can end here. |
+| 8 | Verify depth and publish the baseline | `capacity_run.py` and [library update](#gate-8-library-update) | Record 10% and 90% recall, speed and limits. Verify the published profile and status. Onboarding ends here. |
+| 9 | Ready for basic work and advanced testing | Use the published profile within its tested limits | No further test is required for basic use. Choose any relevant paths below. |
 | 9A (optional) | Public benchmarks | Managed campaign | Library update with scored results, scope and method |
 | 9B (optional) | Multi-chat capacity | Native slots or dynamic workers | Library update with verified configurations, depth and limits |
 | 9C (optional) | Advanced loading and tuning | Matched runtime and placement trials | Library update with reviewed profile, placement or research findings |
@@ -126,10 +128,8 @@ was run. Use the existing managed placement experiments for complex models.
 For simple llama.cpp models, Phases 2-5 and 8 establish the loading and context decision without
 extra placement experiments. For complex MoE, offload, split-runtime or multi-chat recipes, use
 `LANE_STOP_AFTER=5` or managed experiments to find a useful load. The Phase 6 smoke may help diagnose
-settings before the loading decision is finalized; Phase R establishes baseline
-one-chat loading readiness. Do not infer that one quant or runtime validates
-another. Phase 2 sizes context before the lane, Phase 7 is a separate settings
-decision, and Phase 8 checks depth before Phase R. Each optional path starts from the published baseline.
+settings. Phase 2 sizes context, Phase 7 can refine settings and Gate 8
+publishes the tested baseline for this exact quant and runtime.
 The manager checks fit and picks context and split for the requested cards.
 
 For a recipe that uses a new runtime, quant, or placement, check its loading record before a full
@@ -137,9 +137,9 @@ campaign: `python3 scripts/active/model_loading_status.py '<model-id>' --check-r
 An absent field on a historical model means its loading evidence has not yet been summarized; it does
 not invalidate existing benchmark receipts. Add the summary when that model is next reviewed.
 
-**Reading older records.** Earlier playbooks used R for pre-download
-research and L for loading readiness. Older finalization entries refer to
-work now included in Ready and each branch update. Keep historical receipts,
+**Reading older records.** Older entries use letters for research and
+loading readiness. Today's research gate precedes Phase 0. Gate 8 includes
+the baseline library update. Keep historical receipts,
 run IDs and helper filenames intact. New lane commands use
 `LANE_START_AT=7` and `LANE_STOP_AFTER=5`. The older values `4.5` and `3`
 remain accepted aliases for existing automation.
@@ -455,29 +455,37 @@ receipt. A failed 10% probe is corrected before spending time on 90%; a 90% fail
 
 The fit/load bounds and the 10%/90% checks answer different questions. Passing Phase 2 says the model
 fits in memory; passing Phase 8 says it can use that context for retrieval. Summarize the usable
-context in `loading_stage` at Phase R. If deep recall fails, record the lower tested context that works;
+context in `loading_stage` before closing Gate 8. If deep recall fails, record the lower tested context that works;
 Phase 9 branches may still run there. Do not publish an untested ceiling as the usable context limit.
 
-## Phase R — Ready
+### Gate 8 library update
 
-**Library update for the basic model.** Do this immediately after Phase 8,
-even when no Phase 9 work is planned.
+The depth test and library update form one gate. A passing probe alone
+does not complete onboarding.
 
 1. Review the exact quant, working profile, real load and answer, measured
    speed, context limit and known depth limitations. Follow the
    [loading gate](MODEL_LOADING_GATE.md). If blocked, record the blocker
-   and keep the model out of Ready.
+   and leave Gate 8 open.
 2. Record the baseline in `model_registry.json`. Set
    `loading_stage.state` to `ready_for_benchmark` only when supported.
    Update profile notes, tuning status and date as applicable. Review
-   deployment status separately. An eligible model can become active here.
-   A candidate can stay available for explicit testing without an offer.
+   deployment status here. For routine work, confirm the model is active
+   and no longer in testing. A candidate may be loadable for explicit
+   trials without completing Gate 8 for basic work.
 3. Complete the [integration entry](#integration-entry-template) with run
    IDs, evidence, chosen settings and limits. Keep optional role assignments
    in Orchestration's `model_policy.json`.
 4. Run the [library update](MODEL_QUALIFICATION.md#publish-and-verify),
    including the readiness check. Record the verified export digest.
    The baseline is complete when consumers have the reviewed revision.
+
+## Phase 9
+
+**Passing Gate 8 means onboarding is done.** The model is ready for basic
+work and advanced testing. There is no entry task or separate sign-off.
+Use the baseline as published, or choose any of 9A–9D in any order.
+Each path ends with its own library update. Skipping all four is valid.
 
 ## Phase 9A public benchmarks
 
@@ -568,7 +576,7 @@ leaves the other unverified.
 
 A split load that adds a worker card to reach the trained context ceiling is not evidence for multiple
 independent chats. For a model intended to serve several chats from one weight load, complete this hardware
-check after Phase R and before making a multi-chat offer:
+check after Gate 8 and before making a multi-chat offer:
 
 1. Measure the largest useful single-card parent context and its speed with all weights on the parent.
 2. Choose a target chat context on the smallest intended worker card (for example 6 GB, then
@@ -618,7 +626,7 @@ scope. A failed larger case leaves smaller verified configurations intact.
 
 ## Phase 9C: Advanced loading research
 
-Once Phase R is ready, use separate managed cases for Strata, additional split
+In Phase 9, use separate managed cases for Strata, additional split
 loads, CPU/RAM/NVMe placement, or a different
 quant. The registry loading_stage.context_limit is the tested baseline admission
 ceiling, not the GGUF trained limit or a prediction for every card group. The
@@ -841,7 +849,7 @@ Cards: <group> | GGUF: <file> (<size>, SHA-256 checked) | Source: <url>
 - Phase 6 smoke: <key scores>; suggestions: <SUGGEST lines or NOTHING TO FIX>
 - Phase 7: <experiments and results, or none>; chosen: <settings>
 - Phase 8: 10%/90% depth checks at validated bounds <pass or known limit>
-- Phase R — Ready: <profile, quant, working context, limit, status, receipt, verified export digest>
+  - Gate 8 library update: <profile, quant, working context, limit, status, receipt, verified export digest>
 - Optional path, one line per run: <9A/9B/9C/9D, result, evidence, library change or no-change reason, verified digest>
 
 - Known limits: <...>

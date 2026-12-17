@@ -1,17 +1,24 @@
-# Phase R — Ready
+# Gate 8 loading and readiness record
 
 Use [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) for follow-up comparisons at supported sizes. The minimum load
 test still targets the actual intended profile. Do not round a verified
 hardware ceiling up to a ladder value or require a deep sweep for readiness.
 
-Phase R records whether we found a workable way to load an **exact model quant** and what context it can use before the full benchmark campaign. It summarizes the context-fit and depth work from Phases 2 and 8 in [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md). Review the Phase 6 conversation checks, any Phase 7 settings comparison and the final answers from Phase 8. Record limitations separately from the load result. A successful load alone says nothing about conversational quality. The registry's `status` remains the deployment decision; `loading_stage.state` only describes loading readiness. A model can be `candidate` and `ready_for_benchmark` at the same time.
+Gate 8 finishes onboarding for an exact model and quant. Review the Phase 2
+fit, Phase 6 conversation checks, any Phase 7 settings comparisons and
+Phase 8 final answers. Record the one-chat recipe, speed and verified
+context limits. A larger configured window alone cannot prove retrieval.
 
 ## Baseline library update
 
-After Phase 8, use the [Ready checklist](NEW_MODEL_INTEGRATION.md#phase-r--ready)
-to publish and verify the basic one-chat configuration. This completes
-onboarding. Each optional Phase 9 path publishes its own results at the
-end of that path. A later experiment cannot silently replace the baseline.
+Complete the [Gate 8 library update](NEW_MODEL_INTEGRATION.md#gate-8-library-update)
+as part of the gate. Passing it puts the model in Phase 9, ready for basic
+work and advanced testing. All four advanced paths are optional.
+
+The registry tracks loading and deployment separately. A candidate with
+`loading_stage.state=ready_for_benchmark` can run explicit tests. That
+field alone does not establish Gate 8 completion or permit routine work.
+Check active status, testing restrictions and the verified export too.
 
 ## What to record
 
