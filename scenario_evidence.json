@@ -175,6 +175,17 @@
       "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
       "runtime_image": "llama-runtime:b12977",
       "profile_sha256": "846673911b739f46ceace1875ba914c71876743f490c7c2c1759c81fff53e3f7"
+    },
+    {
+      "kind": "native",
+      "model": "qwen4:35b-a3b",
+      "id": "speed64_q4split",
+      "path": "speed64_20261217/q4recall.json",
+      "sha256": "f5b5b6b698acabe13b260532b2ab71c0fe180223ac8c3d6ae2277fc375ce09d3",
+      "profile": "default",
+      "gpu_name": null,
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "fe8cead518c9edf6858fd45d4e9f92758de3a1dbbdb311f1f2e43860f0ddd97b"
     }
   ]
 }

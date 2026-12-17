@@ -1,0 +1,140 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "inkling-2:mini",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-3cce8e01093241d7",
+  "samples": [
+    {
+      "trial": 0,
+      "wall_s": 103.54804427799536,
+      "prompt_sha256": "c0ffb7ac495ce4b8f7b77ac376441041f255b8f6ddb81ce22082b8ad085c5d11",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 75137.0,
+      "predicted_n": 2048,
+      "predicted_ms": 28381.205
+    },
+    {
+      "trial": 1,
+      "wall_s": 103.27043018001132,
+      "prompt_sha256": "7741fb34acfa50ad313b7791c5358ea432e9236b478f94e296685da295ef5a00",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 74798.512,
+      "predicted_n": 2048,
+      "predicted_ms": 28447.014
+    }
+  ],
+  "started": 1797539629.9352942,
+  "gpus": [
+    0
+  ],
+  "load": {
+    "profile": "inkling-2-mini-g0",
+    "model": "inkling-2:mini",
+    "state": "ready",
+    "port": 11434,
+    "gpus": [
+      0
+    ],
+    "lease": "benchmarks-6afb7ac9518d43c19d096f3e604adad0",
+    "ctx": 65536,
+    "tensor_split": null,
+    "estimate": {
+      "model": "inkling-2:mini",
+      "arch": "inkling2_loop",
+      "gpus": [
+        0
+      ],
+      "n_ctx_train": 1048576,
+      "weights_mb": 15360,
+      "host_mb": 469,
+      "margin_mb": 512,
+      "parallel": 1,
+      "notes": [
+        "sliding window 1024 on 20 layers",
+        "loop: 24 physical layers, 48 cache slots"
+      ],
+      "compute_basis": "measured (7 loads, 1 card)",
+      "overhead_mb": [
+        573
+      ],
+      "fits": true,
+      "ctx": 65536,
+      "ctx_limit": "requested",
+      "per_slot_ctx": 65536,
+      "tensor_split": null,
+      "cards": [
+        {
+          "gpu": 0,
+          "total_mb": 24564,
+          "free_mb": 24094,
+          "layers": 48,
+          "weights_mb": 15360,
+          "kv_mb": 1173,
+          "compute_mb": 490,
+          "projected_mb": 17596,
+          "headroom_mb": 6498
+        }
+      ],
+      "reason": "fits: inkling-2:mini on GPU [0] at ctx 65536 (limited by requested)",
+      "ubatch": 128,
+      "context_mode": "working",
+      "context_bounds": {
+        "min": 8192,
+        "working": 16384,
+        "max": 349440,
+        "max_basis": "loading_stage.context_limit"
+      },
+      "runtime_backend": "cuda",
+      "registry_profile": "default",
+      "status": "active",
+      "use": "benchmark",
+      "gguf_path": "/mnt/shared/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf",
+      "placement_policy": "smallest_fit",
+      "source_sha256": "85a642f2f65856986485c5aacfb75a3592ebf05b22364f4119d73a2f48281020"
+    },
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 49,
+      "layers": 49,
+      "cards": [
+        {
+          "gpu": 0,
+          "model_mb": 15360,
+          "kv_mb": 1194,
+          "compute_mb": 341,
+          "total_mb": 16896
+        }
+      ],
+      "host_mb": 520,
+      "projection": []
+    }
+  },
+  "load_s": 53.03608202934265,
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti"
+  ],
+  "cleanup": {
+    "owner": "speed64-3cce8e01093241d7",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [
+      "inkling-2-mini-g0"
+    ],
+    "leases_released": [
+      "benchmarks-6afb7ac9518d43c19d096f3e604adad0"
+    ],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797539892.5509906
+}

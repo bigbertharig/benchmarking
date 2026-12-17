@@ -1,0 +1,218 @@
+{
+  "profile": "default",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "qwen4:35b-a3b",
+  "gpus": [
+    0,
+    3
+  ],
+  "run_id": "speed64-recall",
+  "started_at": "2026-12-17T20:54:46+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 65536,
+      "total_context": 131072,
+      "started_at": "2026-12-17T20:54:46+00:00",
+      "load_seconds": 33.972,
+      "load_response": {
+        "profile": "qwen4-35b-a3b-g0-3",
+        "model": "qwen4:35b-a3b",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0,
+          3
+        ],
+        "lease": "benchmarks-0cece79c70a847f7aa4d3aeb7814ef89",
+        "ctx": 131072,
+        "tensor_split": "32,9",
+        "estimate": {
+          "model": "qwen4:35b-a3b",
+          "arch": "qwen4exp",
+          "gpus": [
+            0,
+            3
+          ],
+          "n_ctx_train": 1048576,
+          "weights_mb": 20620,
+          "host_mb": 273,
+          "margin_mb": 512,
+          "parallel": 2,
+          "notes": [
+            "hybrid: full attention every 4 layers",
+            "indexer key cache 128 values per KV head on attention layers"
+          ],
+          "compute_basis": "measured (4 loads, 2 cards)",
+          "overhead_mb": [
+            573,
+            150
+          ],
+          "fits": true,
+          "ctx": 131072,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 65536,
+          "tensor_split": "32,9",
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24094,
+              "layers": 32,
+              "weights_mb": 16040,
+              "kv_mb": 1460,
+              "compute_mb": 513,
+              "projected_mb": 18587,
+              "headroom_mb": 5507
+            },
+            {
+              "gpu": 3,
+              "total_mb": 8192,
+              "free_mb": 8102,
+              "layers": 8,
+              "weights_mb": 4580,
+              "kv_mb": 365,
+              "compute_mb": 513,
+              "projected_mb": 5609,
+              "headroom_mb": 2493
+            }
+          ],
+          "reason": "fits: qwen4:35b-a3b on GPU [0, 3] at ctx 131072 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 16384,
+            "max": 188416,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "active",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "85a642f2f65856986485c5aacfb75a3592ebf05b22364f4119d73a2f48281020"
+        },
+        "measured": {
+          "n_ctx": 131072,
+          "offloaded": 41,
+          "layers": 41,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 16040,
+              "kv_mb": 1360,
+              "compute_mb": 344,
+              "total_mb": 17744
+            },
+            {
+              "gpu": 3,
+              "model_mb": 4588,
+              "kv_mb": 340,
+              "compute_mb": 359,
+              "total_mb": 5288
+            }
+          ],
+          "host_mb": 13751,
+          "projection": [
+            {
+              "gpu": 0,
+              "total_mb": 24112,
+              "projected_mb": 17849,
+              "free_mb": 5974
+            },
+            {
+              "gpu": 3,
+              "total_mb": 8107,
+              "projected_mb": 5313,
+              "free_mb": 2701
+            }
+          ]
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 18195,
+          "free_mib": 5918
+        },
+        "3": {
+          "total_mib": 8192,
+          "used_mib": 5422,
+          "free_mib": 2686
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 115.417,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00QICXE",
+          "answer": "SLOT00QICXE",
+          "label_ok": true,
+          "prompt_tokens": 56550,
+          "completion_tokens": 8,
+          "wall_seconds": 115.374,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 963.464243277805,
+          "generation_tokens_per_second": 37.858711289467706
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01YSDMM",
+          "answer": "SLOT01YSDMM",
+          "label_ok": true,
+          "prompt_tokens": 56550,
+          "completion_tokens": 8,
+          "wall_seconds": 58.524,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 982.589794632999,
+          "generation_tokens_per_second": 7.399569345064117
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 18245,
+          "free_mib": 5868
+        },
+        "3": {
+          "total_mib": 8192,
+          "used_mib": 5444,
+          "free_mib": 2664
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "speed64-recall-2x65536",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "qwen4-35b-a3b-g0-3"
+          ],
+          "leases_released": [
+            "benchmarks-0cece79c70a847f7aa4d3aeb7814ef89"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-17T20:57:18+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.9,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-17T20:57:18+00:00",
+  "status": "passed"
+}

@@ -164,3 +164,99 @@ A qualified row applies to the recorded settings only. The importer must
 never interpret evidence identifiers as commands. A changed source or
 profile requires review before republishing. To retire a receipt, remove
 its pin and rebuild the export while retaining the historical evidence.
+
+## Runtime metrics for a fixed workload
+
+Keep task quality, usable capacity and placement speed independent. The
+optional `summary.models[].runtime_metrics` array carries one observation
+per reviewed receipt. Match the model, profile, runtime image, workload,
+window, slot count, ordered GPU types, planned layer counts and microbatch.
+Rows retain a receipt SHA-256. A missing row means unmeasured. Do not
+average across placements, use the fastest result for every placement,
+grant capacity based on speed or use historical GPU names as live routes.
+
+The first comparison is `window-64k-fixed` in
+[the workload catalog](docs/examples/context_workloads.json). Use one
+resident slot of 65,536 positions, exactly 63,488 input tokens and 2,048
+forced output tokens per repetition. The runner sends raw token IDs, uses
+temperature zero, disables prompt reuse and ignores EOS. This isolates
+long-context execution. It measures neither answer quality nor a realistic
+chat response length. Different tokenizers can encode different amounts
+of text in the same number of tokens.
+
+- `decode_tps` divides all generated tokens by summed server decode seconds.
+- `prefill_tps` divides all prompt tokens by summed prompt processing seconds.
+- `end_to_end_tps` divides generated tokens by summed client request seconds,
+  including prefill. `request_s` is mean request time. `load_s` is separate.
+- `boundary_flags` counts server truncation flags. An exact full-window stop
+  is accepted only when both measured token counts exactly match the control.
+  Short samples, reused prompt lengths, stale profiles, partial offload and
+  failed cleanup cannot supply this comparison.
+
+On the rig, use a fresh output path for each deployment. For example,
+
+```sh
+python3 scripts/integration/throughput_run.py qwen4:35b-a3b \
+  results/runtime_experiments/example64/solo.json --gpus 0 --repeats 2
+python3 scripts/integration/throughput_run.py qwen4:35b-a3b \
+  results/runtime_experiments/example64/split.json --gpus 0,3 --repeats 2
+```
+
+Check current device identities before selecting indices. Review the
+receipt, actual offload, ordered devices, input hashes and release. Copy
+the files to the authoritative checkout. Run
+`python3 scripts/active/runtime_metrics.py example64/solo.json example64/split.json`
+against the exact published source used for the run. Merge the reviewed
+pins into `runtime_metrics.json`, preserving existing observations. Use
+`python3 scripts/active/runtime_metrics.py --report` to review measurements.
+Publish and sync consumers as in [qualification](MODEL_QUALIFICATION.md#publish-and-verify).
+
+Orchestration receives the model summary and owns live placement. Gateway
+and Harness import compact historical measurements. These results do not
+change routing preferences. Compare quality under the same weights, cache
+precision, template, sampling, tools and effective budgets. Recheck quality
+when changing those or encountering a numerical divergence, timeout or
+truncated answer. Benchmark multi-chat throughput separately using elapsed
+wall time for the entire concurrent batch.
+
+## Relative placement estimates
+
+`summary.placement_curves` contains advisory decode ratios, hashes of the
+reference receipts and the source labels. It travels in the Orchestration
+catalog's summary. It never grants a slot, overrides a fit or replaces a
+measured placement. A forecast is useful for selecting the next experiment.
+Use a matching direct observation in preference to this approximation.
+
+Run `python3 scripts/active/placement_curves.py moe 85.76` or substitute
+`dense` and the model's measured solo decode rate.
+For an existing measurement run
+`python3 scripts/active/placement_curves.py --model qwen4:35b-a3b`.
+Use `--profile` for ambiguous baselines and `--json` for automation.
+Measured controls are listed independently from estimates. See the
+[64K results](results/runtime_experiments/speed64_20261217/README.md).
+
+These are two reference series for sequential GPU layer offload on this
+rig. Divide the reference model's split speed by its own solo speed.
+For counts between measured points, linearly interpolate seconds per
+token and invert. The slow-only endpoint uses its own paired measurement.
+The input is a single-stream solo rate at the desired occupied depth.
+Never pool speeds from multiple placements to get the baseline.
+
+The MoE reference uses Qwen3.6 35B-A3B with 68,145–68,146 occupied prompt
+tokens and 160 generated tokens in October. Counts 0, 1, 3 and 5 use a
+131,072 window. The five-1060-only endpoint used an 89,344 window. The
+dense reference uses the August Qwen3.6 27B 13-token prompt and 128-token
+generation at 8K for 0, 1, 2 and 5 extra cards. Its slow-only endpoint
+uses Qwen3.5 4B at 30,384 input tokens on both layouts. This dense proxy
+has particularly weak depth coverage. Differences between these series
+cannot be attributed solely to architecture.
+
+The reference splits use GTX 1060s. A 1070, different layer share, output
+head placement, PCIe link, batch, KV precision, context or runtime build
+can shift the result. For example, the [corrected 27B comparison](results/runtime_experiments/qwen27_1070_split_20261112_uuid_long/README.md)
+found a 21% decode advantage for the 1070 over the 1060 at the same split.
+The CLI shows a separate one-1070 proxy based on that pair. It is a
+transfer estimate with no correction for different layer shares. Keep it
+out of the 1060 curve and mixed multi-card estimates. Never use this curve for
+dynamic KV workers, expert-only placement, tensor parallelism, CPU offload
+or concurrent streams. Distinguish loading, prompt evaluation and decode.

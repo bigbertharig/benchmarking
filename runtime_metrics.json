@@ -1,0 +1,53 @@
+{
+  "schema": "reviewed-runtime-metrics/1",
+  "receipts": [
+    {
+      "path": "speed64_20261217/q4.json",
+      "sha256": "35c8925b7e25f0890b85924d5f901e0754a00f4b000f8b7057d5209b2c008148",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "fe8cead518c9edf6858fd45d4e9f92758de3a1dbbdb311f1f2e43860f0ddd97b"
+    },
+    {
+      "path": "speed64_20261217/q4split.json",
+      "sha256": "47d0d31251f3f808cc15f7e4bcc21355439af23162b20ef69dabf57804fc4c6c",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "fe8cead518c9edf6858fd45d4e9f92758de3a1dbbdb311f1f2e43860f0ddd97b"
+    },
+    {
+      "path": "speed64_20261217/q38.json",
+      "sha256": "531ca5ef9450a6cea7c211e33e70d729587155bf2b7276936f3c6c97dfb9ceae",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "157f53a834ea515aa7ef168d8dfa0106034a822186cdb9e5907aee43ec6bb6fc"
+    },
+    {
+      "path": "speed64_20261217/ink.json",
+      "sha256": "c29f7f54d90e1681d442f40fed067c7167ca9f0106c06056dee6ce6f578940b3",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "846673911b739f46ceace1875ba914c71876743f490c7c2c1759c81fff53e3f7"
+    },
+    {
+      "path": "speed64_20261217/q36.json",
+      "sha256": "b49fdd52a4cabe290c12594755983a31d483e89e58333a0c6829960079a8e267",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+    },
+    {
+      "path": "speed64_20261217/gemma26.json",
+      "sha256": "403181922f7074a5bf312e382fa92d1944d78decbd3f844a40ed4752cef9a1b5",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "7e49a795a21350c35d2c6845e8770aac9dfcf98765531cbd03a443e78b09d88f"
+    },
+    {
+      "path": "speed64_20261217/gemma12.json",
+      "sha256": "20ab5d58ef77eb555caddd28417ebf908c6a57b19fd97a850dfac572d6d62dec",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "ee4cc387346ea6cf88532982a6d729050de2e03ea1b10b03656cf2b7fc0922a2"
+    },
+    {
+      "path": "speed64_20261217/gemma12split.json",
+      "sha256": "9356042153dd50ed52fa517046afab9869266436fd852ebf874297b851317832",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "ee4cc387346ea6cf88532982a6d729050de2e03ea1b10b03656cf2b7fc0922a2"
+    }
+  ]
+}
