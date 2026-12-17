@@ -106,3 +106,31 @@ binding, sample count, minimum, median and maximum complete request time,
 quality gates, source receipt digest and evidence path. Orchestration owns
 the live fit, eligibility checks and decision. The trial has no executable
 command and conveys no allocation authority.
+
+### Review boundary
+
+Version 1 uses UTF-8 JSON with exactly the fields above. Duplicate keys,
+unknown fields, linked manifests and non-finite numbers fail validation.
+For example, a reviewer withdraws approval by removing a receipt entry.
+Adding a disabled flag rejects the manifest. Each path has one campaign
+directory and one JSON filename under `results/runtime_experiments/`.
+Use ASCII letters, numbers, underscores and hyphens, with periods allowed
+after the first character. Every device UID must be a lowercase SHA-256
+digest with the `sha256:` prefix. The exporter rejects raw device IDs.
+The checksum detects changes to a pinned file. Authority to edit the
+review manifest still belongs to repository maintainers.
+
+### December 17 placement review
+
+The December 6–12 [historical review](reports/PLACEMENT_AND_CHAT_CONTROL_2026-12-06_12.md)
+and 23 dated experiment directories from December 6–17 yielded one eligible
+whole-model comparison, [Qwen2.5-Coder 7B](results/runtime_experiments/interactive_placement_20261217/README.md).
+Keep the following evidence with the decisions it measures.
+
+| Record | Supported decision | Limit on use |
+|---|---|---|
+| [Qwen4 fixed slots](results/runtime_experiments/native_chat_churn_20261217/README.md) and [deep prompts](results/runtime_experiments/context_tiers_20261217/README.md) | Four concurrent preallocated 16K slots on one 3090 Ti passed isolation and reuse checks. | One weight layout. Check current memory, slot ownership and backend before admission. |
+| [Qwen4 independent contexts](results/runtime_experiments/resident_churn_20261217/README.md) | Prefer local context execution for the short alphabet probe. | The 1060 failed the Fibonacci parity check in all three comparisons. Host tests measured active attention with fixed weights. |
+| [Ripple, Inkling and K2](results/runtime_experiments/phase9bc_20261215/README.md) | Retain batch 128 on the measured Inkling and K2 shapes. Inkling recall required the 512-token allowance. Ripple's four-card split improved deep recall latency. | Ripple has two depths, one run per depth and divergent shallow output lengths of 7 and 80 tokens. Neither layout meets the three-request parity gate. |
+| [Mixed placements](results/runtime_experiments/mixed_workers_20261213/README.md) | Preserve physical order, verify offload, and distinguish single and paired throughput. | Host layers changed within each pair. Combined throughput and single-stream decode use different timing boundaries. |
+| [Parallel groups](results/runtime_experiments/gpu_overlap_20261213/README.md) and [replay](results/runtime_experiments/gpu_replay_20261213/README.md) | Independent warm groups benefited from concurrent dispatch. | Model placements remained fixed across serial and concurrent runs. |

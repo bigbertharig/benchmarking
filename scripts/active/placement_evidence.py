@@ -25,11 +25,33 @@ def hex_digest(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
+def strict_json(data):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, "duplicate JSON property")
+            result[key] = value
+        return result
+
+    def invalid_number(_):
+        raise ValueError("placement evidence: non-finite JSON number")
+
+    try:
+        return json.loads(data.decode("utf-8"), object_pairs_hook=unique,
+                          parse_constant=invalid_number)
+    except RecursionError as exc:
+        raise ValueError("placement evidence: nested JSON exceeds parser limit") from exc
+
+
+def fields(value, names, label):
+    require(isinstance(value, dict) and value.keys() == set(names.split()),
+            f"invalid {label} fields")
+
+
 def receipt_path(root, name):
-    prefix = "results/runtime_experiments/"
-    require(isinstance(name, str) and name.startswith(prefix)
-            and name.endswith(".json") and Path(name).as_posix() == name
-            and ".." not in Path(name).parts, "expected a relative experiment JSON path")
+    require(isinstance(name, str) and re.fullmatch(
+        r"results/runtime_experiments/[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*[.]json",
+        name), "expected a relative experiment JSON path")
     path = root / name
     require(path.resolve() == root.resolve() / name and path.is_file(),
             "receipt missing or linked outside experiment")
@@ -46,10 +68,14 @@ def qualify(root, name, registry, resolved, expected=None):
     fingerprint = digest(data)
     if expected is not None:
         require(expected == fingerprint, "receipt digest changed")
-    trial = json.loads(data)
-    require(isinstance(trial, dict) and trial.get("schema") == "placement-trials/1",
+    trial = strict_json(data)
+    fields(trial, "schema model profile profile_sha256 gguf runtime_image inventory_generation "
+           "workload comparison_id ctx ubatch parallel layouts", "trial")
+    require(trial["schema"] == "placement-trials/1",
             "expected placement-trials/1")
     model, profile = trial["model"], trial["profile"]
+    require(all(isinstance(trial[k], str) and trial[k] for k in (
+        "model", "profile", "gguf", "runtime_image", "inventory_generation")), "invalid identity")
     entry = registry["models"].get(model, {})
     require(entry.get("status") == "active" and not entry.get("in_testing"),
             "only active, non-testing models are eligible")
@@ -78,12 +104,12 @@ def qualify(root, name, registry, resolved, expected=None):
         "model", "profile", "gguf", "profile_sha256", "runtime_image", "inventory_generation",
         "workload", "comparison_id", "ctx", "ubatch", "parallel")}
     for layout in layouts:
+        fields(layout, "backend device_uids tensor_split samples", "layout")
         require(layout["backend"] in ("cuda", "vulkan", "cuda_vulkan", "metal"),
                 "unknown backend")
         uids, split = layout["device_uids"], layout["tensor_split"]
         require(isinstance(uids, list) and uids and all(
-            isinstance(uid, str) and re.fullmatch(r"[A-Za-z0-9_.-]+:[A-Za-z0-9_.:-]+", uid)
-            and not uid.startswith("legacy:") for uid in uids)
+            isinstance(uid, str) and re.fullmatch(r"sha256:[0-9a-f]{64}", uid) for uid in uids)
             and len(set(uids)) == len(uids), "invalid or duplicate physical device identity")
         require((len(uids) == 1 and split is None) or
                 (len(uids) > 1 and isinstance(split, str)
@@ -98,6 +124,7 @@ def qualify(root, name, registry, resolved, expected=None):
         require(isinstance(layout["samples"], list) and len(layout["samples"]) >= 3,
                 "need at least three samples per layout")
         for sample in layout["samples"]:
+            fields(sample, "input_sha256 output_sha256 elapsed_ms quality cleanup", "sample")
             key, value = sample["input_sha256"], sample["output_sha256"]
             require(hex_digest(key) and hex_digest(value) and key not in fingerprints,
                     "bad request or output digest, or repeated input")
@@ -125,14 +152,18 @@ def reviewed(root, registry, resolved):
     """Publish only explicitly pinned trials. No automatic experiment discovery."""
     require("placement_evidence" not in registry, "raw registry cannot bypass qualification")
     manifest = root / "placement_evidence.json"
+    require(not manifest.is_symlink(), "review manifest cannot be a link")
     if not manifest.exists():
         return []
-    document = json.loads(manifest.read_bytes())
+    require(manifest.is_file(), "expected a regular review manifest")
+    document = strict_json(manifest.read_bytes())
+    fields(document, "schema receipts", "review manifest")
     require(document.get("schema") == "placement-review/1"
             and isinstance(document.get("receipts"), list), "bad review manifest")
     rows = []
     seen = set()
     for pin in document["receipts"]:
+        fields(pin, "path sha256", "approval")
         require(hex_digest(pin["sha256"]), "expected reviewed receipt hash")
         group = qualify(root, pin["path"], registry, resolved, pin["sha256"])
         key = group[0]["comparison_id"]

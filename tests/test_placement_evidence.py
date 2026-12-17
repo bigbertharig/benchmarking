@@ -36,8 +36,8 @@ class PlacementTest(unittest.TestCase):
                                            quality=True, cleanup=True, elapsed_ms=scale*i)
                                       for i in (3, 1, 2)])
                         for devices, split, scale in [
-                            (['nvidia:GPU-test'], None, 1),
-                            (['nvidia:GPU-b', 'nvidia:GPU-c'], '20,14', 3)]]}
+                            (['sha256:' + 'a'*64], None, 1),
+                            (['sha256:' + 'b'*64, 'sha256:' + 'c'*64], '20,14', 3)]]}
         self.pin()
 
     def pin(self):
@@ -54,7 +54,7 @@ class PlacementTest(unittest.TestCase):
         a, b = self.read()
         self.assertEqual((a['best_ms'], a['median_ms'], a['worst_ms']), (1, 2, 3))
         self.assertEqual(b['median_ms'], 6)
-        self.assertEqual(b['device_uids'], ['nvidia:GPU-b', 'nvidia:GPU-c'])
+        self.assertEqual(b['device_uids'], ['sha256:' + 'b'*64, 'sha256:' + 'c'*64])
         self.assertEqual(a['source_receipt_sha256'], evidence.digest(self.path.read_bytes()))
         self.assertEqual(a['status'], 'validated')
 
@@ -93,7 +93,9 @@ class PlacementTest(unittest.TestCase):
         layouts = self.trial['layouts']
         for change in [dict(tensor_split='1,0'), dict(tensor_split='1'),
                        dict(device_uids=['legacy:2', 'nvidia:GPU-4']),
-                       dict(device_uids=['a:b', 'a:b']), layouts[0]]:
+                       dict(device_uids=['sha256:' + 'b'*64]*2),
+                       dict(device_uids=['nvidia:GPU-a', 'nvidia:GPU-b']),
+                       dict(device_uids=['sha256:ffff', 'sha256:aaaa']), layouts[0]]:
             with self.subTest(change=change), patch.dict(layouts[1], change):
                 self.pin()
                 with self.assertRaises(ValueError):
@@ -116,3 +118,44 @@ class PlacementTest(unittest.TestCase):
         self.assertEqual(digest, evidence.digest(exporter.canonical_bytes(artifact)))
         artifact['registry']['placement_evidence'][0]['median_ms'] += 1
         self.assertNotEqual(digest, evidence.digest(exporter.canonical_bytes(artifact)))
+
+    def test_ambiguous_or_disabled_approvals_are_never_published(self):
+        valid = self.manifest.read_text()
+        for doc in ['null', '{"schema":"placement-review/1","receipts":[null]}',
+                    valid.replace('{', '{"receipts":[],', 1),
+                    valid.replace('"path":', '"approved": false, "path":'),
+                    valid.replace('"schema":', '"active": false, "schema":')]:
+            with self.subTest(doc=doc):
+                self.manifest.write_text(doc)
+                with self.assertRaises(ValueError):
+                    self.read()
+
+    def test_linked_approvals_including_dangling_links_are_rejected(self):
+        other = self.root / 'other.json'
+        self.manifest.rename(other)
+        self.manifest.symlink_to(other)
+        with self.assertRaisesRegex(ValueError, 'link'):
+            self.read()
+        other.unlink()
+        with self.assertRaisesRegex(ValueError, 'link'):
+            self.read()
+
+    def test_unknown_or_conflicting_trial_fields_block_review(self):
+        first = self.trial['layouts'][0]
+        for obj in (self.trial, first, first['samples'][0]):
+            with patch.dict(obj, {'failed': True}):
+                self.pin()
+                with self.assertRaisesRegex(ValueError, 'fields'):
+                    self.read()
+        self.pin()
+        self.path.write_text(self.path.read_text().replace('"quality":', '"quality":false,"quality":', 1))
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            evidence.qualify(self.root, self.name, self.registry, self.resolved)
+
+    def test_nonportable_receipt_names_rejected_even_if_present(self):
+        for name in ('bad\\path.json', 'bad:stream.json', 'bad\npath.json', 'bad?.json'):
+            with self.subTest(name=name):
+                path = self.path.with_name(name)
+                path.write_bytes(self.path.read_bytes())
+                with self.assertRaisesRegex(ValueError, 'relative'):
+                    evidence.receipt_path(self.root, path.relative_to(self.root).as_posix())
