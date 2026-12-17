@@ -209,14 +209,17 @@ republish and sync both consumers. Retain the original records.
 
 ## Next tests to prioritize
 
-The [December 17 evidence](results/runtime_experiments/scenarios_20261217/README.md)
-gives a concrete order for closing gaps. Re-run the report before spending
-rig time.
+The [four finalists and two comparison models](results/runtime_experiments/ready17/README.md)
+have separate single-chat limits, fixed-slot results and grounded review scores.
+Re-run the report before spending rig time. For maximum capacity follow the
+[full-context and working-context ladders](NEW_MODEL_INTEGRATION.md#phase-9b-shared-weight-chat-capacity).
 
 | Existing observation | Next useful work |
 |---|---|
-| Qwen3.8 has 19/24 grounded answers and no qualifying single-GPU layout | Run a 9B ladder at the intended per-agent context. |
-| Qwen4 has 17/24 and four verified 16K slots | Recover the missing profile and model identity for the older eight-slot trial or repeat it with complete provenance. |
+| Qwen3.8 interactive passed six 16K slots | Check higher concurrency separately from the historical shared-worker layout. |
+| Qwen4 default passed eight 16K slots | Test deeper prompts with complete identity. Keep tools_thinking separate. |
+| Nemo passed two 8K slots across four GPUs | Retain as multi-GPU evidence. Test occupied depth separately on the historical expert placement. |
+| Ministral 3B missed exact labels at two 8K and two 4K slots | Check structured output and short deterministic tasks before scaling out. |
 | Inkling has 13/24 and eight 16K slots with 12,604 verified input tokens | Use the existing shape for a six-agent preview. Test deeper input separately when needed. Preserve the 32-token failure and 512-token success. |
 | K2 Horizon has 8/24 and two 8K slots | Test a different size only if the aggregate context fits its approved limits. |
 | Ripple has two and four slots on a five-card layout | Preserve those results. Multi-GPU planning needs ordered device and split validation plus a consumer before it can use them. |

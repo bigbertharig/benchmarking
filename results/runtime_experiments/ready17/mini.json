@@ -1,0 +1,173 @@
+{
+  "profile": "default",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "ministral-3:3b",
+  "gpus": [
+    6
+  ],
+  "run_id": "ready17-mini",
+  "started_at": "2026-12-17T19:29:10+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 8192,
+      "total_context": 16384,
+      "started_at": "2026-12-17T19:29:10+00:00",
+      "load_seconds": 23.284,
+      "load_response": {
+        "profile": "ministral-3-3b-g6",
+        "model": "ministral-3:3b",
+        "state": "ready",
+        "port": 11440,
+        "gpus": [
+          6
+        ],
+        "lease": "benchmarks-987e7bb6a67d4d93b24f9d2a46224b46",
+        "ctx": 16384,
+        "tensor_split": null,
+        "estimate": {
+          "model": "ministral-3:3b",
+          "arch": "mistral3",
+          "gpus": [
+            6
+          ],
+          "n_ctx_train": 262144,
+          "weights_mb": 2040,
+          "host_mb": 315,
+          "margin_mb": 512,
+          "parallel": 2,
+          "notes": [
+            "tied embeddings: output layer reuses token_embd"
+          ],
+          "compute_basis": "measured (12 loads, 1 card)",
+          "overhead_mb": [
+            200
+          ],
+          "fits": true,
+          "ctx": 16384,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 8192,
+          "tensor_split": null,
+          "cards": [
+            {
+              "gpu": 6,
+              "total_mb": 6144,
+              "free_mb": 6062,
+              "layers": 26,
+              "weights_mb": 2040,
+              "kv_mb": 884,
+              "compute_mb": 143,
+              "projected_mb": 3266,
+              "headroom_mb": 2796
+            }
+          ],
+          "reason": "fits: ministral-3:3b on GPU [6] at ctx 16384 (limited by requested)",
+          "ubatch": 64,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 16384,
+            "max": 16384,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "active",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/ministral-3-3b-instruct-2512/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "1ff7b8597a48e8f04419ebef56e048918ca7de9e290412a5ee8bc98de5642690"
+        },
+        "measured": {
+          "n_ctx": 16384,
+          "offloaded": 27,
+          "layers": 27,
+          "cards": [
+            {
+              "gpu": 6,
+              "model_mb": 2040,
+              "kv_mb": 884,
+              "compute_mb": 70,
+              "total_mb": 2994
+            }
+          ],
+          "host_mb": 319,
+          "projection": []
+        }
+      },
+      "memory_loaded": {
+        "6": {
+          "total_mib": 6144,
+          "used_mib": 3078,
+          "free_mib": 2988
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 30.182,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00PKUZH",
+          "answer": "```python\n# Example placeholder code for SLOT00PKUZH (adjust based on actual requirements)\ndef process_measurements():\n    measurements = {\n        \"temperature\": 23.5,\n        \"humidity\": 45.2,\n     ",
+          "label_ok": false,
+          "prompt_tokens": 6297,
+          "completion_tokens": 121,
+          "wall_seconds": 30.15,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 457.7389614363103,
+          "generation_tokens_per_second": 32.1973482800579
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01SINVG",
+          "answer": "```plaintext\nSLOT01SINVG\n```",
+          "label_ok": false,
+          "prompt_tokens": 6296,
+          "completion_tokens": 14,
+          "wall_seconds": 14.643,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 482.1871445200495,
+          "generation_tokens_per_second": 8.267816189910466
+        }
+      ],
+      "all_labels_ok": false,
+      "memory_after": {
+        "6": {
+          "total_mib": 6144,
+          "used_mib": 3080,
+          "free_mib": 2986
+        }
+      },
+      "status": "failed",
+      "error": "one or more independent slot labels were not recalled",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "ready17-mini-2x8192",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "ministral-3-3b-g6"
+          ],
+          "leases_released": [
+            "benchmarks-987e7bb6a67d4d93b24f9d2a46224b46"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-17T19:30:05+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.8,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-17T19:30:05+00:00",
+  "status": "failed"
+}

@@ -1,0 +1,225 @@
+{
+  "profile": "interactive",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "qwen3.8:27b",
+  "gpus": [
+    0
+  ],
+  "run_id": "ready17-q38",
+  "started_at": "2026-12-17T19:16:41+00:00",
+  "cases": [
+    {
+      "parallel": 6,
+      "slot_context": 16384,
+      "total_context": 98304,
+      "started_at": "2026-12-17T19:16:41+00:00",
+      "load_seconds": 53.148,
+      "load_response": {
+        "profile": "qwen3.8-27b-g0",
+        "model": "qwen3.8:27b",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0
+        ],
+        "lease": "benchmarks-df20485e99e74f269f60aa055983c794",
+        "ctx": 98304,
+        "tensor_split": null,
+        "estimate": {
+          "model": "qwen3.8:27b",
+          "arch": "qwen35",
+          "gpus": [
+            0
+          ],
+          "n_ctx_train": 262144,
+          "weights_mb": 14674,
+          "host_mb": 682,
+          "margin_mb": 512,
+          "parallel": 6,
+          "notes": [
+            "1 next-token-prediction layer(s) not loaded",
+            "hybrid: full attention every 4 layers"
+          ],
+          "compute_basis": "measured (5 loads, 1 card)",
+          "overhead_mb": [
+            573
+          ],
+          "fits": true,
+          "ctx": 98304,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 16384,
+          "tensor_split": null,
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24094,
+              "layers": 65,
+              "weights_mb": 14674,
+              "kv_mb": 4162,
+              "compute_mb": 541,
+              "projected_mb": 19950,
+              "headroom_mb": 4144
+            }
+          ],
+          "reason": "fits: qwen3.8:27b on GPU [0] at ctx 98304 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 65536,
+            "max": 226048,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "interactive",
+          "status": "active",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "1ff7b8597a48e8f04419ebef56e048918ca7de9e290412a5ee8bc98de5642690"
+        },
+        "measured": {
+          "n_ctx": 98304,
+          "offloaded": 66,
+          "layers": 66,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 14674,
+              "kv_mb": 3264,
+              "compute_mb": 414,
+              "total_mb": 18352
+            }
+          ],
+          "host_mb": 696,
+          "projection": []
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 19595,
+          "free_mib": 4518
+        }
+      },
+      "observed_slots": 6,
+      "concurrent_wall_seconds": 40.173,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00TKDVJ",
+          "answer": "SLOT00TKDVJ",
+          "label_ok": true,
+          "prompt_tokens": 8653,
+          "completion_tokens": 8,
+          "wall_seconds": 14.21,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 649.3047006943951,
+          "generation_tokens_per_second": 8.086390373960898
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01RWDIR",
+          "answer": "SLOT01RWDIR",
+          "label_ok": true,
+          "prompt_tokens": 8652,
+          "completion_tokens": 7,
+          "wall_seconds": 7.518,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 1274.8332417335491,
+          "generation_tokens_per_second": 8.424280461145113
+        },
+        {
+          "slot": 2,
+          "code": "SLOT02WZPTS",
+          "answer": "SLOT02WZPTS",
+          "label_ok": true,
+          "prompt_tokens": 8653,
+          "completion_tokens": 8,
+          "wall_seconds": 34.321,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 426.80330685998644,
+          "generation_tokens_per_second": 8.518271083025153
+        },
+        {
+          "slot": 3,
+          "code": "SLOT03FGIPP",
+          "answer": "SLOT03FGIPP",
+          "label_ok": true,
+          "prompt_tokens": 8652,
+          "completion_tokens": 7,
+          "wall_seconds": 27.589,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 633.2432506018446,
+          "generation_tokens_per_second": 8.526239502067613
+        },
+        {
+          "slot": 4,
+          "code": "SLOT04NUTQP",
+          "answer": "SLOT04NUTQP",
+          "label_ok": true,
+          "prompt_tokens": 8653,
+          "completion_tokens": 8,
+          "wall_seconds": 21.001,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 1170.4047344244398,
+          "generation_tokens_per_second": 8.537501585536008
+        },
+        {
+          "slot": 5,
+          "code": "SLOT05NWGWT",
+          "answer": "SLOT05NWGWT",
+          "label_ok": true,
+          "prompt_tokens": 8653,
+          "completion_tokens": 8,
+          "wall_seconds": 40.136,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 323.56319320413337,
+          "generation_tokens_per_second": 40.63907853792207
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 19631,
+          "free_mib": 4482
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "ready17-q38-6x16384",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "qwen3.8-27b-g0"
+          ],
+          "leases_released": [
+            "benchmarks-df20485e99e74f269f60aa055983c794"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-17T19:18:16+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.55,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-17T19:18:16+00:00",
+  "status": "passed"
+}

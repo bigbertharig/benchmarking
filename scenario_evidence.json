@@ -71,6 +71,77 @@
       "profile": "*",
       "id": "blind_26930d3",
       "sha256": "61e3869612c462decba7e42c0f6821bd7b84864ec5d0f651cd73faa01eba0fe2"
+    },
+    {
+      "kind": "native",
+      "model": "qwen3.8:27b",
+      "id": "ready17_q38",
+      "path": "ready17/q38.json",
+      "sha256": "f1a4e78031764a5ebdefef739da3ec67d60a3829477d9695c34abf5176e2cf3a",
+      "profile": "interactive",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "157f53a834ea515aa7ef168d8dfa0106034a822186cdb9e5907aee43ec6bb6fc"
+    },
+    {
+      "kind": "native",
+      "model": "qwen4:35b-a3b",
+      "id": "ready17_q4",
+      "path": "ready17/q4.json",
+      "sha256": "99a25b71032220e1fdcedddaf268cda6e446a2013cb6f7bbc0197d895af6b42d",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "fe8cead518c9edf6858fd45d4e9f92758de3a1dbbdb311f1f2e43860f0ddd97b"
+    },
+    {
+      "kind": "native",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "id": "ready17_nemo",
+      "path": "ready17/nemo.json",
+      "sha256": "6e00bd3abc3709e7cee91a60d89bb41ca9157ab611fbfe4f630b3cbd822429d0",
+      "profile": "default",
+      "gpu_name": null,
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "2044dd52cf6dba8efa306921b55e3b9db1d0650cd7e888583cc3c47f53598e9c"
+    },
+    {
+      "kind": "blind",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "id": "ready17_nemo_code",
+      "path": "ready17/nemo.csv",
+      "sha256": "50569dc4bc9981cfba6d19528a2b3e657f2fb47e038a9b1e94e2435e31c895a4",
+      "profile": "*"
+    },
+    {
+      "kind": "native",
+      "model": "ministral-3:3b",
+      "id": "ready17_mini4k",
+      "path": "ready17/mini4k.json",
+      "sha256": "f5039ce1b787075032b815d5c7cc522ff409f87c43705c445be695f349be2c7e",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce GTX 1060 6GB",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "dd2e0dffa38d17bae420d0a26dbb4a5dd12727b60180b5a7634dd7b692e00e5e"
+    },
+    {
+      "kind": "native",
+      "model": "ministral-3:3b",
+      "id": "ready17_mini",
+      "path": "ready17/mini.json",
+      "sha256": "6f686cb256d44732ddcfde6585986a3a902dd5ad77c092686e28f69dd3941e16",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce GTX 1060 6GB",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "dd2e0dffa38d17bae420d0a26dbb4a5dd12727b60180b5a7634dd7b692e00e5e"
+    },
+    {
+      "kind": "blind",
+      "model": "ministral-3:3b",
+      "id": "ready17_mini_code",
+      "path": "ready17/mini.csv",
+      "sha256": "53fdc2c4b722696fd08147397a621a8ff3cf76e7eda142396db24cb53939a396",
+      "profile": "*"
     }
   ]
 }

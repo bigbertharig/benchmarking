@@ -1,0 +1,291 @@
+{
+  "profile": "default",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "nemotron-3.5-bolt:74b-a9b",
+  "gpus": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "run_id": "ready17-nemo",
+  "started_at": "2026-12-17T19:18:18+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 8192,
+      "total_context": 16384,
+      "started_at": "2026-12-17T19:18:18+00:00",
+      "load_seconds": 206.176,
+      "load_response": {
+        "profile": "nemotron-3.5-bolt-74b-a9b-g0-1-3-4",
+        "model": "nemotron-3.5-bolt:74b-a9b",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "lease": "benchmarks-562ba89cb6f94f3dbdd8a694296e6054",
+        "ctx": 16384,
+        "tensor_split": "54,14,15,6",
+        "estimate": {
+          "model": "nemotron-3.5-bolt:74b-a9b",
+          "arch": "nemotron_h_moe",
+          "gpus": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "n_ctx_train": 262144,
+          "weights_mb": 36668,
+          "host_mb": 544,
+          "margin_mb": 512,
+          "parallel": 2,
+          "notes": [],
+          "compute_basis": "measured (6 loads, 4 cards)",
+          "overhead_mb": [
+            573,
+            200,
+            150,
+            200
+          ],
+          "fits": true,
+          "ctx": 16384,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 8192,
+          "tensor_split": "54,14,15,6",
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24094,
+              "layers": 54,
+              "weights_mb": 21107,
+              "kv_mb": 446,
+              "compute_mb": 117,
+              "projected_mb": 22242,
+              "headroom_mb": 1852
+            },
+            {
+              "gpu": 1,
+              "total_mb": 6144,
+              "free_mb": 6062,
+              "layers": 14,
+              "weights_mb": 4840,
+              "kv_mb": 116,
+              "compute_mb": 117,
+              "projected_mb": 5272,
+              "headroom_mb": 790
+            },
+            {
+              "gpu": 3,
+              "total_mb": 8192,
+              "free_mb": 8102,
+              "layers": 15,
+              "weights_mb": 6717,
+              "kv_mb": 124,
+              "compute_mb": 117,
+              "projected_mb": 7108,
+              "headroom_mb": 994
+            },
+            {
+              "gpu": 4,
+              "total_mb": 6144,
+              "free_mb": 6062,
+              "layers": 5,
+              "weights_mb": 4004,
+              "kv_mb": 41,
+              "compute_mb": 117,
+              "projected_mb": 4362,
+              "headroom_mb": 1700
+            }
+          ],
+          "reason": "fits: nemotron-3.5-bolt:74b-a9b on GPU [0, 1, 3, 4] at ctx 16384 (limited by requested)",
+          "ubatch": 64,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 16384,
+            "max": 16384,
+            "max_basis": "loading_stage.context_limit"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "active",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "1ff7b8597a48e8f04419ebef56e048918ca7de9e290412a5ee8bc98de5642690"
+        },
+        "measured": {
+          "n_ctx": 16384,
+          "offloaded": 89,
+          "layers": 89,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 21107,
+              "kv_mb": 42,
+              "compute_mb": 44,
+              "total_mb": 21193
+            },
+            {
+              "gpu": 1,
+              "model_mb": 4840,
+              "kv_mb": 8,
+              "compute_mb": 35,
+              "total_mb": 4883
+            },
+            {
+              "gpu": 3,
+              "model_mb": 6717,
+              "kv_mb": 17,
+              "compute_mb": 35,
+              "total_mb": 6769
+            },
+            {
+              "gpu": 4,
+              "model_mb": 4004,
+              "kv_mb": 0,
+              "compute_mb": 31,
+              "total_mb": 4035
+            }
+          ],
+          "host_mb": 558,
+          "projection": [
+            {
+              "gpu": 0,
+              "total_mb": 24112,
+              "projected_mb": 21399,
+              "free_mb": 2424
+            },
+            {
+              "gpu": 1,
+              "total_mb": 6065,
+              "projected_mb": 4936,
+              "free_mb": 1059
+            },
+            {
+              "gpu": 3,
+              "total_mb": 8107,
+              "projected_mb": 6830,
+              "free_mb": 1184
+            },
+            {
+              "gpu": 4,
+              "total_mb": 6065,
+              "projected_mb": 4055,
+              "free_mb": 1940
+            }
+          ]
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 21733,
+          "free_mib": 2380
+        },
+        "1": {
+          "total_mib": 6144,
+          "used_mib": 5016,
+          "free_mib": 1050
+        },
+        "3": {
+          "total_mib": 8192,
+          "used_mib": 6934,
+          "free_mib": 1174
+        },
+        "4": {
+          "total_mib": 6144,
+          "used_mib": 4132,
+          "free_mib": 1934
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 24.658,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00FWUYN",
+          "answer": "SLOT00FWUYN",
+          "label_ok": true,
+          "prompt_tokens": 6308,
+          "completion_tokens": 9,
+          "wall_seconds": 14.1,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 512.8208463462571,
+          "generation_tokens_per_second": 4.522986098036855
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01NZYGS",
+          "answer": "SLOT01NZYGS",
+          "label_ok": true,
+          "prompt_tokens": 6307,
+          "completion_tokens": 8,
+          "wall_seconds": 24.636,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 472.7470719963733,
+          "generation_tokens_per_second": 25.029320060642466
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 21763,
+          "free_mib": 2350
+        },
+        "1": {
+          "total_mib": 6144,
+          "used_mib": 5032,
+          "free_mib": 1034
+        },
+        "3": {
+          "total_mib": 8192,
+          "used_mib": 6952,
+          "free_mib": 1156
+        },
+        "4": {
+          "total_mib": 6144,
+          "used_mib": 4146,
+          "free_mib": 1920
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "ready17-nemo-2x8192",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "nemotron-3.5-bolt-74b-a9b-g0-1-3-4"
+          ],
+          "leases_released": [
+            "benchmarks-562ba89cb6f94f3dbdd8a694296e6054"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-17T19:22:11+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.8,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-17T19:22:11+00:00",
+  "status": "passed"
+}
