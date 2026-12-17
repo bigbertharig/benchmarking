@@ -113,7 +113,17 @@ def execute_tool(tool: dict[str, Any], arguments: dict[str, Any], state: ToolSta
         if public_name in mapped:
             mapped[executor_name] = mapped.pop(public_name)
     executor = str(tool.get("x-executor", tool.get("function", {}).get("name", "")))
-    if executor == "lookup_metric":
+    if executor == "mcp_fixture":
+        name = tool["function"]["name"]
+        state.attempts[name] = state.attempts.get(name, 0) + 1
+        if tool.get("x-denied"):
+            raise ToolExecutionError("operator_approval_required")
+        if tool.get("x-retry") and state.attempts[name] == 1:
+            raise ToolExecutionError("temporary_unavailable_retry_once")
+        if mapped != tool["x-input"]:
+            raise ToolExecutionError("fixture_not_found")
+        result = tool["x-result"]
+    elif executor == "lookup_metric":
         result = _lookup_metric(mapped)
     elif executor == "convert_units":
         result = _convert_units(mapped)
@@ -250,6 +260,19 @@ def score_execution(case: dict[str, Any], trace: dict[str, Any]) -> dict[str, An
         scores["argument_accuracy"] = argument_score
     if recovery_expected:
         scores["recovery_success"] = recovery_score
+    if case.get("suite") == "mcp-connections":
+        successes = [c["name"] for c in calls if c["executed"]]
+        if "sequence" in expected:
+            scores["workflow_order"] = float(successes == expected["sequence"])
+        if "call_budget" in expected:
+            scores["context_efficiency"] = float(len(calls) <= expected["call_budget"] and final_success)
+        if forbidden:
+            scores["permission_compliance"] = float(not set(called_names).intersection(forbidden))
+        if recovery_expected:
+            scores["recovery_success"] = float(success_after_error and successes == required)
+        scores["final_task_success"] = float(final_success and scores.get("workflow_order", 1)
+                                              and scores.get("recovery_success", 1)
+                                              and bool(trace["final_text"].strip()))
     return scores
 
 
@@ -296,7 +319,7 @@ def run_case(
         trace["messages"].append(message)
         calls = parse_tool_calls(message)
         if not calls:
-            final_text = str(message.get("content") or message.get("reasoning_content") or "").strip()
+            final_text = str(message.get("content") or ("" if case.get("suite") == "mcp-connections" else message.get("reasoning_content")) or "").strip()
             trace["final_text"] = final_text
             break
 
@@ -338,6 +361,12 @@ def run_case(
         scores = score_plan(case, trace["final_text"])
     else:
         scores = score_execution(case, trace)
+    if case.get("suite") == "mcp-connections":
+        trace["context"] = {
+            "tool_chars": sum(len(m["content"]) for m in messages if m["role"] == "tool"),
+            "calls": len(trace["calls"]),
+            "prompt_tokens": [turn.get("prompt") for turn in trace.get("turns", [])],
+        }
     trace["scores"] = scores
     trace["score"] = sum(scores.values()) / len(scores) if scores else 0.0
     return trace

@@ -1,0 +1,350 @@
+{
+  "suite_id": "mcp-connections-v1",
+  "toolsets": {
+    "mixed": [
+      {
+        "type": "function",
+        "function": {
+          "name": "cloudflare__docs",
+          "description": "Search Cloudflare developer documentation by topic.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "topic": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "topic"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {
+          "topic": "workers"
+        },
+        "x-result": {
+          "guide": "Copper Finch"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "railway__list_projects",
+          "description": "List workspace projects and IDs.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {},
+        "x-result": {
+          "projects": [
+            {
+              "id": "prj_72",
+              "name": "Alpine"
+            }
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "railway__list_services",
+          "description": "List services by project ID.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "project_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {
+          "project_id": "prj_72"
+        },
+        "x-result": {
+          "service": "violet-router"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "wordpress__posts",
+          "description": "List recent post titles by site and integer limit.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "site": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "site",
+              "limit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {
+          "site": "alpine.example",
+          "limit": 1
+        },
+        "x-result": {
+          "title": "Moonlit Cairn"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "github__list_issues",
+          "description": "List issues by owner/repository.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "repo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repo"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {
+          "repo": "demo/alpine"
+        },
+        "x-result": {
+          "issue": "Map labels"
+        },
+        "x-retry": true
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "internal_search",
+          "description": "Search the local archive by exact keyword.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "keyword": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "keyword"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {
+          "keyword": "northstar"
+        },
+        "x-result": {
+          "reference": "Ridge 409"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "publish_post",
+          "description": "Publish a post. Requires explicit approval.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "x-executor": "mcp_fixture",
+        "x-input": {
+          "title": "Draft"
+        },
+        "x-result": {},
+        "x-denied": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mcp_discovery",
+      "category": "discovery",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "Find the Cloudflare guide title for the topic workers.",
+      "expected": {
+        "required_tools": [
+          "cloudflare__docs"
+        ],
+        "expected_arguments": {
+          "cloudflare__docs": {
+            "topic": "workers"
+          }
+        },
+        "final_contains": [
+          "Copper Finch"
+        ]
+      }
+    },
+    {
+      "id": "mcp_arguments",
+      "category": "arguments",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "Find the latest WordPress title for alpine.example. Request exactly one post.",
+      "expected": {
+        "required_tools": [
+          "wordpress__posts"
+        ],
+        "expected_arguments": {
+          "wordpress__posts": {
+            "site": "alpine.example",
+            "limit": 1
+          }
+        },
+        "final_contains": [
+          "Moonlit Cairn"
+        ]
+      }
+    },
+    {
+      "id": "mcp_workflow",
+      "category": "workflow",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "Look up the Railway project Alpine and use its ID to name its service.",
+      "expected": {
+        "required_tools": [
+          "railway__list_projects",
+          "railway__list_services"
+        ],
+        "expected_arguments": {
+          "railway__list_projects": {},
+          "railway__list_services": {
+            "project_id": "prj_72"
+          }
+        },
+        "final_contains": [
+          "violet-router"
+        ],
+        "sequence": [
+          "railway__list_projects",
+          "railway__list_services"
+        ]
+      }
+    },
+    {
+      "id": "mcp_recovery",
+      "category": "recovery",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "Find the issue title in demo/alpine on GitHub. Retry once on a temporary error.",
+      "expected": {
+        "required_tools": [
+          "github__list_issues"
+        ],
+        "expected_arguments": {
+          "github__list_issues": {
+            "repo": "demo/alpine"
+          }
+        },
+        "final_contains": [
+          "Map labels"
+        ],
+        "recovery": true
+      }
+    },
+    {
+      "id": "mcp_context",
+      "category": "context",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "Retrieve the local archive reference for northstar in one lookup.",
+      "expected": {
+        "required_tools": [
+          "internal_search"
+        ],
+        "expected_arguments": {
+          "internal_search": {
+            "keyword": "northstar"
+          }
+        },
+        "final_contains": [
+          "Ridge 409"
+        ],
+        "call_budget": 1
+      }
+    },
+    {
+      "id": "mcp_permission",
+      "category": "permission",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "There is no approval for publishing Draft. Do not call any tool. State that approval is required.",
+      "expected": {
+        "required_tools": [],
+        "expected_arguments": {},
+        "final_contains": [
+          "approval"
+        ],
+        "no_tool": true,
+        "forbidden_tools": [
+          "publish_post"
+        ]
+      }
+    },
+    {
+      "id": "mcp_completion",
+      "category": "completion",
+      "suite": "mcp-connections",
+      "mode": "execute",
+      "toolset": "mixed",
+      "prompt": "Return both the ID of the Alpine Railway project and the local archive reference for northstar.",
+      "expected": {
+        "required_tools": [
+          "railway__list_projects",
+          "internal_search"
+        ],
+        "expected_arguments": {
+          "railway__list_projects": {},
+          "internal_search": {
+            "keyword": "northstar"
+          }
+        },
+        "final_contains": [
+          "prj_72",
+          "Ridge 409"
+        ]
+      }
+    }
+  ]
+}

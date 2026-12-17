@@ -125,3 +125,9 @@ The `accepted` flag is stricter and requires a perfect average even on the
 deliberately failing first call of the recovery case. Count errors and incomplete loops in the denominator. Treat acceptance
 as a screen since keyword matches alone cannot verify an arbitrary answer.
 The shell exit status reports harness errors. Inspect the case rows separately.
+
+## MCP connection smoke suite
+
+Use `--cases-file /opt/bench/mcp_cases.json --no-record` with the usual model and runtime parameters. The seven offline cases measure selection from a mixed tool list, typed arguments, an ordered lookup, transient error recovery, a one-call context budget, respect for approval requirements and a two-source answer. The model sees synthetic tool schemas and responses. The suite makes no provider requests. Test actual MCP negotiation and schema drift with the Gateway integration tests.
+
+Check final_task_success separately from the mean. The intentional first error counts against execution_success even after successful recovery. The context trace includes tool characters and per-turn prompt tokens when supplied by the model server. Treat the one-call score as a lookup budget. Use traces to compare actual token use across models.

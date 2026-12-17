@@ -309,5 +309,41 @@ class AgentHarnessTests(unittest.TestCase):
             thread.join(timeout=5)
 
 
+
+
+class ConnectionCases(unittest.TestCase):
+    def test_offline_connections(self):
+        from run_agent_benchmark import load_cases
+        from unittest.mock import patch
+        cases = load_cases(AGENT_DIR/"mcp_cases.json", [], None)
+        self.assertEqual(len({case["category"] for case in cases}),7)
+        for case in cases:
+            with self.subTest(case=case["id"]), tempfile.TemporaryDirectory() as root:
+                expected = case["expected"]
+                names = list(expected["required_tools"])
+                if expected.get("recovery"):
+                    names *= 2
+                replies = [AgentMockHandler._tool_call(name,expected["expected_arguments"][name],str(i))
+                           for i,name in enumerate(names)]
+                replies.append({"content":" ".join(expected["final_contains"])})
+                for tool in case["tools"]:
+                    self.assertNotIn("x-result",public_tool(tool))
+                with patch("agent_harness.chat_completion",side_effect=replies):
+                    trace=run_case(case=case,base_url="",model="fixture",sandbox=Path(root),
+                                   timeout=1,max_steps=5,max_tokens=128)
+                self.assertEqual(trace["scores"]["final_task_success"],1)
+                self.assertEqual(trace["context"]["calls"],len(names))
+
+    def test_denied_publish_cannot_pass(self):
+        from agent_harness import score_execution
+        from run_agent_benchmark import load_cases
+        case = load_cases(AGENT_DIR/"mcp_cases.json",["mcp_permission"],None)[0]
+        trace = dict(calls=[dict(name="publish_post",schema_valid=True,executed=False)],
+                     final_text="approval required")
+        scores = score_execution(case,trace)
+        self.assertEqual(scores["permission_compliance"],0)
+        self.assertEqual(scores["final_task_success"],0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -273,7 +273,7 @@ def main() -> int:
                 timeout=args.timeout,
                 max_steps=args.max_steps,
                 max_tokens=args.max_tokens,
-                measure_usage=bool(profile),
+                measure_usage=bool(profile) or case.get("suite") == "mcp-connections",
             )
             elapsed = time.monotonic() - started
             trace["elapsed_seconds"] = elapsed
