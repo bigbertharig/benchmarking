@@ -1,4 +1,4 @@
-# Model research gate (Phase R)
+# Model research gate before Phase 0
 
 This is the required first step for a **new** local model, before Phase 0 of
 [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) downloads weights. Its job is to
@@ -72,7 +72,7 @@ investigation before calling a model weak; keep the original receipt.
 
 ## Promotion from screening
 
-After Phase R passes, use the existing integration lane and loading experiments
+After the research gate passes, use the existing integration lane and loading experiments
 to establish a workable recipe. Record the loading and context decision in
 [`MODEL_LOADING_GATE.md`](MODEL_LOADING_GATE.md) before starting full suites.
 Only then use workload-specific tests (`bench-dataimport`, `bench-geoimport`,

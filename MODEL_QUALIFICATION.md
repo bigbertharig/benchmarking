@@ -31,7 +31,7 @@ from a task score.
 
 | Phase and test | Evidence required | Effect of passing |
 |---|---|---|
-| 0–8 and L, [model integration](NEW_MODEL_INTEGRATION.md) | Research, exact model and profile, managed load, valid answers, cleanup, context and depth checks | Reviewed working profile and tested limits. Activation remains a registry decision. |
+| 0–8 and R (Ready), [model integration](NEW_MODEL_INTEGRATION.md) | Research, exact model and profile, managed load, valid answers, cleanup, context and depth checks | Reviewed working profile and tested limits. Activation remains a registry decision. |
 | 9A, [public campaigns](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group) | Successful suite with sample scope, method and scorer | Comparable score in that suite. Public coding scores do not replace the repository task. |
 | 9B, [native slots](scripts/integration/native_slot_capacity.py) | One managed load, observed slot count, matching total context, independent exact answers and successful release | A reviewed single-GPU result supplies a specific slot configuration. The minimum observed prompt length supplies the depth bound. |
 | 9B, [slot churn](scripts/integration/native_chat_churn.py) | Observe overlap, refuse excess and stale handles, erase, replace, verify sibling and cleanup | The reviewed four-slot Qwen4 adapter supplies recall evidence. Lifecycle results remain separate from authorization to attach dynamic workers. |
@@ -124,6 +124,32 @@ or zero. It provides ranking evidence without granting a particular slot
 count, context, tools or general coding endorsement.
 
 ## Publish and verify
+
+**When to update.** Phase R publishes the basic one-chat model after
+Phase 8. This completes onboarding. Use this same checklist inside each
+optional path you run. Each path closes with its own library update.
+No other branch is a prerequisite. A model can stop at Ready or after
+any update. For example, run 9D and publish its score today. Run 9B
+and publish its slot results later if parallel work is needed.
+
+At Ready, and whenever a later branch changes the baseline, check the
+registry and the recorded loading state from the Benchmarking root.
+
+```sh
+python3 scripts/active/model_library.py export
+python3 scripts/active/model_library.py check
+python3 scripts/active/model_loading_status.py "$MODEL" --check-ready
+```
+
+Use the canonical model ID for `MODEL`. Early registration exports
+support testing. The Ready update is the official baseline. A Ready
+candidate still requires an explicit activation decision for routine use.
+
+Apply the evidence steps below only to the kind of result being published.
+A baseline or public suite score needs no scenario pin. If a run fails or
+adds no eligible change, save the receipt and disposition, preserve prior
+qualifications and verify the existing export. Record the unchanged digest
+and reason. An interrupted run with unresolved cleanup stays open.
 
 1. Review the original evidence and the preview's derived rows. The
    `propose` command is read-only. Add just the reviewed `proposed_pin`

@@ -13,11 +13,15 @@ another campaign. For example, use
 `python3 scripts/active/qualification.py report --agents 6 --context-tokens 16384`
 to find missing code-analysis scores and fixed-slot capacity results.
 
-[Onboard a model for chat](NEW_MODEL_INTEGRATION.md) through Phase 8 and
-record its working load at Phase L. Then choose [public benchmark groups](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group)
-for published comparisons (9A), concurrent chat capacity (9B), runtime
-tuning (9C) or local application trials (9D). List the campaign choices
-with `python3 scripts/active/build_campaign_request.py --list-groups`.
+[Onboard a model](NEW_MODEL_INTEGRATION.md) through Phase 8. **Phase R
+(Ready)** publishes the baseline to the model library. You can stop here.
+
+Choose any optional path in any order. Each ends with its own
+[library update](MODEL_QUALIFICATION.md#publish-and-verify). Use
+[9A](docker/CAMPAIGN_RUNNER.md#choosing-a-benchmark-group) for public
+comparisons, 9B for concurrent chats, 9C for runtime tuning and placement,
+or 9D for application trials. List campaign choices with
+`python3 scripts/active/build_campaign_request.py --list-groups`.
 
 ## Big Bertha hardware plans
 
@@ -70,7 +74,7 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 |---|---|
 | [EXTERNAL_REPOS.md](EXTERNAL_REPOS.md) | outside runtimes and source projects, local revisions, and update checks |
 | [MODEL_LOADING_AND_CHAT_PLACEMENT.md](MODEL_LOADING_AND_CHAT_PLACEMENT.md) | GPU/RAM/storage model placement, independent chat state, measured layouts, and promotion to Manager |
-| [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | current onboarding phases, working load, optional Phase 9 trials and Phase 10 publication |
+| [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | Ready baseline and independent Phase 9 paths with library updates |
 | [MODEL_SELECTION.md](MODEL_SELECTION.md) | current selection entry point and source map |
 | [results/MODEL_BENCHMARK_REFERENCE.md](results/MODEL_BENCHMARK_REFERENCE.md) | every model's scores (generated from the records) |
 | [docker/README.md](docker/README.md) | the main evaluation suites; each `docker/bench-*/` has its README and run history |

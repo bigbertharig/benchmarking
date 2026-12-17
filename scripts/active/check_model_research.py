@@ -88,7 +88,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}")
         return 1
-    print(f"PASS: Phase R research gate for {args.model_id}; proceed to Phase 0")
+    print(f"PASS: pre-download research gate for {args.model_id}; proceed to Phase 0")
     return 0
 
 
