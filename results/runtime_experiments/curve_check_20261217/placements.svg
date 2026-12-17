@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" font-family="Arial,sans-serif" fill="#162e43"><title>64K decode speed by measured GPU weight placement</title><rect width="1000" height="490" fill="#fafbfc"/>
+<text x="38" y="38" font-size="25" text-anchor="start" fill="#162e43" font-weight="700">64K decode speed retained vs. solo RTX 3090 Ti</text>
+<text x="38" y="64" font-size="15" text-anchor="start" fill="#162e43" font-weight="400">Each marker averages two requests. Labels show the number of GTX 1060 cards added. Solo controls overlap at 100%.</text>
+<text x="80" y="104" font-size="19" text-anchor="start" fill="#162e43" font-weight="700">Dense</text>
+<path d="M80 395h380" stroke="#d4dce3"/>
+<text x="70" y="400" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">0%</text>
+<text x="80" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">0%</text>
+<path d="M80 335h380" stroke="#d4dce3"/>
+<text x="70" y="340" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">25%</text>
+<text x="175" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">10%</text>
+<path d="M80 275h380" stroke="#d4dce3"/>
+<text x="70" y="280" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">50%</text>
+<text x="270" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">20%</text>
+<path d="M80 215h380" stroke="#d4dce3"/>
+<text x="70" y="220" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">75%</text>
+<text x="365" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">30%</text>
+<path d="M80 155h380" stroke="#d4dce3"/>
+<text x="70" y="160" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">100%</text>
+<text x="460" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">40%</text>
+<circle cx="87" cy="128" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<text x="100" y="133" font-size="14" text-anchor="start" fill="#006c72" font-weight="700">gemma-4:31b</text>
+<circle cx="80.0" cy="155.0" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<circle cx="233.22075" cy="272.9624055253915" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<text x="233.22075" y="294.9624055253915" font-size="13" text-anchor="middle" fill="#006c72" font-weight="700">+1</text>
+<circle cx="426.73955" cy="335.96490716153295" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<text x="426.73955" y="357.96490716153295" font-size="13" text-anchor="middle" fill="#006c72" font-weight="700">+3</text>
+<path d="M270 120l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<text x="283" y="133" font-size="14" text-anchor="start" fill="#b34a16" font-weight="700">qwen3.8:27b</text>
+<path d="M80.0 147.0l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<path d="M257.0648 264.5644637009748l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<text x="257.0648" y="259.5644637009748" font-size="13" text-anchor="middle" fill="#b34a16" font-weight="700">+1</text>
+<path d="M440.70835 312.90735700995003l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<text x="440.70835" y="307.90735700995003" font-size="13" text-anchor="middle" fill="#b34a16" font-weight="700">+3</text>
+<text x="560" y="104" font-size="19" text-anchor="start" fill="#162e43" font-weight="700">Mixture of experts</text>
+<path d="M560 395h380" stroke="#d4dce3"/>
+<text x="550" y="400" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">0%</text>
+<text x="560" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">0%</text>
+<path d="M560 335h380" stroke="#d4dce3"/>
+<text x="550" y="340" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">25%</text>
+<text x="655" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">10%</text>
+<path d="M560 275h380" stroke="#d4dce3"/>
+<text x="550" y="280" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">50%</text>
+<text x="750" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">20%</text>
+<path d="M560 215h380" stroke="#d4dce3"/>
+<text x="550" y="220" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">75%</text>
+<text x="845" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">30%</text>
+<path d="M560 155h380" stroke="#d4dce3"/>
+<text x="550" y="160" font-size="13" text-anchor="end" fill="#162e43" font-weight="400">100%</text>
+<text x="940" y="418" font-size="13" text-anchor="middle" fill="#162e43" font-weight="400">40%</text>
+<circle cx="567" cy="128" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<text x="580" y="133" font-size="14" text-anchor="start" fill="#006c72" font-weight="700">gemma-4:26b-a4b</text>
+<circle cx="560.0" cy="155.0" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<circle cx="728.41505" cy="301.2991909480512" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<text x="728.41505" y="323.2991909480512" font-size="13" text-anchor="middle" fill="#006c72" font-weight="700">+1</text>
+<circle cx="907.15945" cy="331.59318199765335" r="6" fill="#006c72" stroke="white" stroke-width="1.3"/>
+<text x="907.15945" y="353.59318199765335" font-size="13" text-anchor="middle" fill="#006c72" font-weight="700">+3</text>
+<path d="M750 120l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<text x="763" y="133" font-size="14" text-anchor="start" fill="#b34a16" font-weight="700">qwen3.6:35b-a3b-xl</text>
+<path d="M560.0 147.0l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<path d="M728.82545 288.94068138902605l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<text x="728.82545" y="283.94068138902605" font-size="13" text-anchor="middle" fill="#b34a16" font-weight="700">+1</text>
+<path d="M912.59535 319.84665529918203l8 8 -8 8 -8 -8Z" fill="#b34a16" stroke="white" stroke-width="1.3"/>
+<text x="912.59535" y="314.84665529918203" font-size="13" text-anchor="middle" fill="#b34a16" font-weight="700">+3</text>
+<text x="500" y="457" font-size="16" text-anchor="middle" fill="#162e43" font-weight="700">Share of measured model memory on GTX 1060 cards</text>
+</svg>

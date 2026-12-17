@@ -211,6 +211,22 @@ pins into `runtime_metrics.json`, preserving existing observations. Use
 `python3 scripts/active/runtime_metrics.py --report` to review measurements.
 Publish and sync consumers as in [qualification](MODEL_QUALIFICATION.md#publish-and-verify).
 
+Run `python3 scripts/active/runtime_metrics.py --csv > points.csv` to plot
+reviewed trials independently of the estimator. Each row is one timed
+request. Group by receipt for one placement observation, using total
+generated tokens divided by total decode seconds. Repeats quantify timing
+variation and do not add new placements. GPU IDs, devices, planned layers,
+measured model memory and KV memory use the same pipe-separated order.
+Plot the measured fraction of model memory off the 3090 Ti alongside GPU
+count and type. Preserve the distinction between mixed and slow-only runs.
+
+`relative_decode` is the trial's decode rate divided by the matching solo
+3090 Ti rate. Matching requires one solo trial with the same model, profile
+and digest, runtime image, microbatch, fixed workload, trial index and input
+hash. An absent or ambiguous baseline leaves both comparison fields blank.
+Fit after collection and hold out entire models to test generalization.
+No estimate affects measurement, admission or capability qualification.
+
 Orchestration receives the model summary and owns live placement. Gateway
 and Harness import compact historical measurements. These results do not
 change routing preferences. Compare quality under the same weights, cache

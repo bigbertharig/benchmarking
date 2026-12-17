@@ -1,0 +1,41 @@
+{
+  "source_sha256": "7446637fac4e61fa0441e12977f90158947c9e075c6cc599d914b7ad36fcab5e",
+  "cases": [
+    {
+      "model": "qwen3.6:35b-a3b-xl",
+      "profile": "default",
+      "extra_cards": 1,
+      "family": "moe",
+      "ratio": 0.41242,
+      "solo": 102.819,
+      "predicted": 42.405
+    },
+    {
+      "model": "qwen3.8:27b",
+      "profile": "interactive",
+      "extra_cards": 1,
+      "family": "dense",
+      "ratio": 0.37261,
+      "solo": 31.863,
+      "predicted": 11.872
+    },
+    {
+      "model": "gemma-4:26b-a4b",
+      "profile": "default",
+      "extra_cards": 3,
+      "family": "moe",
+      "ratio": 0.26171,
+      "solo": 96.015,
+      "predicted": 25.128
+    },
+    {
+      "model": "gemma-4:31b",
+      "profile": "default",
+      "extra_cards": 3,
+      "family": "dense",
+      "ratio": 0.28777,
+      "solo": null,
+      "predicted": null
+    }
+  ]
+}

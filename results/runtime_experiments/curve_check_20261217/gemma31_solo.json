@@ -1,0 +1,140 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "gemma-4:31b",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-c230f2bf31d74003",
+  "samples": [
+    {
+      "trial": 0,
+      "wall_s": 162.19779260302312,
+      "prompt_sha256": "ca0f376e545a8e9894649c58661a3d13bc360c88ce69e5e27f90484cb4cc73b5",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 80134.248,
+      "predicted_n": 2048,
+      "predicted_ms": 82032.097
+    },
+    {
+      "trial": 1,
+      "wall_s": 162.56447782498435,
+      "prompt_sha256": "018892fb4a516535e41f8bb3dad964b6e5f0ca15189f7e2a17e5c79ff4fa78df",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 80435.703,
+      "predicted_n": 2048,
+      "predicted_ms": 82103.133
+    }
+  ],
+  "started": 1797542402.9420652,
+  "gpus": [
+    0
+  ],
+  "load": {
+    "profile": "gemma-4-31b-g0",
+    "model": "gemma-4:31b",
+    "state": "ready",
+    "port": 11434,
+    "gpus": [
+      0
+    ],
+    "lease": "benchmarks-e41d55169412410fa114bfcc2142230a",
+    "ctx": 65536,
+    "tensor_split": null,
+    "estimate": {
+      "model": "gemma-4:31b",
+      "arch": "gemma4",
+      "gpus": [
+        0
+      ],
+      "n_ctx_train": 262144,
+      "weights_mb": 17806,
+      "host_mb": 1102,
+      "margin_mb": 512,
+      "parallel": 1,
+      "notes": [
+        "sliding window 1024 on 50 layers",
+        "tied embeddings: output layer reuses token_embd"
+      ],
+      "compute_basis": "measured (6 loads, 1 card)",
+      "overhead_mb": [
+        573
+      ],
+      "fits": true,
+      "ctx": 65536,
+      "ctx_limit": "requested",
+      "per_slot_ctx": 65536,
+      "tensor_split": null,
+      "cards": [
+        {
+          "gpu": 0,
+          "total_mb": 24564,
+          "free_mb": 24094,
+          "layers": 60,
+          "weights_mb": 17806,
+          "kv_mb": 3570,
+          "compute_mb": 676,
+          "projected_mb": 22625,
+          "headroom_mb": 1469
+        }
+      ],
+      "reason": "fits: gemma-4:31b on GPU [0] at ctx 65536 (limited by requested)",
+      "ubatch": 128,
+      "context_mode": "working",
+      "context_bounds": {
+        "min": 8192,
+        "working": 16384,
+        "max": 262144,
+        "max_basis": "gguf_train"
+      },
+      "runtime_backend": "cuda",
+      "registry_profile": "default",
+      "status": "active",
+      "use": "benchmark",
+      "gguf_path": "/mnt/shared/models/gemma-4-31b/gemma-4-31B-it-Q4_K_M.gguf",
+      "placement_policy": "smallest_fit",
+      "source_sha256": "7446637fac4e61fa0441e12977f90158947c9e075c6cc599d914b7ad36fcab5e"
+    },
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 61,
+      "layers": 61,
+      "cards": [
+        {
+          "gpu": 0,
+          "model_mb": 17806,
+          "kv_mb": 3251,
+          "compute_mb": 555,
+          "total_mb": 21612
+        }
+      ],
+      "host_mb": 1129,
+      "projection": []
+    }
+  },
+  "load_s": 181.18802952766418,
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti"
+  ],
+  "cleanup": {
+    "owner": "speed64-c230f2bf31d74003",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [
+      "gemma-4-31b-g0"
+    ],
+    "leases_released": [
+      "benchmarks-e41d55169412410fa114bfcc2142230a"
+    ],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797542911.3322923
+}

@@ -89,3 +89,36 @@ def test_estimator_uses_matching_profile_and_rejects_missing_baseline():
         curves.model_baseline(doc, 'qwen4:35b-a3b', 'unknown')
     with pytest.raises(ValueError):
         curves.model_baseline(doc, 'not-registered')
+
+
+def test_points_match_exact_solo_trial_and_keep_unmatched_data(tmp_path):
+    doc = json.loads((ROOT / 'model_library_export.json').read_text())
+    config = doc["registry"], doc["resolved_profiles"]
+    cases = Path("docs/examples/context_workloads.json")
+    (tmp_path / cases).parent.mkdir(parents=True)
+    (tmp_path / cases).write_bytes((ROOT / cases).read_bytes())
+    manifest = tmp_path / "runtime_metrics.json"
+    pins = []
+    split = NAME.replace("q4.json", "q4split.json")
+    for name, source in [(split, split), (NAME, NAME), ("extra/repeat.json", NAME)]:
+        path = Path("results/runtime_experiments") / name
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        data = json.loads((ROOT / "results/runtime_experiments" / source).read_text())
+        if source == split:
+            data["samples"][1]["prompt_sha256"] = "a" * 64
+        if name != source:
+            data["started"] -= 1
+        (tmp_path / path).write_text(json.dumps(data))
+        pins.append(metrics.inspect(tmp_path, name, *config)[0])
+        manifest.write_text(json.dumps(dict(schema="reviewed-runtime-metrics/1", receipts=pins)))
+        rows = list(metrics.points(tmp_path, *config))
+        assert len(rows) == 2 * len(pins)
+        assert rows[1]["relative_decode"] == ""
+        assert rows[0]["family"] == "moe" and 0 < rows[0]["model_fraction_off_3090ti"] < 1
+        if len(pins) == 2:
+            assert rows[0]["solo_receipt"] == NAME
+            assert rows[0]["relative_decode"] == pytest.approx(
+                rows[2]["predicted_ms"] / rows[0]["predicted_ms"], abs=1e-6)
+            assert rows[2]["relative_decode"] == 1
+        else:
+            assert rows[0]["relative_decode"] == ""

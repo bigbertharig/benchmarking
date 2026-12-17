@@ -48,6 +48,60 @@
       "sha256": "9356042153dd50ed52fa517046afab9869266436fd852ebf874297b851317832",
       "runtime_image": "llama-runtime:b12977",
       "profile_sha256": "ee4cc387346ea6cf88532982a6d729050de2e03ea1b10b03656cf2b7fc0922a2"
+    },
+    {
+      "path": "curve_check_20261217/q36_one.json",
+      "sha256": "440d06a6e5fed9d8ec481da6ed841cf928f3cd17d82d76222f3d2830e8cfb5f2",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+    },
+    {
+      "path": "curve_check_20261217/gemma31_solo.json",
+      "sha256": "4d2b9cb8ea0f147640ae0576382efa6b299a01cae7150910d88a10ab74b8783b",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "f98d9763aa0e9f46141e0fc2eb8646906061caab5ce7d164391ad49d85f038ac"
+    },
+    {
+      "path": "curve_check_20261217/q38_one.json",
+      "sha256": "b1f7bdb51a3044ec4538a49fd5209c64951403997a40b8ef08502507fd00deb1",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "157f53a834ea515aa7ef168d8dfa0106034a822186cdb9e5907aee43ec6bb6fc"
+    },
+    {
+      "path": "curve_check_20261217/gemma26_three.json",
+      "sha256": "9aa0e2f706f1cb9c4865f661867bc7732a9665245d648a0459ff0f4a098bf4d1",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "7e49a795a21350c35d2c6845e8770aac9dfcf98765531cbd03a443e78b09d88f"
+    },
+    {
+      "path": "curve_check_20261217/gemma31_three.json",
+      "sha256": "2c3dc4c3a70085dfb8b4231a12c15dddd660725f5056e2df6ba3db417b18897c",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "f98d9763aa0e9f46141e0fc2eb8646906061caab5ce7d164391ad49d85f038ac"
+    },
+    {
+      "path": "curve_check_20261217/gemma31_one.json",
+      "sha256": "c99433ffdc422b0c49cda71aa5751dbbcde0597dc246077387d19b2efe714bc9",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "f98d9763aa0e9f46141e0fc2eb8646906061caab5ce7d164391ad49d85f038ac"
+    },
+    {
+      "path": "curve_check_20261217/gemma26_one.json",
+      "sha256": "54e242b8ed8ff09bd74c72d549dfdaf09f283da0e0846d6a526a0050fd931949",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "7e49a795a21350c35d2c6845e8770aac9dfcf98765531cbd03a443e78b09d88f"
+    },
+    {
+      "path": "curve_check_20261217/q36_three.json",
+      "sha256": "de6bd8aec6cd90575703c79dc1795a6c363c4cf9a818c35ea65b385916eacaa4",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+    },
+    {
+      "path": "curve_check_20261217/q38_three.json",
+      "sha256": "7abcc412b7932135c9abe39a126041a71a2966cc43e1314a6a0f2e63df07ff24",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "157f53a834ea515aa7ef168d8dfa0106034a822186cdb9e5907aee43ec6bb6fc"
     }
   ]
 }

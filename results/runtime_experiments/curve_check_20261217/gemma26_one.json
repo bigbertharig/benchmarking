@@ -1,0 +1,176 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "gemma-4:26b-a4b",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-1bdca02a79bb4cf7",
+  "samples": [
+    {
+      "trial": 0,
+      "wall_s": 150.55351578700356,
+      "prompt_sha256": "ca0f376e545a8e9894649c58661a3d13bc360c88ce69e5e27f90484cb4cc73b5",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 95900.793,
+      "predicted_n": 2048,
+      "predicted_ms": 54618.064
+    },
+    {
+      "trial": 1,
+      "wall_s": 150.55608059599763,
+      "prompt_sha256": "018892fb4a516535e41f8bb3dad964b6e5f0ca15189f7e2a17e5c79ff4fa78df",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 95882.281,
+      "predicted_n": 2048,
+      "predicted_ms": 54648.838
+    }
+  ],
+  "started": 1797546589.8695292,
+  "gpus": [
+    0,
+    1
+  ],
+  "load": {
+    "profile": "gemma-4-26b-a4b-g0-1",
+    "model": "gemma-4:26b-a4b",
+    "state": "ready",
+    "port": 11434,
+    "gpus": [
+      0,
+      1
+    ],
+    "lease": "benchmarks-86ac3fb6533d41fd83c262dc695cef91",
+    "ctx": 65536,
+    "tensor_split": "26,5",
+    "estimate": {
+      "model": "gemma-4:26b-a4b",
+      "arch": "gemma4",
+      "gpus": [
+        0,
+        1
+      ],
+      "n_ctx_train": 262144,
+      "weights_mb": 16003,
+      "host_mb": 578,
+      "margin_mb": 512,
+      "parallel": 1,
+      "notes": [
+        "sliding window 1024 on 25 layers",
+        "tied embeddings: output layer reuses token_embd"
+      ],
+      "compute_basis": "formula (no matched card-count load yet)",
+      "overhead_mb": [
+        573,
+        200
+      ],
+      "fits": true,
+      "ctx": 65536,
+      "ctx_limit": "requested",
+      "per_slot_ctx": 65536,
+      "tensor_split": "26,5",
+      "cards": [
+        {
+          "gpu": 0,
+          "total_mb": 24564,
+          "free_mb": 24094,
+          "layers": 26,
+          "weights_mb": 13166,
+          "kv_mb": 731,
+          "compute_mb": 576,
+          "projected_mb": 15046,
+          "headroom_mb": 9048
+        },
+        {
+          "gpu": 1,
+          "total_mb": 6144,
+          "free_mb": 6062,
+          "layers": 4,
+          "weights_mb": 2837,
+          "kv_mb": 162,
+          "compute_mb": 576,
+          "projected_mb": 3774,
+          "headroom_mb": 2288
+        }
+      ],
+      "reason": "fits: gemma-4:26b-a4b on GPU [0, 1] at ctx 65536 (limited by requested)",
+      "ubatch": 128,
+      "context_mode": "working",
+      "context_bounds": {
+        "min": 8192,
+        "working": 16384,
+        "max": 262144,
+        "max_basis": "gguf_train"
+      },
+      "runtime_backend": "cuda",
+      "registry_profile": "default",
+      "status": "active",
+      "use": "benchmark",
+      "gguf_path": "/mnt/shared/models/gemma-4-26b-a4b/gemma-4-26B-A4B-it-Q4_K_M.gguf",
+      "placement_policy": "smallest_fit",
+      "source_sha256": "7446637fac4e61fa0441e12977f90158947c9e075c6cc599d914b7ad36fcab5e"
+    },
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 31,
+      "layers": 31,
+      "cards": [
+        {
+          "gpu": 0,
+          "model_mb": 13166,
+          "kv_mb": 661,
+          "compute_mb": 353,
+          "total_mb": 14180
+        },
+        {
+          "gpu": 1,
+          "model_mb": 2837,
+          "kv_mb": 152,
+          "compute_mb": 341,
+          "total_mb": 3329
+        }
+      ],
+      "host_mb": 657,
+      "projection": [
+        {
+          "gpu": 0,
+          "total_mb": 24112,
+          "projected_mb": 14189,
+          "free_mb": 9633
+        },
+        {
+          "gpu": 1,
+          "total_mb": 6065,
+          "projected_mb": 3336,
+          "free_mb": 2659
+        }
+      ]
+    }
+  },
+  "load_s": 177.4792079925537,
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti",
+    "NVIDIA GeForce GTX 1060 6GB"
+  ],
+  "cleanup": {
+    "owner": "speed64-1bdca02a79bb4cf7",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [
+      "gemma-4-26b-a4b-g0-1"
+    ],
+    "leases_released": [
+      "benchmarks-86ac3fb6533d41fd83c262dc695cef91"
+    ],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797547070.9381785
+}
