@@ -1,19 +1,19 @@
 # Model qualification status — December 18, 2026
 
 The published library contains 50 models at source digest
-`ea0516b945756faf8642e1e4d3361c89e7cff6196490d666ae932ed41ba19f0c`.
+`774b861c371169e53185db8748913fd7aa6ccc94c8ba0f7f7979afe7ff40124a`.
 Gate 8 completes onboarding; Phase 9 capabilities remain independent.
 
 ## Registry audit
 
 | Registry state | Count | Disposition |
 |---|---:|---|
-| Active | 28 | Routine selection requires a reviewed Gate 8 record. Twelve active legacy entries still need backfill or retirement. |
+| Active | 28 | Routine selection requires a reviewed Gate 8 record. Ten active legacy entries still need backfill or retirement. |
 | Candidate | 6 | Explicit testing only. Two have structured loading records; four have not completed Gate 8. |
 | Archived | 15 | Historical evidence stays available. No Gate 8 backfill is required. |
 | Invalid | 1 | Excluded from testing and selection. |
 
-Loading records: 17 `ready_for_benchmark`, one `blocked`, and 32
+Loading records: 19 `ready_for_benchmark`, one `blocked`, and 30
 `legacy/untracked`. The legacy count includes all 15 archived models and the
 invalid entry; those 16 do not create onboarding work.
 
@@ -36,8 +36,8 @@ Inkling and K2 Horizon.
 | Qwen3.6 35B-A3B XL | Gate 8 ready; older 262K split depth; current `b12977` 64K placement controls | Refresh runtime wording. Add 9B or 9D only if it returns to model selection. |
 | Nemotron 3.5 Bolt 74B-A9B | Gate 8 ready at 16K; 2×8K multi-GPU; repository score 1/24; historical large distributed contexts | Refresh the exact runtime record. Retain for large-MoE placement research, not repository agents. |
 | Gemma 4 12B | Historical 262K split depth and a current 64K solo speed control; registry still describes the older slow-card route | Choose the official Gate 8 route, then run one current managed depth check for that route. |
-| Gemma 4 26B-A4B | Historical 262K single-GPU depth and current `b12977` 64K throughput | Run one current 64K 10%/90% recall check, then publish the Gate 8 summary. |
-| Gemma 4 31B | Historical 93,440 single-GPU and 262K split depth; current `b12977` 64K throughput | Run one current 64K 10%/90% recall check, then publish the Gate 8 summary. |
+| Gemma 4 26B-A4B | Gate 8 ready on current `b12977`: 64K on GPU0, 6,369/61,236-token recall passed; older 262K single-GPU depth remains historical | Ready for basic work at the current 64K limit. Phase 9B and 9D remain independent. |
+| Gemma 4 31B | Gate 8 ready on current `b12977`: 64K on GPU0, 6,369/61,236-token recall passed; older 93,440 single-GPU and 262K split depth remain historical | Ready for basic work at the current 64K limit. Phase 9B and 9D remain independent. |
 | Ministral 3B | Gate 8 ready at 16K; two-slot 4K and 8K recall failed; repository score 1/24 | Keep as a mechanically scored small-worker control. No broad agent qualification. |
 
 ## Candidate decisions
@@ -53,7 +53,7 @@ Inkling and K2 Horizon.
 These active models lack a structured Gate 8 record:
 
 - Devstral Small 24B
-- Gemma 4 12B, 26B-A4B, 31B and E4B
+- Gemma 4 12B and E4B
 - GPT-OSS 20B
 - Llama 3.2 3B
 - Ornith 1.5 35B-A3B
@@ -71,11 +71,10 @@ record is the inconsistency this audit exposes.
 
 1. Refresh the Qwen3.8, Qwen3.6 XL and Nemo loading summaries from existing
    evidence without changing their proven limits.
-2. Close Gate 8 for Gemma 26B and 31B with current 64K depth checks.
-3. Decide the Gemma 12B official route before its Gate 8 check.
-4. Review the remaining nine active legacy entries and either backfill existing
+2. Decide the Gemma 12B official route before its Gate 8 check.
+3. Review the remaining nine active legacy entries and either backfill existing
    evidence or archive them.
-5. Run Qwen3.8 Flash Next through one Phase 9D application trial before an
+4. Run Qwen3.8 Flash Next through one Phase 9D application trial before an
    activation decision.
 
 Use the qualification CLI for the live view:
