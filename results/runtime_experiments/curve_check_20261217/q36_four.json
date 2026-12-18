@@ -1,0 +1,263 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "qwen3.6:35b-a3b-xl",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-6f149f39c1894737",
+  "samples": [
+    {
+      "trial": 0,
+      "wall_s": 183.0163626569847,
+      "prompt_sha256": "acb3b719ad37dd2f691ececcdbd25f5b9c30553f45f054fda169b1215f568c02",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 100363.241,
+      "predicted_n": 2048,
+      "predicted_ms": 82617.852
+    },
+    {
+      "trial": 1,
+      "wall_s": 182.57473530899733,
+      "prompt_sha256": "f4a834fbb527f8096d3aa3ead4bfd37d83408112b6de635e9b8488d8e741fc55",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 100138.463,
+      "predicted_n": 2048,
+      "predicted_ms": 82412.57
+    }
+  ],
+  "started": 1797563143.3199883,
+  "gpus": [
+    0,
+    1,
+    4,
+    5,
+    6
+  ],
+  "load": {
+    "profile": "qwen3.6-35b-a3b-xl-g0-1-4-5-6",
+    "model": "qwen3.6:35b-a3b-xl",
+    "state": "ready",
+    "port": 11434,
+    "gpus": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "lease": "benchmarks-c7d2f986540f483d85dcb680440f05e4",
+    "ctx": 65536,
+    "tensor_split": "23,5,5,5,4",
+    "estimate": {
+      "model": "qwen3.6:35b-a3b-xl",
+      "arch": "qwen35moe",
+      "gpus": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "n_ctx_train": 262144,
+      "weights_mb": 20765,
+      "host_mb": 515,
+      "margin_mb": 512,
+      "parallel": 1,
+      "notes": [
+        "1 next-token-prediction layer(s) not loaded",
+        "hybrid: full attention every 4 layers"
+      ],
+      "compute_basis": "formula (no matched card-count load yet)",
+      "overhead_mb": [
+        573,
+        200,
+        200,
+        200,
+        200
+      ],
+      "fits": true,
+      "ctx": 65536,
+      "ctx_limit": "requested",
+      "per_slot_ctx": 65536,
+      "tensor_split": "23,5,5,5,4",
+      "cards": [
+        {
+          "gpu": 0,
+          "total_mb": 24564,
+          "free_mb": 24094,
+          "layers": 23,
+          "weights_mb": 11553,
+          "kv_mb": 378,
+          "compute_mb": 576,
+          "projected_mb": 13080,
+          "headroom_mb": 11014
+        },
+        {
+          "gpu": 1,
+          "total_mb": 6144,
+          "free_mb": 6062,
+          "layers": 5,
+          "weights_mb": 2505,
+          "kv_mb": 142,
+          "compute_mb": 576,
+          "projected_mb": 3423,
+          "headroom_mb": 2639
+        },
+        {
+          "gpu": 4,
+          "total_mb": 6144,
+          "free_mb": 6062,
+          "layers": 5,
+          "weights_mb": 2512,
+          "kv_mb": 76,
+          "compute_mb": 576,
+          "projected_mb": 3365,
+          "headroom_mb": 2697
+        },
+        {
+          "gpu": 5,
+          "total_mb": 6144,
+          "free_mb": 6062,
+          "layers": 5,
+          "weights_mb": 2546,
+          "kv_mb": 76,
+          "compute_mb": 576,
+          "projected_mb": 3399,
+          "headroom_mb": 2663
+        },
+        {
+          "gpu": 6,
+          "total_mb": 6144,
+          "free_mb": 6062,
+          "layers": 3,
+          "weights_mb": 1648,
+          "kv_mb": 70,
+          "compute_mb": 576,
+          "projected_mb": 2494,
+          "headroom_mb": 3568
+        }
+      ],
+      "reason": "fits: qwen3.6:35b-a3b-xl on GPU [0, 1, 4, 5, 6] at ctx 65536 (limited by requested)",
+      "ubatch": 128,
+      "context_mode": "working",
+      "context_bounds": {
+        "min": 8192,
+        "working": 16384,
+        "max": 262144,
+        "max_basis": "gguf_train"
+      },
+      "runtime_backend": "cuda",
+      "registry_profile": "default",
+      "status": "active",
+      "use": "benchmark",
+      "gguf_path": "/mnt/shared/models/qwen3.6-35b-a3b-strata-xl/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "placement_policy": "smallest_fit",
+      "source_sha256": "7ac021d0f219a61ccf968a4dfb951e4cf103eb48b6e0d4c3fefd3796714e7345"
+    },
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 42,
+      "layers": 42,
+      "cards": [
+        {
+          "gpu": 0,
+          "model_mb": 11553,
+          "kv_mb": 340,
+          "compute_mb": 218,
+          "total_mb": 12112
+        },
+        {
+          "gpu": 1,
+          "model_mb": 2505,
+          "kv_mb": 136,
+          "compute_mb": 209,
+          "total_mb": 2851
+        },
+        {
+          "gpu": 4,
+          "model_mb": 2512,
+          "kv_mb": 68,
+          "compute_mb": 209,
+          "total_mb": 2790
+        },
+        {
+          "gpu": 5,
+          "model_mb": 2546,
+          "kv_mb": 68,
+          "compute_mb": 209,
+          "total_mb": 2824
+        },
+        {
+          "gpu": 6,
+          "model_mb": 1648,
+          "kv_mb": 68,
+          "compute_mb": 209,
+          "total_mb": 1925
+        }
+      ],
+      "host_mb": 589,
+      "projection": [
+        {
+          "gpu": 0,
+          "total_mb": 24112,
+          "projected_mb": 12150,
+          "free_mb": 11673
+        },
+        {
+          "gpu": 1,
+          "total_mb": 6065,
+          "projected_mb": 2861,
+          "free_mb": 3134
+        },
+        {
+          "gpu": 4,
+          "total_mb": 6065,
+          "projected_mb": 2802,
+          "free_mb": 3193
+        },
+        {
+          "gpu": 5,
+          "total_mb": 6065,
+          "projected_mb": 2836,
+          "free_mb": 3159
+        },
+        {
+          "gpu": 6,
+          "total_mb": 6065,
+          "projected_mb": 1931,
+          "free_mb": 4064
+        }
+      ]
+    }
+  },
+  "load_s": 99.79960489273071,
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti",
+    "NVIDIA GeForce GTX 1060 6GB",
+    "NVIDIA GeForce GTX 1060 6GB",
+    "NVIDIA GeForce GTX 1060 6GB",
+    "NVIDIA GeForce GTX 1060 6GB"
+  ],
+  "cleanup": {
+    "owner": "speed64-6f149f39c1894737",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [
+      "qwen3.6-35b-a3b-xl-g0-1-4-5-6"
+    ],
+    "leases_released": [
+      "benchmarks-c7d2f986540f483d85dcb680440f05e4"
+    ],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797563611.274666
+}

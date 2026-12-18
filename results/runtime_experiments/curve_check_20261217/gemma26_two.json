@@ -1,0 +1,44 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "gemma-4:26b-a4b",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-24d63926c37f4392",
+  "samples": [],
+  "started": 1797552081.7346396,
+  "gpus": [
+    0,
+    1,
+    4
+  ],
+  "load": {
+    "error": {
+      "message": "Orchestration request failed; reconcile the original request ID before retrying",
+      "type": "rig_unavailable",
+      "code": 502
+    }
+  },
+  "load_s": 900.332072019577,
+  "error": "RuntimeError",
+  "cleanup": {
+    "owner": "speed64-24d63926c37f4392",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [],
+    "leases_released": [
+      "benchmarks-a25920a4bd204ada9c39aeb1c28585bb"
+    ],
+    "claims_dropped": [],
+    "errors": [
+      "profiles_unloaded gemma-4-26b-a4b-g0-1-4: rig stop gemma-4-26b-a4b-g0-1-4 failed: error: locked: another rig command is running (loading bench, from plan:orchestration)"
+    ]
+  },
+  "cleanup_rc": 0,
+  "finished": 1797552989.0254805
+}

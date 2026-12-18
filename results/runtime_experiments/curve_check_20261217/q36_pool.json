@@ -1,0 +1,44 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "qwen3.6:35b-a3b-xl",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-c760cbaf29d2476c",
+  "samples": [],
+  "started": 1797564606.6201236,
+  "gpus": [
+    1,
+    2,
+    4,
+    5,
+    6
+  ],
+  "load": {
+    "error": {
+      "message": "ctx 65536 is outside profile range 8192..8192",
+      "type": "manager_error",
+      "code": 400,
+      "request_id": "c3014e3621f44f829183fc4e2e479543",
+      "rig_kind": "invalid"
+    }
+  },
+  "load_s": 1.1686036586761475,
+  "error": "RuntimeError",
+  "cleanup": {
+    "owner": "speed64-c760cbaf29d2476c",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [],
+    "leases_released": [],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797564608.8774958
+}
