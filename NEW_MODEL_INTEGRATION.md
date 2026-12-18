@@ -53,7 +53,7 @@ terminal receipt. The existing completion watcher waits on that receipt with
 filesystem events rather than asking an LLM to poll model or GPU state.
 
 The submit command is the current CLI bridge. Gateway still lacks a single
-user-facing ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œmodels + suitesÃƒÂ¢Ã¢â€šÂ¬Ã‚Â submission endpoint; adding that endpoint should
+user-facing “models + suites” submission endpoint; adding that endpoint should
 reuse this request shape and the existing runner rather than create another
 scheduler. The detailed phases below remain the evidence procedures for each
 stage, not a fixed requirement to run every experiment on every model.

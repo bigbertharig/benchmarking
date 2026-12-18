@@ -1,6 +1,6 @@
 # Benchmarking
 
-[Five active projects](docs/EXPERIMENT_WORKSPACE.md#five-active-projects) | [Contributing benchmark evidence](CONTRIBUTING.md) | [Credits and updates](EXTERNAL_REPOS.md#upstream-watch) | [Optional GPU experiments](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md)
+[Five active projects](docs/EXPERIMENT_WORKSPACE.md#five-active-projects) | [Model qualification status](MODEL_QUALIFICATION_STATUS_2026-12-18.md) | [Placement research index](PLACEMENT_RESEARCH_INDEX.md) | [Contributing benchmark evidence](CONTRIBUTING.md) | [Credits and updates](EXTERNAL_REPOS.md#upstream-watch) | [Optional GPU experiments](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md)
 
 Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, profiles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
 
@@ -57,6 +57,8 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 ## Read this repo
 
 - [New model integration](NEW_MODEL_INTEGRATION.md): registry, profiles, validation gates, and evidence status.
+- [Model qualification status](MODEL_QUALIFICATION_STATUS_2026-12-18.md): current Gate 8 and Phase 9 audit, finalists and next model decisions.
+- [Placement research index](PLACEMENT_RESEARCH_INDEX.md): one map of the false-pool, split, expert, KV, chat and storage evidence branch.
 - [Model selection](MODEL_SELECTION.md): one guide to the current registry, profiles, scores, and recipes.
 - [model-library contract](MODEL_LIBRARY_CONTRACT.md): what evidence is exported and what live state belongs elsewhere.
 - [Benchmark reference](results/MODEL_BENCHMARK_REFERENCE.md): generated model scores and their source records.
@@ -76,7 +78,9 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 |---|---|
 | [EXTERNAL_REPOS.md](EXTERNAL_REPOS.md) | outside runtimes and source projects, local revisions, and update checks |
 | [MODEL_LOADING_AND_CHAT_PLACEMENT.md](MODEL_LOADING_AND_CHAT_PLACEMENT.md) | GPU/RAM/storage model placement, independent chat state, measured layouts, and promotion to Manager |
+| [PLACEMENT_RESEARCH_INDEX.md](PLACEMENT_RESEARCH_INDEX.md) | chronology and canonical entry points for false-pool, split, expert, KV and chat-placement evidence |
 | [NEW_MODEL_INTEGRATION.md](NEW_MODEL_INTEGRATION.md) | Gate 8 baseline and independent Phase 9 paths with library updates |
+| [MODEL_QUALIFICATION_STATUS_2026-12-18.md](MODEL_QUALIFICATION_STATUS_2026-12-18.md) | dated audit of active, candidate, blocked and retired model onboarding state |
 | [MODEL_SELECTION.md](MODEL_SELECTION.md) | current selection entry point and source map |
 | [results/MODEL_BENCHMARK_REFERENCE.md](results/MODEL_BENCHMARK_REFERENCE.md) | every model's scores (generated from the records) |
 | [docker/README.md](docker/README.md) | the main evaluation suites; each `docker/bench-*/` has its README and run history |

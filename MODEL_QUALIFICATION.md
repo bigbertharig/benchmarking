@@ -221,6 +221,11 @@ republish and sync both consumers. Retain the original records.
 
 ## Next tests to prioritize
 
+The [December 18 status audit](MODEL_QUALIFICATION_STATUS_2026-12-18.md)
+is the current queue. Placement research has its own
+[canonical index](PLACEMENT_RESEARCH_INDEX.md) and does not need another broad
+matrix before model onboarding resumes.
+
 The [four finalists and two comparison models](results/runtime_experiments/ready17/README.md)
 have separate single-chat limits, fixed-slot results and grounded review scores.
 Re-run the report before spending rig time. For maximum capacity follow the

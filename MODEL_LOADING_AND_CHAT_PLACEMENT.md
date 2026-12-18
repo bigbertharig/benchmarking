@@ -1,13 +1,16 @@
 # Model loading and chat placement
 
+[Placement and memory-pool research](PLACEMENT_RESEARCH_INDEX.md) is the
+canonical index for this branch. It links the design, hardware facts, methods,
+chronology and reviewed results below.
+
 [December 6–12 placement and chat-control evidence](reports/PLACEMENT_AND_CHAT_CONTROL_2026-12-06_12.md) covers the false unified memory pool, single-model reuse and multi-model tradeoffs.
 
-This is the entry point for open-ended experiments with model components and
-independent chats across the RTX 3090 Ti, GTX 1070, four GTX 1060s, host
-RAM, and local storage. The broad goal is to load larger models and make them useful at better
-speeds. We are exploring placements, chat behavior, tensor layouts, caching,
-and runtime designs; no single layout or Manager procedure is the target yet.
-The order of experiments can change when a result suggests a better question.
+This document retains the detailed experiments with model components and
+independent chats across the RTX 3090 Ti, GTX 1070, four GTX 1060s, host RAM
+and local storage. Orchestration now consumes reviewed placement evidence and
+owns live fit. New matrices resume only for a named model, runtime, hardware or
+production-placement decision.
 
 For common GPU/RAM/NVMe traces and back-to-back case scheduling, see
 [Tier diagnostics and test series](TIER_DIAGNOSTICS_AND_TEST_SERIES.md).

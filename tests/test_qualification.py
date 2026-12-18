@@ -66,6 +66,20 @@ def test_mixed_ladder_keeps_only_successful_slots(tmp_path):
         q.proposal(tmp_path, DOC, args)
 
 
+def test_report_exposes_gate_8_for_current_untracked_models():
+    doc = json.loads(json.dumps(DOC))
+    model = "gemma-4:31b"
+    doc["registry"]["models"][model].pop("loading_stage", None)
+    row = q.report(doc, 1, 65536, 0, model)[0]
+    assert row["loading_state"] == "legacy/untracked"
+    assert row["missing"][0] == "Gate 8"
+
+    archived = "qwen3.5:35b-a3b"
+    doc["registry"]["models"][archived].pop("loading_stage", None)
+    row = q.report(doc, 1, 65536, 0, archived)[0]
+    assert "Gate 8" not in row["missing"]
+
+
 def test_slot_probe_forwards_named_profile_and_always_cleans_up():
     with patch.object(runner, "rigctl", side_effect=[(1, {}), (0, {"errors": []})]) as cli:
         case = runner.run_case("model", [0], 4, 16384, .8, 512, "", "test", "tools_thinking")

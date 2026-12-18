@@ -24,6 +24,10 @@ def report(doc, agents, context, depth, model=None):
         matches = [r for r in recall if r["slots"] >= agents and r["context_per_slot"] >= context
                    and r["verified_input_tokens"] >= depth]
         gaps = []
+        stage = entry.get("loading_stage")
+        loading_state = stage.get("state", "invalid") if isinstance(stage, dict) else "legacy/untracked"
+        if entry["status"] in {"active", "candidate"} and loading_state != "ready_for_benchmark":
+            gaps.append("Gate 8" if loading_state == "legacy/untracked" else f"Gate 8 {loading_state}")
         if entry["status"] != "active" or entry.get("in_testing"):
             gaps.append("activation")
         if not matches:
@@ -31,6 +35,7 @@ def report(doc, agents, context, depth, model=None):
         if not scores:
             gaps.append("9D")
         result.append(dict(model=mid, status=entry["status"], in_testing=bool(entry.get("in_testing")),
+                           loading_state=loading_state,
                            matches=[r["evidence_id"] for r in matches], missing=gaps,
                            scenarios=rows, placement_comparisons=sorted({
                                r["comparison_id"] for r in registry.get("placement_evidence", [])
@@ -96,13 +101,13 @@ def main():
             return
         print(f"Historical evidence only | export {'current' if published else 'pending'} | "
               f"{args.agents} agents × {args.context_tokens} context | input ≥ {args.input_tokens}")
-        print("Model | Code score | Qualified recall (slots × context @ input) | Missing for planner")
+        print("Model | Onboarding | Code score | Qualified recall (slots × context @ input) | Missing for planner")
         for row in rows:
             known = [r for r in row["scenarios"] if r["status"] == "qualified"]
             score = ", ".join(f"{r['score']:.1%}" for r in known if r["task"] == "code_analysis")
             shapes = ", ".join(f"{r['slots']}×{r['context_per_slot']}@{r['verified_input_tokens']}"
                                for r in known if r["layout"] == "single_gpu" and r["task"] == "recall")
-            print(" | ".join([row["model"], score or "-", shapes or "-",
+            print(" | ".join([row["model"], row["loading_state"], score or "-", shapes or "-",
                               ", ".join(row["missing"]) or "check live fit"]))
             for r in row["scenarios"]:
                 if r["status"] != "qualified" or r["layout"] == "multi_gpu":
