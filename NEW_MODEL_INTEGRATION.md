@@ -553,6 +553,10 @@ default budget thinking before answering; keep the depth and cap in the receipt 
 decode budget for comparable speed measurements.
 `--concise-instruction` adds a system instruction requesting only the code and no visible reasoning; it
 changes the prompt, so compare it only with runs using the same instruction.
+`--wait-seconds N` makes a pinned-card run wait through an existing lease for at
+most `N` seconds. The fit is retried only for admission conflicts, and the load
+uses the manager's reservation-aware wait to close the race after a successful
+fit. Permanent fit failures still write a terminal receipt immediately.
 Prompt caching is off, so prefill is measured over the whole prompt. The record is
 `results/runtime_experiments/<slug>_capacity_g<cards>_ctx<context>_<date>.json`; the model is unloaded at the end.
 For a long capacity run, wait on its receipt instead of repeatedly checking the rig:

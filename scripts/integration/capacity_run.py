@@ -85,7 +85,7 @@ def fit_args(model: str, gpus: list[int] | None, cards: int | None, margin_mb: i
 
 
 def load_args(model: str, gpus: list[int], ctx: int, owner: str, margin_mb: int | None,
-              batch_size: int | None = None) -> list[str]:
+              batch_size: int | None = None, wait_seconds: int = 0) -> list[str]:
     """Load exactly what the fit planned, as a benchmark load (bench mode, no prompt cache)."""
     args = ["load-model", model, "--gpus", ",".join(str(g) for g in gpus), "--ctx", str(ctx), "--use", "benchmark",
             "--profile", "default", "--json", "--owner", owner]
@@ -93,7 +93,26 @@ def load_args(model: str, gpus: list[int], ctx: int, owner: str, margin_mb: int 
         args += ["--margin-mb", str(margin_mb)]
     if batch_size:
         args += ["--batch-size", str(batch_size)]
+    if wait_seconds:
+        args += ["--wait", str(wait_seconds)]
     return args
+
+
+def fit_with_wait(args: list[str], wait_seconds: int) -> tuple[int, dict]:
+    """Retry admission conflicts for a bounded time; permanent fit failures still return immediately."""
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        rc, plan = rigctl(*args)
+        error = plan.get("error") or {}
+        busy = error.get("code") == 409 or error.get("rig_kind") == "conflict"
+        if rc == 0 or not busy or wait_seconds <= 0:
+            return rc, plan
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return rc, plan
+        delay = min(10.0, remaining)
+        print(f"cards busy; waiting up to {remaining:.0f}s before retrying fit", flush=True)
+        time.sleep(delay)
 
 
 def repeats_for(target_tokens: int, chunk_tokens: int, head_tokens: int) -> int:
@@ -263,14 +282,18 @@ def main() -> int:
                     help="ask depth probes for only the code, with no visible reasoning (changes the prompt)")
     ap.add_argument("--margin-mb", type=int, help="headroom per card for the fit (manager default when omitted)")
     ap.add_argument("--batch-size", type=int, help="override the profile's batch (the micro-batch, up to 512): a sweep")
+    ap.add_argument("--wait-seconds", type=int, default=0,
+                    help="wait this long for pinned cards that are busy (default: fail immediately)")
     ap.add_argument("--skip-depth", action="store_true", help="only the load and the short probe")
     ap.add_argument("--out", help="record path (default results/runtime_experiments/...)")
     a = ap.parse_args()
     if a.decode_tokens < 1:
         ap.error("--decode-tokens must be positive")
+    if a.wait_seconds < 0:
+        ap.error("--wait-seconds cannot be negative")
 
     gpus = [int(g) for g in a.gpus.split(",")] if a.gpus else (None if a.cards else all_gpus())
-    rc, plan = rigctl(*fit_args(a.model, gpus, a.cards, a.margin_mb, a.ctx, a.batch_size))
+    rc, plan = fit_with_wait(fit_args(a.model, gpus, a.cards, a.margin_mb, a.ctx, a.batch_size), a.wait_seconds)
     if rc != 0 or not plan.get("fits"):
         reason = str((plan.get("error") or {}).get("message") or plan.get("reason") or "").removeprefix("won't fit: ")
         print(f"won't fit: {reason}", file=sys.stderr)
@@ -290,7 +313,8 @@ def main() -> int:
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit(143)))
     t0 = time.time()
     try:
-        rc, loaded = rigctl(*load_args(a.model, gpus, ctx, owner, a.margin_mb, a.batch_size))
+        rc, loaded = rigctl(*load_args(a.model, gpus, ctx, owner, a.margin_mb, a.batch_size, a.wait_seconds),
+                            timeout=7200 + a.wait_seconds)
     except BaseException:
         rigctl("cancel-owner", owner, "--reason", "capacity run stopped while loading", timeout=900)
         raise
@@ -358,6 +382,7 @@ def base_record(a, gpus: list[int], plan: dict) -> dict:
                         "depth_of_ctx": a.depth_of,
                         "decode_tokens_per_depth_probe": a.decode_tokens, "allow_eos": a.allow_eos,
                         "concise_instruction": a.concise_instruction,
+                        "wait_seconds": a.wait_seconds,
                         "cache_prompt": False,
                         "batch_size_override": a.batch_size},
         "model": a.model,

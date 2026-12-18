@@ -31,11 +31,27 @@ class CapacityRunTests(unittest.TestCase):
         self.assertNotIn("--context-mode", fixed)
 
     def test_load_is_a_benchmark_load_at_exactly_the_planned_context(self):
-        args = CAP.load_args("m:7b", [0, 1], 226816, "capacity-m_7b", None)
+        args = CAP.load_args("m:7b", [0, 1], 226816, "capacity-m_7b", None, wait_seconds=900)
         self.assertEqual(args[args.index("--ctx") + 1], "226816")
         self.assertEqual(args[args.index("--use") + 1], "benchmark")
         self.assertEqual(args[args.index("--profile") + 1], "default")
         self.assertEqual(args[args.index("--owner") + 1], "capacity-m_7b")
+        self.assertEqual(args[args.index("--wait") + 1], "900")
+
+    def test_busy_fit_can_wait_without_retrying_permanent_failures(self):
+        busy = (4, {"error": {"message": "GPU busy", "code": 409, "rig_kind": "conflict"}})
+        ready = (0, {"fits": True, "gpus": [0], "ctx": 65536})
+        with mock.patch.object(CAP, "rigctl", side_effect=[busy, ready]) as cli, \
+             mock.patch.object(CAP.time, "monotonic", side_effect=[0, 1]), \
+             mock.patch.object(CAP.time, "sleep") as sleep:
+            self.assertEqual(CAP.fit_with_wait(["fit", "model"], 60), ready)
+        self.assertEqual(cli.call_count, 2)
+        sleep.assert_called_once_with(10.0)
+
+        denied = (4, {"error": {"message": "not approved", "code": 403}})
+        with mock.patch.object(CAP, "rigctl", return_value=denied) as cli:
+            self.assertEqual(CAP.fit_with_wait(["fit", "model"], 60), denied)
+        cli.assert_called_once()
 
     def test_long_prompt_is_sized_to_the_target(self):
         self.assertEqual(CAP.repeats_for(10_000, 50, 100), 198)
