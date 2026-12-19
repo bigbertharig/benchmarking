@@ -1,8 +1,10 @@
 # December 19, 2026 | 64K repository review
 
 Flash Next had the most fully supported answers in this comparison. Ornith
-finished with two fewer in about half the summed request time. Either can be
-used for deliberate single-chat testing. Neither has separately demonstrated
+finished with two fewer in about half the summed request time. Qwen3.6 XL was
+much faster again, but gave substantially fewer correct and grounded answers.
+Flash Next and Ornith can be used for deliberate single-chat review; Qwen3.6
+XL remains a fast lower-confidence option. None has separately demonstrated
 64K parallel slots in the planner. Qwen4 and the earlier finalists were
 evaluated under other retrieval policies, so this trial cannot rank them
 against these results.
@@ -11,6 +13,7 @@ against these results.
 |---|---:|---:|---:|---:|---:|---|
 | Flash Next Q2_0 | 21/24 | 17/24 | 23 | 17,380 | 1,355.4 | Activate the registered Strata recipe for single-chat use |
 | Ornith 1.5 35B | 19/24 | 15/24 | 19 | 16,902 | 695.8 | Retain for faster reviews |
+| Qwen3.6 35B XL | 14/24 | 8/24 | 18 | 10,738 | 238.7 | Retain as a fast lower-confidence option |
 | GPT-OSS 20B | 2/24 | 0/24 | 6 | 6,037 | 52.4 | Exclude from repository review, retain interactive use |
 | Mellum 2.1 | 1/24 | 0/24 | 4 | 6,610 | 377.6 | Archive after two-card test |
 | Nex N2.5 Mini | 1/3 | 0/3 | 1 | 10,184 | 89.3 | Archive after five-card pilot, no full score |
@@ -18,6 +21,8 @@ against these results.
 The pilot used G04 through G06 only. Seventeen GPT-OSS claims had no
 successful searches. Twenty Mellum answers failed citation validation.
 Ornith had 15 truncated turns, including intermediate research turns.
+Qwen3.6 XL failed to deliver six accepted finals but recorded no scorer-level
+cutoffs. Its managed model load, release and unload all passed.
 The original Flash Next process aborted on a Strata 502 during G01 and
 released its lease. The fresh run repeated G01 and completed all 24. A
 server-side structured-output failure on S05 counted as an invalid research

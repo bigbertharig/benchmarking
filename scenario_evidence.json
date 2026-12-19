@@ -210,6 +210,14 @@
       "path": "review64_20261219/qwen3_8-flash-next.json",
       "sha256": "7986357865dba6fdbcf5aaea516f47931a37a75404aa1b8977d9dd8fd765a6d6",
       "profile": "*"
+    },
+    {
+      "kind": "repository64",
+      "model": "qwen3.6:35b-a3b-xl",
+      "id": "qwen3_6_review64",
+      "path": "review64_20261219/qwen3_6.json",
+      "sha256": "0f4e4df8dda86c3565cd5c48d65bb4505867515e32e3115b50b870552e9c3690",
+      "profile": "*"
     }
   ]
 }
