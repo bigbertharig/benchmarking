@@ -1,0 +1,8 @@
+HYDRA_LAUNCH_END
+
+# OSU MPI Bandwidth Test v7.5
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+65536                  11.60
+BOARD {"host": "worker-12", "peak_c": 63.406, "samples": 2, "start_c": 63.406, "end_c": 63.406}
+BOARD {"host": "worker-10", "peak_c": 60.31, "samples": 6, "start_c": 60.31, "end_c": 57.571}

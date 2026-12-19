@@ -1,0 +1,4 @@
+#!/bin/sh
+d=$(dirname "$0")
+export LD_LIBRARY_PATH="$d/lib"
+exec "$d/proxy" "$@"

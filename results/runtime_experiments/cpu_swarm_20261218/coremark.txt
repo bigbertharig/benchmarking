@@ -1,0 +1,19 @@
+HYDRA_LAUNCH_END
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 220
+Total time (secs): 0.220000
+Iterations/Sec   : 4545.454545
+ERROR! Must execute for at least 10 secs for a valid result!
+Iterations       : 1000
+Compiler version : GCC14.2.0
+Compiler flags   : -O2
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xd340
+Errors detected
+BOARD {"host": "worker-10", "peak_c": 62.335, "samples": 1, "start_c": 62.335, "end_c": 62.335}

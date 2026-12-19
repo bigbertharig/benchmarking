@@ -1,6 +1,6 @@
 # Benchmarking
 
-[Five active projects](docs/EXPERIMENT_WORKSPACE.md#five-active-projects) | [Model qualification status](MODEL_QUALIFICATION_STATUS_2026-12-18.md) | [Placement research index](PLACEMENT_RESEARCH_INDEX.md) | [Contributing benchmark evidence](CONTRIBUTING.md) | [Credits and updates](EXTERNAL_REPOS.md#upstream-watch) | [Optional GPU experiments](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md)
+[Five active projects](docs/EXPERIMENT_WORKSPACE.md#five-active-projects) | [Model qualification status](MODEL_QUALIFICATION_STATUS_2026-12-18.md) | [Placement research index](PLACEMENT_RESEARCH_INDEX.md) | [Contributing benchmark evidence](CONTRIBUTING.md) | [Credits and updates](EXTERNAL_REPOS.md#upstream-watch) | [Optional GPU experiments](docs/NEW_GPU_RIG.md) | [Experiment workspace and evidence storage](docs/EXPERIMENT_WORKSPACE.md) | [Inference research](docs/INFERENCE_RESEARCH.md) | [CPU swarm smoke tests](scripts/integration/linpack/README.md)
 
 Benchmarking owns evaluation tasks, comparative experiments and reproducible evidence for models, runtimes, tools and harnesses. Active suites primarily measure local-model quality, speed, memory, power, context and concurrency. Its registry, profiles and recipes describe its published evidence; Orchestration owns executable runtime configuration and physical admission. Broader standalone provider coverage remains Planned.
 

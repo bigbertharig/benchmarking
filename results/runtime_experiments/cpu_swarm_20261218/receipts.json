@@ -1,0 +1,203 @@
+{
+  "stream": {
+    "test": "stream",
+    "start": "2026-12-19T05:49:12.187076+00:00",
+    "workers": [
+      10
+    ],
+    "n": 768,
+    "nb": 64,
+    "grid": [
+      1,
+      1
+    ],
+    "bundle": "ac4f78964834d365f7a5957bfc20fac111f88925821202613e2b01cd52c464a7",
+    "passed": true,
+    "boards": [
+      {
+        "host": "worker-10",
+        "peak_c": 55.546,
+        "samples": 1,
+        "start_c": 55.546,
+        "end_c": 55.546
+      }
+    ],
+    "scope": "functional smoke only"
+  },
+  "7zip": {
+    "test": "7zip",
+    "start": "2026-12-19T05:49:31.605578+00:00",
+    "workers": [
+      10
+    ],
+    "n": 768,
+    "nb": 64,
+    "grid": [
+      1,
+      1
+    ],
+    "bundle": "ac4f78964834d365f7a5957bfc20fac111f88925821202613e2b01cd52c464a7",
+    "passed": true,
+    "boards": [
+      {
+        "host": "worker-10",
+        "peak_c": 57.451,
+        "samples": 2,
+        "start_c": 57.451,
+        "end_c": 57.451
+      }
+    ],
+    "scope": "functional smoke only"
+  },
+  "hpcg": {
+    "test": "hpcg",
+    "start": "2026-12-19T05:49:34.629748+00:00",
+    "workers": [
+      12
+    ],
+    "n": 768,
+    "nb": 64,
+    "grid": [
+      1,
+      1
+    ],
+    "bundle": "ac4f78964834d365f7a5957bfc20fac111f88925821202613e2b01cd52c464a7",
+    "passed": true,
+    "boards": [
+      {
+        "host": "worker-12",
+        "peak_c": 65.312,
+        "samples": 8,
+        "start_c": 63.049,
+        "end_c": 65.312
+      }
+    ],
+    "scope": "functional smoke only"
+  },
+  "latency": {
+    "test": "latency",
+    "start": "2026-12-19T05:49:41.037043+00:00",
+    "workers": [
+      10,
+      12
+    ],
+    "n": 768,
+    "nb": 64,
+    "grid": [
+      1,
+      2
+    ],
+    "bundle": "ac4f78964834d365f7a5957bfc20fac111f88925821202613e2b01cd52c464a7",
+    "passed": true,
+    "boards": [
+      {
+        "host": "worker-12",
+        "peak_c": 64.955,
+        "samples": 1,
+        "start_c": 64.955,
+        "end_c": 64.955
+      },
+      {
+        "host": "worker-10",
+        "peak_c": 57.571,
+        "samples": 5,
+        "start_c": 57.571,
+        "end_c": 53.283
+      }
+    ],
+    "scope": "functional smoke only"
+  },
+  "hpl": {
+    "test": "hpl",
+    "start": "2026-12-19T05:49:48.496659+00:00",
+    "workers": [
+      10,
+      12
+    ],
+    "n": 768,
+    "nb": 64,
+    "grid": [
+      1,
+      2
+    ],
+    "bundle": "ac4f78964834d365f7a5957bfc20fac111f88925821202613e2b01cd52c464a7",
+    "passed": true,
+    "gflops": 1.0491,
+    "seconds": 0.29,
+    "residual": 0.00805413188,
+    "boards": [
+      {
+        "host": "worker-12",
+        "peak_c": 66.027,
+        "samples": 3,
+        "start_c": 64.836,
+        "end_c": 66.027
+      },
+      {
+        "host": "worker-10",
+        "peak_c": 58.523,
+        "samples": 7,
+        "start_c": 57.332,
+        "end_c": 58.523
+      }
+    ]
+  },
+  "coremark": {
+    "test": "coremark",
+    "start": "2026-12-19T05:50:20.169745+00:00",
+    "workers": [
+      10
+    ],
+    "n": 1024,
+    "nb": 64,
+    "grid": [
+      1,
+      1
+    ],
+    "bundle": "d43b28fbf05b739545a7aa157c0d166cfc13165a4fb5c18429945418a9178830",
+    "passed": true,
+    "boards": [
+      {
+        "host": "worker-10",
+        "peak_c": 62.335,
+        "samples": 1,
+        "start_c": 62.335,
+        "end_c": 62.335
+      }
+    ],
+    "scope": "functional smoke only"
+  },
+  "bandwidth": {
+    "test": "bandwidth",
+    "start": "2026-12-19T05:50:24.367132+00:00",
+    "workers": [
+      10,
+      12
+    ],
+    "n": 1024,
+    "nb": 64,
+    "grid": [
+      1,
+      2
+    ],
+    "bundle": "d43b28fbf05b739545a7aa157c0d166cfc13165a4fb5c18429945418a9178830",
+    "passed": true,
+    "boards": [
+      {
+        "host": "worker-12",
+        "peak_c": 63.406,
+        "samples": 2,
+        "start_c": 63.406,
+        "end_c": 63.406
+      },
+      {
+        "host": "worker-10",
+        "peak_c": 60.31,
+        "samples": 6,
+        "start_c": 60.31,
+        "end_c": 57.571
+      }
+    ],
+    "scope": "functional smoke only"
+  }
+}

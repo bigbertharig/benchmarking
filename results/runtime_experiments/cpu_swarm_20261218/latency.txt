@@ -1,0 +1,8 @@
+HYDRA_LAUNCH_END
+
+# OSU MPI Latency Test v7.5
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+8                      47.35
+BOARD {"host": "worker-12", "peak_c": 64.955, "samples": 1, "start_c": 64.955, "end_c": 64.955}
+BOARD {"host": "worker-10", "peak_c": 57.571, "samples": 5, "start_c": 57.571, "end_c": 53.283}
