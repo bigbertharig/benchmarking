@@ -16,6 +16,7 @@
       "tests/test_interactive_placement.py",
       "tests/test_placement_evidence.py",
       "tests/test_qualification.py",
+      "tests/test_cohort_matrix.py",
       "tests/test_runtime_metrics.py",
       "tests/test_scenario_evidence.py",
       "tests/test_routing_pareto.py",

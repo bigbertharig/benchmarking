@@ -279,3 +279,56 @@ and automatic dispatch need separate tests and Orchestration support.
 For each new capability, define the receipt and failure conditions, add a
 validator with passing and failing fixtures, document what a consumer
 may infer, then test import and live refusal on incompatible hardware.
+
+## Eight-model comparison and parallel runs
+
+Run `python3 scripts/active/cohort_matrix.py` to print the published matrix.
+The per-model `summary.models[].qualification` object reports 9A gaps, 9B
+slot counts, the fastest measured 9C configuration and 9D scores by method.
+An absent score stays blank. A zero remains a measured zero. This comparison
+does not change admission, default profiles or placement approvals.
+
+* **9A quality** uses at least 1,350 BBH, 50 each GSM8K, DROP and IFEval,
+  280 MMLU-Pro, 164 HumanEval+ and 378 MBPP+ samples. Smoke runs remain
+  visible. A full campaign label alone does not establish sample coverage.
+  Check scorer groups and unreadable answers before comparing.
+* **9B capacity** shows successful independent slots at 65,536 and 131,072
+  tokens per chat with at least 75% measured input in every slot. Test two
+  at a time first. Split and single-device receipts remain distinct.
+* **9C speed** reserves the fastest feasible layout. Use throughput_run.py
+  with at least two fixed-window samples, unchanged settings and clean
+  release. Compare measured decode rates across qualified layouts. Keep
+  the winning profile, layer distribution, hardware and receipt digest.
+  Do not substitute a short depth probe, Strata estimate or suite timer.
+* **9D repository quality** uses the frozen 24 claims and Harness settings.
+  Keep each attempt in its own directory. Review all grades, GPU indices
+  and load and release evidence before proposing a repository64 pin.
+  Keep the earlier retrieval method separate.
+
+On this rig, generate a quality-only campaign for the secondary cards with
+`python3 scripts/active/cohort_matrix.py --quality-gpus 1,3,4,5,6 > quality.json`.
+Inspect the actual GPU inventory first. Omit a completed campaign when
+`blocks` is empty. Use a fresh portable bundle and run_campaign.py with
+`--dry-run` first. The manager still checks each real load. Keep model
+file, quantization, template, generation settings and scorer fixed. A split
+can change numerical outputs. Retain each block's runtime identity, inspect
+unexpected divergence and rerun on the reference placement before claiming
+interchangeability. No quality measurement grants placement authorization.
+
+Review campaign_state.json and its ledger, then run
+`python3 scripts/active/import_quality.py /path/to/completed-run-directory`.
+The import validates successful headline records, preserves method and sample
+counts, ignores speed metrics and rejects conflicting identities. A second
+import adds no duplicate rows. Follow the publication and consumer checks
+above for each reviewed batch. Never run replay commands from ledger data.
+
+### Retrieval diagnostics
+
+Record the Harness policy and tool history alongside each 9D receipt.
+Pair observations only after checking the actual questions. Track evidence
+found, verdict accuracy, accepted finals, citation coverage, pages, lines,
+repair count, early stops and budget exhaustion independently. A local
+citation check cannot certify complete evidence coverage. Keep changed
+prompts, tools and scoring methods in separate comparison groups. See the
+[Qwen4 paired audit](results/runtime_experiments/matrix64_20261219/README.md)
+and `scripts/active/retrieval_audit.py` for the original wide-search arm.

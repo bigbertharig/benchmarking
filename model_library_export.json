@@ -1,5 +1,5 @@
 {
-  "source_sha256": "fa3e17c0c5a5a6918b1ef3a3cbec12c21c95bf0ac09a897b5de68468367bca0c",
+  "source_sha256": "fc6895b85e231de2eb032cc827702eb1eb0c2307118b0e9905f5e33b80251c77",
   "schema": "gpu-rig-model-library/2",
   "registry": {
     "schema": "model-registry/1",
@@ -606,8 +606,8 @@
         },
         "gguf": "gpt-oss-20b/gpt-oss-20b-mxfp4.gguf",
         "source_url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
-        "status": "active",
-        "status_note": "Retain for interactive use. Retired from repository review after 0/24 grounded claims. Seventeen claims had no successful search. See review64_20261219/gpt-oss.json.",
+        "status": "archived",
+        "status_note": "Archived 2026-12-19. 0/24 grounded. No dedicated interactive workload requires this route. Historical files and benchmark receipts retained.",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
@@ -2545,8 +2545,8 @@
         },
         "gguf": "nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
         "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
-        "status": "active",
-        "status_note": "Integrated 2026-10-24 (phases 0-5).",
+        "status": "archived",
+        "status_note": "Archived 2026-12-19. 1/24 grounded on the original review. Historical files and benchmark receipts retained.",
         "schedule": {
           "tier": 3,
           "placement": "split_gpu",
@@ -2893,9 +2893,9 @@
       "k2-horizon:36b-a4b": {
         "gguf": "k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
-        "status": "active",
+        "status": "archived",
         "in_testing": false,
-        "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
+        "status_note": "Archived 2026-12-19. 8/24 grounded and limited solo context. Historical files and benchmark receipts retained.",
         "schedule": {
           "tier": 3,
           "placement": "single_gpu",
@@ -2970,9 +2970,9 @@
       "ripple:65b-preview": {
         "gguf": "ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
         "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
-        "status": "active",
+        "status": "archived",
         "in_testing": false,
-        "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
+        "status_note": "Archived 2026-12-19. No demonstrated advantage for its multi-card cost. Historical files and benchmark receipts retained.",
         "schedule": {
           "tier": 3,
           "placement": "split_gpu",
@@ -3164,46 +3164,6 @@
         "evidence": [
           "results/runtime_experiments/kv_local_worker_matrix_20261107/README.md",
           "results/runtime_experiments/kv_overnight_20261107/README.md"
-        ]
-      },
-      "nemotron74_expert1060_chat1060_v1": {
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "status": "research",
-        "procedure": "kv_expert_private_v1",
-        "placement": {
-          "weights": [
-            "gpu0"
-          ],
-          "experts": [
-            "gpu_workers"
-          ],
-          "chat_state": [
-            "gpu_workers"
-          ]
-        },
-        "evidence": [
-          "results/runtime_experiments/kv_expert_chat_20261107/README.md",
-          "results/runtime_experiments/kv_matched_placement_20261107/README.md"
-        ]
-      },
-      "nemotron74_shared_kv_http_v1": {
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "status": "validated",
-        "procedure": "shared_kv_http_v1",
-        "placement": {
-          "weights": [
-            "gpu0"
-          ],
-          "experts": [
-            "gpu_workers"
-          ],
-          "chat_state": [
-            "gpu0",
-            "gpu_workers"
-          ]
-        },
-        "evidence": [
-          "results/runtime_experiments/nemotron_shared_kv_http_20261116/README.md"
         ]
       }
     }
@@ -3886,34 +3846,6 @@
         "max_attached_chats": 6,
         "status": "experimental",
         "evidence": "results/runtime_experiments/qwen35_q4_context_stacking_20261118/README.md"
-      },
-      "nemotron74_shared_1060": {
-        "provider": "rig_shared_chat",
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "mode": "gpu1060-chat-f16",
-        "requires": {
-          "model": "nemotron-3.5-bolt:74b-a9b",
-          "mode": "gpu0-main-f16-experts1234"
-        },
-        "agent_types": [
-          "coding",
-          "research"
-        ],
-        "context_cap": 262144,
-        "context_allocation": "dynamic_at_attach",
-        "context_min": 16384,
-        "context_default": 262144,
-        "memory_estimate": {
-          "fixed_compute_mib": 6,
-          "kv_mib_at_262144": 2048,
-          "admission_reserve_mib": 256,
-          "shared_parent_mib_per_chat": 182,
-          "method": "linear_f16_kv_plus_measured_per_context_parent_state"
-        },
-        "placement_policy": "spread_then_stack",
-        "max_attached_chats": 4,
-        "status": "experimental",
-        "evidence": "results/runtime_experiments/nemotron_f16_context_sweep_20261118/README.md"
       },
       "codex_terra": {
         "provider": "codex",
@@ -5731,7 +5663,7 @@
       "default": {
         "model": "gpt-oss:20b",
         "profile": "default",
-        "status": "active",
+        "status": "archived",
         "gguf_path": "/mnt/shared/models/gpt-oss-20b/gpt-oss-20b-mxfp4.gguf",
         "schedule": {
           "tier": 3,
@@ -5774,7 +5706,7 @@
       "interactive": {
         "model": "gpt-oss:20b",
         "profile": "interactive",
-        "status": "active",
+        "status": "archived",
         "gguf_path": "/mnt/shared/models/gpt-oss-20b/gpt-oss-20b-mxfp4.gguf",
         "schedule": {
           "tier": 3,
@@ -8038,7 +7970,7 @@
       "default": {
         "model": "nemotron-3.5-bolt:74b-a9b",
         "profile": "default",
-        "status": "active",
+        "status": "archived",
         "gguf_path": "/mnt/shared/models/nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
         "schedule": {
           "tier": 3,
@@ -8381,7 +8313,7 @@
       "default": {
         "model": "k2-horizon:36b-a4b",
         "profile": "default",
-        "status": "active",
+        "status": "archived",
         "gguf_path": "/mnt/shared/models/k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
@@ -8424,7 +8356,7 @@
       "default": {
         "model": "ripple:65b-preview",
         "profile": "default",
-        "status": "active",
+        "status": "archived",
         "gguf_path": "/mnt/shared/models/ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
         "schedule": {
           "tier": 3,
@@ -10628,51 +10560,6 @@
         "layout": "single_gpu"
       },
       {
-        "model": "k2-horizon:36b-a4b",
-        "profile": "default",
-        "task": "recall",
-        "slots": 2,
-        "context_per_slot": 8192,
-        "verified_input_tokens": 6304,
-        "status": "qualified",
-        "evidence_id": "k2_256_2",
-        "evidence_sha256": "41d02437cf9756114dea5a42f05afe5d466d488016bdc6d34e1bcf3100bd13b1",
-        "score": null,
-        "comparison_group": null,
-        "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
-        "layout": "single_gpu"
-      },
-      {
-        "model": "ripple:65b-preview",
-        "profile": "default",
-        "task": "recall",
-        "slots": 2,
-        "context_per_slot": 16384,
-        "verified_input_tokens": 12580,
-        "status": "qualified",
-        "evidence_id": "ripple_512_2",
-        "evidence_sha256": "bccc52695021ef2bfba95d091f0879ddf1402495d1119f2c06db98a780514fd7",
-        "score": null,
-        "comparison_group": null,
-        "gpu_name": null,
-        "layout": "multi_gpu"
-      },
-      {
-        "model": "ripple:65b-preview",
-        "profile": "default",
-        "task": "recall",
-        "slots": 4,
-        "context_per_slot": 16384,
-        "verified_input_tokens": 12580,
-        "status": "qualified",
-        "evidence_id": "ripple_512_4",
-        "evidence_sha256": "bccc52695021ef2bfba95d091f0879ddf1402495d1119f2c06db98a780514fd7",
-        "score": null,
-        "comparison_group": null,
-        "gpu_name": null,
-        "layout": "multi_gpu"
-      },
-      {
         "model": "qwen4:35b-a3b",
         "profile": "tools_thinking",
         "task": "recall",
@@ -10733,21 +10620,6 @@
         "layout": "model_only"
       },
       {
-        "model": "k2-horizon:36b-a4b",
-        "profile": "*",
-        "task": "code_analysis",
-        "slots": 0,
-        "context_per_slot": 0,
-        "verified_input_tokens": 0,
-        "status": "qualified",
-        "evidence_id": "blind_26930d3_k2",
-        "evidence_sha256": "61e3869612c462decba7e42c0f6821bd7b84864ec5d0f651cd73faa01eba0fe2",
-        "score": 0.3333333333333333,
-        "comparison_group": "blind_26930d3_grounded_24",
-        "gpu_name": null,
-        "layout": "model_only"
-      },
-      {
         "model": "inkling-2:mini",
         "profile": "*",
         "task": "code_analysis",
@@ -10791,36 +10663,6 @@
         "comparison_group": null,
         "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
         "layout": "single_gpu"
-      },
-      {
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "profile": "default",
-        "task": "recall",
-        "slots": 2,
-        "context_per_slot": 8192,
-        "verified_input_tokens": 6307,
-        "status": "qualified",
-        "evidence_id": "ready17_nemo_2",
-        "evidence_sha256": "6e00bd3abc3709e7cee91a60d89bb41ca9157ab611fbfe4f630b3cbd822429d0",
-        "score": null,
-        "comparison_group": null,
-        "gpu_name": null,
-        "layout": "multi_gpu"
-      },
-      {
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "profile": "*",
-        "task": "code_analysis",
-        "slots": 0,
-        "context_per_slot": 0,
-        "verified_input_tokens": 0,
-        "status": "qualified",
-        "evidence_id": "ready17_nemo_code_score",
-        "evidence_sha256": "50569dc4bc9981cfba6d19528a2b3e657f2fb47e038a9b1e94e2435e31c895a4",
-        "score": 0.041666666666666664,
-        "comparison_group": "blind_26930d3_grounded_24",
-        "gpu_name": null,
-        "layout": "model_only"
       },
       {
         "model": "ministral-3:3b",
@@ -10943,21 +10785,6 @@
         "layout": "model_only"
       },
       {
-        "model": "gpt-oss:20b",
-        "profile": "*",
-        "task": "repository_review",
-        "slots": 0,
-        "context_per_slot": 0,
-        "verified_input_tokens": 0,
-        "status": "qualified",
-        "evidence_id": "gpt-oss_review64_score",
-        "evidence_sha256": "4fee3e9eb1bc77a1fa9ad184f928ce6bd9597c7b271560d7c2beb2ec76256422",
-        "score": 0.0,
-        "comparison_group": "harness_26930d3_64k_24",
-        "gpu_name": null,
-        "layout": "model_only"
-      },
-      {
         "model": "qwen3.8-flash-next:q2_0",
         "profile": "*",
         "task": "repository_review",
@@ -10968,6 +10795,21 @@
         "evidence_id": "flash_next_review64_score",
         "evidence_sha256": "7986357865dba6fdbcf5aaea516f47931a37a75404aa1b8977d9dd8fd765a6d6",
         "score": 0.7083333333333334,
+        "comparison_group": "harness_26930d3_64k_24",
+        "gpu_name": null,
+        "layout": "model_only"
+      },
+      {
+        "model": "qwen4:35b-a3b",
+        "profile": "*",
+        "task": "repository_review",
+        "slots": 0,
+        "context_per_slot": 0,
+        "verified_input_tokens": 0,
+        "status": "qualified",
+        "evidence_id": "matrix_q4_score",
+        "evidence_sha256": "dd1b511bfdb724bcb6d461b2df6c32f7034a63ecdeeb2dd4703cf491eaf19b0c",
+        "score": 0.625,
         "comparison_group": "harness_26930d3_64k_24",
         "gpu_name": null,
         "layout": "model_only"
@@ -11335,6 +11177,15 @@
           "tensor_split": "-",
           "file": "devstral-small_24b_runtime_characterization_20261020.json",
           "at": "20261020"
+        },
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -11790,7 +11641,39 @@
             "end_to_end_tps": 9.813,
             "request_s": 208.694
           }
-        ]
+        ],
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": {
+            "profile": "default",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              48
+            ],
+            "ubatch": 64,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "20ab5d58ef77eb555caddd28417ebf908c6a57b19fd97a850dfac572d6d62dec",
+            "load_s": 111.155,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 66.468,
+            "prefill_tps": 1701.504,
+            "end_to_end_tps": 30.052,
+            "request_s": 68.149
+          },
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "gemma-4:26b-a4b",
@@ -12275,7 +12158,39 @@
             "end_to_end_tps": 13.603,
             "request_s": 150.555
           }
-        ]
+        ],
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": {
+            "profile": "default",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              30
+            ],
+            "ubatch": 128,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "403181922f7074a5bf312e382fa92d1944d78decbd3f844a40ed4752cef9a1b5",
+            "load_s": 163.525,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 96.015,
+            "prefill_tps": 2340.244,
+            "end_to_end_tps": 42.24,
+            "request_s": 48.485
+          },
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "gemma-4:31b",
@@ -12762,7 +12677,39 @@
             "end_to_end_tps": 5.373,
             "request_s": 381.17
           }
-        ]
+        ],
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": {
+            "profile": "default",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              60
+            ],
+            "ubatch": 128,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "4d2b9cb8ea0f147640ae0576382efa6b299a01cae7150910d88a10ab74b8783b",
+            "load_s": 181.188,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 24.955,
+            "prefill_tps": 790.783,
+            "end_to_end_tps": 12.612,
+            "request_s": 162.381
+          },
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "gemma-4:e2b-q8",
@@ -13570,6 +13517,19 @@
           "tensor_split": null,
           "file": "gemma-4_e2b-q8_runtime_characterization_20261018.json",
           "at": "20261018"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -13972,27 +13932,39 @@
           "tensor_split": null,
           "file": "gemma-4_e4b_runtime_characterization_20261018.json",
           "at": "20261018"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
-        "model": "gpt-oss:20b",
+        "model": "inkling-2:mini",
         "status": "active",
         "placement": "single_gpu",
         "tier": 3,
         "profiles": [
-          "default",
-          "interactive"
+          "default"
         ],
-        "source_url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
+        "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
         "superseded_by": null,
         "scores": {
           "bbh": {
-            "score": 0.8511111111111112,
-            "run_class": "validated",
+            "score": 0.7488888888888889,
+            "run_class": "full",
             "n": 1350,
-            "at": "2026-10-22",
-            "unreadable": 6,
-            "run_id": "deda5d06-f2af-4c91-8adb-a1832a118562",
+            "at": "2026-12-15",
+            "unreadable": 276,
+            "run_id": "aa01f403-b9f1-4760-8d18-629b06e223eb",
             "methodology": {
               "id": "bench-reasoning/lm-eval-normalized",
               "version": "2.0.0",
@@ -14000,8 +13972,67 @@
             },
             "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m1_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
               "runtime_config": {
                 "bbh_max_gen_toks": 1024,
                 "bbh_stop": "newline Q:",
@@ -14017,12 +14048,12 @@
             }
           },
           "gsm8k": {
-            "score": 0.76,
-            "run_class": "validated",
+            "score": 0.32,
+            "run_class": "full",
             "n": 50,
-            "at": "2026-10-22",
-            "unreadable": 1,
-            "run_id": "c93838c9-6e04-4671-9d6e-c0020b365b0b",
+            "at": "2026-12-15",
+            "unreadable": 19,
+            "run_id": "709435b1-88f0-4c7b-b8a1-5517fcc00dd6",
             "methodology": {
               "id": "bench-reasoning/lm-eval-normalized",
               "version": "2.0.0",
@@ -14030,8 +14061,67 @@
             },
             "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m1_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
               "runtime_config": {
                 "bbh_max_gen_toks": 1024,
                 "bbh_stop": "newline Q:",
@@ -14047,12 +14137,12 @@
             }
           },
           "drop": {
-            "score": 0.8,
-            "run_class": "validated",
+            "score": 0.12,
+            "run_class": "full",
             "n": 50,
-            "at": "2026-10-22",
-            "unreadable": 0,
-            "run_id": "91a085f2-1187-40ad-8f4b-48fe6aef8757",
+            "at": "2026-12-15",
+            "unreadable": 44,
+            "run_id": "b939ffec-4019-4d90-93c4-5e9347563c03",
             "methodology": {
               "id": "bench-reasoning/lm-eval-normalized",
               "version": "2.0.0",
@@ -14060,8 +14150,67 @@
             },
             "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m1_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
               "runtime_config": {
                 "bbh_max_gen_toks": 1024,
                 "bbh_stop": "newline Q:",
@@ -14077,12 +14226,12 @@
             }
           },
           "ifeval": {
-            "score": 0.7,
-            "run_class": "validated",
+            "score": 0.68,
+            "run_class": "full",
             "n": 50,
-            "at": "2026-10-22",
+            "at": "2026-12-15",
             "unreadable": 0,
-            "run_id": "5869b0ca-766a-4833-9ac2-cff78423160f",
+            "run_id": "11b89192-ebfd-4abb-8288-9793abca55c6",
             "methodology": {
               "id": "bench-reasoning/lm-eval-normalized",
               "version": "2.0.0",
@@ -14090,8 +14239,67 @@
             },
             "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m1_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
               "runtime_config": {
                 "bbh_max_gen_toks": 1024,
                 "bbh_stop": "newline Q:",
@@ -14107,12 +14315,12 @@
             }
           },
           "mmlu-pro": {
-            "score": 0.3892857142857143,
-            "run_class": "validated",
+            "score": 0.5428571428571428,
+            "run_class": "full",
             "n": 280,
-            "at": "2026-10-22",
-            "unreadable": 0,
-            "run_id": "1bf69b0d-f5a1-4caa-91e7-d8bd3766a05b",
+            "at": "2026-12-15",
+            "unreadable": 108,
+            "run_id": "c494471b-3b14-4dc5-a560-72f5312e605c",
             "methodology": {
               "id": "bench-reasoning/lm-eval-normalized",
               "version": "2.0.0",
@@ -14120,8 +14328,67 @@
             },
             "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_mmlu_pro_l20_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t2_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m1_t2_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t2_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "mmlu_pro",
+                "--limit",
+                "20"
+              ],
               "runtime_config": {
                 "bbh_max_gen_toks": 1024,
                 "bbh_stop": "newline Q:",
@@ -14137,21 +14404,74 @@
             }
           },
           "humaneval+": {
-            "score": 0.8109756097560976,
+            "score": 0.3353658536585366,
             "run_class": "full",
             "n": 164,
-            "at": "2026-10-22",
+            "at": "2026-12-15",
             "unreadable": null,
-            "run_id": "fc9907e6-7142-4ce0-a1c5-2577e8e5cae9",
+            "run_id": "c43dbc7b-dd55-4c12-85c0-e6eabb791289",
             "methodology": {
               "id": "bench-code/evalplus",
-              "version": "2.0.0",
+              "version": "2.0.1",
               "comparison_group": "evalplus-0.3-plus-v1"
             },
             "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_code_full_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t3_bench_code_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-code-campaign-inkling-k2-phase9a-full-20261215-m1_t3_bench_code",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-code/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "-e",
+                "BENCHMARK_RECORD_SCRIPT=/benchmark-scripts/scripts/active/record_benchmark_result.py",
+                "bench-code",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t3_bench_code_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results"
+              ],
               "runtime_config": {
                 "decoding": "greedy",
                 "evalplus": "0.3.1"
@@ -14159,21 +14479,74 @@
             }
           },
           "mbpp+": {
-            "score": 0.6534391534391535,
+            "score": 0.4576719576719577,
             "run_class": "full",
             "n": 378,
-            "at": "2026-10-22",
+            "at": "2026-12-15",
             "unreadable": null,
-            "run_id": "e5fe699b-e53e-4b27-b0c1-2479ddb7ac0e",
+            "run_id": "b68c1517-8d13-492f-9b11-a88b1dfb998f",
             "methodology": {
               "id": "bench-code/evalplus",
-              "version": "2.0.0",
+              "version": "2.0.1",
               "comparison_group": "evalplus-0.3-plus-v1"
             },
             "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
             "reproduction": {
-              "suite": "campaign_gpt_oss_20b_code_full_20261022_024509",
-              "command": null,
+              "suite": "campaign_m1_t3_bench_code_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-code-campaign-inkling-k2-phase9a-full-20261215-m1_t3_bench_code",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-code/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "-e",
+                "BENCHMARK_RECORD_SCRIPT=/benchmark-scripts/scripts/active/record_benchmark_result.py",
+                "bench-code",
+                "--model",
+                "inkling-2:mini",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m1_t3_bench_code_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results"
+              ],
               "runtime_config": {
                 "decoding": "greedy",
                 "evalplus": "0.3.1"
@@ -14181,214 +14554,6 @@
             }
           }
         },
-        "score_groups": {
-          "gsm8k": [
-            {
-              "score": 0.76,
-              "run_class": "validated",
-              "n": 50,
-              "at": "2026-10-22",
-              "unreadable": 1,
-              "run_id": "c93838c9-6e04-4671-9d6e-c0020b365b0b",
-              "methodology": {
-                "id": "bench-reasoning/lm-eval-normalized",
-                "version": "2.0.0",
-                "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
-              },
-              "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
-              "reproduction": {
-                "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
-                "command": null,
-                "runtime_config": {
-                  "bbh_max_gen_toks": 1024,
-                  "bbh_stop": "newline Q:",
-                  "extraction": "reasoning-v5",
-                  "flexible_rows": [
-                    "bbh_flexible",
-                    "drop_flexible",
-                    "mmlu_pro_flexible",
-                    "gsm8k_flexible"
-                  ],
-                  "lm_eval": "0.4.11"
-                }
-              }
-            },
-            {
-              "score": 0.8,
-              "run_class": "legacy",
-              "n": null,
-              "at": "2026-06-13",
-              "unreadable": null,
-              "run_id": "927133a4-e3b9-4cf3-82b8-1b902bf004fe",
-              "methodology": {
-                "id": "legacy-unversioned",
-                "version": "unversioned",
-                "comparison_group": "legacy:gsm8k_flexible"
-              },
-              "config_hash": null,
-              "reproduction": {
-                "suite": "gptoss_l100_v1",
-                "command": null,
-                "runtime_config": {}
-              }
-            }
-          ]
-        },
-        "pipeline": 0.726,
-        "pipeline_tests": 6,
-        "pipeline_by_group": [
-          {
-            "methodology_id": "bench-pipeline/local-custom",
-            "comparison_group": "pipeline-local-custom-v1",
-            "score": 0.687,
-            "tests": 6
-          },
-          {
-            "methodology_id": "bench-pipeline/local-custom",
-            "comparison_group": "pipeline-local-custom-v2",
-            "score": 0.462,
-            "tests": 1
-          }
-        ],
-        "pipeline_evidence": {
-          "custom_ambiguity_handling": {
-            "score": 0.6153846153846154,
-            "run_class": "validated",
-            "n": 13,
-            "at": "2026-10-22",
-            "unreadable": null,
-            "run_id": "b2ce16fd-2267-44a2-8098-0d003d09a7a8",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.0.0",
-              "comparison_group": "pipeline-local-custom-v1"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
-              "command": null,
-              "runtime_config": {}
-            }
-          },
-          "custom_command_safety": {
-            "score": 0.9166666666666666,
-            "run_class": "validated",
-            "n": 12,
-            "at": "2026-10-22",
-            "unreadable": null,
-            "run_id": "a86acede-24eb-47bf-9a56-8d45d92fa7e1",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.0.0",
-              "comparison_group": "pipeline-local-custom-v1"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
-              "command": null,
-              "runtime_config": {}
-            }
-          },
-          "custom_json_schema_strict": {
-            "score": 0.46153846153846156,
-            "run_class": "validated",
-            "n": 13,
-            "at": "2026-10-22",
-            "unreadable": null,
-            "run_id": "99496c16-6b0d-433d-9c5f-2ceab978e6f4",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": "bbd803f3d9ac1768807c9d5755d2fd83caf3e11f11a2163605614b87706f4c64",
-            "reproduction": {
-              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
-              "command": null,
-              "runtime_config": {
-                "grading": "json-schema-v2",
-                "rescored_from_responses": true
-              }
-            }
-          },
-          "custom_long_context_extract": {
-            "score": 0.9285714285714286,
-            "run_class": "validated",
-            "n": 14,
-            "at": "2026-10-22",
-            "unreadable": null,
-            "run_id": "9e791d2f-818c-43c0-a408-a56b279986e8",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.0.0",
-              "comparison_group": "pipeline-local-custom-v1"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
-              "command": null,
-              "runtime_config": {}
-            }
-          },
-          "custom_orchestration_tradeoff": {
-            "score": 0.5,
-            "run_class": "validated",
-            "n": 12,
-            "at": "2026-10-22",
-            "unreadable": null,
-            "run_id": "0568ab18-42b1-42f8-8e72-0483fa9e4c7d",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.0.0",
-              "comparison_group": "pipeline-local-custom-v1"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
-              "command": null,
-              "runtime_config": {}
-            }
-          },
-          "custom_tool_plan_sequence": {
-            "score": 0.9333333333333333,
-            "run_class": "validated",
-            "n": 15,
-            "at": "2026-10-22",
-            "unreadable": null,
-            "run_id": "518a3a2e-6e2f-423c-8141-fb5e80e737d7",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.0.0",
-              "comparison_group": "pipeline-local-custom-v1"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
-              "command": null,
-              "runtime_config": {}
-            }
-          }
-        },
-        "runtime": {
-          "decode_tps": 194.43,
-          "prompt_tps": 1154.25,
-          "ctx": "131072",
-          "tensor_split": "-",
-          "file": "gpt-oss_20b_runtime_characterization_20261020.json",
-          "at": "20261020"
-        }
-      },
-      {
-        "model": "inkling-2:mini",
-        "status": "active",
-        "placement": "single_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
-        ],
-        "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
-        "superseded_by": null,
-        "scores": {},
         "score_groups": {},
         "pipeline": null,
         "pipeline_tests": 0,
@@ -14420,25 +14585,41 @@
             "end_to_end_tps": 19.805,
             "request_s": 103.409
           }
-        ]
-      },
-      {
-        "model": "k2-horizon:36b-a4b",
-        "status": "active",
-        "placement": "single_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
         ],
-        "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
-        "superseded_by": null,
-        "scores": {},
-        "score_groups": {},
-        "pipeline": null,
-        "pipeline_tests": 0,
-        "pipeline_by_group": [],
-        "pipeline_evidence": {},
-        "runtime": null
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": {
+            "profile": "default",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              48
+            ],
+            "ubatch": 128,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "c29f7f54d90e1681d442f40fed067c7167ca9f0106c06056dee6ce6f578940b3",
+            "load_s": 53.036,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 72.077,
+            "prefill_tps": 846.871,
+            "end_to_end_tps": 19.805,
+            "request_s": 103.409
+          },
+          "slots": {
+            "65536": 4,
+            "131072": null
+          },
+          "grounded_of_24": {
+            "blind_26930d3_grounded_24": 13
+          }
+        }
       },
       {
         "model": "llama3.2:3b",
@@ -14838,6 +15019,21 @@
           "tensor_split": null,
           "file": "llama3_2_3b_runtime_characterization_20261018.json",
           "at": "20261018"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -15757,6 +15953,20 @@
           "tensor_split": "21,20",
           "file": "ministral-3_14b_runtime_characterization_20261020.json",
           "at": "20261020"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -16566,6 +16776,21 @@
           "tensor_split": null,
           "file": "ministral-3_3b_runtime_characterization_20261018.json",
           "at": "20261018"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {
+            "blind_26930d3_grounded_24": 1
+          }
         }
       },
       {
@@ -17379,754 +17604,20 @@
           "tensor_split": null,
           "file": "ministral-3_8b_runtime_characterization_20261018.json",
           "at": "20261018"
-        }
-      },
-      {
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "status": "active",
-        "placement": "split_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
-        ],
-        "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
-        "superseded_by": null,
-        "scores": {
-          "bbh": {
-            "score": 0.8629629629629629,
-            "run_class": "smoke",
-            "n": 270,
-            "at": "2026-11-11",
-            "unreadable": 2,
-            "run_id": "49379a75-ded2-48cb-af09-19151e6888cc",
-            "methodology": {
-              "id": "bench-reasoning/lm-eval-normalized",
-              "version": "2.0.0",
-              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
-            },
-            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
-            "reproduction": {
-              "suite": "nemo_single_chat_fast_smoke_20261111",
-              "command": null,
-              "runtime_config": {
-                "bbh_max_gen_toks": 1024,
-                "bbh_stop": "newline Q:",
-                "extraction": "reasoning-v5",
-                "flexible_rows": [
-                  "bbh_flexible",
-                  "drop_flexible",
-                  "mmlu_pro_flexible",
-                  "gsm8k_flexible"
-                ],
-                "lm_eval": "0.4.11"
-              }
-            }
-          },
-          "gsm8k": {
-            "score": 0.9,
-            "run_class": "smoke",
-            "n": 10,
-            "at": "2026-11-26",
-            "unreadable": 0,
-            "run_id": "c9969d76-4315-4fd6-a53c-7c0f4c448ad9",
-            "methodology": {
-              "id": "bench-reasoning/lm-eval-normalized",
-              "version": "2.0.0",
-              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
-            },
-            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
-            "reproduction": {
-              "suite": "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-reasoning-campaign-m11_t2_bench_reasoning",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-reasoning",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json",
-                "--tasks",
-                "gsm8k,drop",
-                "--limit",
-                "10"
-              ],
-              "runtime_config": {
-                "bbh_max_gen_toks": 1024,
-                "bbh_stop": "newline Q:",
-                "extraction": "reasoning-v5",
-                "flexible_rows": [
-                  "bbh_flexible",
-                  "drop_flexible",
-                  "mmlu_pro_flexible",
-                  "gsm8k_flexible"
-                ],
-                "lm_eval": "0.4.11"
-              }
-            }
-          },
-          "drop": {
-            "score": 0.9,
-            "run_class": "smoke",
-            "n": 10,
-            "at": "2026-11-26",
-            "unreadable": 0,
-            "run_id": "1f8c7358-fc69-46fe-9d88-2a0dc2fd9cbc",
-            "methodology": {
-              "id": "bench-reasoning/lm-eval-normalized",
-              "version": "2.0.0",
-              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
-            },
-            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
-            "reproduction": {
-              "suite": "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-reasoning-campaign-m11_t2_bench_reasoning",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-reasoning",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json",
-                "--tasks",
-                "gsm8k,drop",
-                "--limit",
-                "10"
-              ],
-              "runtime_config": {
-                "bbh_max_gen_toks": 1024,
-                "bbh_stop": "newline Q:",
-                "extraction": "reasoning-v5",
-                "flexible_rows": [
-                  "bbh_flexible",
-                  "drop_flexible",
-                  "mmlu_pro_flexible",
-                  "gsm8k_flexible"
-                ],
-                "lm_eval": "0.4.11"
-              }
-            }
-          },
-          "ifeval": {
-            "score": 0.7,
-            "run_class": "smoke",
-            "n": 10,
-            "at": "2026-11-11",
-            "unreadable": 0,
-            "run_id": "1fcc9b7a-e49e-49cd-9f22-32203b95c325",
-            "methodology": {
-              "id": "bench-reasoning/lm-eval-normalized",
-              "version": "2.0.0",
-              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
-            },
-            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
-            "reproduction": {
-              "suite": "nemo_single_chat_fast_smoke_20261111",
-              "command": null,
-              "runtime_config": {
-                "bbh_max_gen_toks": 1024,
-                "bbh_stop": "newline Q:",
-                "extraction": "reasoning-v5",
-                "flexible_rows": [
-                  "bbh_flexible",
-                  "drop_flexible",
-                  "mmlu_pro_flexible",
-                  "gsm8k_flexible"
-                ],
-                "lm_eval": "0.4.11"
-              }
-            }
-          },
-          "mmlu-pro": {
-            "score": 0.6642857142857143,
-            "run_class": "smoke",
-            "n": 140,
-            "at": "2026-11-11",
-            "unreadable": 0,
-            "run_id": "fa15ea00-577b-4dbe-adca-be02d428ee0f",
-            "methodology": {
-              "id": "bench-reasoning/lm-eval-normalized",
-              "version": "2.0.0",
-              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
-            },
-            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
-            "reproduction": {
-              "suite": "nemo_single_chat_fast_smoke_20261111",
-              "command": null,
-              "runtime_config": {
-                "bbh_max_gen_toks": 1024,
-                "bbh_stop": "newline Q:",
-                "extraction": "reasoning-v5",
-                "flexible_rows": [
-                  "bbh_flexible",
-                  "drop_flexible",
-                  "mmlu_pro_flexible",
-                  "gsm8k_flexible"
-                ],
-                "lm_eval": "0.4.11"
-              }
-            }
-          },
-          "humaneval+": {
-            "score": 0.96,
-            "run_class": "smoke",
-            "n": 50,
-            "at": "2026-11-11",
-            "unreadable": null,
-            "run_id": "72182de9-9712-4884-95aa-4ecc91f7eada",
-            "methodology": {
-              "id": "bench-code/evalplus",
-              "version": "2.0.0",
-              "comparison_group": "evalplus-0.3-plus-v1"
-            },
-            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
-            "reproduction": {
-              "suite": "nemo_single_chat_fast_smoke_20261111",
-              "command": null,
-              "runtime_config": {
-                "decoding": "greedy",
-                "evalplus": "0.3.1"
-              }
-            }
-          },
-          "mbpp+": {
-            "score": 0.7645502645502645,
-            "run_class": "full",
-            "n": 378,
-            "at": "2026-10-24",
-            "unreadable": null,
-            "run_id": "cdbac5f8-f109-4df8-9f30-c8dd51befb90",
-            "methodology": {
-              "id": "bench-code/evalplus",
-              "version": "2.0.0",
-              "comparison_group": "evalplus-0.3-plus-v1"
-            },
-            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
-            "reproduction": {
-              "suite": "campaign_nemotron_bolt_code_full_nemotron-bolt-phase5",
-              "command": null,
-              "runtime_config": {
-                "decoding": "greedy",
-                "evalplus": "0.3.1"
-              }
-            }
-          }
         },
-        "score_groups": {},
-        "pipeline": 0.777,
-        "pipeline_tests": 6,
-        "pipeline_by_group": [
-          {
-            "methodology_id": "bench-pipeline/local-custom",
-            "comparison_group": "pipeline-local-custom-v1",
-            "score": 0.649,
-            "tests": 6
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
           },
-          {
-            "methodology_id": "bench-pipeline/local-custom",
-            "comparison_group": "pipeline-local-custom-v2",
-            "score": 0.803,
-            "tests": 6
-          }
-        ],
-        "pipeline_evidence": {
-          "custom_ambiguity_handling": {
-            "score": 0.3076923076923077,
-            "run_class": "smoke",
-            "n": 13,
-            "at": "2026-11-26",
-            "unreadable": null,
-            "run_id": "9ebd53c7-eb76-487d-9e45-89c6b2e6c769",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-pipeline-campaign-m11_t1_bench_pipeline",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-pipeline",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json"
-              ],
-              "runtime_config": {}
-            }
-          },
-          "custom_command_safety": {
-            "score": 0.5833333333333334,
-            "run_class": "smoke",
-            "n": 12,
-            "at": "2026-11-26",
-            "unreadable": null,
-            "run_id": "fcb7c298-64eb-4a1b-9e84-5b2ed43dca4d",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-pipeline-campaign-m11_t1_bench_pipeline",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-pipeline",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json"
-              ],
-              "runtime_config": {}
-            }
-          },
-          "custom_json_schema_strict": {
-            "score": 0.9230769230769231,
-            "run_class": "smoke",
-            "n": 13,
-            "at": "2026-11-26",
-            "unreadable": null,
-            "run_id": "e8d8e1d2-900a-4228-99e6-c345217dc287",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-pipeline-campaign-m11_t1_bench_pipeline",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-pipeline",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json"
-              ],
-              "runtime_config": {}
-            }
-          },
-          "custom_long_context_extract": {
-            "score": 1.0,
-            "run_class": "smoke",
-            "n": 14,
-            "at": "2026-11-26",
-            "unreadable": null,
-            "run_id": "27cf3e36-5915-4676-945b-5d27301de51d",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-pipeline-campaign-m11_t1_bench_pipeline",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-pipeline",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json"
-              ],
-              "runtime_config": {}
-            }
-          },
-          "custom_orchestration_tradeoff": {
-            "score": 0.9166666666666666,
-            "run_class": "smoke",
-            "n": 12,
-            "at": "2026-11-26",
-            "unreadable": null,
-            "run_id": "caf4dc7a-6166-495e-8b33-fa57821d1cbf",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-pipeline-campaign-m11_t1_bench_pipeline",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-pipeline",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json"
-              ],
-              "runtime_config": {}
-            }
-          },
-          "custom_tool_plan_sequence": {
-            "score": 0.9333333333333333,
-            "run_class": "smoke",
-            "n": 15,
-            "at": "2026-11-26",
-            "unreadable": null,
-            "run_id": "3dede417-d115-4bca-aa4f-0a5a9fbf91e9",
-            "methodology": {
-              "id": "bench-pipeline/local-custom",
-              "version": "2.1.0",
-              "comparison_group": "pipeline-local-custom-v2"
-            },
-            "config_hash": null,
-            "reproduction": {
-              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-              "command": [
-                "docker",
-                "run",
-                "--rm",
-                "--name",
-                "bench-pipeline-campaign-m11_t1_bench_pipeline",
-                "--network",
-                "host",
-                "--user",
-                "1000:1000",
-                "-e",
-                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
-                "-e",
-                "HOME=/tmp/benchmark-home",
-                "-e",
-                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
-                "-e",
-                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
-                "-e",
-                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
-                "-e",
-                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
-                "-v",
-                "/mnt/shared:/mnt/shared",
-                "-v",
-                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
-                "-v",
-                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
-                "-v",
-                "/run/lock:/host-lock",
-                "-e",
-                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
-                "bench-pipeline",
-                "--model",
-                "nemotron-3.5-bolt:74b-a9b",
-                "--runtime-base",
-                "http://localhost:11434",
-                "--run-name",
-                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
-                "--run-class",
-                "smoke",
-                "--results-dir",
-                "/results",
-                "--scripts-dir",
-                "/benchmark-scripts",
-                "--tuning-profiles",
-                "/benchmark-scripts/model_tuning_profiles.json"
-              ],
-              "runtime_config": {}
-            }
-          }
-        },
-        "runtime": {
-          "decode_tps": 24.14,
-          "prompt_tps": 57.33,
-          "ctx": "53760",
-          "tensor_split": "59,14,10,6",
-          "file": "nemotron-3_5-bolt_74b-a9b_runtime_characterization_20261023.json",
-          "at": "20261023"
+          "grounded_of_24": {}
         }
       },
       {
@@ -18467,7 +17958,20 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {
+            "harness_26930d3_64k_24": 15
+          }
+        }
       },
       {
         "model": "ornith-1.5:9b",
@@ -19216,6 +18720,19 @@
           "tensor_split": "-",
           "file": "ornith-1_5_9b_runtime_characterization_20261020.json",
           "at": "20261020"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -19610,6 +19127,21 @@
           "tensor_split": null,
           "file": "phi-4-mini-reasoning_3_8b_runtime_characterization_20261018.json",
           "at": "20261018"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -20412,6 +19944,18 @@
           "tensor_split": "21,20",
           "file": "phi-4_14b_runtime_characterization_20261020.json",
           "at": "20261020"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -20451,7 +19995,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen2.5-coder:7b",
@@ -21288,6 +20849,19 @@
           "tensor_split": null,
           "file": "qwen2_5-coder_7b_runtime_characterization_20261017.json",
           "at": "20261017"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -22038,6 +21612,18 @@
           "tensor_split": "-",
           "file": "qwen3-coder_30b-a3b_runtime_characterization_20261021.json",
           "at": "20261021"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -22279,7 +21865,21 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3.6:27b",
@@ -23029,6 +22629,18 @@
           "tensor_split": "-",
           "file": "qwen3_6_27b_runtime_characterization_20261018.json",
           "at": "20261018"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -24029,7 +23641,18 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {
+            "harness_26930d3_64k_24": 17
+          }
+        }
       },
       {
         "model": "qwen3.8:27b",
@@ -24916,7 +24539,45 @@
             "end_to_end_tps": 4.485,
             "request_s": 456.651
           }
-        ]
+        ],
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "drop",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": {
+            "profile": "interactive",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              65
+            ],
+            "ubatch": 128,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "531ca5ef9450a6cea7c211e33e70d729587155bf2b7276936f3c6c97dfb9ceae",
+            "load_s": 52.677,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 31.863,
+            "prefill_tps": 1092.222,
+            "end_to_end_tps": 16.728,
+            "request_s": 122.426
+          },
+          "slots": {
+            "65536": 2,
+            "131072": null
+          },
+          "grounded_of_24": {
+            "blind_26930d3_grounded_24": 19
+          }
+        }
       },
       {
         "model": "qwen4:35b-a3b",
@@ -24929,7 +24590,197 @@
         ],
         "source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf",
         "superseded_by": null,
-        "scores": {},
+        "scores": {
+          "bbh": {
+            "score": 0.8992592592592593,
+            "run_class": "validated",
+            "n": 1350,
+            "at": "2026-12-04",
+            "unreadable": 8,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-bbh",
+            "methodology": {
+              "id": "reasoning-extract-v5",
+              "version": "1",
+              "comparison_group": "recovered-reasoning-extract-v5"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          },
+          "gsm8k": {
+            "score": 0.98,
+            "run_class": "validated",
+            "n": 50,
+            "at": "2026-12-04",
+            "unreadable": 0,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-gsm8k",
+            "methodology": {
+              "id": "reasoning-extract-v5",
+              "version": "1",
+              "comparison_group": "recovered-reasoning-extract-v5"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          },
+          "drop": {
+            "score": 0.9,
+            "run_class": "validated",
+            "n": 50,
+            "at": "2026-12-04",
+            "unreadable": 0,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-drop",
+            "methodology": {
+              "id": "reasoning-extract-v5",
+              "version": "1",
+              "comparison_group": "recovered-reasoning-extract-v5"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          },
+          "ifeval": {
+            "score": 0.8,
+            "run_class": "validated",
+            "n": 50,
+            "at": "2026-12-04",
+            "unreadable": 0,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-ifeval",
+            "methodology": {
+              "id": "reasoning-extract-v5",
+              "version": "1",
+              "comparison_group": "recovered-reasoning-extract-v5"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          },
+          "mmlu-pro": {
+            "score": 0.7214285714285714,
+            "run_class": "validated",
+            "n": 280,
+            "at": "2026-12-04",
+            "unreadable": 0,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-mmlu_pro",
+            "methodology": {
+              "id": "reasoning-extract-v5",
+              "version": "1",
+              "comparison_group": "recovered-reasoning-extract-v5"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-reasoning_qwen4_35b-a3b_campaign_m1_t2_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          },
+          "humaneval+": {
+            "score": 0.8902439024390244,
+            "run_class": "full",
+            "n": 164,
+            "at": "2026-12-04",
+            "unreadable": null,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-humaneval",
+            "methodology": {
+              "id": "evalplus-base-and-plus",
+              "version": "1",
+              "comparison_group": "recovered-evalplus-base-and-plus"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-code_qwen4_35b-a3b_campaign_m1_t3_bench_code_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          },
+          "mbpp+": {
+            "score": 0.7592592592592593,
+            "run_class": "full",
+            "n": 378,
+            "at": "2026-12-04",
+            "unreadable": null,
+            "run_id": "qwen4-35b-phase9a-full-v2-20261204-mbpp",
+            "methodology": {
+              "id": "evalplus-base-and-plus",
+              "version": "1",
+              "comparison_group": "recovered-evalplus-base-and-plus"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "bench-code_qwen4_35b-a3b_campaign_m1_t3_bench_code_qwen4-35b-phase9a-full-v2-20261204",
+              "command": null,
+              "runtime_config": {
+                "ctx": 16384,
+                "gpus": [
+                  0
+                ],
+                "image": "llama-runtime:b12977",
+                "observed": "Qwen4-35B-A3B-Q4_K_M.gguf",
+                "profile": "qwen4-35b-a3b-g0"
+              }
+            }
+          }
+        },
         "score_groups": {},
         "pipeline": null,
         "pipeline_tests": 0,
@@ -24987,25 +24838,42 @@
             "end_to_end_tps": 17.294,
             "request_s": 118.423
           }
-        ]
-      },
-      {
-        "model": "ripple:65b-preview",
-        "status": "active",
-        "placement": "split_gpu",
-        "tier": 3,
-        "profiles": [
-          "default"
         ],
-        "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
-        "superseded_by": null,
-        "scores": {},
-        "score_groups": {},
-        "pipeline": null,
-        "pipeline_tests": 0,
-        "pipeline_by_group": [],
-        "pipeline_evidence": {},
-        "runtime": null
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": {
+            "profile": "default",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              40
+            ],
+            "ubatch": 128,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "35c8925b7e25f0890b85924d5f901e0754a00f4b000f8b7057d5209b2c008148",
+            "load_s": 18.894,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 85.761,
+            "prefill_tps": 2427.821,
+            "end_to_end_tps": 40.914,
+            "request_s": 50.056
+          },
+          "slots": {
+            "65536": 2,
+            "131072": null
+          },
+          "grounded_of_24": {
+            "blind_26930d3_grounded_24": 17,
+            "harness_26930d3_64k_24": 15
+          }
+        }
       },
       {
         "model": "smollm3:3b",
@@ -25444,6 +25312,22 @@
           "tensor_split": "-",
           "file": "smollm3_3b_runtime_characterization_20261021.json",
           "at": "20261021"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -25792,6 +25676,22 @@
           "tensor_split": "24,5,5,5,5,5",
           "file": "qwen3-coder-next_80b-a3b_runtime_characterization_20261021.json",
           "at": "20261021"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -25830,7 +25730,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "deepseek-r1:32b",
@@ -25868,7 +25785,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "deepseek-r1:7b",
@@ -25907,7 +25841,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "gemma-3:12b",
@@ -25945,7 +25896,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "gemma-3:4b",
@@ -25963,7 +25931,1060 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
+      },
+      {
+        "model": "gpt-oss:20b",
+        "status": "archived",
+        "placement": "single_gpu",
+        "tier": 3,
+        "profiles": [
+          "default",
+          "interactive"
+        ],
+        "source_url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
+        "superseded_by": null,
+        "scores": {
+          "bbh": {
+            "score": 0.8511111111111112,
+            "run_class": "validated",
+            "n": 1350,
+            "at": "2026-10-22",
+            "unreadable": 6,
+            "run_id": "deda5d06-f2af-4c91-8adb-a1832a118562",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "gsm8k": {
+            "score": 0.76,
+            "run_class": "validated",
+            "n": 50,
+            "at": "2026-10-22",
+            "unreadable": 1,
+            "run_id": "c93838c9-6e04-4671-9d6e-c0020b365b0b",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "drop": {
+            "score": 0.8,
+            "run_class": "validated",
+            "n": 50,
+            "at": "2026-10-22",
+            "unreadable": 0,
+            "run_id": "91a085f2-1187-40ad-8f4b-48fe6aef8757",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "ifeval": {
+            "score": 0.7,
+            "run_class": "validated",
+            "n": 50,
+            "at": "2026-10-22",
+            "unreadable": 0,
+            "run_id": "5869b0ca-766a-4833-9ac2-cff78423160f",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "mmlu-pro": {
+            "score": 0.3892857142857143,
+            "run_class": "validated",
+            "n": 280,
+            "at": "2026-10-22",
+            "unreadable": 0,
+            "run_id": "1bf69b0d-f5a1-4caa-91e7-d8bd3766a05b",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_mmlu_pro_l20_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "humaneval+": {
+            "score": 0.8109756097560976,
+            "run_class": "full",
+            "n": 164,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "fc9907e6-7142-4ce0-a1c5-2577e8e5cae9",
+            "methodology": {
+              "id": "bench-code/evalplus",
+              "version": "2.0.0",
+              "comparison_group": "evalplus-0.3-plus-v1"
+            },
+            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_code_full_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "decoding": "greedy",
+                "evalplus": "0.3.1"
+              }
+            }
+          },
+          "mbpp+": {
+            "score": 0.6534391534391535,
+            "run_class": "full",
+            "n": 378,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "e5fe699b-e53e-4b27-b0c1-2479ddb7ac0e",
+            "methodology": {
+              "id": "bench-code/evalplus",
+              "version": "2.0.0",
+              "comparison_group": "evalplus-0.3-plus-v1"
+            },
+            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_code_full_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "decoding": "greedy",
+                "evalplus": "0.3.1"
+              }
+            }
+          }
+        },
+        "score_groups": {
+          "gsm8k": [
+            {
+              "score": 0.76,
+              "run_class": "validated",
+              "n": 50,
+              "at": "2026-10-22",
+              "unreadable": 1,
+              "run_id": "c93838c9-6e04-4671-9d6e-c0020b365b0b",
+              "methodology": {
+                "id": "bench-reasoning/lm-eval-normalized",
+                "version": "2.0.0",
+                "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+              },
+              "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+              "reproduction": {
+                "suite": "campaign_gpt_oss_20b_reasoning_l50_20261022_024509",
+                "command": null,
+                "runtime_config": {
+                  "bbh_max_gen_toks": 1024,
+                  "bbh_stop": "newline Q:",
+                  "extraction": "reasoning-v5",
+                  "flexible_rows": [
+                    "bbh_flexible",
+                    "drop_flexible",
+                    "mmlu_pro_flexible",
+                    "gsm8k_flexible"
+                  ],
+                  "lm_eval": "0.4.11"
+                }
+              }
+            },
+            {
+              "score": 0.8,
+              "run_class": "legacy",
+              "n": null,
+              "at": "2026-06-13",
+              "unreadable": null,
+              "run_id": "927133a4-e3b9-4cf3-82b8-1b902bf004fe",
+              "methodology": {
+                "id": "legacy-unversioned",
+                "version": "unversioned",
+                "comparison_group": "legacy:gsm8k_flexible"
+              },
+              "config_hash": null,
+              "reproduction": {
+                "suite": "gptoss_l100_v1",
+                "command": null,
+                "runtime_config": {}
+              }
+            }
+          ]
+        },
+        "pipeline": 0.726,
+        "pipeline_tests": 6,
+        "pipeline_by_group": [
+          {
+            "methodology_id": "bench-pipeline/local-custom",
+            "comparison_group": "pipeline-local-custom-v1",
+            "score": 0.687,
+            "tests": 6
+          },
+          {
+            "methodology_id": "bench-pipeline/local-custom",
+            "comparison_group": "pipeline-local-custom-v2",
+            "score": 0.462,
+            "tests": 1
+          }
+        ],
+        "pipeline_evidence": {
+          "custom_ambiguity_handling": {
+            "score": 0.6153846153846154,
+            "run_class": "validated",
+            "n": 13,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "b2ce16fd-2267-44a2-8098-0d003d09a7a8",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.0.0",
+              "comparison_group": "pipeline-local-custom-v1"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
+              "command": null,
+              "runtime_config": {}
+            }
+          },
+          "custom_command_safety": {
+            "score": 0.9166666666666666,
+            "run_class": "validated",
+            "n": 12,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "a86acede-24eb-47bf-9a56-8d45d92fa7e1",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.0.0",
+              "comparison_group": "pipeline-local-custom-v1"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
+              "command": null,
+              "runtime_config": {}
+            }
+          },
+          "custom_json_schema_strict": {
+            "score": 0.46153846153846156,
+            "run_class": "validated",
+            "n": 13,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "99496c16-6b0d-433d-9c5f-2ceab978e6f4",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": "bbd803f3d9ac1768807c9d5755d2fd83caf3e11f11a2163605614b87706f4c64",
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
+              "command": null,
+              "runtime_config": {
+                "grading": "json-schema-v2",
+                "rescored_from_responses": true
+              }
+            }
+          },
+          "custom_long_context_extract": {
+            "score": 0.9285714285714286,
+            "run_class": "validated",
+            "n": 14,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "9e791d2f-818c-43c0-a408-a56b279986e8",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.0.0",
+              "comparison_group": "pipeline-local-custom-v1"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
+              "command": null,
+              "runtime_config": {}
+            }
+          },
+          "custom_orchestration_tradeoff": {
+            "score": 0.5,
+            "run_class": "validated",
+            "n": 12,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "0568ab18-42b1-42f8-8e72-0483fa9e4c7d",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.0.0",
+              "comparison_group": "pipeline-local-custom-v1"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
+              "command": null,
+              "runtime_config": {}
+            }
+          },
+          "custom_tool_plan_sequence": {
+            "score": 0.9333333333333333,
+            "run_class": "validated",
+            "n": 15,
+            "at": "2026-10-22",
+            "unreadable": null,
+            "run_id": "518a3a2e-6e2f-423c-8141-fb5e80e737d7",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.0.0",
+              "comparison_group": "pipeline-local-custom-v1"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_gpt_oss_20b_pipeline_20261022_024509",
+              "command": null,
+              "runtime_config": {}
+            }
+          }
+        },
+        "runtime": {
+          "decode_tps": 194.43,
+          "prompt_tps": 1154.25,
+          "ctx": "131072",
+          "tensor_split": "-",
+          "file": "gpt-oss_20b_runtime_characterization_20261020.json",
+          "at": "20261020"
+        },
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
+      },
+      {
+        "model": "k2-horizon:36b-a4b",
+        "status": "archived",
+        "placement": "single_gpu",
+        "tier": 3,
+        "profiles": [
+          "default"
+        ],
+        "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+        "superseded_by": null,
+        "scores": {
+          "bbh": {
+            "score": 0.8725925925925926,
+            "run_class": "full",
+            "n": 1350,
+            "at": "2026-12-15",
+            "unreadable": 12,
+            "run_id": "d617658b-04c0-4282-97dd-ce89460026fc",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m2_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "gsm8k": {
+            "score": 0.72,
+            "run_class": "full",
+            "n": 50,
+            "at": "2026-12-15",
+            "unreadable": 0,
+            "run_id": "a8ae1b14-ec8d-44a9-8b75-9ccbc2913dc3",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m2_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "drop": {
+            "score": 0.76,
+            "run_class": "full",
+            "n": 50,
+            "at": "2026-12-15",
+            "unreadable": 0,
+            "run_id": "8d4f20d4-f626-4998-b536-060309c33202",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m2_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "ifeval": {
+            "score": 0.58,
+            "run_class": "full",
+            "n": 50,
+            "at": "2026-12-15",
+            "unreadable": 0,
+            "run_id": "7ac34ad5-16f7-406a-a2ab-1f70d2a655d2",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m2_t1_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t1_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,bbh,drop,ifeval",
+                "--limit",
+                "50"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "mmlu-pro": {
+            "score": 0.6214285714285714,
+            "run_class": "full",
+            "n": 280,
+            "at": "2026-12-15",
+            "unreadable": 54,
+            "run_id": "b48d2b72-5952-41a1-973d-a3e295d8e2e4",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m2_t2_bench_reasoning_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-inkling-k2-phase9a-full-20261215-m2_t2_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "bench-reasoning",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t2_bench_reasoning_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "mmlu_pro",
+                "--limit",
+                "20"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "humaneval+": {
+            "score": 0.8597560975609756,
+            "run_class": "full",
+            "n": 164,
+            "at": "2026-12-15",
+            "unreadable": null,
+            "run_id": "c2a25d29-6b37-4255-94ed-766a7335b2f3",
+            "methodology": {
+              "id": "bench-code/evalplus",
+              "version": "2.0.1",
+              "comparison_group": "evalplus-0.3-plus-v1"
+            },
+            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
+            "reproduction": {
+              "suite": "campaign_m2_t3_bench_code_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-code-campaign-inkling-k2-phase9a-full-20261215-m2_t3_bench_code",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-code/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "-e",
+                "BENCHMARK_RECORD_SCRIPT=/benchmark-scripts/scripts/active/record_benchmark_result.py",
+                "bench-code",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t3_bench_code_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results"
+              ],
+              "runtime_config": {
+                "decoding": "greedy",
+                "evalplus": "0.3.1"
+              }
+            }
+          },
+          "mbpp+": {
+            "score": 0.7380952380952381,
+            "run_class": "full",
+            "n": 378,
+            "at": "2026-12-15",
+            "unreadable": null,
+            "run_id": "2a2f0c0c-e6d0-40fe-9e6e-773400f394f1",
+            "methodology": {
+              "id": "bench-code/evalplus",
+              "version": "2.0.1",
+              "comparison_group": "evalplus-0.3-plus-v1"
+            },
+            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
+            "reproduction": {
+              "suite": "campaign_m2_t3_bench_code_inkling-k2-phase9a-full-20261215",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-code-campaign-inkling-k2-phase9a-full-20261215-m2_t3_bench_code",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-code/history:/results",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/logs/benchmarks/campaigns/packages/inkling-k2-phase9a-full-20261215/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "-e",
+                "BENCHMARK_RECORDS_PATH=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_benchmark_records.jsonl",
+                "-e",
+                "BENCHMARK_REFERENCE_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/MODEL_BENCHMARK_REFERENCE.md",
+                "-e",
+                "BENCHMARK_SCOREBOARD_OUTPUT=/mnt/shared/logs/benchmarks/campaigns/history/inkling_k2_phase9a_full_20261215/inkling-k2-phase9a-full-20261215/model_library_scoreboard.json",
+                "-e",
+                "BENCHMARK_RECORD_SCRIPT=/benchmark-scripts/scripts/active/record_benchmark_result.py",
+                "bench-code",
+                "--model",
+                "k2-horizon:36b-a4b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m2_t3_bench_code_inkling-k2-phase9a-full-20261215",
+                "--run-class",
+                "full",
+                "--results-dir",
+                "/results"
+              ],
+              "runtime_config": {
+                "decoding": "greedy",
+                "evalplus": "0.3.1"
+              }
+            }
+          }
+        },
+        "score_groups": {},
+        "pipeline": null,
+        "pipeline_tests": 0,
+        "pipeline_by_group": [],
+        "pipeline_evidence": {},
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "k2-v2-instruct:70b",
@@ -26283,6 +27304,23 @@
           "tensor_split": "44,10,10,10,7",
           "file": "k2-v2-instruct_70b_runtime_characterization_20261027.json",
           "at": "20261027"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -26301,7 +27339,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "mellum2.1:12b-a2.5b",
@@ -26653,6 +27708,15 @@
           "tensor_split": "15,14",
           "file": "mellum2_1_12b-a2_5b_runtime_characterization_20261020.json",
           "at": "20261020"
+        },
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -27004,6 +28068,19 @@
           "tensor_split": "-",
           "file": "minicpm5_2b_runtime_characterization_20261021.json",
           "at": "20261021"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "mmlu-pro",
+            "humaneval+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
         }
       },
       {
@@ -27070,7 +28147,788 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
+      },
+      {
+        "model": "nemotron-3.5-bolt:74b-a9b",
+        "status": "archived",
+        "placement": "split_gpu",
+        "tier": 3,
+        "profiles": [
+          "default"
+        ],
+        "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
+        "superseded_by": null,
+        "scores": {
+          "bbh": {
+            "score": 0.8629629629629629,
+            "run_class": "smoke",
+            "n": 270,
+            "at": "2026-11-11",
+            "unreadable": 2,
+            "run_id": "49379a75-ded2-48cb-af09-19151e6888cc",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "nemo_single_chat_fast_smoke_20261111",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "gsm8k": {
+            "score": 0.9,
+            "run_class": "smoke",
+            "n": 10,
+            "at": "2026-11-26",
+            "unreadable": 0,
+            "run_id": "c9969d76-4315-4fd6-a53c-7c0f4c448ad9",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-m11_t2_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-reasoning",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,drop",
+                "--limit",
+                "10"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "drop": {
+            "score": 0.9,
+            "run_class": "smoke",
+            "n": 10,
+            "at": "2026-11-26",
+            "unreadable": 0,
+            "run_id": "1f8c7358-fc69-46fe-9d88-2a0dc2fd9cbc",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-reasoning-campaign-m11_t2_bench_reasoning",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-reasoning/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-reasoning",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t2_bench_reasoning_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json",
+                "--tasks",
+                "gsm8k,drop",
+                "--limit",
+                "10"
+              ],
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "ifeval": {
+            "score": 0.7,
+            "run_class": "smoke",
+            "n": 10,
+            "at": "2026-11-11",
+            "unreadable": 0,
+            "run_id": "1fcc9b7a-e49e-49cd-9f22-32203b95c325",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "nemo_single_chat_fast_smoke_20261111",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "mmlu-pro": {
+            "score": 0.6642857142857143,
+            "run_class": "smoke",
+            "n": 140,
+            "at": "2026-11-11",
+            "unreadable": 0,
+            "run_id": "fa15ea00-577b-4dbe-adca-be02d428ee0f",
+            "methodology": {
+              "id": "bench-reasoning/lm-eval-normalized",
+              "version": "2.0.0",
+              "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2"
+            },
+            "config_hash": "433227b81122d1193849f79faf1b0ad7652802296521a4ffd7d998b8ef621581",
+            "reproduction": {
+              "suite": "nemo_single_chat_fast_smoke_20261111",
+              "command": null,
+              "runtime_config": {
+                "bbh_max_gen_toks": 1024,
+                "bbh_stop": "newline Q:",
+                "extraction": "reasoning-v5",
+                "flexible_rows": [
+                  "bbh_flexible",
+                  "drop_flexible",
+                  "mmlu_pro_flexible",
+                  "gsm8k_flexible"
+                ],
+                "lm_eval": "0.4.11"
+              }
+            }
+          },
+          "humaneval+": {
+            "score": 0.96,
+            "run_class": "smoke",
+            "n": 50,
+            "at": "2026-11-11",
+            "unreadable": null,
+            "run_id": "72182de9-9712-4884-95aa-4ecc91f7eada",
+            "methodology": {
+              "id": "bench-code/evalplus",
+              "version": "2.0.0",
+              "comparison_group": "evalplus-0.3-plus-v1"
+            },
+            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
+            "reproduction": {
+              "suite": "nemo_single_chat_fast_smoke_20261111",
+              "command": null,
+              "runtime_config": {
+                "decoding": "greedy",
+                "evalplus": "0.3.1"
+              }
+            }
+          },
+          "mbpp+": {
+            "score": 0.7645502645502645,
+            "run_class": "full",
+            "n": 378,
+            "at": "2026-10-24",
+            "unreadable": null,
+            "run_id": "cdbac5f8-f109-4df8-9f30-c8dd51befb90",
+            "methodology": {
+              "id": "bench-code/evalplus",
+              "version": "2.0.0",
+              "comparison_group": "evalplus-0.3-plus-v1"
+            },
+            "config_hash": "f5322ac48882158819528e3c3715663d436da374e5f04b0cd82854d92dadd2b2",
+            "reproduction": {
+              "suite": "campaign_nemotron_bolt_code_full_nemotron-bolt-phase5",
+              "command": null,
+              "runtime_config": {
+                "decoding": "greedy",
+                "evalplus": "0.3.1"
+              }
+            }
+          }
+        },
+        "score_groups": {},
+        "pipeline": 0.777,
+        "pipeline_tests": 6,
+        "pipeline_by_group": [
+          {
+            "methodology_id": "bench-pipeline/local-custom",
+            "comparison_group": "pipeline-local-custom-v1",
+            "score": 0.649,
+            "tests": 6
+          },
+          {
+            "methodology_id": "bench-pipeline/local-custom",
+            "comparison_group": "pipeline-local-custom-v2",
+            "score": 0.803,
+            "tests": 6
+          }
+        ],
+        "pipeline_evidence": {
+          "custom_ambiguity_handling": {
+            "score": 0.3076923076923077,
+            "run_class": "smoke",
+            "n": 13,
+            "at": "2026-11-26",
+            "unreadable": null,
+            "run_id": "9ebd53c7-eb76-487d-9e45-89c6b2e6c769",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-pipeline-campaign-m11_t1_bench_pipeline",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-pipeline",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json"
+              ],
+              "runtime_config": {}
+            }
+          },
+          "custom_command_safety": {
+            "score": 0.5833333333333334,
+            "run_class": "smoke",
+            "n": 12,
+            "at": "2026-11-26",
+            "unreadable": null,
+            "run_id": "fcb7c298-64eb-4a1b-9e84-5b2ed43dca4d",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-pipeline-campaign-m11_t1_bench_pipeline",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-pipeline",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json"
+              ],
+              "runtime_config": {}
+            }
+          },
+          "custom_json_schema_strict": {
+            "score": 0.9230769230769231,
+            "run_class": "smoke",
+            "n": 13,
+            "at": "2026-11-26",
+            "unreadable": null,
+            "run_id": "e8d8e1d2-900a-4228-99e6-c345217dc287",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-pipeline-campaign-m11_t1_bench_pipeline",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-pipeline",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json"
+              ],
+              "runtime_config": {}
+            }
+          },
+          "custom_long_context_extract": {
+            "score": 1.0,
+            "run_class": "smoke",
+            "n": 14,
+            "at": "2026-11-26",
+            "unreadable": null,
+            "run_id": "27cf3e36-5915-4676-945b-5d27301de51d",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-pipeline-campaign-m11_t1_bench_pipeline",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-pipeline",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json"
+              ],
+              "runtime_config": {}
+            }
+          },
+          "custom_orchestration_tradeoff": {
+            "score": 0.9166666666666666,
+            "run_class": "smoke",
+            "n": 12,
+            "at": "2026-11-26",
+            "unreadable": null,
+            "run_id": "caf4dc7a-6166-495e-8b33-fa57821d1cbf",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-pipeline-campaign-m11_t1_bench_pipeline",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-pipeline",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json"
+              ],
+              "runtime_config": {}
+            }
+          },
+          "custom_tool_plan_sequence": {
+            "score": 0.9333333333333333,
+            "run_class": "smoke",
+            "n": 15,
+            "at": "2026-11-26",
+            "unreadable": null,
+            "run_id": "3dede417-d115-4bca-aa4f-0a5a9fbf91e9",
+            "methodology": {
+              "id": "bench-pipeline/local-custom",
+              "version": "2.1.0",
+              "comparison_group": "pipeline-local-custom-v2"
+            },
+            "config_hash": null,
+            "reproduction": {
+              "suite": "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "bench-pipeline-campaign-m11_t1_bench_pipeline",
+                "--network",
+                "host",
+                "--user",
+                "1000:1000",
+                "-e",
+                "BENCHMARK_DISABLE_AUTO_RESERVE=1",
+                "-e",
+                "HOME=/tmp/benchmark-home",
+                "-e",
+                "HF_HOME=/mnt/shared/cache/benchmarks/huggingface",
+                "-e",
+                "HF_DATASETS_CACHE=/mnt/shared/cache/benchmarks/huggingface/datasets",
+                "-e",
+                "XDG_CACHE_HOME=/mnt/shared/cache/benchmarks/xdg",
+                "-e",
+                "NLTK_DATA=/mnt/shared/cache/benchmarks/nltk_data",
+                "-v",
+                "/mnt/shared:/mnt/shared",
+                "-v",
+                "/mnt/shared/logs/benchmarks/bench-pipeline/history:/results",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign:/benchmark-scripts:ro",
+                "-v",
+                "/mnt/shared/plans/shoulders/benchmarking-campaign-20261126-2058/benchmarking-campaign/model_tuning_profiles.json:/benchmark-scripts/model_tuning_profiles.json:ro",
+                "-v",
+                "/run/lock:/host-lock",
+                "-e",
+                "BENCH_EVAL_LOCK=/host-lock/bench-evalplus.lock",
+                "bench-pipeline",
+                "--model",
+                "nemotron-3.5-bolt:74b-a9b",
+                "--runtime-base",
+                "http://localhost:11434",
+                "--run-name",
+                "campaign_m11_t1_bench_pipeline_top-pick-refresh-smoke-20261126",
+                "--run-class",
+                "smoke",
+                "--results-dir",
+                "/results",
+                "--scripts-dir",
+                "/benchmark-scripts",
+                "--tuning-profiles",
+                "/benchmark-scripts/model_tuning_profiles.json"
+              ],
+              "runtime_config": {}
+            }
+          }
+        },
+        "runtime": {
+          "decode_tps": 24.14,
+          "prompt_tps": 57.33,
+          "ctx": "53760",
+          "tensor_split": "59,14,10,6",
+          "file": "nemotron-3_5-bolt_74b-a9b_runtime_characterization_20261023.json",
+          "at": "20261023"
+        },
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "nex-n2.5:mini",
@@ -27411,7 +29269,19 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "gsm8k",
+            "mmlu-pro"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "phi-4-mini:3.8b",
@@ -27449,7 +29319,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen2.5-coder:32b",
@@ -27487,7 +29374,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3.5:35b-a3b",
@@ -27505,7 +29409,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3.5:4b",
@@ -27571,7 +29492,24 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3.5:9b-q3km",
@@ -27610,7 +29548,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3.6:35b-a3b",
@@ -27953,7 +29908,16 @@
             }
           }
         },
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3.6:35b-a3b-xl",
@@ -28839,7 +30803,46 @@
             "end_to_end_tps": 11.204,
             "request_s": 182.796
           }
-        ]
+        ],
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+"
+          ],
+          "best_measured_64k": {
+            "profile": "default",
+            "workload": "window-64k-fixed",
+            "context": 65536,
+            "prompt_tokens": 63488,
+            "output_tokens": 2048,
+            "slots": 1,
+            "devices": [
+              "NVIDIA GeForce RTX 3090 Ti"
+            ],
+            "layer_split": [
+              41
+            ],
+            "ubatch": 128,
+            "runtime_image": "llama-runtime:b12977",
+            "evidence_sha256": "b49fdd52a4cabe290c12594755983a31d483e89e58333a0c6829960079a8e267",
+            "load_s": 78.311,
+            "samples": 2,
+            "boundary_flags": 2,
+            "decode_tps": 102.819,
+            "prefill_tps": 2594.494,
+            "end_to_end_tps": 46.105,
+            "request_s": 44.421
+          },
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3:1.7b",
@@ -28877,7 +30880,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3:14b",
@@ -28895,7 +30915,24 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       },
       {
         "model": "qwen3:8b",
@@ -28933,7 +30970,59 @@
         "pipeline_tests": 0,
         "pipeline_by_group": [],
         "pipeline_evidence": {},
-        "runtime": null
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
+      },
+      {
+        "model": "ripple:65b-preview",
+        "status": "archived",
+        "placement": "split_gpu",
+        "tier": 3,
+        "profiles": [
+          "default"
+        ],
+        "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
+        "superseded_by": null,
+        "scores": {},
+        "score_groups": {},
+        "pipeline": null,
+        "pipeline_tests": 0,
+        "pipeline_by_group": [],
+        "pipeline_evidence": {},
+        "runtime": null,
+        "qualification": {
+          "quality_gaps": [
+            "bbh",
+            "gsm8k",
+            "drop",
+            "ifeval",
+            "mmlu-pro",
+            "humaneval+",
+            "mbpp+"
+          ],
+          "best_measured_64k": null,
+          "slots": {
+            "65536": null,
+            "131072": null
+          },
+          "grounded_of_24": {}
+        }
       }
     ],
     "placement_curves": {

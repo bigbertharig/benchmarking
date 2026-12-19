@@ -197,7 +197,11 @@ def build(root, registry, resolved, *, proposed=None):
         else:
             check(pin["profile"] == "*", "unexpected profile")
         if kind == "blind":
-            rows.extend(blind(pin, data))
+            # Validate the complete frozen cohort before projecting active members.
+            for result in blind(pin, data):
+                if pin["model"] == "*" and registry["models"][result["model"]]["status"] == "archived":
+                    continue
+                rows.append(result)
         else:
             record = strict_json(data)
             if kind == "repository64":

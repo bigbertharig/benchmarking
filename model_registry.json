@@ -599,8 +599,8 @@
       },
       "gguf": "gpt-oss-20b/gpt-oss-20b-mxfp4.gguf",
       "source_url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
-      "status": "active",
-      "status_note": "Retain for interactive use. Retired from repository review after 0/24 grounded claims. Seventeen claims had no successful search. See review64_20261219/gpt-oss.json.",
+      "status": "archived",
+      "status_note": "Archived 2026-12-19. 0/24 grounded. No dedicated interactive workload requires this route. Historical files and benchmark receipts retained.",
       "schedule": {
         "tier": 3,
         "placement": "single_gpu",
@@ -2534,8 +2534,8 @@
       },
       "gguf": "nemotron-3.5-bolt-74b-a9b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
       "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
-      "status": "active",
-      "status_note": "Integrated 2026-10-24 (phases 0-5).",
+      "status": "archived",
+      "status_note": "Archived 2026-12-19. 1/24 grounded on the original review. Historical files and benchmark receipts retained.",
       "schedule": {
         "tier": 3,
         "placement": "split_gpu",
@@ -2876,9 +2876,9 @@
     "k2-horizon:36b-a4b": {
       "gguf": "k2-horizon-mova-36b-a4b/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
       "source_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/ee39be74ac2cfe841af7895b5a420a105ad1b9a8/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
-      "status": "active",
+      "status": "archived",
       "in_testing": false,
-      "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
+      "status_note": "Archived 2026-12-19. 8/24 grounded and limited solo context. Historical files and benchmark receipts retained.",
       "schedule": {
         "tier": 3,
         "placement": "single_gpu",
@@ -2951,9 +2951,9 @@
     "ripple:65b-preview": {
       "gguf": "ripple-65b-preview/Ripple-65B-Preview-Q4_K_M.gguf",
       "source_url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF/resolve/df550a7178a87bbfb6ee2bdbd37603c553d536ee/Ripple-65B-Preview-Q4_K_M.gguf",
-      "status": "active",
+      "status": "archived",
       "in_testing": false,
-      "status_note": "Approved for active selection after onboarding and 9B/9C trials. See results/runtime_experiments/phase9bc_20261215/README.md for measured limits.",
+      "status_note": "Archived 2026-12-19. No demonstrated advantage for its multi-card cost. Historical files and benchmark receipts retained.",
       "schedule": {
         "tier": 3,
         "placement": "split_gpu",

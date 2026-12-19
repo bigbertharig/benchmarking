@@ -1,0 +1,61 @@
+{
+  "name": "cohort_quality",
+  "defaults": {
+    "run_class": "validated"
+  },
+  "blocks": [
+    {
+      "id": "m1_t0",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "runtime_group": "model_1",
+      "suite_args": [
+        "--tasks",
+        "gsm8k,drop"
+      ],
+      "limit": 50
+    },
+    {
+      "id": "m1_t1",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "runtime_group": "model_1",
+      "suite_args": [
+        "--tasks",
+        "mmlu_pro"
+      ],
+      "limit": 20
+    },
+    {
+      "id": "m3_t1",
+      "model": "ornith-1.5:35b-a3b",
+      "suite": "bench-reasoning",
+      "gpus": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "suite_args": [
+        "--tasks",
+        "mmlu_pro"
+      ],
+      "limit": 20
+    }
+  ]
+}

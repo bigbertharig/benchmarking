@@ -15,6 +15,7 @@ import model_library
 import model_profiles
 import placement_evidence
 import scenario_evidence
+import cohort_matrix
 import runtime_metrics
 import placement_curves
 from benchmark_records import best_by_model_test_group, latest_successful_by_model_test
@@ -200,15 +201,17 @@ def build() -> dict:
         registry = {**registry, "placement_evidence": placements}
     metrics = runtime_metrics.reviewed(ROOT, registry, resolved)
     report = summary(registry)
+    scenarios = scenario_evidence.build(ROOT, registry, resolved)
     report['placement_curves'] = placement_curves.build(ROOT)
     for item in report["models"]:
         if item["model"] in metrics:
             item["runtime_metrics"] = metrics[item["model"]]
+        item["qualification"] = cohort_matrix.coverage(item, scenarios["rows"])
     payload = {"schema": SCHEMA, "registry": registry,
                "load_recipes": recipes, "models_catalog": catalog,
                "subagent_catalog": subagents, "tuning_profiles": tuning_profiles,
                "resolved_profiles": resolved, "resolved_tuning_profiles": resolved_tuning,
-               "scenario_library": scenario_evidence.build(ROOT, registry, resolved),
+               "scenario_library": scenarios,
                "summary": report}
     return {"source_sha256": hashlib.sha256(canonical_bytes(payload)).hexdigest(), **payload}
 

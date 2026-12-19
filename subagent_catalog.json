@@ -41,34 +41,6 @@
       "status": "experimental",
       "evidence": "results/runtime_experiments/qwen35_q4_context_stacking_20261118/README.md"
     },
-    "nemotron74_shared_1060": {
-      "provider": "rig_shared_chat",
-      "model": "nemotron-3.5-bolt:74b-a9b",
-      "mode": "gpu1060-chat-f16",
-      "requires": {
-        "model": "nemotron-3.5-bolt:74b-a9b",
-        "mode": "gpu0-main-f16-experts1234"
-      },
-      "agent_types": [
-        "coding",
-        "research"
-      ],
-      "context_cap": 262144,
-      "context_allocation": "dynamic_at_attach",
-      "context_min": 16384,
-      "context_default": 262144,
-      "memory_estimate": {
-        "fixed_compute_mib": 6,
-        "kv_mib_at_262144": 2048,
-        "admission_reserve_mib": 256,
-        "shared_parent_mib_per_chat": 182,
-        "method": "linear_f16_kv_plus_measured_per_context_parent_state"
-      },
-      "placement_policy": "spread_then_stack",
-      "max_attached_chats": 4,
-      "status": "experimental",
-      "evidence": "results/runtime_experiments/nemotron_f16_context_sweep_20261118/README.md"
-    },
     "codex_terra": {
       "provider": "codex",
       "model": "gpt-5.6-terra",

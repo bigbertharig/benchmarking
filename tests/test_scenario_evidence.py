@@ -38,7 +38,7 @@ class ScenarioTests(unittest.TestCase):
         scores = [r for r in by_id.values() if r["task"] == "code_analysis"]
         self.assertEqual({r["model"]: r["score"] for r in scores if r["evidence_id"].startswith("blind_26930d3_")}, {
             "qwen3.8:27b": 19/24, "qwen4:35b-a3b": 17/24,
-            "inkling-2:mini": 13/24, "k2-horizon:36b-a4b": 8/24})
+            "inkling-2:mini": 13/24})
         self.assertTrue(all(r["layout"] == "model_only" and r["profile"] == "*"
                             and r["slots"] == r["context_per_slot"] == r["verified_input_tokens"] == 0
                             and r["gpu_name"] is None for r in scores))
@@ -48,8 +48,7 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(by_id["inkling_32_2"]["status"], "failed")
         self.assertEqual(by_id["inkling_512_8"]["verified_input_tokens"], 12604)
         self.assertEqual(by_id["qwen4_churn_4"]["verified_input_tokens"], 8249)
-        self.assertEqual(by_id["k2_256_2"]["context_per_slot"], 8192)
-        self.assertEqual(by_id["ripple_512_4"]["layout"], "multi_gpu")
+        self.assertFalse({"k2-horizon:36b-a4b", "ripple:65b-preview", "nemotron-3.5-bolt:74b-a9b", "gpt-oss:20b"} & {r["model"] for r in by_id.values()})
 
     def test_digest_and_repeated_question(self):
         pin, path = self.record("blind_26930d3")
@@ -92,7 +91,7 @@ class ScenarioTests(unittest.TestCase):
             self.build()
 
     def test_no_path_escape_or_unknown_fields(self):
-        pin, _ = self.record("k2_256")
+        pin, _ = self.record("inkling_512")
         pin["path"] = "../elsewhere.json"
         with self.assertRaisesRegex(ValueError, "reference"):
             self.build()

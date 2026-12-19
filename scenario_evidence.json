@@ -24,28 +24,6 @@
       "gpu_name": "NVIDIA GeForce RTX 3090 Ti"
     },
     {
-      "kind": "native",
-      "path": "phase9bc_20261215/k2-native-slots.json",
-      "model": "k2-horizon:36b-a4b",
-      "profile": "default",
-      "id": "k2_256",
-      "sha256": "41d02437cf9756114dea5a42f05afe5d466d488016bdc6d34e1bcf3100bd13b1",
-      "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "5b6a6040fc5cf43cb87c143eeb1f9fa91996c948f3615cd32b5d383b46f04218",
-      "gpu_name": "NVIDIA GeForce RTX 3090 Ti"
-    },
-    {
-      "kind": "native",
-      "path": "phase9bc_20261215/ripple-native-slots.json",
-      "model": "ripple:65b-preview",
-      "profile": "default",
-      "id": "ripple_512",
-      "sha256": "bccc52695021ef2bfba95d091f0879ddf1402495d1119f2c06db98a780514fd7",
-      "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "cc9ebf59fc781aae7d23e9d9c446f882d311422fd4ce97ad37fc31953540b685",
-      "gpu_name": null
-    },
-    {
       "kind": "churn",
       "path": "context_tiers_20261217/parallel8192.json",
       "model": "qwen4:35b-a3b",
@@ -93,25 +71,6 @@
       "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
       "runtime_image": "llama-runtime:b12977",
       "profile_sha256": "fe8cead518c9edf6858fd45d4e9f92758de3a1dbbdb311f1f2e43860f0ddd97b"
-    },
-    {
-      "kind": "native",
-      "model": "nemotron-3.5-bolt:74b-a9b",
-      "id": "ready17_nemo",
-      "path": "ready17/nemo.json",
-      "sha256": "6e00bd3abc3709e7cee91a60d89bb41ca9157ab611fbfe4f630b3cbd822429d0",
-      "profile": "default",
-      "gpu_name": null,
-      "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "2044dd52cf6dba8efa306921b55e3b9db1d0650cd7e888583cc3c47f53598e9c"
-    },
-    {
-      "kind": "blind",
-      "model": "nemotron-3.5-bolt:74b-a9b",
-      "id": "ready17_nemo_code",
-      "path": "ready17/nemo.csv",
-      "sha256": "50569dc4bc9981cfba6d19528a2b3e657f2fb47e038a9b1e94e2435e31c895a4",
-      "profile": "*"
     },
     {
       "kind": "native",
@@ -197,18 +156,18 @@
     },
     {
       "kind": "repository64",
-      "model": "gpt-oss:20b",
-      "id": "gpt-oss_review64",
-      "path": "review64_20261219/gpt-oss.json",
-      "sha256": "4fee3e9eb1bc77a1fa9ad184f928ce6bd9597c7b271560d7c2beb2ec76256422",
-      "profile": "*"
-    },
-    {
-      "kind": "repository64",
       "model": "qwen3.8-flash-next:q2_0",
       "id": "flash_next_review64",
       "path": "review64_20261219/qwen3_8-flash-next.json",
       "sha256": "7986357865dba6fdbcf5aaea516f47931a37a75404aa1b8977d9dd8fd765a6d6",
+      "profile": "*"
+    },
+    {
+      "kind": "repository64",
+      "model": "qwen4:35b-a3b",
+      "id": "matrix_q4",
+      "path": "matrix64_20261219/qwen4.json",
+      "sha256": "dd1b511bfdb724bcb6d461b2df6c32f7034a63ecdeeb2dd4703cf491eaf19b0c",
       "profile": "*"
     }
   ]

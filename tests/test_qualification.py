@@ -100,7 +100,7 @@ def test_repository_report_window(monkeypatch, capsys, args, window):
 
 def test_repository64_keeps_its_own_group_and_requires_all_grades(tmp_path):
     d = base(tmp_path)
-    model = "gpt-oss:20b"
+    model = "gemma-4:31b"
     path = d / "harness.json"
     args = SimpleNamespace(kind="repository64", receipt="offline/harness.json", model=model,
                            id="new64", gpu_name=None)
