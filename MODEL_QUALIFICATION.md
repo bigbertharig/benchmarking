@@ -332,3 +332,21 @@ citation check cannot certify complete evidence coverage. Keep changed
 prompts, tools and scoring methods in separate comparison groups. See the
 [Qwen4 paired audit](results/runtime_experiments/matrix64_20261219/README.md)
 and `scripts/active/retrieval_audit.py` for the original wide-search arm.
+
+### Evaluating shared research settings
+
+For new context-aware reviews, start every model with Harness research
+policy v2. Record the actual policy, model file, runtime, context, hardware,
+prompt version, tool definitions and scorer. Keep the December 19 matrix
+on its frozen policy and preserve its receipts. A v2 score belongs to a
+new comparison group. The original repository64 validator stays pinned to
+the original scorer.
+
+Use the same claims and placements for both sides of a paired test on
+multiple models. Include a dense model and an MoE. Test the change in
+research guidance separately from the larger budgets so the reason for
+a gain is clear. Compare evidence found, correct verdicts, supported
+answers, missing finals, stop reasons, token consumption and time.
+Review regressions per model before changing the common baseline.
+Only introduce an exception for the specific model and workload that
+benefits. Retest it when the common policy changes.
