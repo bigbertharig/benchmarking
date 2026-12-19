@@ -44,6 +44,7 @@
     "purpose": "Context-depth calculations, capacity matrices, and hardware-inventory boundaries",
     "tests": [
       "tests/test_capacity_run.py",
+      "tests/test_cpu_swarm_linpack.py",
       "tests/test_context_capacity_matrix.py",
       "tests/test_hardware_inventory.py",
       "tests/test_shared_kv_capacity_probe.py",
