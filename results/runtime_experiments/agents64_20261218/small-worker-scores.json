@@ -1,0 +1,74 @@
+[
+  {
+    "model": "gemma-4:e4b",
+    "task": "G04",
+    "context_tokens": 65536,
+    "peak_total": 1811,
+    "searches": 2,
+    "cutoffs": 0,
+    "seconds": 26.417,
+    "accepted": false,
+    "correct": false,
+    "grounded": false
+  },
+  {
+    "model": "gemma-4:e4b",
+    "task": "G05",
+    "context_tokens": 65536,
+    "peak_total": 2520,
+    "searches": 2,
+    "cutoffs": 1,
+    "seconds": 99.314,
+    "accepted": false,
+    "correct": false,
+    "grounded": false
+  },
+  {
+    "model": "gemma-4:e4b",
+    "task": "G06",
+    "context_tokens": 65536,
+    "peak_total": 609,
+    "searches": 2,
+    "cutoffs": 0,
+    "seconds": 12.785,
+    "accepted": false,
+    "correct": false,
+    "grounded": false
+  },
+  {
+    "model": "smollm3:3b",
+    "task": "G04",
+    "context_tokens": 65536,
+    "peak_total": 586,
+    "searches": 1,
+    "cutoffs": 0,
+    "seconds": 7.281,
+    "accepted": false,
+    "correct": false,
+    "grounded": false
+  },
+  {
+    "model": "smollm3:3b",
+    "task": "G05",
+    "context_tokens": 65536,
+    "peak_total": 582,
+    "searches": 1,
+    "cutoffs": 0,
+    "seconds": 5.507,
+    "accepted": false,
+    "correct": false,
+    "grounded": false
+  },
+  {
+    "model": "smollm3:3b",
+    "task": "G06",
+    "context_tokens": 65536,
+    "peak_total": 602,
+    "searches": 1,
+    "cutoffs": 0,
+    "seconds": 6.712,
+    "accepted": false,
+    "correct": false,
+    "grounded": false
+  }
+]

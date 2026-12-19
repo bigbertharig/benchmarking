@@ -1,7 +1,7 @@
 # Model qualification status — December 18, 2026
 
 The published library contains 50 models at source digest
-`37e6c7bce89d88f62c9fef7396e7c602063ac01f7e5b17df4eb6ce38468fc0c3`.
+`11e9b1411ecf9fbbe6bf4ef778b0b646a1dc9c43547a5287b272c5cb45ef5e7b`.
 Gate 8 completes onboarding; Phase 9 capabilities remain independent.
 
 ## Registry audit
@@ -9,13 +9,13 @@ Gate 8 completes onboarding; Phase 9 capabilities remain independent.
 | Registry state | Count | Disposition |
 |---|---:|---|
 | Active | 28 | Every active entry now has a reviewed Gate 8 record. Historical-runtime baselines remain labeled as such. |
-| Candidate | 6 | Explicit testing only. Two have structured loading records; four have not completed Gate 8. |
-| Archived | 15 | Historical evidence stays available. No Gate 8 backfill is required. |
+| Candidate | 4 | Explicit testing only. Two have structured loading records; two have not completed Gate 8. |
+| Archived | 17 | Historical evidence stays available. No Gate 8 backfill is required. |
 | Invalid | 1 | Excluded from testing and selection. |
 
 Loading records: 29 `ready_for_benchmark`, one `blocked`, and 20
-`legacy/untracked`. The legacy count consists of all 15 archived models, the
-invalid entry and four candidates that have not completed Gate 8.
+`legacy/untracked`. The legacy count consists of all 17 archived models, the
+invalid entry and two candidates that have not completed Gate 8.
 
 ## Current generalist cohort
 
@@ -46,10 +46,10 @@ Inkling and K2 Horizon.
 |---|---|---|
 | Qwen3.8 Flash Next Q2_0 | Gate 8 loading record is ready; candidate and in testing | Run an application trial before activation. Its Strata recipe remains profile-specific. |
 | Qwen3-Coder Next 80B-A3B | Gate 8 blocked by a 6.5 GB CUDA buffer allocation | Keep blocked until a revised managed placement passes a real load. |
-| Mellum 2.1 12B-A2.5B | Prior HumanEval+ 83.5%, MBPP+ 72.5% | Advance to 64K depth testing on GPUs 4 and 5 for a possible coding role. |
-| Nex N2.5 Mini | Prior HumanEval+ 82.3%, BBH 73.8%, strict IFEval 82% | Advance to 64K depth testing on GPUs 2?6. GPUs 3?6 alone fell 316 MiB short after margins. |
-| MiniCPM5 2B | Prior HumanEval+ 0.6%, MBPP+ 1.9% | Recommend retirement from the general coding queue. Revisit only for a specific small-worker task. |
-| K2 V2 70B dense | Smoke tests only, BBH 11.9%, strict IFEval 20% | Recommend retirement from the current queue given the five- to six-card cost and weak early results. Keep distinct from K2 Horizon. |
+| Mellum 2.1 12B-A2.5B | Prior HumanEval+ 83.5%, MBPP+ 72.5% | Passed both 64K recall probes on GPUs 4 and 5. Review for a coding role. |
+| Nex N2.5 Mini | Prior HumanEval+ 82.3%, BBH 73.8%, strict IFEval 82% | Advance to 64K depth testing on GPUs 2-6. GPUs 3-6 alone fell 316 MiB short after margins. |
+| MiniCPM5 2B | Prior HumanEval+ 0.6%, MBPP+ 1.9% | Archived and removed from the general coding queue. Revisit only for a specific small-worker task. |
+| K2 V2 70B dense | Smoke tests only, BBH 11.9%, strict IFEval 20% | Archived and removed from the current queue given the five- to six-card cost and weak early results. Keep distinct from K2 Horizon. |
 
 ## Recovered Gate 8 records
 
@@ -67,12 +67,13 @@ refresh before a production role changes.
 
 1. Refresh GPT-OSS 20B and Ornith 35B on the current runtime when the 3090 is
    free; both have strong historical depth and materially different MoE designs.
-2. Compare SmolLM3 and one other small worker on a mechanically scored 64K task
-   before spending time on broad small-model concurrency.
+2. End repository worker testing for SmolLM3 and Gemma E4B. Both scored 0/3
+   on [the 64K pilot](results/runtime_experiments/agents64_20261218/small-worker-scores.json).
+   Preserve basic chat and depth results. Skip repository concurrency sweeps.
 3. Run Qwen3.8 Flash Next through one Phase 9D application trial before an
    activation decision.
 
-The application pilot uses three fixed repository claims (G04?G06) with the
+The application pilot uses three fixed repository claims (G04-G06) with the
 same 65,536-token Harness policy, CPU search tools, replay and citation scoring.
 The pilot can identify tool failures. It cannot replace the 24-claim ranking
 or establish full-context recall. Capacity probes separately test marker recall
