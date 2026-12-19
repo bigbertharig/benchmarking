@@ -46,7 +46,10 @@ Inkling and K2 Horizon.
 |---|---|---|
 | Qwen3.8 Flash Next Q2_0 | Gate 8 loading record is ready; candidate and in testing | Run an application trial before activation. Its Strata recipe remains profile-specific. |
 | Qwen3-Coder Next 80B-A3B | Gate 8 blocked by a 6.5 GB CUDA buffer allocation | Keep blocked until a revised managed placement passes a real load. |
-| Mellum 2.1, MiniCPM5, Nex N2.5 Mini, K2 V2 70B | Candidate with legacy/untracked loading state | Complete Gate 8 only if research priority remains; otherwise retire the candidate entry. |
+| Mellum 2.1 12B-A2.5B | Prior HumanEval+ 83.5%, MBPP+ 72.5% | Advance to 64K depth testing on GPUs 4 and 5 for a possible coding role. |
+| Nex N2.5 Mini | Prior HumanEval+ 82.3%, BBH 73.8%, strict IFEval 82% | Advance to 64K depth testing on GPUs 2?6. GPUs 3?6 alone fell 316 MiB short after margins. |
+| MiniCPM5 2B | Prior HumanEval+ 0.6%, MBPP+ 1.9% | Recommend retirement from the general coding queue. Revisit only for a specific small-worker task. |
+| K2 V2 70B dense | Smoke tests only, BBH 11.9%, strict IFEval 20% | Recommend retirement from the current queue given the five- to six-card cost and weak early results. Keep distinct from K2 Horizon. |
 
 ## Recovered Gate 8 records
 
@@ -60,7 +63,7 @@ Backfill does not make an old route current. Each record says when the runtime
 build was not captured, retains failed depth boundaries and requires a current
 refresh before a production role changes.
 
-## Next qualification campaign
+## December 18 follow-up campaign
 
 1. Refresh GPT-OSS 20B and Ornith 35B on the current runtime when the 3090 is
    free; both have strong historical depth and materially different MoE designs.
@@ -68,6 +71,14 @@ refresh before a production role changes.
    before spending time on broad small-model concurrency.
 3. Run Qwen3.8 Flash Next through one Phase 9D application trial before an
    activation decision.
+
+The application pilot uses three fixed repository claims (G04?G06) with the
+same 65,536-token Harness policy, CPU search tools, replay and citation scoring.
+The pilot can identify tool failures. It cannot replace the 24-claim ranking
+or establish full-context recall. Capacity probes separately test marker recall
+at 10% and 90%. Concurrent jobs share the rig, so timings here are diagnostic.
+Review successful cleanup before publishing. A failed cleanup remains in the
+original receipt even if a later managed unload succeeds.
 
 Use the qualification CLI for the live view:
 
