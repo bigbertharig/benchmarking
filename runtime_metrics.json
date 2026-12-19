@@ -29,7 +29,7 @@
       "path": "speed64_20261217/q36.json",
       "sha256": "b49fdd52a4cabe290c12594755983a31d483e89e58333a0c6829960079a8e267",
       "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+      "profile_sha256": "3e546ebb8d762e008cabd55be72049edaff7f1c0406a94c57d8802a627d82feb"
     },
     {
       "path": "speed64_20261217/gemma26.json",
@@ -53,7 +53,7 @@
       "path": "curve_check_20261217/q36_one.json",
       "sha256": "440d06a6e5fed9d8ec481da6ed841cf928f3cd17d82d76222f3d2830e8cfb5f2",
       "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+      "profile_sha256": "3e546ebb8d762e008cabd55be72049edaff7f1c0406a94c57d8802a627d82feb"
     },
     {
       "path": "curve_check_20261217/gemma31_solo.json",
@@ -95,7 +95,7 @@
       "path": "curve_check_20261217/q36_three.json",
       "sha256": "de6bd8aec6cd90575703c79dc1795a6c363c4cf9a818c35ea65b385916eacaa4",
       "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+      "profile_sha256": "3e546ebb8d762e008cabd55be72049edaff7f1c0406a94c57d8802a627d82feb"
     },
     {
       "path": "curve_check_20261217/q38_three.json",
@@ -107,13 +107,13 @@
       "path": "curve_check_20261217/q36_two.json",
       "sha256": "63c24a2ca83b0f68872ccda40323837a6c7856fc0abf3b8bad8a1d8b54881c1d",
       "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+      "profile_sha256": "3e546ebb8d762e008cabd55be72049edaff7f1c0406a94c57d8802a627d82feb"
     },
     {
       "path": "curve_check_20261217/q36_four.json",
       "sha256": "903cb5434b6a61374895977992c3db31eefa51906a05d7d6f4925bd8c41006ce",
       "runtime_image": "llama-runtime:b12977",
-      "profile_sha256": "13bcc0144550faafb13c48cb7f9e99d58f0842664fdeb72d9169e0ee214902ab"
+      "profile_sha256": "3e546ebb8d762e008cabd55be72049edaff7f1c0406a94c57d8802a627d82feb"
     },
     {
       "path": "curve_check_20261217/q38_two.json",

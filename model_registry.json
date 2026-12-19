@@ -2606,8 +2606,8 @@
       },
       "gguf": "qwen3.6-35b-a3b-strata-xl/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
       "source_url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
-      "status": "active",
-      "status_note": "Retained as a fast 3090-class MoE. The matched 64K repository evaluation produced 14/24 correct and 8/24 grounded in 238.7 summed request seconds. It is substantially faster but less reliable than Ornith and Flash Next for this task. See review64_20261219/qwen3_6.json.",
+      "status": "archived",
+      "status_note": "Archived 2026-12-19 after the matched 64K repository evaluation produced 14/24 correct and 8/24 grounded. Its speed did not justify retaining a less reliable option when stronger reviewers are available. The shared-store bundle and historical evidence remain preserved; the NVMe hotset copy was removed. See review64_20261219/qwen3_6.json.",
       "schedule": {
         "tier": 3,
         "placement": "single_gpu",
