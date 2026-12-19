@@ -19,7 +19,7 @@ def report(doc, agents, context, depth, model=None):
             continue
         rows = [r for r in all_rows if r["model"] == mid]
         approved = [r for r in rows if r["status"] == "qualified"]
-        scores = [r for r in approved if r["task"] == "code_analysis" and r["layout"] == "model_only"]
+        scores = [r for r in approved if r["task"] in ("code_analysis", "repository_review") and r["layout"] == "model_only"]
         recall = [r for r in approved if r["task"] == "recall" and r["layout"] == "single_gpu"]
         matches = [r for r in recall if r["slots"] >= agents and r["context_per_slot"] >= context
                    and r["verified_input_tokens"] >= depth]
@@ -79,7 +79,7 @@ def main():
     view.add_argument("--input-tokens", type=int, default=0)
     view.add_argument("--json", action="store_true")
     add = commands.add_parser("propose")
-    add.add_argument("kind", choices=["native", "blind"])
+    add.add_argument("kind", choices=["native", "blind", "repository64"])
     add.add_argument("receipt", help="folder/file under results/runtime_experiments")
     add.add_argument("--id", required=True)
     add.add_argument("--model", required=True)
@@ -104,7 +104,7 @@ def main():
         print("Model | Onboarding | Code score | Qualified recall (slots × context @ input) | Missing for planner")
         for row in rows:
             known = [r for r in row["scenarios"] if r["status"] == "qualified"]
-            score = ", ".join(f"{r['score']:.1%}" for r in known if r["task"] == "code_analysis")
+            score = ", ".join(f"{r['comparison_group']}={r['score']:.1%}" for r in known if r["task"] in ("code_analysis", "repository_review"))
             shapes = ", ".join(f"{r['slots']}×{r['context_per_slot']}@{r['verified_input_tokens']}"
                                for r in known if r["layout"] == "single_gpu" and r["task"] == "recall")
             print(" | ".join([row["model"], row["loading_state"], score or "-", shapes or "-",

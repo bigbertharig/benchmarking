@@ -1,0 +1,44 @@
+[
+  {
+    "task": "G04",
+    "domain": "repository",
+    "calls": 5,
+    "searches": 1,
+    "seconds": 13.909,
+    "correct": false,
+    "found": false,
+    "grounded": false,
+    "cutoffs": 0,
+    "peak_total": 567,
+    "accepted": false,
+    "reason": "no_progress"
+  },
+  {
+    "task": "G05",
+    "domain": "repository",
+    "calls": 4,
+    "searches": 2,
+    "seconds": 64.021,
+    "correct": true,
+    "found": true,
+    "grounded": false,
+    "cutoffs": 0,
+    "peak_total": 10184,
+    "accepted": true,
+    "reason": "model_ready"
+  },
+  {
+    "task": "G06",
+    "domain": "repository",
+    "calls": 5,
+    "searches": 2,
+    "seconds": 11.36,
+    "correct": false,
+    "found": false,
+    "grounded": false,
+    "cutoffs": 0,
+    "peak_total": 586,
+    "accepted": false,
+    "reason": "no_progress"
+  }
+]

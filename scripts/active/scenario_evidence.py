@@ -65,6 +65,45 @@ def blind(pin, data):
                   suffix=names[mid], layout="model_only")
 
 
+def repository64(pin, record):
+    """Reviewed Harness 64K grades. Keep distinct from the historical blind arm."""
+    fields(record, "schema model context fixture tasks_sha256 corpus_sha256 scorer_sha256 grades loads", "repository trial")
+    check(record["schema"] == "harness-repository/1" and record["model"] == pin["model"]
+          and record["context"] == 65536 and record["fixture"] == "26930d3"
+          and record["tasks_sha256"] == "dea0da1f422de800277ccda386d4ef14bbb2607a99cecc7af131681ba4887f3b"
+          and record["corpus_sha256"] == "6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb"
+          and record["scorer_sha256"] == "b7d06de355ea7ab561f2cc05bbf381e81b25d71d9a3cac94552e7d96bc52f7a9",
+          "wrong repository fixture or method")
+    check(isinstance(record["loads"], list) and record["loads"], "missing load")
+    for load in record["loads"]:
+        fields(load, "profile gpus context released unloaded errors", "repository load")
+        check(load["profile"] == "default" and load["context"] == 65536
+              and isinstance(load["gpus"], list) and load["gpus"]
+              and all(type(g) is int and g >= 0 for g in load["gpus"])
+              and len(set(load["gpus"])) == len(load["gpus"])
+              and load["released"] is True and load["unloaded"] is True and load["errors"] == [],
+              "unverified repository load or cleanup")
+    grades = record["grades"]
+    expected = {f"{prefix}{i:02d}" for prefix in "GS" for i in range(1, 13)}
+    check(isinstance(grades, dict) and grades.keys() == expected, "incomplete 64K grades")
+    flags = "accepted correct covered seen_evidence grounded".split()
+    for grade in grades.values():
+        fields(grade, "accepted correct covered seen_evidence grounded peak_total cutoffs receipt_sha256",
+               "repository grade")
+        check(all(type(grade[f]) is bool for f in flags)
+              and positive(grade["peak_total"]) and grade["peak_total"] <= 65536
+              and type(grade["cutoffs"]) is int and grade["cutoffs"] >= 0
+              and isinstance(grade["receipt_sha256"], str)
+              and re.fullmatch("[0-9a-f]{64}", grade["receipt_sha256"])
+              and grade["grounded"] == all(grade[f] for f in flags[:-1])
+              and (grade["accepted"] or not grade["correct"]), "invalid 64K grade")
+    check(len({g["receipt_sha256"] for g in grades.values()}) == 24, "duplicate review receipt")
+    result = row(pin, pin["model"], 0, 0, 0, "qualified", suffix="score", layout="model_only",
+                 score=sum(g["grounded"] for g in grades.values()) / 24)
+    result.update(task="repository_review", comparison_group="harness_26930d3_64k_24")
+    yield result
+
+
 def native(pin, receipt, config):
     model = pin["model"]
     check(receipt["schema"] == "native-slot-capacity/1" and receipt["model"] == model
@@ -138,7 +177,7 @@ def build(root, registry, resolved, *, proposed=None):
     rows, seen = [], set()
     for pin in policy["receipts"] + ([proposed] if proposed is not None else []):
         kind = pin["kind"]
-        check(kind in {"native", "churn", "blind", "legacy"}, "unknown receipt kind")
+        check(kind in {"native", "churn", "blind", "legacy", "repository64"}, "unknown receipt kind")
         named = kind in {"native", "churn"}
         fields(pin, "kind model profile path id sha256" + (" runtime_image profile_sha256 gpu_name" if named else ""),
                "scenario review")
@@ -161,7 +200,9 @@ def build(root, registry, resolved, *, proposed=None):
             rows.extend(blind(pin, data))
         else:
             record = strict_json(data)
-            if kind == "native":
+            if kind == "repository64":
+                rows.extend(repository64(pin, record))
+            elif kind == "native":
                 rows.extend(native(pin, record, cfg))
             elif kind == "churn":
                 rows.extend(churn(pin, record))

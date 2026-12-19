@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "kind": "capacity",
+  "quality_ledger": false,
+  "recorded_at": "2026-12-18T20:05:39-07:00",
+  "purpose": "Capacity run: the largest context on these cards and how the model runs at it.",
+  "methodology": {
+    "id": "llama-server/capacity",
+    "version": "1.1.0",
+    "sampling_interval_seconds": 1,
+    "plan": "rigctl fit --use benchmark --profile default --ctx 65536 (fixed)",
+    "depth_fractions": [
+      0.1,
+      0.9
+    ],
+    "depth_of_ctx": null,
+    "decode_tokens_per_depth_probe": 512,
+    "allow_eos": true,
+    "concise_instruction": true,
+    "wait_seconds": 1800,
+    "cache_prompt": false,
+    "batch_size_override": null
+  },
+  "model": "mellum2.1:12b-a2.5b",
+  "ubatch": 64,
+  "cards": [
+    4,
+    5
+  ],
+  "card_details": [
+    {
+      "gpu": 4,
+      "uuid": "GPU-6073db94-dca6-ba6c-88fb-61f09ff11436",
+      "name": "NVIDIA GeForce GTX 1060 6GB",
+      "sub_device_id": "0x85AC1043",
+      "board": "ASUS",
+      "bus": "10:00.0",
+      "link_gen": 2,
+      "link_width": 1
+    },
+    {
+      "gpu": 5,
+      "uuid": "GPU-ac5b4fea-fdd5-947f-892b-5b0cc3f5c225",
+      "name": "NVIDIA GeForce GTX 1060 6GB",
+      "sub_device_id": "0x85B61043",
+      "board": "ASUS",
+      "bus": "11:00.0",
+      "link_gen": 2,
+      "link_width": 1
+    }
+  ],
+  "plan": {
+    "ctx": 65536,
+    "ctx_limit": "requested",
+    "tensor_split": "15,14",
+    "margin_mb": 512,
+    "weights_mb": 7572,
+    "n_ctx_train": 131072,
+    "cards": [
+      {
+        "gpu": 4,
+        "total_mb": 6144,
+        "free_mb": 6062,
+        "layers": 15,
+        "weights_mb": 3938,
+        "kv_mb": 217,
+        "compute_mb": 253,
+        "projected_mb": 4608,
+        "headroom_mb": 1454
+      },
+      {
+        "gpu": 5,
+        "total_mb": 6144,
+        "free_mb": 6062,
+        "layers": 13,
+        "weights_mb": 3634,
+        "kv_mb": 282,
+        "compute_mb": 253,
+        "projected_mb": 4369,
+        "headroom_mb": 1693
+      }
+    ]
+  },
+  "load": {
+    "seconds": 109.0,
+    "profile": "mellum2.1-12b-a2.5b-g4-5",
+    "port": 11438,
+    "ctx_allocated": 65536,
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 29,
+      "layers": 29,
+      "cards": [
+        {
+          "gpu": 4,
+          "model_mb": 3938,
+          "kv_mb": 220,
+          "compute_mb": 171,
+          "total_mb": 4329
+        },
+        {
+          "gpu": 5,
+          "model_mb": 3634,
+          "kv_mb": 284,
+          "compute_mb": 166,
+          "total_mb": 4084
+        }
+      ],
+      "host_mb": 160,
+      "projection": [
+        {
+          "gpu": 4,
+          "total_mb": 6065,
+          "projected_mb": 4330,
+          "free_mb": 1665
+        },
+        {
+          "gpu": 5,
+          "total_mb": 6065,
+          "projected_mb": 4087,
+          "free_mb": 1908
+        }
+      ]
+    }
+  },
+  "short_probe": {
+    "prompt_tokens": 69,
+    "completion_tokens": 512,
+    "prompt_tokens_per_second": 195.16,
+    "generation_tokens_per_second": 50.87,
+    "time_to_first_token_seconds": 0.4,
+    "wall_seconds": 10.4,
+    "finish_reason": "length",
+    "gpu_envelope": [
+      {
+        "gpu": 4,
+        "samples": 10,
+        "avg_power_w": 59.9,
+        "peak_power_w": 68.24,
+        "peak_temperature_c": 41.0,
+        "peak_memory_mb": 4424.0
+      },
+      {
+        "gpu": 5,
+        "samples": 10,
+        "avg_power_w": 67.7,
+        "peak_power_w": 76.02,
+        "peak_temperature_c": 49.0,
+        "peak_memory_mb": 4180.0
+      }
+    ]
+  },
+  "depth_probes": [
+    {
+      "prompt_tokens": 6372,
+      "completion_tokens": 8,
+      "prompt_tokens_per_second": 626.12,
+      "generation_tokens_per_second": 43.53,
+      "time_to_first_token_seconds": 10.2,
+      "wall_seconds": 10.3,
+      "finish_reason": "stop",
+      "gpu_envelope": [
+        {
+          "gpu": 4,
+          "samples": 10,
+          "avg_power_w": 91.8,
+          "peak_power_w": 102.46,
+          "peak_temperature_c": 45.0,
+          "peak_memory_mb": 4426.0
+        },
+        {
+          "gpu": 5,
+          "samples": 10,
+          "avg_power_w": 91.9,
+          "peak_power_w": 103.23,
+          "peak_temperature_c": 53.0,
+          "peak_memory_mb": 4182.0
+        }
+      ],
+      "target_fraction": 0.1,
+      "recall_code": "JFRU9434",
+      "answer": "JFRU9434",
+      "answer_tail": "JFRU9434",
+      "raw_think_closed": false,
+      "final_answer": "JFRU9434",
+      "final_recall_ok": true,
+      "recall_ok": true,
+      "recall_in": "answer"
+    },
+    {
+      "prompt_tokens": 61238,
+      "completion_tokens": 7,
+      "prompt_tokens_per_second": 402.54,
+      "generation_tokens_per_second": 21.73,
+      "time_to_first_token_seconds": 152.1,
+      "wall_seconds": 152.5,
+      "finish_reason": "stop",
+      "gpu_envelope": [
+        {
+          "gpu": 4,
+          "samples": 140,
+          "avg_power_w": 88.7,
+          "peak_power_w": 118.71,
+          "peak_temperature_c": 57.0,
+          "peak_memory_mb": 4426.0
+        },
+        {
+          "gpu": 5,
+          "samples": 140,
+          "avg_power_w": 89.6,
+          "peak_power_w": 109.94,
+          "peak_temperature_c": 69.0,
+          "peak_memory_mb": 4182.0
+        }
+      ],
+      "target_fraction": 0.9,
+      "recall_code": "KLQU5886",
+      "answer": "KLQU5886",
+      "answer_tail": "KLQU5886",
+      "raw_think_closed": false,
+      "final_answer": "KLQU5886",
+      "final_recall_ok": true,
+      "recall_ok": true,
+      "recall_in": "answer"
+    }
+  ],
+  "experiment_id": "mellum_candidate64_20261218"
+}

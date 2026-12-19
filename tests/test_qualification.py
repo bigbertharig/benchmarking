@@ -96,3 +96,43 @@ def test_repository_report_window(monkeypatch, capsys, args, window):
     monkeypatch.setattr(q.export, "build", lambda: DOC)
     q.main()
     assert json.loads(capsys.readouterr().out)["request"]["context_tokens"] == window
+
+
+def test_repository64_keeps_its_own_group_and_requires_all_grades(tmp_path):
+    d = base(tmp_path)
+    model = "gpt-oss:20b"
+    path = d / "harness.json"
+    args = SimpleNamespace(kind="repository64", receipt="offline/harness.json", model=model,
+                           id="new64", gpu_name=None)
+    record = dict(schema="harness-repository/1", model=model, context=65536, fixture="26930d3",
+                  tasks_sha256="dea0da1f422de800277ccda386d4ef14bbb2607a99cecc7af131681ba4887f3b",
+                  corpus_sha256="6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb",
+                  scorer_sha256="b7d06de355ea7ab561f2cc05bbf381e81b25d71d9a3cac94552e7d96bc52f7a9",
+                  loads=[dict(profile="default", gpus=[0], context=65536, released=True,
+                              unloaded=True, errors=[])], grades={})
+    for letter in 'GS':
+        for n in range(1, 13):
+            name = f'{letter}{n:02d}'
+            record['grades'][name] = dict(accepted=True, correct=True, covered=True,
+                seen_evidence=True, grounded=True, peak_total=3000, cutoffs=0,
+                receipt_sha256=q.evidence.digest(name.encode()))
+    record['grades']['G01'].update(accepted=False, correct=False, covered=False,
+                                   seen_evidence=False, grounded=False)
+
+    def preview():
+        path.write_text(json.dumps(record))
+        return q.proposal(tmp_path, DOC, args)['rows'][0]
+
+    row = preview()
+    assert row['score'] == 23/24 and row['task'] == 'repository_review'
+    assert row['comparison_group'] == 'harness_26930d3_64k_24' and not row['slots']
+    record['loads'][0]['released'] = False
+    with pytest.raises(ValueError, match='cleanup'):
+        preview()
+    record['loads'][0]['released'] = True
+    record['grades']['G01']['grounded'] = True
+    with pytest.raises(ValueError, match='invalid 64K grade'):
+        preview()
+    del record['grades']['G01']
+    with pytest.raises(ValueError, match='incomplete'):
+        preview()

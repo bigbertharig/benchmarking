@@ -101,6 +101,41 @@ coverage, final-answer completion and output cutoffs. Keep these scores
 separate from the legacy CSV importer and preserve its comparison group.
 See the [working-context trials](results/runtime_experiments/working64_20261217/README.md).
 
+### Harness research at 64K
+
+The task `repository_review` uses comparison group
+`harness_26930d3_64k_24`. It uses the same 24 frozen claims with a different
+research policy from the earlier blind trials. A model has five research
+rounds, 24 tool calls, 49,152 characters of evidence, 2,048 generated tokens
+per turn and one final repair. Use the repository tools for G01 through G12
+and the privacy tools for S01 through S12. Score all 24, including misses.
+
+The operator replays the question, tool outputs, and answer validation against
+the frozen index with a separate key. Preserve the raw receipts on the rig.
+Export a sanitized grade file with per-question receipt digests and verified
+cleanup. The importer checks its pinned digest, fixture and scorer identities,
+the complete grade set, consistent verdicts, and successful release. This
+offline check cannot independently reconstruct private source evidence.
+
+A truncated research turn counts toward the cutoff total. A later complete
+answer can still earn credit. An unrepaired final truncation earns none.
+A structured-output refusal is an invalid turn. If the server withholds
+usage, record it as unreported and compute peak usage over reported turns.
+Infrastructure failures require recovery before publishing. A pilot cannot
+enter the 24-question comparison.
+
+```sh
+python3 scripts/active/qualification.py propose repository64 "$RUN_ID/$LABEL.json" --id "${LABEL}_review64" --model "$MODEL"
+```
+
+Review the proposed pin before adding it to the manifest. Only active
+models enter the scenario projection. Keep unpromoted grades in the results
+directory. Use `repository_review` in the planner to select this group.
+The planner also requires independently tested slot shapes. Existing
+`code_analysis` requests keep the earlier comparison group.
+
+### Historical blind evaluation
+
 The historical group `blind_26930d3_grounded_24` measures independent
 retrieval on [one frozen source revision](https://github.com/gary23w/f-ck_data_brokers/tree/26930d3a5a6e4f106cdb40789b8dee218d26d287).
 Use the existing GitHub Analyzer blind review fixture, CPU retrieval

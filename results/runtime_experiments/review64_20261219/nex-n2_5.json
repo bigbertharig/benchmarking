@@ -1,0 +1,57 @@
+{
+  "schema": "harness-repository/1",
+  "model": "nex-n2.5:mini",
+  "context": 65536,
+  "fixture": "26930d3",
+  "tasks_sha256": "dea0da1f422de800277ccda386d4ef14bbb2607a99cecc7af131681ba4887f3b",
+  "corpus_sha256": "6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb",
+  "scorer_sha256": "b7d06de355ea7ab561f2cc05bbf381e81b25d71d9a3cac94552e7d96bc52f7a9",
+  "grades": {
+    "G04": {
+      "accepted": false,
+      "correct": false,
+      "covered": false,
+      "seen_evidence": false,
+      "grounded": false,
+      "peak_total": 567,
+      "cutoffs": 0,
+      "receipt_sha256": "236e11592603dd3d28e98b4250850d1b5304454b4536f379bb8e87a5dd466a50"
+    },
+    "G05": {
+      "accepted": true,
+      "correct": true,
+      "covered": false,
+      "seen_evidence": true,
+      "grounded": false,
+      "peak_total": 10184,
+      "cutoffs": 0,
+      "receipt_sha256": "09f7cde88461ddb6a3974ee21edd17c8f75028946623ad7b6bd4b59eb8a43056"
+    },
+    "G06": {
+      "accepted": false,
+      "correct": false,
+      "covered": false,
+      "seen_evidence": false,
+      "grounded": false,
+      "peak_total": 586,
+      "cutoffs": 0,
+      "receipt_sha256": "bc6dea2a300e73d4967cea8996c248ef69d913ce1e42f2a2f303cafa780f6bb6"
+    }
+  },
+  "loads": [
+    {
+      "profile": "default",
+      "gpus": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "context": 65536,
+      "released": true,
+      "unloaded": true,
+      "errors": []
+    }
+  ]
+}
