@@ -1,0 +1,28 @@
+{
+  "model_id": "minicpm5:15b-a2.5b",
+  "reviewed_at": "2026-12-19",
+  "decision": "trial",
+  "decision_reason": "This 15B-A2.5B release is a distinct, much larger model than the retired MiniCPM5 2B. Its 9.12 GB official GGUF could provide a capable secondary-GPU agent without consuming the 3090.",
+  "official_model_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "upstream_model_id": "openbmb/MiniCPM5-15B-A2.5B",
+  "release_status": "released_weights",
+  "license": "Apache-2.0",
+  "weights_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "quant_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+  "quant_file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+  "quant_size_gb": 9.115883936,
+  "quant_sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "architecture": "Sparse 15B MoE with about 2.5B active parameters",
+  "native_context_tokens": 524288,
+  "target_lane": "GTX 1070 plus one GTX 1060, keeping the RTX 3090 Ti free",
+  "fit_estimate": "9.12 GB weights require at least two secondary cards for full GPU offload and useful context. Start with a managed 64K two-card fit and real load.",
+  "local_comparator": "gemma-4:12b",
+  "test_question": "Does MiniCPM5 15B deliver better 64K agent quality or efficiency than Gemma 4 12B on secondary GPUs?",
+  "public_evidence": [
+    {"benchmark": "AA-Index", "score": 11, "unit": "score", "source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B", "notes": "Publisher reports first place among models under 20B; local suite evidence takes precedence."}
+  ],
+  "sources": [
+    {"url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B", "kind": "official_model_card", "finding": "Apache-2.0 sparse on-device agent model with official llama.cpp deployment references."},
+    {"url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF", "kind": "official_quant", "finding": "Official Q4_K_M GGUF is 9,115,883,936 bytes with published LFS SHA-256."}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "model_id": "nemotron-cascade-3:30b-a3b",
+  "reviewed_at": "2026-12-19",
+  "decision": "trial",
+  "decision_reason": "A new 30B-A3B agentic-coding model reports Qwen4-class Terminal-Bench results and a higher NL2Repo result. Test the compact mixed GGUF as an independent Qwen4 competitor.",
+  "official_model_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "upstream_model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "release_status": "released_weights",
+  "license": "OpenMDW-1.1",
+  "weights_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "quant_url": "https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_0-experts-Q8_0.gguf",
+  "quant_file": "cascade-3-Q4_0-experts-Q8_0.gguf",
+  "quant_size_gb": 18.898091424,
+  "quant_sha256": "7c339b1f80e0087f77f35e75eaf4479d0970d4ee775e9390a2b93e7483548b48",
+  "architecture": "Nemotron-H hybrid Mamba-attention MoE; 30B total and about 3B active parameters",
+  "native_context_tokens": 1048576,
+  "target_lane": "RTX 3090 Ti first; split placement if 64K context or buffers exceed one-card headroom",
+  "fit_estimate": "18.90 GB GGUF leaves about 5 GB nominal VRAM before KV and compute buffers. Start with a managed 64K fit check; use a secondary card if the real load needs more headroom.",
+  "local_comparator": "qwen4:35b-a3b",
+  "test_question": "Does Cascade 3 match Qwen4 on the fixed 64K Harness evaluation while using less hot storage or offering a distinct software-engineering advantage?",
+  "public_evidence": [
+    {"benchmark": "Terminal-Bench 2.1", "score": 85.3, "unit": "percent", "source": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B", "notes": "Publisher result; Qwen4 is listed at 85.7 in the same table."},
+    {"benchmark": "NL2Repo", "score": 55.6, "unit": "percent", "source": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B", "notes": "Publisher result; Qwen4 is listed at 51.7 in the same table."}
+  ],
+  "sources": [
+    {"url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B", "kind": "official_model_card", "finding": "Released 2026-12-18 under OpenMDW-1.1 with 1,048,576-token configuration and agentic benchmark results."},
+    {"url": "https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF", "kind": "quant_publisher", "finding": "Community mixed Q4_0/expert-Q8 GGUF is 18,898,091,424 bytes with published LFS SHA-256."}
+  ]
+}

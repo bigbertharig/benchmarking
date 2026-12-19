@@ -1,0 +1,29 @@
+{
+  "model_id": "smolswarm:9b",
+  "reviewed_at": "2026-12-19",
+  "decision": "trial",
+  "decision_reason": "This Qwen3.5-derived 9B model is explicitly trained for peer collaboration. It can establish whether collaboration training improves a future Phase 9 multi-agent benchmark rather than relying only on larger single agents.",
+  "official_model_url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+  "upstream_model_id": "HuggingFaceSwarms/SmolSwarm-9B",
+  "release_status": "released_weights",
+  "license": "Apache-2.0",
+  "weights_url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+  "quant_url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B-GGUF/resolve/main/SmolSwarm-9B-Q4_K_M.gguf",
+  "quant_file": "SmolSwarm-9B-Q4_K_M.gguf",
+  "quant_size_gb": 5.680522464,
+  "quant_sha256": "325e01002d8832098c6ef927afe2831ef1dc217112c166993389a0975ed84a10",
+  "architecture": "Qwen3.5 9B dense derivative trained for peer collaboration",
+  "native_context_tokens": 262144,
+  "target_lane": "One GTX 1070 or two GTX 1060s per model instance; repeat instances across secondary GPUs",
+  "fit_estimate": "5.68 GB weights fit one 8 GB GTX 1070 with useful context headroom. A 6 GB GTX 1060 needs a real compact-context load or a two-card split.",
+  "local_comparator": "ornith-1.5:9b",
+  "test_question": "At matched total tokens and hardware, does a four-agent SmolSwarm team outperform four ordinary small agents on mechanically scored collaborative work?",
+  "public_evidence": [
+    {"benchmark": "AoPS-400 Team@4", "score": 76.0, "unit": "percent", "source": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B", "notes": "Publisher reports 67.7% for four base-model agents."},
+    {"benchmark": "SmallMath-600 Team@4", "score": 85.2, "unit": "percent", "source": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B", "notes": "Publisher reports 80.5% for the base-model team."}
+  ],
+  "sources": [
+    {"url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B", "kind": "official_model_card", "finding": "Released Apache-2.0 weights, collaboration method, evaluation settings, and team results."},
+    {"url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B-GGUF", "kind": "official_quant", "finding": "Official Q4_K_M GGUF is 5,680,522,464 bytes with published LFS SHA-256."}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model_id": "ternary-bonsai-2.5:27b",
+  "reviewed_at": "2026-12-19",
+  "decision": "trial",
+  "decision_reason": "The stock-runtime Q2_0 packs a 27B model into 7.67 GB. It directly tests whether extreme compression preserves enough Qwen3.8-class capability to justify much higher concurrency and lower hot-storage cost.",
+  "official_model_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "upstream_model_id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "release_status": "released_weights",
+  "license": "Apache-2.0",
+  "weights_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "quant_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+  "quant_file": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+  "quant_size_gb": 7.673194848,
+  "quant_sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+  "architecture": "Ternary Qwen3.8 27B derivative in stock llama.cpp Q2_0 format",
+  "native_context_tokens": 262144,
+  "target_lane": "RTX 3090 Ti quality baseline, then GTX 1070 or secondary-card split for useful-context placement",
+  "fit_estimate": "7.67 GB weights fit the 3090 with ample 64K headroom and may fit the 8 GB GTX 1070 only at small context. Stock llama.cpp b11556 or newer is required; the rig runtime is newer.",
+  "local_comparator": "qwen3.8:27b",
+  "test_question": "How much 64K Harness, standardized, and depth quality does the 7.67 GB Q2_0 retain relative to the 16.46 GB active Qwen3.8 27B quant?",
+  "public_evidence": [
+    {"benchmark": "Five tool-calling benchmarks average", "score": 77.2, "unit": "percent", "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF", "notes": "Publisher result versus 77.7 for FP16 across tau2, tau3, BFCL v3, BFCL v4, and AppWorld."},
+    {"benchmark": "DeepSWE", "score": 27.0, "unit": "percent", "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF", "notes": "Publisher result for Bonsai 2.5."}
+  ],
+  "sources": [
+    {"url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF", "kind": "official_model_card", "finding": "Apache-2.0 release; Q2_0 runs on stock llama.cpp b11556+, while smaller PTQ1_0 requires the PrismML fork."}
+  ]
+}
