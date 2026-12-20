@@ -1,5 +1,5 @@
 {
-  "source_sha256": "bc6eb323a7b317b28b545579806cb49f535407be6135e95e2aa471a32c3e4074",
+  "source_sha256": "711589f125df11b6d2c6a0c60498e8f86c5f71a22d52c95407430c2159a5cb96",
   "schema": "gpu-rig-model-library/2",
   "registry": {
     "schema": "model-registry/1",
@@ -2434,7 +2434,7 @@
               "max_tokens": 512
             },
             "runtime": {
-              "ctx_size": 65536,
+              "ctx_size": 16384,
               "batch_size": 128,
               "parallel": 1,
               "n_gpu_layers": 999
@@ -2658,7 +2658,7 @@
               "max_tokens": 512
             },
             "runtime": {
-              "ctx_size": 16384,
+              "ctx_size": 65536,
               "batch_size": 128,
               "parallel": 1,
               "n_gpu_layers": 999
@@ -5199,7 +5199,7 @@
           "max_tokens": 512
         },
         "runtime": {
-          "ctx_size": 65536,
+          "ctx_size": 16384,
           "batch_size": 128,
           "parallel": 1,
           "n_gpu_layers": 999
@@ -5299,7 +5299,7 @@
           "max_tokens": 512
         },
         "runtime": {
-          "ctx_size": 16384,
+          "ctx_size": 65536,
           "batch_size": 128,
           "parallel": 1,
           "n_gpu_layers": 999
@@ -8340,7 +8340,7 @@
           "max_tokens": 512
         },
         "runtime": {
-          "ctx_size": 65536,
+          "ctx_size": 16384,
           "batch_size": 128,
           "parallel": 1,
           "n_gpu_layers": 999
@@ -8520,7 +8520,7 @@
           "max_tokens": 512
         },
         "runtime": {
-          "ctx_size": 16384,
+          "ctx_size": 65536,
           "batch_size": 128,
           "parallel": 1,
           "n_gpu_layers": 999
@@ -10812,7 +10812,7 @@
         "max_tokens": 512
       },
       "runtime": {
-        "ctx_size": 65536,
+        "ctx_size": 16384,
         "batch_size": 128,
         "parallel": 1,
         "n_gpu_layers": 999
@@ -10834,7 +10834,7 @@
         "max_tokens": 512
       },
       "runtime": {
-        "ctx_size": 65536,
+        "ctx_size": 16384,
         "batch_size": 128,
         "parallel": 1,
         "n_gpu_layers": 999
@@ -10992,7 +10992,7 @@
         "max_tokens": 512
       },
       "runtime": {
-        "ctx_size": 16384,
+        "ctx_size": 65536,
         "batch_size": 128,
         "parallel": 1,
         "n_gpu_layers": 999
@@ -11016,7 +11016,7 @@
         "max_tokens": 512
       },
       "runtime": {
-        "ctx_size": 16384,
+        "ctx_size": 65536,
         "batch_size": 128,
         "parallel": 1,
         "n_gpu_layers": 999
