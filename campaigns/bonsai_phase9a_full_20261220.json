@@ -1,0 +1,67 @@
+{
+  "name": "bonsai_phase9a_full_20261220",
+  "defaults": {
+    "run_class": "full"
+  },
+  "blocks": [
+    {
+      "id": "m1_t1_bench_reasoning",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-reasoning",
+      "benchmark_group": "reasoning",
+      "phase": "9A",
+      "scope": "lm-eval task defaults and original scoring",
+      "gpus": [1, 3, 4, 5, 6],
+      "runtime_group": "model_1",
+      "suite_args": [
+        "--upstream-lm-eval",
+        "--tasks",
+        "gsm8k,bbh,drop"
+      ]
+    },
+    {
+      "id": "m1_t2_bench_reasoning",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-reasoning",
+      "benchmark_group": "knowledge",
+      "phase": "9A",
+      "scope": "lm-eval MMLU-Pro",
+      "gpus": [1, 3, 4, 5, 6],
+      "runtime_group": "model_1",
+      "suite_args": [
+        "--upstream-lm-eval",
+        "--tasks",
+        "mmlu_pro"
+      ]
+    },
+    {
+      "id": "m1_t3_bench_reasoning",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-reasoning",
+      "benchmark_group": "instructions",
+      "phase": "9A",
+      "scope": "lm-eval IFEval",
+      "gpus": [1, 3, 4, 5, 6],
+      "runtime_group": "model_1",
+      "suite_args": [
+        "--upstream-lm-eval",
+        "--tasks",
+        "ifeval"
+      ]
+    },
+    {
+      "id": "m1_t4_bench_code",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-code",
+      "benchmark_group": "coding",
+      "phase": "9A",
+      "scope": "EvalPlus HumanEval and MBPP, base and plus",
+      "gpus": [1, 3, 4, 5, 6],
+      "runtime_group": "model_1",
+      "suite_args": [
+        "--tasks",
+        "humaneval,mbpp"
+      ]
+    }
+  ]
+}
