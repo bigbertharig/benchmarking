@@ -1,0 +1,43 @@
+{
+  "name": "bonsai_phase9a_matrix_g0_20261220",
+  "defaults": {
+    "run_class": "validated"
+  },
+  "blocks": [
+    {
+      "id": "m1_t1_bench_reasoning",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "model_1",
+      "suite_args": ["--tasks", "gsm8k,bbh,drop"],
+      "limit": 50
+    },
+    {
+      "id": "m1_t2_bench_reasoning",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "model_1",
+      "suite_args": ["--tasks", "mmlu_pro"],
+      "limit": 20
+    },
+    {
+      "id": "m1_t3_bench_reasoning",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "model_1",
+      "suite_args": ["--tasks", "ifeval"],
+      "limit": 50
+    },
+    {
+      "id": "m1_t4_bench_code",
+      "model": "ternary-bonsai-2.5:27b",
+      "suite": "bench-code",
+      "gpus": [0],
+      "runtime_group": "model_1",
+      "suite_args": ["--tasks", "humaneval,mbpp"]
+    }
+  ]
+}
