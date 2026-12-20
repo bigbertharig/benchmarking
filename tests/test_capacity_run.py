@@ -85,6 +85,72 @@ class CapacityRunTests(unittest.TestCase):
     def test_record_names_the_model_and_cards(self):
         self.assertEqual(CAP.slug("nemotron-3.5-bolt:74b-a9b"), "nemotron-3_5-bolt_74b-a9b")
 
+    def test_gate8_diagnoses_projection_that_passes_then_ooms(self):
+        record = {
+            "plan": {"ctx": 423424, "cards": [{"gpu": 0, "projected_mb": 13000}]},
+            "error": "load failed: cudaMalloc failed: out of memory while allocating buffer",
+        }
+        diagnosis = CAP.diagnose(record, gate8=True)
+        self.assertEqual(diagnosis["outcome"], "blocked")
+        self.assertFalse(diagnosis["promotion_allowed"])
+        self.assertEqual({row["code"] for row in diagnosis["issues"]},
+                         {"runtime_oom", "memory_estimate_invalid", "depth_probe_missing"})
+
+    def test_gate8_requires_recall_in_the_final_answer(self):
+        record = {
+            "load": {"measured": {"cards": []}},
+            "short_probe": {"generation_tokens_per_second": 10},
+            "depth_probes": [
+                {"target_fraction": .1, "recall_ok": True, "final_recall_ok": True},
+                {"target_fraction": .9, "recall_ok": True, "final_recall_ok": False,
+                 "finish_reason": "length", "recall_in": "reasoning"},
+            ],
+            "cleanup": {"returncode": 0, "response": {"errors": []}},
+        }
+        diagnosis = CAP.diagnose(record, gate8=True)
+        self.assertEqual(diagnosis["outcome"], "blocked")
+        self.assertIn("output_truncated", {row["code"] for row in diagnosis["issues"]})
+
+    def test_gate8_passes_complete_final_recall_and_cleanup(self):
+        record = {
+            "load": {"ctx_allocated": 65536,
+                     "measured": {"layers": 40, "offloaded": 40,
+                                  "cards": [{"gpu": 0, "total_mb": 11000}]}},
+            "plan": {"ctx": 65536, "cards": [{"gpu": 0, "projected_mb": 10500}]},
+            "short_probe": {"generation_tokens_per_second": 10},
+            "depth_probes": [
+                {"target_fraction": .1, "recall_ok": True, "final_recall_ok": True},
+                {"target_fraction": .9, "recall_ok": True, "final_recall_ok": True},
+            ],
+            "cleanup": {"returncode": 0, "response": {"errors": []}},
+        }
+        diagnosis = CAP.diagnose(record, gate8=True)
+        self.assertEqual(diagnosis["outcome"], "passed")
+        self.assertTrue(diagnosis["promotion_allowed"])
+
+    def test_gate8_blocks_context_or_offload_recipe_drift(self):
+        record = {
+            "load": {"ctx_allocated": 32768, "measured": {"layers": 40, "offloaded": 35, "cards": []}},
+            "plan": {"ctx": 65536, "cards": []},
+            "short_probe": {"generation_tokens_per_second": 10},
+            "depth_probes": [
+                {"target_fraction": .1, "recall_ok": True, "final_recall_ok": True},
+                {"target_fraction": .9, "recall_ok": True, "final_recall_ok": True},
+            ],
+            "cleanup": {"returncode": 0, "response": {"errors": []}},
+        }
+        codes = {row["code"] for row in CAP.diagnose(record, gate8=True)["issues"]}
+        self.assertEqual(codes, {"context_mismatch", "partial_offload"})
+
+    def test_gate8_cli_rejects_an_unfrozen_or_forced_decode_run(self):
+        for argv in (
+            ["capacity_run.py", "candidate", "--gate8", "--allow-eos"],
+            ["capacity_run.py", "candidate", "--gate8", "--ctx", "65536"],
+            ["capacity_run.py", "candidate", "--gate8", "--ctx", "65536", "--allow-eos", "--skip-depth"],
+        ):
+            with self.subTest(argv=argv), mock.patch.object(sys, "argv", argv), self.assertRaises(SystemExit):
+                CAP.main()
+
 
 if __name__ == "__main__":
     unittest.main()

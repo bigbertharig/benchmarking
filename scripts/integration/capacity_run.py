@@ -50,7 +50,124 @@ FILLER = ("Section {n}. The rig log records routine status for each card: fan sp
           "such as reading {n} at {m} watts and {k} degrees, to make the document long. ")
 QUESTION_TOKENS = 256  # question, chat template and answer room left free in the context
 DECODE_TOKENS = 160    # tokens generated per depth probe (forced past the answer, for a steady decode rate)
+GATE8_DECODE_TOKENS = 512  # generous realistic-answer budget; a model may stop at EOS sooner
 FRACTIONS = "0.1,0.25,0.5,0.75,0.9"
+
+
+def issue(code: str, stage: str, summary: str, action: str, *, severity: str = "blocker",
+          evidence: dict | None = None) -> dict:
+    row = {"code": code, "severity": severity, "stage": stage, "summary": summary,
+           "recommended_action": action}
+    if evidence:
+        row["evidence"] = evidence
+    return row
+
+
+def diagnose(record: dict, gate8: bool = False) -> dict:
+    """Turn a capacity receipt into actionable Gate 8 findings."""
+    issues: list[dict] = []
+    error = str(record.get("error") or "")
+    lower = error.lower()
+    if record.get("fits") is False:
+        busy = any(word in lower for word in ("busy", "leased", "conflict", "unavailable"))
+        issues.append(issue(
+            "admission_conflict" if busy else "fit_refused", "fit",
+            "The requested cards were unavailable." if busy else "The manager rejected the requested placement.",
+            "Retry after the current owner releases the cards; do not change model settings." if busy else
+            "Reduce context or change the card group, then rerun the real load check.",
+            evidence={"error": error}))
+
+    load = record.get("load") or {}
+    if error and not load and record.get("fits") is not False:
+        oom = any(word in lower for word in ("out of memory", "cudamalloc", "allocation failed", "allocate buffer"))
+        issues.append(issue(
+            "runtime_oom" if oom else "runtime_load_failure", "load",
+            "The runtime exhausted device memory after the fit projection passed." if oom else
+            "The runtime did not reach a ready serving state.",
+            "Correct the memory model and step down to a measured context boundary." if oom else
+            "Inspect the runtime log, architecture support, model path, and launch arguments before retrying.",
+            evidence={"error": error, "planned_context": (record.get("plan") or {}).get("ctx")}))
+        if oom and (record.get("plan") or {}).get("ctx"):
+            issues.append(issue(
+                "memory_estimate_invalid", "fit",
+                "A successful fit projection was contradicted by the real allocation.",
+                "Calibrate architecture-specific KV/compute memory from the failed and nearest passing loads.",
+                evidence={"planned_context": record["plan"].get("ctx"),
+                          "planned_cards": record["plan"].get("cards")}))
+
+    measured = load.get("measured") or {}
+    planned_ctx = (record.get("plan") or {}).get("ctx")
+    loaded_ctx = load.get("ctx_allocated")
+    if load and planned_ctx and int(loaded_ctx or -1) != int(planned_ctx):
+        issues.append(issue("context_mismatch", "load",
+                            f"The runtime allocated context {loaded_ctx}, not the planned {planned_ctx}.",
+                            "Fix argument propagation and rerun the exact fixed context before promotion.",
+                            evidence={"planned_context": planned_ctx, "loaded_context": loaded_ctx}))
+    if measured.get("layers") is not None and measured.get("offloaded") != measured.get("layers"):
+        issues.append(issue("partial_offload", "load",
+                            f"Only {measured.get('offloaded')} of {measured.get('layers')} layers were offloaded.",
+                            "Use a fitting placement with full GPU offload or explicitly qualify a separate partial-offload recipe.",
+                            evidence={"offloaded_layers": measured.get("offloaded"),
+                                      "total_layers": measured.get("layers")}))
+    planned_cards = (record.get("plan") or {}).get("cards") or []
+    measured_cards = measured.get("cards") or []
+    for actual in measured_cards:
+        planned = next((p for p in planned_cards if p.get("gpu") == actual.get("gpu")), None)
+        projected = (planned or {}).get("projected_mb")
+        actual_mb = actual.get("total_mb")
+        if projected and actual_mb:
+            delta = actual_mb - projected
+            ratio = actual_mb / projected
+            if abs(delta) >= 512 and (ratio > 1.10 or ratio < 0.90):
+                issues.append(issue(
+                    "memory_estimate_drift", "load",
+                    f"GPU {actual.get('gpu')} used {actual_mb} MiB versus {projected} MiB projected.",
+                    "Feed the measured weight, KV, and compute allocation back into placement calibration.",
+                    severity="warning", evidence={"gpu": actual.get("gpu"), "projected_mb": projected,
+                                                   "measured_mb": actual_mb, "ratio": round(ratio, 3)}))
+
+    if load and not record.get("short_probe"):
+        issues.append(issue("short_probe_missing", "serve", "The model loaded but did not complete a basic request.",
+                            "Inspect the server response and chat template before testing depth."))
+
+    probes = record.get("depth_probes") or []
+    if gate8:
+        for target in (0.1, 0.9):
+            probe = next((p for p in probes if abs(float(p.get("target_fraction", -1)) - target) < 0.001), None)
+            if probe is None:
+                issues.append(issue("depth_probe_missing", "depth",
+                                    f"The required {target:.0%} depth probe is missing.",
+                                    "Load the validated fixed context and rerun both required depths.",
+                                    evidence={"target_fraction": target}))
+                continue
+            if not probe.get("recall_ok"):
+                issues.append(issue("depth_recall_failed", "depth",
+                                    f"The model did not recover the code at {target:.0%} depth.",
+                                    "Retest a lower fixed context or investigate the prompt/template before publishing a limit.",
+                                    evidence={"target_fraction": target, "prompt_tokens": probe.get("prompt_tokens"),
+                                              "finish_reason": probe.get("finish_reason")}))
+            elif not probe.get("final_recall_ok"):
+                code = "output_truncated" if probe.get("finish_reason") == "length" else "final_answer_missing"
+                issues.append(issue(code, "answer",
+                                    f"Recall appeared internally at {target:.0%}, but the final answer did not contain it.",
+                                    "Increase the output budget or correct reasoning/final-answer controls, then rerun unchanged depth.",
+                                    evidence={"target_fraction": target, "finish_reason": probe.get("finish_reason"),
+                                              "recall_in": probe.get("recall_in")}))
+
+    cleanup = record.get("cleanup")
+    if cleanup and (cleanup.get("returncode") or (cleanup.get("response") or {}).get("errors")):
+        issues.append(issue("cleanup_failed", "cleanup", "The run did not prove that its resources were released.",
+                            "Unload the profile, release its lease/claim, and repair cleanup before promotion.",
+                            evidence=cleanup))
+    elif gate8 and load and not cleanup:
+        issues.append(issue("cleanup_unverified", "cleanup", "The receipt has no cleanup verification.",
+                            "Rerun with the managed Gate 8 runner and preserve the cancel-owner response."))
+
+    blockers = [row for row in issues if row["severity"] == "blocker"]
+    outcome = "blocked" if blockers else ("passed" if gate8 else "observed")
+    return {"mode": "gate8" if gate8 else "capacity", "outcome": outcome,
+            "promotion_allowed": gate8 and not blockers, "issues": issues,
+            "next_actions": list(dict.fromkeys(row["recommended_action"] for row in issues))}
 
 
 def rigctl(*args: str, timeout: float = 7200) -> tuple[int, dict]:
@@ -274,8 +391,8 @@ def main() -> int:
     ap.add_argument("--ctx", type=int, help="load at exactly this context instead of the largest that fits")
     ap.add_argument("--depth-of", type=int, help="probe at fractions of this context (match runs loaded at it)")
     ap.add_argument("--fractions", default=FRACTIONS, help="depth probes as shares of the context, comma separated")
-    ap.add_argument("--decode-tokens", type=int, default=DECODE_TOKENS,
-                    help="maximum generated tokens per depth probe (default: 160)")
+    ap.add_argument("--decode-tokens", type=int,
+                    help="maximum generated tokens per depth probe (default: 160, or 512 with --gate8)")
     ap.add_argument("--allow-eos", action="store_true",
                     help="let depth probes stop at EOS for realistic answers (default forces full decode budget)")
     ap.add_argument("--concise-instruction", action="store_true",
@@ -285,12 +402,26 @@ def main() -> int:
     ap.add_argument("--wait-seconds", type=int, default=0,
                     help="wait this long for pinned cards that are busy (default: fail immediately)")
     ap.add_argument("--skip-depth", action="store_true", help="only the load and the short probe")
+    ap.add_argument("--gate8", action="store_true",
+                    help="enforce the onboarding gate: fixed ctx, 10%/90% final recall, EOS, and cleanup")
     ap.add_argument("--out", help="record path (default results/runtime_experiments/...)")
     a = ap.parse_args()
+    if a.decode_tokens is None:
+        a.decode_tokens = GATE8_DECODE_TOKENS if a.gate8 else DECODE_TOKENS
     if a.decode_tokens < 1:
         ap.error("--decode-tokens must be positive")
     if a.wait_seconds < 0:
         ap.error("--wait-seconds cannot be negative")
+    if a.gate8:
+        fractions = [float(f) for f in a.fractions.split(",")]
+        if not a.ctx:
+            ap.error("--gate8 requires --ctx from the validated Phase 2 receipt")
+        if a.skip_depth:
+            ap.error("--gate8 cannot use --skip-depth")
+        if not a.allow_eos:
+            ap.error("--gate8 requires --allow-eos so final-answer behavior is measured")
+        if not all(any(abs(found - required) < 0.001 for found in fractions) for required in (0.1, 0.9)):
+            ap.error("--gate8 requires both 0.1 and 0.9 in --fractions")
 
     gpus = [int(g) for g in a.gpus.split(",")] if a.gpus else (None if a.cards else all_gpus())
     rc, plan = fit_with_wait(fit_args(a.model, gpus, a.cards, a.margin_mb, a.ctx, a.batch_size), a.wait_seconds)
@@ -359,18 +490,21 @@ def main() -> int:
         print(f"probe failed: {record['error']}", file=sys.stderr)
     finally:
         cleanup_rc, cleanup = rigctl("cancel-owner", owner, "--reason", "capacity run complete", timeout=900)
+        record["cleanup"] = {"returncode": cleanup_rc, "response": cleanup}
         if cleanup_rc != 0 or cleanup.get("errors"):
             detail = cleanup.get("errors") or cleanup.get("error") or f"exit {cleanup_rc}"
             record["error"] = f"{record.get('error', '')} cleanup failed: {detail}".strip()
             print(record["error"], file=sys.stderr)
 
+    diagnosis = diagnose(record, a.gate8)
+    record["gate8_diagnosis"] = diagnosis
     write_record(record, a, gpus, loaded.get("ctx") or ctx)
-    return 1 if "error" in record else 0
+    return 1 if "error" in record or (a.gate8 and diagnosis["outcome"] != "passed") else 0
 
 
 def base_record(a, gpus: list[int], plan: dict) -> dict:
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "kind": "capacity",
         "quality_ledger": False,
         "recorded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -384,17 +518,19 @@ def base_record(a, gpus: list[int], plan: dict) -> dict:
                         "concise_instruction": a.concise_instruction,
                         "wait_seconds": a.wait_seconds,
                         "cache_prompt": False,
-                        "batch_size_override": a.batch_size},
+                        "batch_size_override": a.batch_size, "gate8_enforced": a.gate8},
         "model": a.model,
         "ubatch": plan.get("ubatch"),  # the micro-batch the manager planned (the profile's, or the override)
         "cards": gpus,
         "card_details": card_details(gpus),
         "plan": {k: plan.get(k) for k in ("ctx", "ctx_limit", "tensor_split", "margin_mb", "weights_mb", "n_ctx_train",
-                                          "cards")},
+                                          "cards", "gguf_path", "runtime_backend", "registry_profile",
+                                          "source_sha256")},
     }
 
 
 def write_record(record: dict, a, gpus: list[int], ctx) -> Path:
+    record.setdefault("gate8_diagnosis", diagnose(record, getattr(a, "gate8", False)))
     stamp = datetime.now().strftime("%Y%m%d")
     out = Path(a.out) if a.out else RX / (f"{slug(a.model)}_capacity_g{'-'.join(str(g) for g in gpus)}"
                                           f"_ctx{ctx or 'max'}{f'_b{a.batch_size}' if a.batch_size else ''}"

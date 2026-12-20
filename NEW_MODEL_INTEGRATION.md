@@ -446,12 +446,22 @@ empty and returns a nonzero exit code. Check the report before retrying.
 
 ## Phase 8: Depth at the validated context bounds
 
-After the smoke has shown usable output, run `capacity_run.py` at the Phase 2 compact maximum and ceiling
+After the smoke has shown usable output, run `capacity_run.py --gate8` at the Phase 2 compact maximum and ceiling
 maximum (one run when both groups are the same). Use `--ctx` and `--gpus` from the sizing receipts and
-`--fractions 0.1,0.9`. For realistic recall, use `--allow-eos` and a documented `--decode-tokens` cap large
-enough for the model's normal answer; a thinking model also needs the final answer checked, not merely a
-code echoed inside its reasoning. Keep prompt changes such as `--concise-instruction` explicit in the
-receipt. A failed 10% probe is corrected before spending time on 90%; a 90% failure stays a known limit.
+`--fractions 0.1,0.9 --allow-eos`. Gate 8 defaults to a generous 512 generated-token cap, while allowing
+the model to stop earlier. A thinking model must put the code in its final answer; a code found only in
+reasoning does not pass. Keep prompt changes such as `--concise-instruction` explicit in the receipt. A
+failed 10% probe is corrected before spending time on 90%; a 90% failure stays a known limit.
+
+```bash
+python3 scripts/integration/capacity_run.py <short-id> --gate8 --gpus <cards> \
+  --ctx <validated-phase-2-context> --fractions 0.1,0.9 --allow-eos
+```
+
+The receipt's `gate8_diagnosis` is the promotion decision. It distinguishes admission conflicts, fit
+rejections, runtime OOM after a passing projection, memory-estimate drift, serving failures, missing depth
+probes, failed recall, final-answer truncation and cleanup failures. Every issue includes a next action.
+`promotion_allowed` must be true; a zero process exit without that structured decision is not Gate 8 evidence.
 
 The fit/load bounds and the 10%/90% checks answer different questions. Passing Phase 2 says the model
 fits in memory; passing Phase 8 says it can use that context for retrieval. Summarize the usable
@@ -465,7 +475,7 @@ does not complete onboarding.
 
 1. Review the exact quant, working profile, real load and answer, measured
    speed, context limit and known depth limitations. Follow the
-   [loading gate](MODEL_LOADING_GATE.md). If blocked, record the blocker
+   [loading gate](MODEL_LOADING_GATE.md). Review every structured diagnosis warning. If blocked, record the blocker
    and leave Gate 8 open.
 2. Record the baseline in `model_registry.json`. Set
    `loading_stage.state` to `ready_for_benchmark` only when supported.

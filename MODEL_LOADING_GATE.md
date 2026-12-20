@@ -9,6 +9,29 @@ fit, Phase 6 conversation checks, any Phase 7 settings comparisons and
 Phase 8 final answers. Record the one-chat recipe, speed and verified
 context limits. A larger configured window alone cannot prove retrieval.
 
+Run the depth receipt in enforcement mode:
+
+```bash
+python3 scripts/integration/capacity_run.py <model> --gate8 --gpus <cards> \
+  --ctx <validated-context> --fractions 0.1,0.9 --allow-eos
+```
+
+The command refuses an unfrozen context, a missing required depth, forced decoding, or a depth-skipping run.
+Its `gate8_diagnosis` separates the failure stage and gives a recommended next action. Promotion requires
+`gate8_diagnosis.promotion_allowed=true`, not merely a load, a generated token, or process exit zero.
+
+| Diagnosis | Meaning | Required response |
+|---|---|---|
+| `admission_conflict` | Correct cards are temporarily occupied | Retry unchanged after release |
+| `fit_refused` | The planned placement does not fit | Reduce context or change placement |
+| `runtime_oom` + `memory_estimate_invalid` | Projection passed but the real allocation failed | Calibrate KV/compute memory and find a measured boundary |
+| `memory_estimate_drift` | Real allocation differs materially from projection | Preserve the working result, then update placement calibration |
+| `context_mismatch` / `partial_offload` | The runtime did not serve the exact planned recipe | Fix argument propagation or qualify the different recipe separately |
+| `short_probe_missing` | Loaded runtime did not answer normally | Fix serving route, template, or runtime |
+| `depth_recall_failed` | Evidence was not recovered at the required depth | Lower the claimed limit or fix the shared prompt/tool setup |
+| `output_truncated` / `final_answer_missing` | Recall stayed in reasoning or never reached the final answer | Increase budget or correct reasoning/final controls, then rerun |
+| `cleanup_failed` / `cleanup_unverified` | Resources were not demonstrably released | Repair cleanup before promotion |
+
 ## Baseline library update
 
 Complete the [Gate 8 library update](NEW_MODEL_INTEGRATION.md#gate-8-library-update)
