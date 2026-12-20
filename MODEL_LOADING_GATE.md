@@ -8,6 +8,8 @@ Gate 8 finishes onboarding for an exact model and quant. Review the Phase 2
 fit, Phase 6 conversation checks, any Phase 7 settings comparisons and
 Phase 8 final answers. Record the one-chat recipe, speed and verified
 context limits. A larger configured window alone cannot prove retrieval.
+The Phase 3–6 lane must also finish without a failed prerequisite. A later
+chat-readiness result does not erase a failed load, litmus, or runtime characterization.
 
 Run the depth receipt in enforcement mode:
 

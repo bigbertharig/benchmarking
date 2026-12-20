@@ -119,9 +119,14 @@ while MODEL=$(next_model) && [ -n "$MODEL" ]; do
   LITMUS="$L/phase3_${SMOKE_RUN}_litmus.txt"
   say "Phase 4 litmus"; python3 "$HERE/litmus.py" "$PORT" | tee "$LITMUS" | sed "s/^/    /" || exit 1
   say "Phase 5 runtime characterization"
-  python3 "$HERE/runtime_char.py" "$MODEL" "$PORT" "$GPUS" "$LOAD_S" "harness load ($PROFILE), lane GPU $GPUS" \
-    "$RX/${slug}_runtime_characterization_${STAMP}.json" image="$RUNTIME_IMAGE" ctx_size="$CTX" \
-    tensor_split="$SPLIT" extra_args="${EXTRA:-none}" | grep -E "generation_tokens_per_second|avg_power_w" | sed "s/^/    /"
+  if ! python3 "$HERE/runtime_char.py" "$MODEL" "$PORT" "$GPUS" "$LOAD_S" \
+    "harness load ($PROFILE), lane GPU $GPUS" "$RX/${slug}_runtime_characterization_${STAMP}.json" \
+    image="$RUNTIME_IMAGE" ctx_size="$CTX" tensor_split="$SPLIT" extra_args="${EXTRA:-none}" 2>&1 \
+    | tee "$L/phase5_${SMOKE_RUN}_runtime.txt" \
+    | grep -E "generation_tokens_per_second|avg_power_w" | sed "s/^/    /"; then
+    say "PHASE 5 FAILED: runtime characterization is missing; Gate 8 remains blocked"
+    lane_status=1
+  fi
   if [ "${LANE_STOP_AFTER:-}" = "5" ] || [ "${LANE_STOP_AFTER:-}" = "3" ]; then
     unload
     say "== $MODEL done (LANE_STOP_AFTER=${LANE_STOP_AFTER})"

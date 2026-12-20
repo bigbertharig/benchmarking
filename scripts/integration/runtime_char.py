@@ -22,7 +22,9 @@ facts = dict(a.split("=", 1) for a in sys.argv[7:])
 PROMPT = ("Write a detailed technical explanation of how a B-tree index works in a relational database: "
           "node structure, search, insertion with node splits, deletion with merges, and why it suits disk "
           "storage. Use numbered sections and keep going until every part is covered thoroughly.")
-default = pathlib.Path(__file__).resolve().parents[3] / "llm_orchestration/scripts/accelerator_telemetry.py"
+shared_default = pathlib.Path(__file__).resolve().parents[3] / "llm_orchestration/scripts/accelerator_telemetry.py"
+installed_default = pathlib.Path.home() / "llm_orchestration/scripts/accelerator_telemetry.py"
+default = next((candidate for candidate in (shared_default, installed_default) if candidate.exists()), shared_default)
 command = shlex.split(os.environ.get("ORCHESTRATION_TELEMETRY_COMMAND", "")) or [sys.executable, str(default)]
 samples: list[dict] = []
 errors: list[str] = []

@@ -65,6 +65,8 @@ class SuggestTests(unittest.TestCase):
 
     def test_phase_6_runs_chat_then_pauses(self):
         lane = (ROOT / "scripts" / "integration" / "worker_lane.sh").read_text()
+        assert "PHASE 5 FAILED" in lane
+        assert "lane_status=1" in lane
         phase = lane.split('say "Phase 6 chat readiness', 1)[1].split("PAUSED after Phase 6", 1)[0]
         self.assertIn('python3 "$HERE/chat_readiness.py"', phase)
         self.assertNotIn("unload", phase)
