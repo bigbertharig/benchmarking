@@ -169,6 +169,47 @@
       "path": "matrix64_20261219/qwen4.json",
       "sha256": "dd1b511bfdb724bcb6d461b2df6c32f7034a63ecdeeb2dd4703cf491eaf19b0c",
       "profile": "*"
+    },
+    {
+      "kind": "repository64",
+      "model": "ternary-bonsai-2.5:27b",
+      "id": "bonsai_review64_v2",
+      "path": "bonsai_phase9_20261220/repository_v2.json",
+      "sha256": "eb2a335e3276f4c47804e975de175e0b151904bacd6f5642148f5c753dbbbedc",
+      "profile": "*"
+    },
+    {
+      "kind": "native",
+      "model": "ternary-bonsai-2.5:27b",
+      "id": "bonsai_4x64k",
+      "path": "bonsai_phase9_20261220/slots_4x64k_r3.json",
+      "sha256": "462e06014509b0fec3330856cb4991b73e704e0a488e2c36de39f0e749a27978",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "8c0c50edc231d21c576651dbfc870899bb34cbeaf705efbeb25db6e918fa3472"
+    },
+    {
+      "kind": "native",
+      "model": "ternary-bonsai-2.5:27b",
+      "id": "bonsai_2x64k",
+      "path": "bonsai_phase9_20261220/slots_2x64k_r4.json",
+      "sha256": "d113b70fa752b07719fe6a745ef8f063a597afaf382af693b830f0f5954f4329",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "8c0c50edc231d21c576651dbfc870899bb34cbeaf705efbeb25db6e918fa3472"
+    },
+    {
+      "kind": "native",
+      "model": "ternary-bonsai-2.5:27b",
+      "id": "bonsai_2x128k",
+      "path": "bonsai_phase9_20261220/slots_128k_r2.json",
+      "sha256": "f9b8efb25f39e66813ecdd02034e0d6013f29ce9d9b8d041dddc5f708ae03e2f",
+      "profile": "default",
+      "gpu_name": "NVIDIA GeForce RTX 3090 Ti",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "8c0c50edc231d21c576651dbfc870899bb34cbeaf705efbeb25db6e918fa3472"
     }
   ]
 }

@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 
 COHORT = ('qwen4:35b-a3b','qwen3.8:27b','qwen3.8-flash-next:q2_0','ornith-1.5:35b-a3b',
-          'inkling-2:mini','gemma-4:31b','gemma-4:26b-a4b','gemma-4:12b')
+          'inkling-2:mini','gemma-4:31b','gemma-4:26b-a4b','gemma-4:12b',
+          'ternary-bonsai-2.5:27b')
 TARGET = {'bbh':1350,'gsm8k':50,'drop':50,'ifeval':50,'mmlu-pro':280,'humaneval+':164,'mbpp+':378}
 
 def coverage(item, scenarios):
@@ -61,15 +62,17 @@ def main():
         return
     print('# Phase 9 qualification matrix\n')
     print('Published source `'+data['source_sha256']+'`. Scores are percentages. An asterisk marks a screening result or insufficient sample count.\n')
-    print('| Model | '+' | '.join(TARGET)+' | 64K slots | 128K slots | Best 64K tok/s | Original /24 | Harness 64K /24 |')
-    print('|---'*13+'|')
+    print('| Model | '+' | '.join(TARGET)+' | 64K slots | 128K slots | Best 64K tok/s | Original /24 | Harness 64K /24 | Research v2 /24 |')
+    print('|---'*14+'|')
     for m in items:
         q=m['qualification']
         scores=[f"{m['scores'][k]['score']*100:.1f}"+('*' if k in q['quality_gaps'] else '') if k in m['scores'] else '—' for k in TARGET]
         speed=q['best_measured_64k']
         extra=[q['slots'][str(c)] for c in (65536,131072)]+[round(speed['decode_tps'],2) if speed else None]
-        extra += [q['grounded_of_24'].get(k) for k in ('blind_26930d3_grounded_24','harness_26930d3_64k_24')]
+        extra += [q['grounded_of_24'].get(k) for k in
+                  ('blind_26930d3_grounded_24','harness_26930d3_64k_24',
+                   'harness_26930d3_64k_research_v2_24')]
         print('| '+' | '.join([m['model']]+scores+[str(x) if x is not None else '—' for x in extra])+' |')
-    print('\nSlots are verified working counts on one GPU at ≥75% fill. Speed uses only the fixed 63,488 input / 2,048 output workload. A dash means no qualifying result. The two repository methods are scored separately.')
+    print('\nSlots are verified working counts on one GPU at ≥75% fill. Speed uses only the fixed 63,488 input / 2,048 output workload. A dash means no qualifying result. Repository methods are scored separately.')
 if __name__=='__main__':
     main()

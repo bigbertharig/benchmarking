@@ -126,6 +126,12 @@
       "sha256": "703c752d78191cb7719dae3b02f7686d2523993bcc9df81571a640391babb8dd",
       "runtime_image": "llama-runtime:b12977",
       "profile_sha256": "157f53a834ea515aa7ef168d8dfa0106034a822186cdb9e5907aee43ec6bb6fc"
+    },
+    {
+      "path": "bonsai_phase9_20261220/speed64_r4.json",
+      "sha256": "9bb66e310e49bf05566269af61d31e2df5b819c4a3afcf8806a12806a29fcc72",
+      "runtime_image": "llama-runtime:b12977",
+      "profile_sha256": "8c0c50edc231d21c576651dbfc870899bb34cbeaf705efbeb25db6e918fa3472"
     }
   ]
 }

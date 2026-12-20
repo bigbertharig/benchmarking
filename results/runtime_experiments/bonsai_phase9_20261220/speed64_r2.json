@@ -1,0 +1,43 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "ternary-bonsai-2.5:27b",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-4f31aea3736449a4",
+  "samples": [],
+  "started": 1797808305.3065782,
+  "gpus": [
+    0
+  ],
+  "load": {
+    "error": {
+      "message": "GPU(s) unavailable: GPU 0 leased by benchmarks/orchestration",
+      "type": "manager_error",
+      "code": 409,
+      "request_id": "9bb7cb4e25014feea57d0d084067c071",
+      "rig_kind": "conflict",
+      "unavailable": {
+        "0": "leased by benchmarks/orchestration"
+      }
+    }
+  },
+  "load_s": 1.1183373928070068,
+  "error": "RuntimeError",
+  "cleanup": {
+    "owner": "speed64-4f31aea3736449a4",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [],
+    "leases_released": [],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797808307.4754026
+}

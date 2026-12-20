@@ -67,12 +67,33 @@ def blind(pin, data):
 
 def repository64(pin, record):
     """Reviewed Harness 64K grades. Keep distinct from the historical blind arm."""
-    fields(record, "schema model context fixture tasks_sha256 corpus_sha256 scorer_sha256 grades loads", "repository trial")
-    check(record["schema"] == "harness-repository/1" and record["model"] == pin["model"]
-          and record["context"] == 65536 and record["fixture"] == "26930d3"
+    schema = record.get("schema")
+    if schema == "harness-repository/1":
+        fields(record, "schema model context fixture tasks_sha256 corpus_sha256 scorer_sha256 grades loads",
+               "repository trial")
+        check(record["scorer_sha256"] == "b7d06de355ea7ab561f2cc05bbf381e81b25d71d9a3cac94552e7d96bc52f7a9",
+              "wrong repository scorer")
+        comparison_group = "harness_26930d3_64k_24"
+    elif schema == "harness-repository/2":
+        fields(record, "schema model context fixture tasks_sha256 corpus_sha256 research_sha256 scorer_sha256 policy grades loads",
+               "repository trial")
+        expected_policy = {
+            "model": pin["model"], "rounds": 24, "batch_size": 3, "page_chars": 19200,
+            "max_pages": 2, "max_calls": 96, "evidence_chars": 65536, "max_tokens": 8192,
+            "final_tokens": 8192, "repair_attempts": 1, "stall_rounds": 3, "timeout_s": 3600,
+            "context_tokens": 65536, "round_chars": 19200, "policy_version": 2,
+        }
+        check(record["research_sha256"] == "1c5e1709621fcb290a27e49abaf90bfc52187e546199566bb2d3f4ac4cc5dbf2"
+              and record["scorer_sha256"] == "b898e2c2abad287a311a7e05eb71d17671f89a531efbe7fdc0ed9c0db5cdab88"
+              and record["policy"] == expected_policy,
+              "wrong repository v2 policy or method")
+        comparison_group = "harness_26930d3_64k_research_v2_24"
+    else:
+        raise ValueError("scenario evidence: unsupported repository schema")
+    check(record["model"] == pin["model"] and record["context"] == 65536
+          and record["fixture"] == "26930d3"
           and record["tasks_sha256"] == "dea0da1f422de800277ccda386d4ef14bbb2607a99cecc7af131681ba4887f3b"
-          and record["corpus_sha256"] == "6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb"
-          and record["scorer_sha256"] == "b7d06de355ea7ab561f2cc05bbf381e81b25d71d9a3cac94552e7d96bc52f7a9",
+          and record["corpus_sha256"] == "6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb",
           "wrong repository fixture or method")
     check(isinstance(record["loads"], list) and record["loads"], "missing load")
     for load in record["loads"]:
@@ -100,7 +121,7 @@ def repository64(pin, record):
     check(len({g["receipt_sha256"] for g in grades.values()}) == 24, "duplicate review receipt")
     result = row(pin, pin["model"], 0, 0, 0, "qualified", suffix="score", layout="model_only",
                  score=sum(g["grounded"] for g in grades.values()) / 24)
-    result.update(task="repository_review", comparison_group="harness_26930d3_64k_24")
+    result.update(task="repository_review", comparison_group=comparison_group)
     yield result
 
 

@@ -1,0 +1,172 @@
+{
+  "profile": "default",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "ternary-bonsai-2.5:27b",
+  "gpus": [
+    0
+  ],
+  "run_id": "bonsai-phase9b-128k-r2-20261220",
+  "started_at": "2026-12-20T19:24:13+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 131072,
+      "total_context": 262144,
+      "started_at": "2026-12-20T19:24:13+00:00",
+      "load_seconds": 819.109,
+      "load_response": {
+        "profile": "ternary-bonsai-2.5-27b-g0",
+        "model": "ternary-bonsai-2.5:27b",
+        "state": "ready",
+        "port": 11434,
+        "gpus": [
+          0
+        ],
+        "lease": "benchmarks-da51966924924aa38ce4c6833ec273b4",
+        "ctx": 262144,
+        "tensor_split": null,
+        "estimate": {
+          "model": "ternary-bonsai-2.5:27b",
+          "arch": "qwen35",
+          "gpus": [
+            0
+          ],
+          "n_ctx_train": 262144,
+          "weights_mb": 6966,
+          "host_mb": 341,
+          "margin_mb": 512,
+          "parallel": 2,
+          "notes": [
+            "hybrid: full attention every 4 layers"
+          ],
+          "compute_basis": "measured (5 loads, 1 card)",
+          "overhead_mb": [
+            573
+          ],
+          "fits": true,
+          "ctx": 262144,
+          "ctx_limit": "requested",
+          "per_slot_ctx": 131072,
+          "tensor_split": null,
+          "cards": [
+            {
+              "gpu": 0,
+              "total_mb": 24564,
+              "free_mb": 24094,
+              "layers": 64,
+              "weights_mb": 6966,
+              "kv_mb": 9003,
+              "compute_mb": 1288,
+              "projected_mb": 17831,
+              "headroom_mb": 6263
+            }
+          ],
+          "reason": "fits: ternary-bonsai-2.5:27b on GPU [0] at ctx 262144 (limited by requested)",
+          "ubatch": 128,
+          "context_mode": "working",
+          "context_bounds": {
+            "min": 8192,
+            "working": 65536,
+            "max": 262144,
+            "max_basis": "gguf_train"
+          },
+          "runtime_backend": "cuda",
+          "registry_profile": "default",
+          "status": "active",
+          "use": "benchmark",
+          "gguf_path": "/mnt/shared/models/ternary-bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+          "placement_policy": "smallest_fit",
+          "source_sha256": "a9dbe37804c3a892c8b388d68c657ae741af153b3e23dc0701820449f03ef493"
+        },
+        "measured": {
+          "n_ctx": 262144,
+          "offloaded": 65,
+          "layers": 65,
+          "cards": [
+            {
+              "gpu": 0,
+              "model_mb": 6966,
+              "kv_mb": 8704,
+              "compute_mb": 1081,
+              "total_mb": 16751
+            }
+          ],
+          "host_mb": 383,
+          "projection": []
+        }
+      },
+      "memory_loaded": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 17407,
+          "free_mib": 6706
+        }
+      },
+      "observed_slots": 2,
+      "concurrent_wall_seconds": 236.888,
+      "replies": [
+        {
+          "slot": 0,
+          "code": "SLOT00MBJPX",
+          "answer": "SLOT00MBJPX",
+          "label_ok": true,
+          "prompt_tokens": 113073,
+          "completion_tokens": 8,
+          "wall_seconds": 118.976,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 958.153714995651,
+          "generation_tokens_per_second": 8.48816143998021
+        },
+        {
+          "slot": 1,
+          "code": "SLOT01PFEEG",
+          "answer": "SLOT01PFEEG",
+          "label_ok": true,
+          "prompt_tokens": 113073,
+          "completion_tokens": 8,
+          "wall_seconds": 236.723,
+          "reasoning_tokens_visible": false,
+          "reasoning_characters": 0,
+          "prompt_tokens_per_second": 948.9535532248319,
+          "generation_tokens_per_second": 35.129628328532284
+        }
+      ],
+      "all_labels_ok": true,
+      "memory_after": {
+        "0": {
+          "total_mib": 24564,
+          "used_mib": 17453,
+          "free_mib": 6660
+        }
+      },
+      "status": "passed",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "bonsai-phase9b-128k-r2-20261220-2x131072",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [
+            "ternary-bonsai-2.5-27b-g0"
+          ],
+          "leases_released": [
+            "benchmarks-da51966924924aa38ce4c6833ec273b4"
+          ],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-20T19:41:52+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.9,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-20T19:41:52+00:00",
+  "status": "passed"
+}

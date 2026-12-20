@@ -1,0 +1,119 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "ternary-bonsai-2.5:27b",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-c506998d66ef4bc4",
+  "samples": [],
+  "started": 1797808374.2343376,
+  "gpus": [
+    0
+  ],
+  "load": {
+    "profile": "ternary-bonsai-2.5-27b-g0",
+    "model": "ternary-bonsai-2.5:27b",
+    "state": "ready",
+    "port": 11434,
+    "gpus": [
+      0
+    ],
+    "lease": "benchmarks-861355b18f1642ad8dfa94a445f7b828",
+    "ctx": 65536,
+    "tensor_split": null,
+    "estimate": {
+      "model": "ternary-bonsai-2.5:27b",
+      "arch": "qwen35",
+      "gpus": [
+        0
+      ],
+      "n_ctx_train": 262144,
+      "weights_mb": 6966,
+      "host_mb": 341,
+      "margin_mb": 512,
+      "parallel": 1,
+      "notes": [
+        "hybrid: full attention every 4 layers"
+      ],
+      "compute_basis": "measured (5 loads, 1 card)",
+      "overhead_mb": [
+        573
+      ],
+      "fits": true,
+      "ctx": 65536,
+      "ctx_limit": "requested",
+      "per_slot_ctx": 65536,
+      "tensor_split": null,
+      "cards": [
+        {
+          "gpu": 0,
+          "total_mb": 24564,
+          "free_mb": 24094,
+          "layers": 64,
+          "weights_mb": 6966,
+          "kv_mb": 2326,
+          "compute_mb": 393,
+          "projected_mb": 10258,
+          "headroom_mb": 13836
+        }
+      ],
+      "reason": "fits: ternary-bonsai-2.5:27b on GPU [0] at ctx 65536 (limited by requested)",
+      "ubatch": 128,
+      "context_mode": "working",
+      "context_bounds": {
+        "min": 8192,
+        "working": 65536,
+        "max": 262144,
+        "max_basis": "gguf_train"
+      },
+      "runtime_backend": "cuda",
+      "registry_profile": "default",
+      "status": "active",
+      "use": "benchmark",
+      "gguf_path": "/mnt/shared/models/ternary-bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+      "placement_policy": "smallest_fit",
+      "source_sha256": "a9dbe37804c3a892c8b388d68c657ae741af153b3e23dc0701820449f03ef493"
+    },
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 65,
+      "layers": 65,
+      "cards": [
+        {
+          "gpu": 0,
+          "model_mb": 6966,
+          "kv_mb": 2176,
+          "compute_mb": 297,
+          "total_mb": 9439
+        }
+      ],
+      "host_mb": 367,
+      "projection": []
+    }
+  },
+  "load_s": 15.33734130859375,
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti"
+  ],
+  "error": "SystemExit",
+  "cleanup": {
+    "owner": "speed64-c506998d66ef4bc4",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [
+      "ternary-bonsai-2.5-27b-g0"
+    ],
+    "leases_released": [
+      "benchmarks-861355b18f1642ad8dfa94a445f7b828"
+    ],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797808426.976437
+}

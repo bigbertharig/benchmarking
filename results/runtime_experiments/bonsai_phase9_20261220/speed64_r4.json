@@ -1,0 +1,149 @@
+{
+  "schema": "runtime-speed/1",
+  "model": "ternary-bonsai-2.5:27b",
+  "profile": "default",
+  "case": {
+    "name": "window-64k-fixed",
+    "group": "control",
+    "window": 65536,
+    "prompt": 63488,
+    "output_cap": 2048
+  },
+  "owner": "speed64-03947f7a24f04b9b",
+  "samples": [
+    {
+      "trial": 0,
+      "wall_s": 99.4731883520144,
+      "prompt_sha256": "acb3b719ad37dd2f691ececcdbd25f5b9c30553f45f054fda169b1215f568c02",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 54629.337,
+      "predicted_n": 2048,
+      "predicted_ms": 44820.402
+    },
+    {
+      "trial": 1,
+      "wall_s": 99.68936871900223,
+      "prompt_sha256": "f4a834fbb527f8096d3aa3ead4bfd37d83408112b6de635e9b8488d8e741fc55",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 54770.192,
+      "predicted_n": 2048,
+      "predicted_ms": 44894.509
+    },
+    {
+      "trial": 2,
+      "wall_s": 99.81594254000811,
+      "prompt_sha256": "ecc70127095bda8775bd96597e9d97a2efb0ec95577d842e8b3096879aee68ca",
+      "truncated": true,
+      "prompt_n": 63488,
+      "prompt_ms": 54896.532,
+      "predicted_n": 2048,
+      "predicted_ms": 44898.191
+    }
+  ],
+  "started": 1797808535.4636934,
+  "gpus": [
+    0
+  ],
+  "load": {
+    "profile": "ternary-bonsai-2.5-27b-g0",
+    "model": "ternary-bonsai-2.5:27b",
+    "state": "ready",
+    "port": 11434,
+    "gpus": [
+      0
+    ],
+    "lease": "benchmarks-5738936e87834a018184dac881c88e0c",
+    "ctx": 65536,
+    "tensor_split": null,
+    "estimate": {
+      "model": "ternary-bonsai-2.5:27b",
+      "arch": "qwen35",
+      "gpus": [
+        0
+      ],
+      "n_ctx_train": 262144,
+      "weights_mb": 6966,
+      "host_mb": 341,
+      "margin_mb": 512,
+      "parallel": 1,
+      "notes": [
+        "hybrid: full attention every 4 layers"
+      ],
+      "compute_basis": "measured (5 loads, 1 card)",
+      "overhead_mb": [
+        573
+      ],
+      "fits": true,
+      "ctx": 65536,
+      "ctx_limit": "requested",
+      "per_slot_ctx": 65536,
+      "tensor_split": null,
+      "cards": [
+        {
+          "gpu": 0,
+          "total_mb": 24564,
+          "free_mb": 24094,
+          "layers": 64,
+          "weights_mb": 6966,
+          "kv_mb": 2326,
+          "compute_mb": 393,
+          "projected_mb": 10258,
+          "headroom_mb": 13836
+        }
+      ],
+      "reason": "fits: ternary-bonsai-2.5:27b on GPU [0] at ctx 65536 (limited by requested)",
+      "ubatch": 128,
+      "context_mode": "working",
+      "context_bounds": {
+        "min": 8192,
+        "working": 65536,
+        "max": 262144,
+        "max_basis": "gguf_train"
+      },
+      "runtime_backend": "cuda",
+      "registry_profile": "default",
+      "status": "active",
+      "use": "benchmark",
+      "gguf_path": "/mnt/shared/models/ternary-bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+      "placement_policy": "smallest_fit",
+      "source_sha256": "9c341da9e20d2649e099b3f7c554366b080f4cc0a20afaead875f395b99d7f60"
+    },
+    "measured": {
+      "n_ctx": 65536,
+      "offloaded": 65,
+      "layers": 65,
+      "cards": [
+        {
+          "gpu": 0,
+          "model_mb": 6966,
+          "kv_mb": 2176,
+          "compute_mb": 297,
+          "total_mb": 9439
+        }
+      ],
+      "host_mb": 367,
+      "projection": []
+    }
+  },
+  "load_s": 15.233177423477173,
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti"
+  ],
+  "cleanup": {
+    "owner": "speed64-03947f7a24f04b9b",
+    "runs_stopped": [],
+    "items_cancelled": [],
+    "profiles_unloaded": [
+      "ternary-bonsai-2.5-27b-g0"
+    ],
+    "leases_released": [
+      "benchmarks-5738936e87834a018184dac881c88e0c"
+    ],
+    "claims_dropped": [],
+    "errors": []
+  },
+  "cleanup_rc": 0,
+  "finished": 1797808852.9216435
+}

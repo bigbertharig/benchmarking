@@ -1,0 +1,52 @@
+{
+  "profile": "default",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "ternary-bonsai-2.5:27b",
+  "gpus": [
+    0
+  ],
+  "run_id": "bonsai-phase9b-128k-20261220",
+  "started_at": "2026-12-20T19:17:08+00:00",
+  "cases": [
+    {
+      "parallel": 2,
+      "slot_context": 131072,
+      "total_context": 262144,
+      "started_at": "2026-12-20T19:17:08+00:00",
+      "load_seconds": 2.68,
+      "load_response": {
+        "error": {
+          "message": "ctx 262144 is outside profile range 8192..65536",
+          "type": "manager_error",
+          "code": 400,
+          "request_id": "4dec29bc472c4a81a58b1360813f35c8",
+          "rig_kind": "invalid"
+        }
+      },
+      "status": "failed",
+      "error": "RuntimeError: managed load failed (1): {'error': {'message': 'ctx 262144 is outside profile range 8192..65536', 'type': 'manager_error', 'code': 400, 'request_id': '4dec29bc472c4a81a58b1360813f35c8', 'rig_kind': 'invalid'}}",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "bonsai-phase9b-128k-20261220-2x131072",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [],
+          "leases_released": [],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-20T19:17:12+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.9,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-20T19:17:12+00:00",
+  "status": "failed"
+}

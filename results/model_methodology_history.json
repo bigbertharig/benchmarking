@@ -7556,6 +7556,244 @@
       "methodology_versions": [
         "2.0.0"
       ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T10:50:01+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "aa01f403-b9f1-4760-8d18-629b06e223eb",
+      "selected_sample_count": 1350,
+      "selected_score": 0.7488888888888889,
+      "success_count": 1,
+      "test_id": "bbh_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T10:51:05+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "b939ffec-4019-4d90-93c4-5e9347563c03",
+      "selected_sample_count": 50,
+      "selected_score": 0.12,
+      "success_count": 1,
+      "test_id": "drop_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T08:08:48+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "709435b1-88f0-4c7b-b8a1-5517fcc00dd6",
+      "selected_sample_count": 50,
+      "selected_score": 0.32,
+      "success_count": 1,
+      "test_id": "gsm8k_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T12:33:03+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "c43dbc7b-dd55-4c12-85c0-e6eabb791289",
+      "selected_sample_count": 164,
+      "selected_score": 0.3353658536585366,
+      "success_count": 1,
+      "test_id": "humaneval_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T10:59:38+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "11b89192-ebfd-4abb-8288-9793abca55c6",
+      "selected_sample_count": 50,
+      "selected_score": 0.68,
+      "success_count": 1,
+      "test_id": "ifeval_prompt_level_strict_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T13:26:06+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "b68c1517-8d13-492f-9b11-a88b1dfb998f",
+      "selected_sample_count": 378,
+      "selected_score": 0.4576719576719577,
+      "success_count": 1,
+      "test_id": "mbpp_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "inkling-2:mini",
+      "selected_run_at": "2026-12-15T12:06:48+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "c494471b-3b14-4dc5-a560-72f5312e605c",
+      "selected_sample_count": 280,
+      "selected_score": 0.5428571428571428,
+      "success_count": 1,
+      "test_id": "mmlu_pro_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T14:21:25+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "d617658b-04c0-4282-97dd-ce89460026fc",
+      "selected_sample_count": 1350,
+      "selected_score": 0.8725925925925926,
+      "success_count": 1,
+      "test_id": "bbh_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T14:21:50+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "8d4f20d4-f626-4998-b536-060309c33202",
+      "selected_sample_count": 50,
+      "selected_score": 0.76,
+      "success_count": 1,
+      "test_id": "drop_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T13:35:12+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "a8ae1b14-ec8d-44a9-8b75-9ccbc2913dc3",
+      "selected_sample_count": 50,
+      "selected_score": 0.72,
+      "success_count": 1,
+      "test_id": "gsm8k_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T14:49:57+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "c2a25d29-6b37-4255-94ed-766a7335b2f3",
+      "selected_sample_count": 164,
+      "selected_score": 0.8597560975609756,
+      "success_count": 1,
+      "test_id": "humaneval_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T14:24:30+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "7ac34ad5-16f7-406a-a2ab-1f70d2a655d2",
+      "selected_sample_count": 50,
+      "selected_score": 0.58,
+      "success_count": 1,
+      "test_id": "ifeval_prompt_level_strict_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T15:00:44+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "2a2f0c0c-e6d0-40fe-9e6e-773400f394f1",
+      "selected_sample_count": 378,
+      "selected_score": 0.7380952380952381,
+      "success_count": 1,
+      "test_id": "mbpp_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "k2-horizon:36b-a4b",
+      "selected_run_at": "2026-12-15T14:42:33+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "b48d2b72-5952-41a1-973d-a3e295d8e2e4",
+      "selected_sample_count": 280,
+      "selected_score": 0.6214285714285714,
+      "success_count": 1,
+      "test_id": "mmlu_pro_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
       "model": "k2-v2-instruct:70b",
       "selected_run_at": "2026-10-28T05:01:19+00:00",
       "selected_run_class": "smoke",
@@ -29822,6 +30060,125 @@
       "test_id": "gsm8k_strict"
     },
     {
+      "attempt_count": 1,
+      "comparison_group": "recovered-reasoning-extract-v5",
+      "failure_count": 0,
+      "methodology_id": "reasoning-extract-v5",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:10:29.490383+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-bbh",
+      "selected_sample_count": 1350,
+      "selected_score": 0.8992592592592593,
+      "success_count": 1,
+      "test_id": "bbh_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "recovered-reasoning-extract-v5",
+      "failure_count": 0,
+      "methodology_id": "reasoning-extract-v5",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:10:29.490383+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-drop",
+      "selected_sample_count": 50,
+      "selected_score": 0.9,
+      "success_count": 1,
+      "test_id": "drop_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "recovered-reasoning-extract-v5",
+      "failure_count": 0,
+      "methodology_id": "reasoning-extract-v5",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:10:29.490383+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-gsm8k",
+      "selected_sample_count": 50,
+      "selected_score": 0.98,
+      "success_count": 1,
+      "test_id": "gsm8k_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "recovered-evalplus-base-and-plus",
+      "failure_count": 0,
+      "methodology_id": "evalplus-base-and-plus",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:39:05.797225+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-humaneval",
+      "selected_sample_count": 164,
+      "selected_score": 0.8902439024390244,
+      "success_count": 1,
+      "test_id": "humaneval_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "recovered-reasoning-extract-v5",
+      "failure_count": 0,
+      "methodology_id": "reasoning-extract-v5",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:10:29.490383+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-ifeval",
+      "selected_sample_count": 50,
+      "selected_score": 0.8,
+      "success_count": 1,
+      "test_id": "ifeval_prompt_level_strict_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "recovered-evalplus-base-and-plus",
+      "failure_count": 0,
+      "methodology_id": "evalplus-base-and-plus",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:39:05.797225+00:00",
+      "selected_run_class": "full",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-mbpp",
+      "selected_sample_count": 378,
+      "selected_score": 0.7592592592592593,
+      "success_count": 1,
+      "test_id": "mbpp_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "recovered-reasoning-extract-v5",
+      "failure_count": 0,
+      "methodology_id": "reasoning-extract-v5",
+      "methodology_versions": [
+        "1"
+      ],
+      "model": "qwen4:35b-a3b",
+      "selected_run_at": "2026-12-04T11:16:55.731676+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "qwen4-35b-phase9a-full-v2-20261204-mmlu_pro",
+      "selected_sample_count": 280,
+      "selected_score": 0.7214285714285714,
+      "success_count": 1,
+      "test_id": "mmlu_pro_flexible"
+    },
+    {
       "attempt_count": 4,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
@@ -31010,15 +31367,304 @@
       "selected_score": 0.38571428571428573,
       "success_count": 2,
       "test_id": "mmlu_pro_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:11:53+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "00429859-d4f3-4d7f-9d53-b6752869e063",
+      "selected_sample_count": 1350,
+      "selected_score": 0.8659259259259259,
+      "success_count": 1,
+      "test_id": "bbh"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:11:54+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "3b0dc43a-aa55-4ffe-8836-7a862389afce",
+      "selected_sample_count": 1350,
+      "selected_score": 0.8896296296296297,
+      "success_count": 1,
+      "test_id": "bbh_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:12:30+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "f2b16a33-c095-4424-92d1-c5bb4b7a76bf",
+      "selected_sample_count": 50,
+      "selected_score": 0.68,
+      "success_count": 1,
+      "test_id": "drop_em"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:12:30+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "fd29dd0f-0bd0-4c60-9772-8cc8efe89c80",
+      "selected_sample_count": 50,
+      "selected_score": 0.7036,
+      "success_count": 1,
+      "test_id": "drop_f1"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:12:31+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "478d19aa-5dec-4047-9a42-52ecfec6af70",
+      "selected_sample_count": 50,
+      "selected_score": 0.74,
+      "success_count": 1,
+      "test_id": "drop_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T19:45:00+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "5e2fe6ea-e85c-4683-8c8c-fc58e01dce65",
+      "selected_sample_count": 50,
+      "selected_score": 0.9,
+      "success_count": 1,
+      "test_id": "gsm8k_flexible"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T19:44:58+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "dec43f81-593f-4466-87b8-3bf3a50e378e",
+      "selected_sample_count": 50,
+      "selected_score": 0.9,
+      "success_count": 1,
+      "test_id": "gsm8k_strict"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T22:01:26+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "49a23990-32c1-4c88-a946-5a9279036564",
+      "selected_sample_count": 164,
+      "selected_score": 0.9207317073170732,
+      "success_count": 1,
+      "test_id": "humaneval_base"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T22:01:27+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "06d34def-0299-4bbe-9c13-d63a0c03ae54",
+      "selected_sample_count": 164,
+      "selected_score": 0.8841463414634146,
+      "success_count": 1,
+      "test_id": "humaneval_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:50:19+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "117d32ed-1425-46f1-868a-4e27e15cf8cf",
+      "selected_sample_count": 50,
+      "selected_score": 0.9210526315789473,
+      "success_count": 1,
+      "test_id": "ifeval_inst_level_loose_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:50:18+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "2b6fd240-4ad8-4853-9277-600bba79ac0e",
+      "selected_sample_count": 50,
+      "selected_score": 0.9078947368421053,
+      "success_count": 1,
+      "test_id": "ifeval_inst_level_strict_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:50:19+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "7e5f6a01-20f6-41dc-8e16-bdbb443033bc",
+      "selected_sample_count": 50,
+      "selected_score": 0.88,
+      "success_count": 1,
+      "test_id": "ifeval_prompt_level_loose_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:50:17+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "00449405-30e4-4ed6-a346-bfb2840d5eeb",
+      "selected_sample_count": 50,
+      "selected_score": 0.86,
+      "success_count": 1,
+      "test_id": "ifeval_prompt_level_strict_acc_none"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T22:20:37+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "ef650d6b-a7b4-4ba3-a620-f128fd6e5a66",
+      "selected_sample_count": 378,
+      "selected_score": 0.8994708994708994,
+      "success_count": 1,
+      "test_id": "mbpp_base"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "evalplus-0.3-plus-v1",
+      "failure_count": 0,
+      "methodology_id": "bench-code/evalplus",
+      "methodology_versions": [
+        "2.0.1"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T22:20:38+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "4cf80e57-f257-4a78-a979-d0df684de377",
+      "selected_sample_count": 378,
+      "selected_score": 0.7671957671957672,
+      "success_count": 1,
+      "test_id": "mbpp_plus"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:46:57+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "2e65a59c-c172-4331-907f-f363d2843112",
+      "selected_sample_count": 280,
+      "selected_score": 0.7214285714285714,
+      "success_count": 1,
+      "test_id": "mmlu_pro_exact_match_custom-extract"
+    },
+    {
+      "attempt_count": 1,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "ternary-bonsai-2.5:27b",
+      "selected_run_at": "2026-12-20T21:46:56+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "cdf4cbcc-c8ed-4527-8cef-4b795a1efba2",
+      "selected_sample_count": 280,
+      "selected_score": 0.7214285714285714,
+      "success_count": 1,
+      "test_id": "mmlu_pro_flexible"
     }
   ],
-  "generated_at": "2026-11-27T13:16:31.734025+00:00",
-  "group_count": 1824,
+  "generated_at": "2026-12-20T22:20:38.785302+00:00",
+  "group_count": 1862,
   "policy": {
     "legacy": "Records without explicit methodology metadata remain in legacy-unversioned groups.",
     "primary_scoreboard_unchanged": true,
     "selection": "Best evidence is selected only within one model, test, methodology, and comparison group."
   },
-  "record_count": 3916,
+  "record_count": 3954,
   "schema_version": 1
 }
