@@ -1,0 +1,28 @@
+{
+  "name": "bonsai_phase9a_matrix_20261220",
+  "models": [
+    "ternary-bonsai-2.5:27b"
+  ],
+  "tests": [
+    {
+      "suite": "bench-reasoning",
+      "tasks": ["gsm8k", "bbh", "drop"],
+      "limit": 50
+    },
+    {
+      "suite": "bench-reasoning",
+      "tasks": ["mmlu_pro"],
+      "limit": 20
+    },
+    {
+      "suite": "bench-reasoning",
+      "tasks": ["ifeval"],
+      "limit": 50
+    },
+    {
+      "suite": "bench-code",
+      "tasks": ["humaneval", "mbpp"]
+    }
+  ],
+  "run_class": "validated"
+}
