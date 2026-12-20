@@ -1,0 +1,26 @@
+{
+  "name": "q38_phase9a_match_20261220",
+  "defaults": {
+    "run_class": "validated"
+  },
+  "blocks": [
+    {
+      "id": "q38_reasoning_50",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "q38_match",
+      "suite_args": ["--tasks", "gsm8k,drop"],
+      "limit": 50
+    },
+    {
+      "id": "q38_mmlu_280",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "q38_match",
+      "suite_args": ["--tasks", "mmlu_pro"],
+      "limit": 20
+    }
+  ]
+}
