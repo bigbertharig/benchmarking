@@ -27,6 +27,7 @@ def main() -> int:
     parser.add_argument("model")
     parser.add_argument("gpu")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--profile", default="default")
     parser.add_argument("--fixture-root", type=Path, default=Path("/data/bench-staging/harness64-1217b"))
     args = parser.parse_args()
 
@@ -54,7 +55,7 @@ def main() -> int:
     try:
         load = review.base.rigctl(
             "load-model", args.model, "--gpus", args.gpu, "--ctx", "65536",
-            "--use", "benchmark", "--profile", "default", "--owner", owner,
+            "--use", "benchmark", "--profile", args.profile, "--owner", owner,
             "--wait", "900", "--json",
         )
         review.base.save(args.output / f"{owner}-load.json", load)

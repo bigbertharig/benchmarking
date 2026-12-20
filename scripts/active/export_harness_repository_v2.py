@@ -52,6 +52,7 @@ def main() -> int:
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--metrics", type=Path)
+    parser.add_argument("--profile", default="default")
     parser.add_argument("--fixture-root", type=Path, default=Path("/data/bench-staging/harness64-1217b"))
     parser.add_argument(
         "--answer-key",
@@ -89,7 +90,7 @@ def main() -> int:
         if not (
             load["state"] == "ready"
             and load["model"] == args.model
-            and load["estimate"]["registry_profile"] == "default"
+            and load["estimate"]["registry_profile"] == args.profile
             and load["ctx"] == 65536
             and load["estimate"]["use"] == "benchmark"
             and not cleanup["errors"]
@@ -99,7 +100,7 @@ def main() -> int:
             raise SystemExit("unverified load or cleanup")
         loads.append(
             {
-                "profile": "default",
+                "profile": args.profile,
                 "gpus": load["gpus"],
                 "context": load["ctx"],
                 "released": True,
