@@ -1,0 +1,20 @@
+{
+  "name": "q38_phase9a_mmlu_off_20261220",
+  "defaults": {
+    "run_class": "validated"
+  },
+  "blocks": [
+    {
+      "id": "q38_mmlu_280_thinking_off",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "suite_args": [
+        "--tasks", "mmlu_pro",
+        "--disable-thinking",
+        "--gen-kwargs", "max_gen_toks=8192,until=</s>"
+      ],
+      "limit": 20
+    }
+  ]
+}

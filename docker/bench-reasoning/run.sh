@@ -109,6 +109,17 @@ print(json.dumps(config, separators=(",", ":")))
 PY_CONFIG
 )"
 fi
+if [ "$DISABLE_THINKING" -eq 1 ]; then
+    CONFIG_ID="$CONFIG_ID-thinking-off"
+    CONFIG_JSON="$(python3 - "$CONFIG_JSON" <<'PY_CONFIG'
+import json
+import sys
+config = json.loads(sys.argv[1])
+config["enable_thinking"] = False
+print(json.dumps(config, separators=(",", ":")))
+PY_CONFIG
+)"
+fi
 
 if [ -z "$PROMPT_PROFILES" ]; then
     PROMPT_PROFILES="${SCRIPTS_DIR}/custom_tasks/model_prompt_profiles.json"
