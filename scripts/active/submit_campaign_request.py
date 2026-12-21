@@ -101,10 +101,14 @@ def main() -> int:
                         help="Benchmarking campaign package or checkout path on the rig")
     parser.add_argument("--rigctl", type=Path, required=True, help="Gateway rigctl.py on this controller")
     parser.add_argument("--run-id", default=None)
+    parser.add_argument("--task-only", action="store_true",
+                        help="Return only the portable task-status request on successful submission")
     parser.add_argument("--dry-run", action="store_true", help="compile and print; do not write or submit")
     parser.add_argument("--max-active-models", type=int, default=None, metavar="N",
                         help="Limit concurrently loaded models (use 1 for serial runtime measurements)")
     args = parser.parse_args()
+    if args.task_only and args.dry_run:
+        parser.error("--task-only requires a real submission")
     run_id = args.run_id or datetime.now(timezone.utc).strftime("bench-%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:6]
     try:
         receipt = submit(args.request, pi_shared_root=args.pi_shared_root,
@@ -113,6 +117,13 @@ def main() -> int:
                          dry_run=args.dry_run, max_active_models=args.max_active_models)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
+    if args.task_only:
+        if receipt["state"] != "submitted":
+            print("Campaign submission failed", file=sys.stderr)
+            return 1
+        print(json.dumps({"schema": "task-status-request/1", "producer": "benchmarking",
+                          "group": receipt["campaign"], "task_id": receipt["run_id"]}))
+        return 0
     print(json.dumps(receipt, indent=2))
     return 0 if receipt["state"] != "submission_failed" else 1
 

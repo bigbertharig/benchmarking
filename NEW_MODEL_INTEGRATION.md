@@ -520,7 +520,12 @@ For a simple model-and-suite request, use `scripts/active/submit_campaign_reques
 with the controller and rig paths passed explicitly. It compiles the same
 campaign manifest and submits one managed run.
 
-For a long campaign, attach one completion wait after `run-start` instead of checking `rigctl runs` repeatedly:
+For a chat with [task status](scripts/integration/TASK_STATUS.md) configured, use
+`--task-only` on submission. Register the returned producer, group and task ID
+with the chat's watch command and end the turn. Direct managed launches use
+the manifest name and run ID. Do not keep an attached wait open in this mode.
+
+For a standalone operator who wants a blocking wait after `run-start`:
 
 ```bash
 python3 scripts/integration/wait_for_campaign_completion.py \

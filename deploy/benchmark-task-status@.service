@@ -1,0 +1,17 @@
+[Unit]
+Description=Return a bounded Benchmarking task status
+
+[Service]
+User=bryan
+Environment=CAMPAIGN_SHARED_ROOT=/media/bryan/shared
+ExecStart=/usr/bin/python3 -B /home/bryan/benchmarking/scripts/integration/task_status.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateNetwork=yes
+InaccessiblePaths=-/media/bryan/shared/llm-gateway -/home/bryan/llm_orchestration/shared/llm-gateway

@@ -21,6 +21,18 @@ CONTRACTS = {"suites": {
 
 
 class CampaignRequestTests(unittest.TestCase):
+    def test_public_task_only(self):
+        args = ["submit", "request", "--pi-shared-root", "/pi", "--rig-shared-root", "/rig",
+                "--rig-benchmarking-root", "/runner", "--rigctl", "rigctl", "--task-only"]
+        private = dict(state="submitted", campaign="demo", run_id="r1", manager={"logs": "private"})
+        with patch.object(sys, "argv", args), patch.object(submitter, "submit", return_value=private), \
+                patch("builtins.print") as output:
+            self.assertEqual(submitter.main(), 0)
+            output.assert_called_once()
+            self.assertEqual(json.loads(output.call_args.args[0]), {
+                "schema": "task-status-request/1", "producer": "benchmarking", "group": "demo", "task_id": "r1"})
+
+
     def test_two_models_reuse_each_load_and_leave_placement_to_rig(self) -> None:
         request = {"name": "two_models", "models": ["model:a", "model:b"],
                    "tests": [{"suite": "bench-reasoning", "tasks": ["gsm8k", "drop"], "limit": 10},

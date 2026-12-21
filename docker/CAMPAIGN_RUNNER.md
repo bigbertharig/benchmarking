@@ -164,9 +164,9 @@ python3 scripts/integration/wait_for_campaign_completion.py \
   /mnt/shared/logs/benchmarks/campaigns/history/candidate_screen/RUN_ID/status.json
 ```
 
-Start the waiter after the run creates its status directory. Gateway does not
-yet expose this simple request as one submission API or push its terminal alert
-to the dashboard.
+Start the standalone waiter after the run creates its status directory.
+For a client with a durable watch, use the optional [task status adapter](../scripts/integration/TASK_STATUS.md)
+and submit with `--task-only`. Register the returned identifiers and end the launching turn.
 
 To preview ordering and parallelism without reserving or loading hardware, emit
 Gateway's narrow planning projection beside the normal campaign:

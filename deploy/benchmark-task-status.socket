@@ -1,0 +1,13 @@
+[Unit]
+Description=Benchmarking task status interface
+
+[Socket]
+ListenStream=/run/benchmark-task-status.sock
+SocketUser=bryan
+SocketMode=0600
+Accept=yes
+MaxConnections=16
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
