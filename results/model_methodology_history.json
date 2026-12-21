@@ -28887,7 +28887,7 @@
       "test_id": "custom_tool_plan_sequence"
     },
     {
-      "attempt_count": 11,
+      "attempt_count": 13,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
       "methodology_id": "bench-reasoning/lm-eval-normalized",
@@ -28895,16 +28895,16 @@
         "2.0.0"
       ],
       "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T17:09:45+00:00",
+      "selected_run_at": "2026-12-21T04:29:44+00:00",
       "selected_run_class": "validated",
-      "selected_run_id": "623f9afa-bf1b-4fae-af45-097369295af1",
+      "selected_run_id": "e8d3c3d4-35ea-4454-817e-665557ad904b",
       "selected_sample_count": 50,
       "selected_score": 0.78,
-      "success_count": 11,
+      "success_count": 13,
       "test_id": "drop_em"
     },
     {
-      "attempt_count": 11,
+      "attempt_count": 13,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
       "methodology_id": "bench-reasoning/lm-eval-normalized",
@@ -28912,16 +28912,16 @@
         "2.0.0"
       ],
       "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T17:09:46+00:00",
+      "selected_run_at": "2026-12-21T04:29:45+00:00",
       "selected_run_class": "validated",
-      "selected_run_id": "5a722fe1-5266-4a16-a3c9-00d62181c355",
+      "selected_run_id": "670715da-142c-4f1c-941c-c8509e705e71",
       "selected_sample_count": 50,
-      "selected_score": 0.8658000000000001,
-      "success_count": 11,
+      "selected_score": 0.8662000000000001,
+      "success_count": 13,
       "test_id": "drop_f1"
     },
     {
-      "attempt_count": 14,
+      "attempt_count": 16,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
       "methodology_id": "bench-reasoning/lm-eval-normalized",
@@ -28929,12 +28929,12 @@
         "2.0.0"
       ],
       "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T17:09:46+00:00",
+      "selected_run_at": "2026-12-21T04:12:15+00:00",
       "selected_run_class": "validated",
-      "selected_run_id": "f7449fdf-17f0-4d6d-8758-2add68f63f60",
+      "selected_run_id": "139007b4-47eb-463f-b35a-5848ae6031b5",
       "selected_sample_count": 50,
-      "selected_score": 0.96,
-      "success_count": 14,
+      "selected_score": 0.0,
+      "success_count": 16,
       "test_id": "drop_flexible"
     },
     {
@@ -29023,7 +29023,7 @@
       "test_id": "geoimport_prep_plan_brazil_spine_v2"
     },
     {
-      "attempt_count": 15,
+      "attempt_count": 17,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
       "methodology_id": "bench-reasoning/lm-eval-normalized",
@@ -29031,16 +29031,16 @@
         "2.0.0"
       ],
       "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T11:05:21+00:00",
+      "selected_run_at": "2026-12-21T04:23:30+00:00",
       "selected_run_class": "validated",
-      "selected_run_id": "b86ad090-e4d6-4a2b-af8f-8b50dcd82bbc",
+      "selected_run_id": "e00c25d9-dbbf-46a5-afd3-26809f4a5609",
       "selected_sample_count": 50,
-      "selected_score": 0.94,
-      "success_count": 15,
+      "selected_score": 0.96,
+      "success_count": 17,
       "test_id": "gsm8k_flexible"
     },
     {
-      "attempt_count": 9,
+      "attempt_count": 11,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
       "methodology_id": "bench-reasoning/lm-eval-normalized",
@@ -29048,12 +29048,12 @@
         "2.0.0"
       ],
       "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T11:05:20+00:00",
+      "selected_run_at": "2026-12-21T04:23:30+00:00",
       "selected_run_class": "validated",
-      "selected_run_id": "201e161d-1192-4fe2-a655-b765f10328e3",
+      "selected_run_id": "54a8cf58-f10b-4ea3-89ff-d844f42e9a83",
       "selected_sample_count": 50,
-      "selected_score": 0.62,
-      "success_count": 9,
+      "selected_score": 0.54,
+      "success_count": 11,
       "test_id": "gsm8k_strict"
     },
     {
@@ -29193,6 +29193,23 @@
       "test_id": "mbpp_plus"
     },
     {
+      "attempt_count": 4,
+      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
+      "failure_count": 0,
+      "methodology_id": "bench-reasoning/lm-eval-normalized",
+      "methodology_versions": [
+        "2.0.0"
+      ],
+      "model": "qwen3.8:27b",
+      "selected_run_at": "2026-12-21T05:37:26+00:00",
+      "selected_run_class": "validated",
+      "selected_run_id": "77c01a8e-0c1d-4e3f-a5b7-ddd60359c426",
+      "selected_sample_count": 280,
+      "selected_score": 0.8,
+      "success_count": 4,
+      "test_id": "mmlu_pro_exact_match_custom-extract"
+    },
+    {
       "attempt_count": 3,
       "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
       "failure_count": 0,
@@ -29201,29 +29218,12 @@
         "2.0.0"
       ],
       "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T19:39:18+00:00",
+      "selected_run_at": "2026-12-21T05:37:25+00:00",
       "selected_run_class": "validated",
-      "selected_run_id": "7bc00481-5e84-4cbc-810e-e1ab6532dca9",
+      "selected_run_id": "b307092e-d3a6-4858-ab26-46f63ca29bcd",
       "selected_sample_count": 280,
-      "selected_score": 0.8107142857142857,
+      "selected_score": 0.8,
       "success_count": 3,
-      "test_id": "mmlu_pro_exact_match_custom-extract"
-    },
-    {
-      "attempt_count": 2,
-      "comparison_group": "lm-eval-0.4.11-reasoning-extract-v2",
-      "failure_count": 0,
-      "methodology_id": "bench-reasoning/lm-eval-normalized",
-      "methodology_versions": [
-        "2.0.0"
-      ],
-      "model": "qwen3.8:27b",
-      "selected_run_at": "2026-10-17T00:04:03+00:00",
-      "selected_run_class": "smoke",
-      "selected_run_id": "5449dcb4-b33f-469a-820c-ae73642f8cf6",
-      "selected_sample_count": 140,
-      "selected_score": 0.7785714285714286,
-      "success_count": 2,
       "test_id": "mmlu_pro_flexible"
     },
     {
@@ -31658,13 +31658,13 @@
       "test_id": "mmlu_pro_flexible"
     }
   ],
-  "generated_at": "2026-12-20T22:20:38.785302+00:00",
+  "generated_at": "2026-12-21T05:37:27.366073+00:00",
   "group_count": 1862,
   "policy": {
     "legacy": "Records without explicit methodology metadata remain in legacy-unversioned groups.",
     "primary_scoreboard_unchanged": true,
     "selection": "Best evidence is selected only within one model, test, methodology, and comparison group."
   },
-  "record_count": 3954,
+  "record_count": 3966,
   "schema_version": 1
 }

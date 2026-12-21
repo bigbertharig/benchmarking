@@ -1,9 +1,9 @@
 # Model Benchmark Reference
 
-- Generated at: `2026-12-20T22:20:38.312507+00:00`
+- Generated at: `2026-12-21T05:37:26.885240+00:00`
 - Canonical records: `/mnt/shared/plans/shoulders/benchmarking/results/model_benchmark_records.jsonl`
-- Status file: `/mnt/shared/plans/shoulders/benchmarking/benchmark_status.json`
-- Total records: `3954`
+- Status file: `/benchmark-scripts/benchmark_status.json`
+- Total records: `3966`
 - Selected model/test results: `1698`
 
 Selection prefers run class, then sample count, format compatibility, and recency. A smoke run cannot replace validated or full evidence.
@@ -1603,16 +1603,16 @@ Selection prefers run class, then sample count, format compatibility, and recenc
 | qwen3.8:27b | custom_long_context_extract | 1.0 | 100.0 | score | validated | 14 | unknown | 2026-10-17T19:48:20+00:00 | bench-pipeline | campaign_qwen38_pipeline_20261017_011528 |
 | qwen3.8:27b | custom_orchestration_tradeoff | 0.8333333333333334 | 83.33333333333334 | score | validated | 12 | unknown | 2026-10-17T19:47:27+00:00 | bench-pipeline | campaign_qwen38_pipeline_20261017_011528 |
 | qwen3.8:27b | custom_tool_plan_sequence | 0.9333333333333333 | 93.33333333333333 | score | validated | 15 | unknown | 2026-10-17T19:46:06+00:00 | bench-pipeline | campaign_qwen38_pipeline_20261017_011528 |
-| qwen3.8:27b | drop_em | 0.78 | 78.0 | em,none | validated | 50 | unknown | 2026-10-17T17:09:45+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
-| qwen3.8:27b | drop_f1 | 0.8658000000000001 | 86.58000000000001 | f1,none | validated | 50 | unknown | 2026-10-17T17:09:46+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
-| qwen3.8:27b | drop_flexible | 0.96 | 96.0 | answer_contained | validated | 50 | degraded | 2026-10-17T17:09:46+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
+| qwen3.8:27b | drop_em | 0.78 | 78.0 | em,none | validated | 50 | unknown | 2026-12-21T04:29:44+00:00 | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 |
+| qwen3.8:27b | drop_f1 | 0.8662000000000001 | 86.62 | f1,none | validated | 50 | unknown | 2026-12-21T04:29:45+00:00 | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 |
+| qwen3.8:27b | drop_flexible | 0.0 | 0.0 | answer_contained | validated | 50 | compatible | 2026-12-21T04:12:15+00:00 | bench-reasoning | campaign_q38_reasoning_50_q38-phase9a-match-20261220 |
 | qwen3.8:27b | geoimport_prep_classify_australia_asgs_v2 | 1.0 | 100.0 | classification | validated | 1 | unknown | 2026-10-17T19:39:54.179240 | bench-geoimport | campaign_qwen38_geoimport_20261017_011528 |
 | qwen3.8:27b | geoimport_prep_classify_brazil_ibge_v2 | 1.0 | 100.0 | classification | validated | 1 | unknown | 2026-10-17T19:40:15.114585 | bench-geoimport | campaign_qwen38_geoimport_20261017_011528 |
 | qwen3.8:27b | geoimport_prep_handoff_local_check_failure_v2 | 1.0 | 100.0 | prep_handoff | validated | 1 | unknown | 2026-10-17T19:41:22.692916 | bench-geoimport | campaign_qwen38_geoimport_20261017_011528 |
 | qwen3.8:27b | geoimport_prep_handoff_ready_v2 | 0.9524 | 95.24000000000001 | prep_handoff | validated | 1 | unknown | 2026-10-17T19:41:40.815825 | bench-geoimport | campaign_qwen38_geoimport_20261017_011528 |
 | qwen3.8:27b | geoimport_prep_plan_brazil_spine_v2 | 0.9697 | 96.97 | prep_plan | validated | 1 | unknown | 2026-10-17T19:41:08.086763 | bench-geoimport | campaign_qwen38_geoimport_20261017_011528 |
-| qwen3.8:27b | gsm8k_flexible | 0.94 | 94.0 | exact_match,flexible-extract | validated | 50 | degraded | 2026-10-17T11:05:21+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
-| qwen3.8:27b | gsm8k_strict | 0.62 | 62.0 | exact_match,strict-match | validated | 50 | degraded | 2026-10-17T11:05:20+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
+| qwen3.8:27b | gsm8k_flexible | 0.96 | 96.0 | exact_match,flexible-extract | validated | 50 | degraded | 2026-12-21T04:23:30+00:00 | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 |
+| qwen3.8:27b | gsm8k_strict | 0.54 | 54.0 | exact_match,strict-match | validated | 50 | degraded | 2026-12-21T04:23:30+00:00 | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 |
 | qwen3.8:27b | humaneval_base | 0.9329268292682927 | 93.29268292682927 | pass@1_base | full | 164 | unknown | 2026-10-16T23:09:46+00:00 | bench-code | qwen38_27b_smoke_v1 |
 | qwen3.8:27b | humaneval_plus | 0.9024390243902439 | 90.2439024390244 | pass@1_plus | full | 164 | unknown | 2026-10-16T23:09:47+00:00 | bench-code | qwen38_27b_smoke_v1 |
 | qwen3.8:27b | ifeval_inst_level_loose_acc_none | 0.9210526315789473 | 92.10526315789474 | inst_level_loose_acc,none | validated | 50 | unknown | 2026-10-17T17:37:01+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
@@ -1621,8 +1621,8 @@ Selection prefers run class, then sample count, format compatibility, and recenc
 | qwen3.8:27b | ifeval_prompt_level_strict_acc_none | 0.92 | 92.0 | prompt_level_strict_acc,none | validated | 50 | unknown | 2026-10-17T17:37:00+00:00 | bench-reasoning | campaign_qwen38_reasoning_l50_20261017_011528 |
 | qwen3.8:27b | mbpp_base | 0.9074074074074074 | 90.74074074074075 | pass@1_base | full | 378 | unknown | 2026-10-16T23:09:54+00:00 | bench-code | qwen38_27b_smoke_v1 |
 | qwen3.8:27b | mbpp_plus | 0.7751322751322751 | 77.5132275132275 | pass@1_plus | full | 378 | unknown | 2026-10-16T23:09:54+00:00 | bench-code | qwen38_27b_smoke_v1 |
-| qwen3.8:27b | mmlu_pro_exact_match_custom-extract | 0.8107142857142857 | 81.07142857142857 | exact_match,custom-extract | validated | 280 | unknown | 2026-10-17T19:39:18+00:00 | bench-reasoning | campaign_qwen38_mmlu_pro_l20_20261017_011528 |
-| qwen3.8:27b | mmlu_pro_flexible | 0.7785714285714286 | 77.85714285714286 | exact_match,flexible-extract | smoke | 140 | compatible | 2026-10-17T00:04:03+00:00 | bench-reasoning | qwen38_27b_smoke_v2 |
+| qwen3.8:27b | mmlu_pro_exact_match_custom-extract | 0.8 | 80.0 | exact_match,custom-extract | validated | 280 | unknown | 2026-12-21T05:37:26+00:00 | bench-reasoning | campaign_q38_mmlu_280_thinking_off_q38-phase9a-mmlu-off-r2-20261220 |
+| qwen3.8:27b | mmlu_pro_flexible | 0.8 | 80.0 | exact_match,flexible-extract | validated | 280 | compatible | 2026-12-21T05:37:25+00:00 | bench-reasoning | campaign_q38_mmlu_280_thinking_off_q38-phase9a-mmlu-off-r2-20261220 |
 | qwen3.8:27b | runtime_context_reliability | 1.0 | 100.0 | request_success_rate | validated | 2 | compatible | 2026-10-17T19:48:35.965150+00:00 | bench-runtime | campaign_qwen38_runtime_20261017_011528 |
 | qwen3.8:27b | runtime_stability | 1.0 | 100.0 | request_success_rate | validated | 5 | compatible | 2026-10-17T19:48:27.124892+00:00 | bench-runtime | campaign_qwen38_runtime_20261017_011528 |
 | qwen3.8:27b | runtime_throughput | 1.0 | 100.0 | request_success_rate | validated | 1 | compatible | 2026-10-17T19:48:31.944742+00:00 | bench-runtime | campaign_qwen38_runtime_20261017_011528 |
@@ -1804,6 +1804,18 @@ Selection prefers run class, then sample count, format compatibility, and recenc
 
 | Run At | Model | Test ID | Status | Class | N | Score | Metric | Harness | Suite | Run ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-21T05:37:26+00:00 | qwen3.8:27b | mmlu_pro_exact_match_custom-extract | success | validated | 280 | 0.8 | exact_match,custom-extract | bench-reasoning | campaign_q38_mmlu_280_thinking_off_q38-phase9a-mmlu-off-r2-20261220 | 77c01a8e-0c1d-4e3f-a5b7-ddd60359c426 |
+| 2026-12-21T05:37:25+00:00 | qwen3.8:27b | mmlu_pro_flexible | success | validated | 280 | 0.8 | exact_match,flexible-extract | bench-reasoning | campaign_q38_mmlu_280_thinking_off_q38-phase9a-mmlu-off-r2-20261220 | b307092e-d3a6-4858-ab26-46f63ca29bcd |
+| 2026-12-21T04:29:46+00:00 | qwen3.8:27b | drop_flexible | success | validated | 50 | 0.94 | answer_contained | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 | 1f1cff79-fdfe-461f-9460-f020cc85d7b6 |
+| 2026-12-21T04:29:45+00:00 | qwen3.8:27b | drop_f1 | success | validated | 50 | 0.8662000000000001 | f1,none | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 | 670715da-142c-4f1c-941c-c8509e705e71 |
+| 2026-12-21T04:29:44+00:00 | qwen3.8:27b | drop_em | success | validated | 50 | 0.78 | em,none | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 | e8d3c3d4-35ea-4454-817e-665557ad904b |
+| 2026-12-21T04:23:30+00:00 | qwen3.8:27b | gsm8k_flexible | success | validated | 50 | 0.96 | exact_match,flexible-extract | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 | e00c25d9-dbbf-46a5-afd3-26809f4a5609 |
+| 2026-12-21T04:23:30+00:00 | qwen3.8:27b | gsm8k_strict | success | validated | 50 | 0.54 | exact_match,strict-match | bench-reasoning | campaign_q38_reasoning_50_fixed_q38-phase9a-match-fixed-20261220 | 54a8cf58-f10b-4ea3-89ff-d844f42e9a83 |
+| 2026-12-21T04:12:15+00:00 | qwen3.8:27b | drop_flexible | success | validated | 50 | 0.0 | answer_contained | bench-reasoning | campaign_q38_reasoning_50_q38-phase9a-match-20261220 | 139007b4-47eb-463f-b35a-5848ae6031b5 |
+| 2026-12-21T04:12:14+00:00 | qwen3.8:27b | drop_f1 | success | validated | 50 | 0.0 | f1,none | bench-reasoning | campaign_q38_reasoning_50_q38-phase9a-match-20261220 | 0ecc884a-d6b4-40a9-8540-9e3a971c3506 |
+| 2026-12-21T04:12:14+00:00 | qwen3.8:27b | drop_em | success | validated | 50 | 0.0 | em,none | bench-reasoning | campaign_q38_reasoning_50_q38-phase9a-match-20261220 | 066c37d7-7972-4697-a797-57c4f96ea8aa |
+| 2026-12-21T04:11:23+00:00 | qwen3.8:27b | gsm8k_flexible | success | validated | 50 | 0.4 | exact_match,flexible-extract | bench-reasoning | campaign_q38_reasoning_50_q38-phase9a-match-20261220 | 0a3ea986-b4c5-4e07-a026-e3cb89f8021c |
+| 2026-12-21T04:11:22+00:00 | qwen3.8:27b | gsm8k_strict | success | validated | 50 | 0.22 | exact_match,strict-match | bench-reasoning | campaign_q38_reasoning_50_q38-phase9a-match-20261220 | 28089ef4-0931-4af3-b97f-66bc4cdfab84 |
 | 2026-12-20T22:20:38+00:00 | ternary-bonsai-2.5:27b | mbpp_plus | success | validated | 378 | 0.7671957671957672 | pass@1_plus | bench-code | campaign_m1_t4_bench_code_bonsai-phase9a-matrix-g0-20261220 | 4cf80e57-f257-4a78-a979-d0df684de377 |
 | 2026-12-20T22:20:37+00:00 | ternary-bonsai-2.5:27b | mbpp_base | success | validated | 378 | 0.8994708994708994 | pass@1_base | bench-code | campaign_m1_t4_bench_code_bonsai-phase9a-matrix-g0-20261220 | ef650d6b-a7b4-4ba3-a620-f128fd6e5a66 |
 | 2026-12-20T22:01:27+00:00 | ternary-bonsai-2.5:27b | humaneval_plus | success | validated | 164 | 0.8841463414634146 | pass@1_plus | bench-code | campaign_m1_t4_bench_code_bonsai-phase9a-matrix-g0-20261220 | 06d34def-0299-4bbe-9c13-d63a0c03ae54 |
@@ -1832,15 +1844,3 @@ Selection prefers run class, then sample count, format compatibility, and recenc
 | 2026-12-15T12:33:03+00:00 | inkling-2:mini | humaneval_plus | success | full | 164 | 0.3353658536585366 | pass@1_plus | bench-code | campaign_m1_t3_bench_code_inkling-k2-phase9a-full-20261215 | c43dbc7b-dd55-4c12-85c0-e6eabb791289 |
 | 2026-12-15T12:06:48+00:00 | inkling-2:mini | mmlu_pro_flexible | success | full | 280 | 0.5428571428571428 | exact_match,flexible-extract | bench-reasoning | campaign_m1_t2_bench_reasoning_inkling-k2-phase9a-full-20261215 | c494471b-3b14-4dc5-a560-72f5312e605c |
 | 2026-12-15T10:59:38+00:00 | inkling-2:mini | ifeval_prompt_level_strict_acc_none | success | full | 50 | 0.68 | prompt_level_strict_acc,none | bench-reasoning | campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215 | 11b89192-ebfd-4abb-8288-9793abca55c6 |
-| 2026-12-15T10:51:05+00:00 | inkling-2:mini | drop_flexible | success | full | 50 | 0.12 | answer_contained | bench-reasoning | campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215 | b939ffec-4019-4d90-93c4-5e9347563c03 |
-| 2026-12-15T10:50:01+00:00 | inkling-2:mini | bbh_flexible | success | full | 1350 | 0.7488888888888889 | exact_match,flexible-extract | bench-reasoning | campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215 | aa01f403-b9f1-4760-8d18-629b06e223eb |
-| 2026-12-15T08:08:48+00:00 | inkling-2:mini | gsm8k_flexible | success | full | 50 | 0.32 | exact_match,flexible-extract | bench-reasoning | campaign_m1_t1_bench_reasoning_inkling-k2-phase9a-full-20261215 | 709435b1-88f0-4c7b-b8a1-5517fcc00dd6 |
-| 2026-12-04T11:39:05.797225+00:00 | qwen4:35b-a3b | mbpp_plus | success | full | 378 | 0.7592592592592593 | pass@1 | bench-code | bench-code_qwen4_35b-a3b_campaign_m1_t3_bench_code_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-mbpp |
-| 2026-12-04T11:39:05.797225+00:00 | qwen4:35b-a3b | humaneval_plus | success | full | 164 | 0.8902439024390244 | pass@1 | bench-code | bench-code_qwen4_35b-a3b_campaign_m1_t3_bench_code_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-humaneval |
-| 2026-12-04T11:16:55.731676+00:00 | qwen4:35b-a3b | mmlu_pro_flexible | success | validated | 280 | 0.7214285714285714 | exact_match,flexible-extract | bench-reasoning | bench-reasoning_qwen4_35b-a3b_campaign_m1_t2_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-mmlu_pro |
-| 2026-12-04T11:10:29.490383+00:00 | qwen4:35b-a3b | ifeval_prompt_level_strict_acc_none | success | validated | 50 | 0.8 | prompt_level_strict_acc,none | bench-reasoning | bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-ifeval |
-| 2026-12-04T11:10:29.490383+00:00 | qwen4:35b-a3b | gsm8k_flexible | success | validated | 50 | 0.98 | exact_match,flexible-extract | bench-reasoning | bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-gsm8k |
-| 2026-12-04T11:10:29.490383+00:00 | qwen4:35b-a3b | drop_flexible | success | validated | 50 | 0.9 | answer_contained | bench-reasoning | bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-drop |
-| 2026-12-04T11:10:29.490383+00:00 | qwen4:35b-a3b | bbh_flexible | success | validated | 1350 | 0.8992592592592593 | exact_match,flexible-extract | bench-reasoning | bench-reasoning_qwen4_35b-a3b_campaign_m1_t1_bench_reasoning_qwen4-35b-phase9a-full-v2-20261204 | qwen4-35b-phase9a-full-v2-20261204-bbh |
-| 2026-11-27T13:15:37.875426+00:00 | gemma-4:e2b-q8 | runtime_context_reliability | success | full | 2 | 1.0 | request_success_rate | bench-runtime | campaign_m4_t1_bench_runtime_role-runtime-full-gap-20261127 | 0c4e1b2d-0c5c-4ba3-b593-4a682e888cbb |
-| 2026-11-27T13:15:32.092125+00:00 | gemma-4:e2b-q8 | runtime_throughput | success | full | 1 | 1.0 | request_success_rate | bench-runtime | campaign_m4_t1_bench_runtime_role-runtime-full-gap-20261127 | 511da070-3206-4692-baeb-bd018ecd5898 |
