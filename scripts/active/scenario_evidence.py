@@ -98,7 +98,7 @@ def repository64(pin, record):
     check(isinstance(record["loads"], list) and record["loads"], "missing load")
     for load in record["loads"]:
         fields(load, "profile gpus context released unloaded errors", "repository load")
-        check(load["profile"] == "default" and load["context"] == 65536
+        check(load["profile"] in ("default", "interactive") and load["context"] == 65536
               and isinstance(load["gpus"], list) and load["gpus"]
               and all(type(g) is int and g >= 0 for g in load["gpus"])
               and len(set(load["gpus"])) == len(load["gpus"])

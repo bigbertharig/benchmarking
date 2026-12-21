@@ -1,0 +1,34 @@
+{
+  "name": "q38_phase9a_match_fixed_20261220",
+  "defaults": {
+    "run_class": "validated"
+  },
+  "blocks": [
+    {
+      "id": "q38_reasoning_50_fixed",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "q38_match_fixed",
+      "suite_args": [
+        "--tasks", "gsm8k,drop",
+        "--patch-reasoning-content-fallback",
+        "--gen-kwargs", "max_gen_toks=8192,until=</s>"
+      ],
+      "limit": 50
+    },
+    {
+      "id": "q38_mmlu_280_fixed",
+      "model": "qwen3.8:27b",
+      "suite": "bench-reasoning",
+      "gpus": [0],
+      "runtime_group": "q38_match_fixed",
+      "suite_args": [
+        "--tasks", "mmlu_pro",
+        "--patch-reasoning-content-fallback",
+        "--gen-kwargs", "max_gen_toks=8192,until=</s>"
+      ],
+      "limit": 20
+    }
+  ]
+}

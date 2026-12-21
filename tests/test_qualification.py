@@ -172,3 +172,35 @@ def test_repository64_v2_pins_high_freedom_policy_and_separate_group(tmp_path):
     path.write_text(json.dumps(record))
     with pytest.raises(ValueError, match='policy or method'):
         q.proposal(tmp_path, DOC, args)
+
+
+def test_repository64_accepts_reviewed_interactive_profile(tmp_path):
+    d = base(tmp_path)
+    model = "qwen3.8:27b"
+    path = d / "harness-v2.json"
+    args = SimpleNamespace(kind="repository64", receipt="offline/harness-v2.json", model=model,
+                           id="q38v2", gpu_name=None)
+    record = dict(schema="harness-repository/2", model=model, context=65536, fixture="26930d3",
+                  tasks_sha256="dea0da1f422de800277ccda386d4ef14bbb2607a99cecc7af131681ba4887f3b",
+                  corpus_sha256="6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb",
+                  research_sha256="1c5e1709621fcb290a27e49abaf90bfc52187e546199566bb2d3f4ac4cc5dbf2",
+                  scorer_sha256="b898e2c2abad287a311a7e05eb71d17671f89a531efbe7fdc0ed9c0db5cdab88",
+                  policy={"model": model, "rounds": 24, "batch_size": 3, "page_chars": 19200,
+                          "max_pages": 2, "max_calls": 96, "evidence_chars": 65536,
+                          "max_tokens": 8192, "final_tokens": 8192, "repair_attempts": 1,
+                          "stall_rounds": 3, "timeout_s": 3600, "context_tokens": 65536,
+                          "round_chars": 19200, "policy_version": 2},
+                  loads=[dict(profile="interactive", gpus=[0], context=65536, released=True,
+                              unloaded=True, errors=[])], grades={})
+    for letter in 'GS':
+        for n in range(1, 13):
+            name = f'{letter}{n:02d}'
+            record['grades'][name] = dict(accepted=True, correct=True, covered=True,
+                seen_evidence=True, grounded=True, peak_total=3000, cutoffs=0,
+                receipt_sha256=q.evidence.digest(name.encode()))
+    path.write_text(json.dumps(record))
+    assert q.proposal(tmp_path, DOC, args)['rows'][0]['score'] == 1
+    record['loads'][0]['profile'] = 'unreviewed'
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match='load or cleanup'):
+        q.proposal(tmp_path, DOC, args)

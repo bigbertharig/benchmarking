@@ -1,0 +1,96 @@
+{
+  "profile": "interactive",
+  "schema": "native-slot-capacity/1",
+  "phase": "9B",
+  "topology": "fixed-startup-native-slots",
+  "model": "qwen3.8:27b",
+  "gpus": [
+    0
+  ],
+  "run_id": "q38-match-4x64k-r2-20261220",
+  "started_at": "2026-12-20T23:33:37+00:00",
+  "cases": [
+    {
+      "parallel": 4,
+      "slot_context": 65536,
+      "total_context": 262144,
+      "started_at": "2026-12-20T23:33:37+00:00",
+      "load_seconds": 1.81,
+      "load_response": {
+        "error": {
+          "message": "won't fit: qwen3.8:27b needs about 23977 MiB on the cards at ctx 262144 (weights 14674 + KV/state 9302); 1 card(s) [0] give 21721 MiB after margins",
+          "type": "manager_error",
+          "code": 422,
+          "request_id": "1d8e9aa451d3498d831fda2045149130",
+          "rig_kind": "unfit",
+          "fit": {
+            "model": "qwen3.8:27b",
+            "arch": "qwen35",
+            "gpus": [
+              0
+            ],
+            "n_ctx_train": 262144,
+            "weights_mb": 14674,
+            "host_mb": 682,
+            "margin_mb": 512,
+            "parallel": 4,
+            "notes": [
+              "1 next-token-prediction layer(s) not loaded",
+              "hybrid: full attention every 4 layers"
+            ],
+            "compute_basis": "measured (7 loads, 1 card)",
+            "overhead_mb": [
+              573
+            ],
+            "fits": false,
+            "ctx": 262144,
+            "need_mb": 23977,
+            "have_mb": 21721,
+            "reason": "won't fit: qwen3.8:27b needs about 23977 MiB on the cards at ctx 262144 (weights 14674 + KV/state 9302); 1 card(s) [0] give 21721 MiB after margins",
+            "ubatch": 128,
+            "context_mode": "working",
+            "context_bounds": {
+              "min": 8192,
+              "working": 65536,
+              "max": 262144,
+              "max_basis": "gguf_train"
+            },
+            "runtime_backend": "cuda",
+            "registry_profile": "interactive",
+            "status": "active",
+            "use": "benchmark",
+            "gguf_path": "/mnt/shared/models/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "placement_policy": "smallest_fit",
+            "source_sha256": "5577a1c66132b350436f649f63405de6e8064b1ea44d14b881b16c13b0760ba8"
+          },
+          "unavailable": {},
+          "suggestions": [
+            "same GPU [0] at minimum ctx 8192 (context_mode=min)"
+          ]
+        }
+      },
+      "status": "failed",
+      "error": "RuntimeError: managed load failed (4): {'error': {'message': \"won't fit: qwen3.8:27b needs about 23977 MiB on the cards at ctx 262144 (weights 14674 + KV/state 9302); 1 card(s) [0] give 21721 MiB after margins\", 'type': 'manager_error', 'code': 422, 'request_id': '1d8e9aa451d3498d831fda2045149130', 'rig_kind': 'unfit', 'fit': {'model': 'qwen3.8:27b', 'arch': 'qwen35', 'gpus': [0], 'n_ctx_train': 262144, 'weights_mb': 14674, 'host_mb': 682, 'margin_mb': 512, 'parallel': 4, 'notes': ['1 next-token-prediction layer(s) not loaded', 'hybrid: full attention every 4 layers'], 'compute_basis': 'measured (7 loads, 1 card)', 'overhead_mb': [573], 'fits': False, 'ctx': 262144, 'need_mb': 23977, 'have_mb': 21721, 'reason': \"won't fit: qwen3.8:27b needs about 23977 MiB on the cards at ctx 262144 (weights 14674 + KV/state 9302); 1 card(s) [0] give 21721 MiB after margins\", 'ubatch': 128, 'context_mode': 'working', 'context_bounds': {'min': 8192, 'working': 65536, 'max': 262144, 'max_basis': 'gguf_train'}, 'runtime_backend': 'cuda', 'registry_profile': 'interactive', 'status': 'active', 'use': 'benchmark', 'gguf_path': '/mnt/shared/models/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_M.gguf', 'placement_policy': 'smallest_fit', 'source_sha256': '5577a1c66132b350436f649f63405de6e8064b1ea44d14b881b16c13b0760ba8'}, 'unavailable': {}, 'suggestions': ['same GPU [0] at minimum ctx 8192 (context_mode=min)']}}",
+      "cleanup": {
+        "exit_code": 0,
+        "response": {
+          "owner": "q38-match-4x64k-r2-20261220-4x65536",
+          "runs_stopped": [],
+          "items_cancelled": [],
+          "profiles_unloaded": [],
+          "leases_released": [],
+          "claims_dropped": [],
+          "errors": []
+        }
+      },
+      "finished_at": "2026-12-20T23:33:39+00:00"
+    }
+  ],
+  "settings": {
+    "depth_fraction": 0.9,
+    "max_tokens": 512,
+    "extra_args": ""
+  },
+  "finished_at": "2026-12-20T23:33:39+00:00",
+  "status": "failed"
+}
