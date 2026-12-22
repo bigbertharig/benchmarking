@@ -48,3 +48,40 @@ def test_missing_mismatched_and_redirected(tmp_path):
     path.symlink_to(tmp_path / "private")
     with pytest.raises(ValueError):
         snapshot(QUERY, tmp_path)
+
+
+def test_scored_bundle_with_matched_baseline(tmp_path):
+    from scripts.integration.task_status import respond
+    q = dict(QUERY, schema="task-result-request/1")
+    records = tmp_path / "records.jsonl"
+    rows = []
+    for i, run in enumerate(["old", "r1"]):
+        folder = tmp_path / "test" / run
+        folder.mkdir(parents=True)
+        identity = dict(observed="model", gpus=[0], ctx=65536, backend="llama", image="v1", profile="p")
+        (folder / "status.json").write_text(json.dumps(dict(
+            campaign="test", run_id=run, status="completed",
+            blocks={"block": dict(status="completed", runtime_identity=identity)})))
+        rows.append(dict(schema_version=3, suite="campaign_block_" + run, model="demo:27b",
+                         test_id="mmlu_pro_flexible", score=[.8, .75][i], sample_count=280,
+                         run_class="validated", run_at=f"2026-12-2{i}T00:00:00Z", run_id=run,
+                         metric="exact_match,flexible-extract", format_compatibility="compatible",
+                         extractor_failure_count=0, status="success",
+                         methodology=dict(id="lm-eval", version="2", comparison_group="extract-v2"),
+                         runtime=dict(config=dict(enable_thinking=False)),
+                         efficiency=dict(failed_request_count=0, timeout_count=0)))
+
+    def get():
+        records.write_text("\n".join(map(json.dumps, rows)))
+        return respond(q, tmp_path, records)
+
+    assert get() == dict(q, schema="task-result/1", model="demo:27b", benchmark="MMLU-Pro",
+                         metric="flexible-extract", methodology="extract-v2", samples=280, score=.75,
+                         thinking="off", qualification="not_assessed", validation="validated", previous_score=.8)
+    rows[0]["runtime"]["config"]["enable_thinking"] = True
+    assert get()["previous_score"] is None
+    rows[1]["efficiency"]["timeout_count"] = 1
+    assert get() is None
+    rows[1]["efficiency"]["timeout_count"] = 0
+    rows.append(rows[1])
+    assert get() is None

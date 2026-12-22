@@ -29,3 +29,25 @@ tunnel without mounting the results tree. The JSON protocol itself has no
 authentication. Never expose it as a public listener.
 
 Run the standalone tests with python3 -m pytest tests/test_task_status.py.
+
+## Named campaign launch
+
+scripts/integration/launch_named_campaign.py accepts --rigctl, --local-root
+and --rig-root, followed by the campaign name and a fresh run ID. Install the
+same reviewed campaigns/NAME.json on the controller and runner. The launcher
+submits through the configured manager CLI and emits only the task identifiers.
+This optional adapter has no access to the chat database.
+
+## Optional scores
+
+After successful execution a client can send task-result-request/1 with the
+same identifiers. See contracts/task-result-v1.json. The exporter checks local
+campaign records first. For shared installations set BENCHMARK_PUBLICATION_RECORDS
+to the producer's canonical model_benchmark_records.jsonl file.
+
+A single completed block must have one unambiguous supported flexible metric
+for MMLU-Pro, GSM8K, BBH or DROP. Records must pass schema and quality checks
+with no requests failed, timed out or left unreadable. A multi-score run or a
+missing result yields only the normal task status. A previous score is shown
+only for the same campaign, block, model, sample count, metric, methodology,
+runtime settings and observed deployment. A score alone cannot qualify a model.

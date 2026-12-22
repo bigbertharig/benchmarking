@@ -50,15 +50,31 @@ def snapshot(request, history=HISTORY):
     return dict(reply, state=state, completed=done, total=len(blocks))
 
 
+def respond(request, history=HISTORY, records=None):
+    if isinstance(request, dict) and request.get("schema") == "task-result-request/1":
+        status = snapshot(dict(request, schema="task-status-request/1"), history)
+        if status["state"] == "completed":
+            if __package__:
+                from .task_result import result
+            else:
+                from task_result import result
+            return result(request, history, records)
+        return None
+    return snapshot(request, history)
+
+
 def serve(source, sink):
     line = source.readline(LIMIT + 1)
     if len(line) > LIMIT or not line.endswith(b"\n"):
         return
     try:
-        reply = snapshot(json.loads(line))
-    except (OSError, ValueError, TypeError, KeyError, RecursionError, RuntimeError):
+        reply = respond(json.loads(line), records=os.getenv("BENCHMARK_PUBLICATION_RECORDS"))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError, RuntimeError):
         return  # No receipt contents or exception text on the wire.
-    sink.write(json.dumps(reply, separators=(",", ":")).encode() + b"\n")
+    if reply:
+        data = json.dumps(reply, separators=(",", ":")).encode() + b"\n"
+        if len(data) <= LIMIT:
+            sink.write(data)
 
 
 if __name__ == "__main__":

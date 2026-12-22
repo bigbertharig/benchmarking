@@ -4,6 +4,7 @@ Description=Return a bounded Benchmarking task status
 [Service]
 User=bryan
 Environment=CAMPAIGN_SHARED_ROOT=/media/bryan/shared
+Environment=BENCHMARK_PUBLICATION_RECORDS=/media/bryan/shared/plans/shoulders/benchmarking/results/model_benchmark_records.jsonl
 ExecStart=/usr/bin/python3 -B /home/bryan/benchmarking/scripts/integration/task_status.py
 StandardInput=socket
 StandardOutput=socket
