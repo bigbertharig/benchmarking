@@ -38,6 +38,21 @@ profile JSON and checks the admitted port. Generic container teardown is no long
 
 ## Comparison campaigns
 
+Validate all cases with `python3 scripts/experiments/runtime_campaign.py --config FILE --check`
+before requesting the controller. The check is local and creates no receipt.
+Set a case's optional `baseline` to an earlier case ID to require the same
+prompt, generation settings, output budget, repeats and concurrency. Vary
+the engine profile, device placement or power setting explicitly. If the
+reported input depths differ or are absent, the runner preserves the
+measurements and exits 2 for review. Equal token counts alone do not prove
+equivalent templates, cache behavior or answers. An intentional width sweep
+uses independent cases.
+
+Keep a fresh output folder per run. Each case records the start of its own
+request history, including when two cases use the same profile. Recovery
+refuses ambiguous legacy ownership. Never retry an unresolved operation
+until the controller confirms its disposition.
+
 `scripts/experiments/runtime_campaign.py --config FILE --out NEW_DIRECTORY` measures explicit
 profile/placement variants through the public lifecycle API. Its configuration schema is
 `benchmark-runtime-campaign/1`: `controller`, optional `runtime_command`, and `cases` with

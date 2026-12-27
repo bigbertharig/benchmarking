@@ -6,11 +6,21 @@ import json
 import os
 from pathlib import Path
 from uuid import uuid4
-from runtime_campaign import runtime_request
+if __package__:
+    from .runtime_campaign import runtime_request, runtime_owner
+else:
+    from runtime_campaign import runtime_request, runtime_owner
 
 
 def run(receipt_path, *, control=runtime_request):
     path = Path(receipt_path)
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    with runtime_owner(path.parent):
+        return reconcile(path, control)
+
+
+def reconcile(path, control):
     campaign = json.loads(path.read_text())
     if campaign.get('schema') != 'benchmark-runtime-campaign-receipt/1':
         raise ValueError('unsupported campaign receipt')
@@ -51,9 +61,19 @@ def run(receipt_path, *, control=runtime_request):
             cfg=next((x for x in config['cases'] if x['id']==case['id']),None)
             if cfg is None: raise ValueError('case missing from campaign configuration')
             pid=cfg['profile_id']
-            start=next((i for i,x in enumerate(original) if x['operation']=='profile.register'
-                        and x.get('fields',{}).get('profile_id')==pid),None)
-            if start is None: continue
+            markers = [i for i,x in enumerate(original) if x['operation']=='profile.register'
+                       and x.get('fields',{}).get('profile_id')==pid]
+            start = case.get('request_start')
+            if start is None:
+                if len(markers) > 1:
+                    raise RuntimeError('ambiguous legacy profile ownership, reconcile manually')
+                if not markers:
+                    continue
+                start = markers[0]
+            if start == len(original):
+                continue  # receipt saved before registration
+            if type(start) is not int or start not in markers:
+                raise RuntimeError('case request boundary mismatch')
             end=next((i for i in range(start+1,len(original)) if original[i]['operation']=='profile.register'),len(original))
             selected=original[start:end]
             loaded=[x for x in selected if x['operation']=='load']
