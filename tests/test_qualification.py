@@ -14,6 +14,16 @@ import native_slot_capacity as runner
 DOC = json.loads((ROOT / "model_library_export.json").read_bytes())
 
 
+def test_audit_does_not_recommend_archived_models_or_bypass_activation():
+    def row(model, status, missing):
+        return dict(model=model, status=status, loading_state="ready_for_benchmark", missing=missing)
+    rows = [row("old","archived",[]), row("new","candidate",["activation","9B"]),
+            row("missing","active",["9D"]),row("verified","active",[])]
+    result = q.audit(rows, False)
+    assert result["next_actions"] == {"review_activation":["new"],"collect_9D":["missing"],
+                                      "verify_export":["verified"]}
+
+
 def base(tmp_path):
     (tmp_path / "scenario_evidence.json").write_text('{"schema":"scenario-review/1","receipts":[]}')
     d = tmp_path / "results/runtime_experiments/offline"

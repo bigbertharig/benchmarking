@@ -1,5 +1,6 @@
 """Report historical qualification gaps or validate a proposed review pin offline."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -43,6 +44,26 @@ def report(doc, agents, context, depth, model=None):
     return result
 
 
+def audit(rows, published):
+    """Count only routine candidates for this request. Keep archived rows visible separately."""
+    inventory = Counter(row["status"] for row in rows)
+    next_actions = {}
+    for row in rows:
+        if row["status"] not in {"active", "candidate"}:
+            continue
+        if row["loading_state"] != "ready_for_benchmark":
+            action = "review_loading_gate"
+        elif "activation" in row["missing"]:
+            action = "review_activation"
+        elif "9B" in row["missing"] or "9D" in row["missing"]:
+            action = "collect_" + "_".join(g for g in ("9B", "9D") if g in row["missing"])
+        else:
+            action = "check_live_fit" if published else "verify_export"
+        next_actions.setdefault(action, []).append(row["model"])
+    return dict(schema="benchmark-workload-audit/1", export_current=published,
+                inventory=dict(inventory), next_actions=next_actions)
+
+
 def proposal(root, doc, args):
     if not re.fullmatch(r"[a-z0-9_-]+/[a-z0-9_-]+[.](json|csv)", args.receipt):
         raise ValueError("expected folder/file under results/runtime_experiments")
@@ -77,7 +98,9 @@ def main():
     view.add_argument("--agents", type=int, default=1)
     view.add_argument("--context-tokens", type=int, default=65536, help="per-agent capacity (default 65536)")
     view.add_argument("--input-tokens", type=int, default=0)
-    view.add_argument("--json", action="store_true")
+    output = view.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true")
+    output.add_argument("--audit", action="store_true", help="group models by the next review or evidence gap")
     add = commands.add_parser("propose")
     add.add_argument("kind", choices=["native", "blind", "repository64"])
     add.add_argument("receipt", help="folder/file under results/runtime_experiments")
@@ -95,6 +118,12 @@ def main():
             p.error("need 1..128 agents, positive context and input within context")
         rows = report(doc, args.agents, args.context_tokens, args.input_tokens, args.model)
         published = export.OUTPUT.is_file() and evidence.strict_json(export.OUTPUT.read_bytes()) == doc
+        if args.audit:
+            summary = audit(rows, published)
+            summary.update(agents=args.agents, context_tokens=args.context_tokens, input_tokens=args.input_tokens,
+                           source_sha256=doc["source_sha256"])
+            print(json.dumps(summary, indent=2, sort_keys=True))
+            return
         if args.json:
             print(json.dumps(dict(published=published, source_sha256=doc["source_sha256"],
                                   request=vars(args), models=rows), indent=2))

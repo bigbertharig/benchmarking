@@ -1,5 +1,17 @@
 # How a model qualifies for an agent workload
 
+For a compact, offline audit grouped by the next evidence gap, run
+
+```sh
+python3 scripts/active/qualification.py report --agents 2 --context-tokens 65536 --input-tokens 49152 --audit
+```
+
+The audit includes archived and invalid entries in inventory counts only.
+It checks the published export against the local source. The 9B and 9D gaps
+are specific to the requested code-analysis workload. A live fit check still
+belongs to the hardware manager. This report never authorizes activation,
+publication, a new test or changes to an existing run.
+
 Start repository analysis at **65,536 positions per agent**. For two
 agents with 49,152 tokens of actual input each, run this from Benchmarking.
 Increase the count only after checking useful depth. The remaining space
