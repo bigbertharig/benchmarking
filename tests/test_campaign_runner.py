@@ -330,6 +330,33 @@ class CampaignRunnerTests(unittest.TestCase):
         self.assertIn("won't fit", block.error)
         self.assertIsNone(sched.loading_block)
 
+    def test_resume_rejects_changed_input_before_touching_hardware(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self._patch(HISTORY_ROOT=Path(directory))
+            block = RUNNER.BlockState("a", {**self._common(), "suite": "bench-pipeline"})
+            block.status = RUNNER.COMPLETED
+            RUNNER.write_checkpoint(self._state(block))
+            changed = RUNNER.BlockState("a", {**block.config, "limit": 10})
+            with self.assertRaisesRegex(SystemExit, "changed checkpoint"):
+                RUNNER.load_checkpoint(self._state(changed))
+            self.assertEqual(changed.status, RUNNER.PENDING)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux campaign owner")
+    def test_exclusive_owner_and_fresh_launch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self._patch(HISTORY_ROOT=Path(directory))
+            state = self._state(RUNNER.BlockState("a", self._common()))
+            with RUNNER.campaign_owner(state, "campaign-unit", fresh=True):
+                with self.assertRaisesRegex(SystemExit, "already active"):
+                    with RUNNER.campaign_owner(state, "campaign-unit"):
+                        self.fail("duplicate admitted")
+                RUNNER.write_checkpoint(state)
+            with self.assertRaisesRegex(SystemExit, "already used"):
+                with RUNNER.campaign_owner(state, "campaign-unit", fresh=True):
+                    self.fail("old run accepted")
+            with RUNNER.campaign_owner(state, "campaign-unit"):
+                pass
+
     def test_completed_block_resume_keeps_log_and_runtime_identity(self):
         with tempfile.TemporaryDirectory() as directory:
             self._patch(HISTORY_ROOT=Path(directory))

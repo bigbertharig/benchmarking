@@ -23,7 +23,7 @@ def main():
         ap.error("manifest identity mismatch")
     proc = subprocess.run([sys.executable, a.rigctl, "run-start", "--run", a.run, "--owner", a.run,
                            "--cwd", a.rig_root, "--", "python3", "scripts/active/run_campaign.py",
-                           relative, "--run-id", a.run, "--on-failure", "stop"], capture_output=True)
+                           relative, "--run-id", a.run, "--fresh", "--on-failure", "stop"], capture_output=True)
     if proc.returncode:
         return 1
     print(json.dumps(dict(schema="task-status-request/1", producer="benchmarking", group=a.group, task_id=a.run)))

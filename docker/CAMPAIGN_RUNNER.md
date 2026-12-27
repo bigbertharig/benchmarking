@@ -1,5 +1,25 @@
 # Benchmark campaign runner
 
+## Ownership and recovery
+
+Use a unique run ID across campaigns. The Linux scheduler takes one advisory
+lock per manager owner under the shared history root. The filesystem must
+support flock across participating runners. The lock releases on process exit.
+GPU placement, live leases and the thermal guard remain manager responsibilities.
+
+Named launches use `--fresh` and reject existing run directories. For an
+interrupted campaign, first confirm the previous process has stopped and
+inspect the manager's leases. Only then resume without `--fresh` using exactly
+the same campaign, run ID and resolved block plan. The runner checks the plan
+digest before restoring completed blocks or unloading an orphan. A legacy
+checkpoint without a digest or a changed plan requires a new ID. Preserve the
+original evidence. The digest covers configuration, not mutable weights or
+images. Keep those pinned separately.
+
+Use [one completion watcher](../scripts/integration/TASK_STATUS.md) for the
+whole plan. A failed block with earlier completed work reports partial. An
+interruption, thermal stop or loss of telemetry remains a separate outcome.
+
 `scripts/active/run_campaign.py` is the Benchmarking-owned deterministic
 campaign scheduler. It reads `docker/suite_contracts.json` and the local
 Benchmarking model registry, groups suites by model, submits load requests

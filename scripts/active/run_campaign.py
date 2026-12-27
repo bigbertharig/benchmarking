@@ -16,6 +16,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager, nullcontext
+import hashlib
 import json
 import os
 import re
@@ -878,6 +880,33 @@ def write_status(state: CampaignState) -> None:
     write_json_atomic(path, build_status_dict(state))
 
 
+def plan_digest(state: CampaignState) -> str:
+    """Bind reuse to the ordered, resolved block configuration including CLI limits."""
+    plan = [(bid, {k: v for k, v in bs.config.items() if k != "_log_file"})
+            for bid, bs in state.blocks.items()]
+    return hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":"),
+                                     allow_nan=False).encode()).hexdigest()
+
+
+@contextmanager
+def campaign_owner(state, owner, fresh=False):
+    """Serialize matching manager owners on the runner's shared history filesystem."""
+    import fcntl
+    locks = HISTORY_ROOT / ".owners"
+    locks.mkdir(parents=True, exist_ok=True)
+    with (locks / (owner + ".lock")).open("a+b") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit("Campaign owner already active. Check the existing run.") from None
+        folder = HISTORY_ROOT / state.name / state.run_id
+        if fresh and folder.exists():
+            raise SystemExit("Run ID already used. Inspect the existing run before resubmitting.")
+        if not load_checkpoint(state) and (folder / "status.json").exists():
+            raise SystemExit("Run has status but no checkpoint. Inspect before recovery.")
+        yield
+
+
 def write_checkpoint(state: CampaignState) -> None:
     """Write campaign_state.json for resume."""
     path = HISTORY_ROOT / state.name / state.run_id / "campaign_state.json"
@@ -900,6 +929,7 @@ def write_checkpoint(state: CampaignState) -> None:
         "campaign": state.name,
         "run_id": state.run_id,
         "manifest_path": state.manifest_path,
+        "plan_sha256": plan_digest(state),
         "status": state.status,
         "started_at": state.started_at,
         "ended_at": state.ended_at,
@@ -916,11 +946,18 @@ def load_checkpoint(state: CampaignState) -> bool:
         return False
 
     data = json.loads(path.read_text(encoding="utf-8"))
-    saved_blocks = data.get("blocks", {})
+    saved_blocks = data.get("blocks")
+    if (data.get("campaign") != state.name or data.get("run_id") != state.run_id
+            or data.get("plan_sha256") != plan_digest(state)
+            or not isinstance(saved_blocks, dict) or set(saved_blocks) != set(state.blocks)
+            or any(b.get("status") == COMPLETED and b.get("exit_code") != 0
+                   for b in saved_blocks.values() if isinstance(b, dict))
+            or not all(isinstance(b, dict) and b.get("status") in
+                       {PENDING, WAITING_DEPS, WAITING_GPU, LOADING, RUNNING_SUITE, COMPLETED, FAILED}
+                       for b in saved_blocks.values())):
+        raise SystemExit("Unverified or changed checkpoint. Preserve it and use a fresh run ID.")
 
     for bid, saved in saved_blocks.items():
-        if bid not in state.blocks:
-            continue
         saved_status = saved.get("status", "")
         if saved_status == COMPLETED:
             bs = state.blocks[bid]
@@ -1291,8 +1328,9 @@ class Scheduler:
             cancel_owner(self.owner, reason)
         self.state.status = status
         self.state.ended_at = now_iso()
-        write_status(self.state)
-        write_checkpoint(self.state)
+        if not self.dry_run:
+            write_checkpoint(self.state)
+            write_status(self.state)
 
     def run(self) -> int:
         """Main event loop. Returns 0 if all blocks completed, 1 otherwise."""
@@ -1342,7 +1380,8 @@ class Scheduler:
 
             if self.on_failure == "stop" and self._any_failed():
                 log("Stopping campaign due to block failure (--on-failure stop)")
-                self.shutdown()
+                partial = any(b.status == COMPLETED for b in self.state.blocks.values())
+                self.shutdown(reason="block failed", status="completed_with_failures" if partial else "failed")
                 break
 
             self.advance_deps()
@@ -1378,8 +1417,8 @@ class Scheduler:
 
         self.state.ended_at = now_iso()
         if not self.dry_run:
-            write_status(self.state)
             write_checkpoint(self.state)
+            write_status(self.state)
 
         log("")
         log("=" * 50)
@@ -1473,6 +1512,7 @@ def main() -> None:
         type=Path,
         help="Path to campaign manifest JSON",
     )
+    parser.add_argument("--fresh", action="store_true", help="Reject previously used campaign/run pairs")
     parser.add_argument(
         "--run-id",
         default=None,
@@ -1529,8 +1569,9 @@ def main() -> None:
     # Parse manifest
     name, defaults, blocks_raw = parse_manifest(manifest_path)
 
-    # Generate run_id
-    run_id = args.run_id or datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_id = args.run_id or datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    if not all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", value) for value in (name, run_id)):
+        parser.error("Invalid campaign or run ID")
 
     # Parse per-block limit overrides (--limit BLOCK_ID=N)
     per_block_limits: Dict[str, int] = {}
@@ -1595,9 +1636,6 @@ def main() -> None:
     validate_resolved_blocks(block_states)
     preflight_suite_images({bs.suite for bs in block_states.values()})
     preflight_output_roots({bs.suite for bs in block_states.values()})
-    if not args.dry_run:
-        load_checkpoint(state)
-
     # Set up signal handlers
     scheduler = Scheduler(
         state=state,
@@ -1612,11 +1650,13 @@ def main() -> None:
         scheduler.shutdown()
         sys.exit(1)
 
-    signal.signal(signal.SIGINT, signal_handler)
-    signal.signal(signal.SIGTERM, signal_handler)
-
-    # Run
-    exit_code = scheduler.run()
+    with nullcontext() if args.dry_run else campaign_owner(state, scheduler.owner, args.fresh):
+        signal.signal(signal.SIGINT, signal_handler)
+        signal.signal(signal.SIGTERM, signal_handler)
+        if not args.dry_run:
+            write_checkpoint(state)
+            write_status(state)
+        exit_code = scheduler.run()
     sys.exit(exit_code)
 
 
