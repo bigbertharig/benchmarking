@@ -1,5 +1,9 @@
 # Test runner guide for rig experiments
 
+Use the [campaign scheduler](docker/CAMPAIGN_RUNNER.md#ownership-and-recovery)
+for deterministic blocks and the [shared completion helpers](scripts/integration/TASK_STATUS.md#where-to-change-behavior)
+for final counts. Keep one watch per run, including when moving between chats.
+
 Use the [model qualification guide](MODEL_QUALIFICATION.md) to check
 what is already tested, choose a missing test and verify the consumer update.
 

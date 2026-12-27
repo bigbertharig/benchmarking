@@ -18,6 +18,7 @@ ROOT_FILES = (
     "custom_tasks/cases.json", "custom_tasks/brain_decisions_cases.json",
     "custom_tasks/model_prompt_profiles.json",
     "scripts/integration/wait_for_campaign_completion.py",
+    "scripts/integration/flash_summary.py",
 )
 
 

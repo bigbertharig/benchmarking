@@ -6,9 +6,9 @@ import re
 import sys
 
 if __package__:
-    from .wait_for_campaign_completion import TERMINAL
+    from .wait_for_campaign_completion import TERMINAL, campaign_counts
 else:
-    from wait_for_campaign_completion import TERMINAL
+    from wait_for_campaign_completion import TERMINAL, campaign_counts
 
 HISTORY = Path(os.environ.get("CAMPAIGN_SHARED_ROOT", "/mnt/shared")) / "logs/benchmarks/campaigns/history"
 FIELDS = {"schema", "producer", "group", "task_id"}
@@ -38,16 +38,10 @@ def snapshot(request, history=HISTORY):
         raise ValueError("wrong task")
     if data.get("status") not in TERMINAL:
         return reply
-    blocks = data["blocks"]
-    if not isinstance(blocks, dict) or not all(isinstance(b, dict) and isinstance(b.get("status"), str)
-                                               for b in blocks.values()):
-        raise ValueError("invalid blocks")
-    done = sum(b["status"] == "completed" for b in blocks.values())
+    done, total = campaign_counts(data)
     state = {"completed": "completed", "completed_with_failures": "partial",
              "interrupted": "interrupted"}.get(data["status"], "failed")
-    if state == "completed" and (not blocks or done != len(blocks)):
-        raise ValueError("inconsistent success")
-    return dict(reply, state=state, completed=done, total=len(blocks))
+    return dict(reply, state=state, completed=done, total=total)
 
 
 def respond(request, history=HISTORY, records=None):

@@ -1,5 +1,48 @@
 # Optional task status export
 
+## Where to change behavior
+
+| Concern | Shared implementation |
+| --- | --- |
+| Owner lock, resolved plan digest, model reuse, guard and checkpoint order | [Campaign scheduler](../active/run_campaign.py) |
+| Fresh named submission | [Named launcher](launch_named_campaign.py) |
+| Terminal block counts, file notifications and timeout | [Receipt waiter](wait_for_campaign_completion.py) |
+| Strata Flash 9B and 9C sample validation | [Sample summary](flash_summary.py) |
+| Client status and matched scores | [Status](task_status.py) and [results](task_result.py) |
+
+Keep deterministic blocks in one plan. Reuse runtime groups for compatible
+suites. Stop for review or a hardware guard decision. Have one foreground
+owner wait for the worker and report the final outcome once. If a chat splits,
+check the original watch owner before registering anything. Never relaunch
+work solely because a notification is missing.
+
+### Standalone Flash review
+
+Run this from the benchmarking checkout against a unique Strata-only summary.
+The local waiter can start before the file exists. It does not submit work,
+register callbacks or access a chat database.
+
+```sh
+python3 scripts/integration/wait_for_campaign_completion.py \
+  "results/runtime_experiments/$RUN_ID.json" --kind flash --run-id "$RUN_ID" --timeout 21600
+```
+
+For these Flash runs the worker writes a terminal JSON summary. The waiter
+checks the run ID, worker counts, memory events, per-sample correctness and
+reported prompt depth. 9B counts requested chats. 9C expects two repeats at
+each declared target. Tolerance defaults to 16 tokens. Use `--legacy-depth`
+only for historical fixtures with the old formatting overhead (128 tokens).
+A capacity boundary is useful research even when some chats fail.
+
+The local `benchmark-samples/1` line contains counts and fixed labels. Exit 0
+means full sample coverage, 2 means review, 1 means failure and 124 means the
+outcome is unknown. Never auto-retry on timeout. This is separate from model
+qualification and the existing task-status wire contract. Campaign waiters
+also accept `--run-id` and `--timeout` (default 86400 seconds). Use a fresh
+ID to avoid a previous attempt's terminal file.
+
+## Campaign export
+
 Benchmarking runs independently. Install this adapter only when a client needs
 a summary of a managed campaign. It does not modify the runner or receipts.
 It uses the Python standard library and the adjacent completion watcher.

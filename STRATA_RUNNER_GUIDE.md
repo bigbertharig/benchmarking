@@ -1,5 +1,9 @@
 # Strata experiment runner guide
 
+For Flash 9B and 9C runs, follow the [sample review procedure](scripts/integration/TASK_STATUS.md#standalone-flash-review).
+Compare planned and observed prompt tokens and preserve failed trials. Report
+valid versus requested samples before using a completed run as a baseline.
+
 This is the benchmarking repo's intake and execution contract for Strata tests. Use [TEST_RUNNER_GUIDE.md](TEST_RUNNER_GUIDE.md) for the common experiment lifecycle and compiler. [STRATA_MEMORY_TEST_PLAN.md](STRATA_MEMORY_TEST_PLAN.md) and [EXPERT_TENSOR_PLACEMENT_TEST_PLAN.md](EXPERT_TENSOR_PLACEMENT_TEST_PLAN.md) retain dated findings, raw receipts, and open research questions. A new model, card, budget, context, or prompt is a new **case**, not a new launcher.
 
 ## Start with the question
