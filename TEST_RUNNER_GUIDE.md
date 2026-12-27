@@ -27,6 +27,63 @@ For expert tensor or PLE placement requests, use
 [EXPERT_TENSOR_RUNNER_GUIDE.md](EXPERT_TENSOR_RUNNER_GUIDE.md) to separate
 component, transfer, and full-model evidence.
 
+## Runtime experiments and custom builds
+
+Start with `python3 scripts/integration/audit_experiments.py --details`.
+This scans schema 1?3 loading sequences under `campaigns/` offline. A missing
+launcher means a direct Python or shell script reference has no file here.
+Check the owning checkout and archived research before using a historical
+manifest. The audit cannot validate scripts embedded in shell strings,
+container paths, installed engines, weights or live GPU availability.
+
+| Experiment | Shared starting point | What the experiment owns |
+| --- | --- | --- |
+| Strata versus Magnitude | [Runtime comparisons](docs/STANDALONE.md#comparison-campaigns) | Exact engine profiles, weights, prompt, cache policy, concurrency, early and late marker checks |
+| Nonstandard loaders, NVMe streaming, peer placement | [Parameterized replay](campaigns/examples/qwen35_oneworker_replay.schema3.json) | Launcher, device roles, placement, traces, workload and stop criteria |
+| Custom compilation | [PLE shared library A/B](campaigns/examples/ple_store_build.schema3.json) | Compiler, source, flags, dependencies and exact executable or library produced |
+
+### Build and replay
+
+1. Copy the closest example and set the paths for the target machine. Keep
+   benchmark outputs under a fresh run ID. The PLE example expects the
+   CUDA toolkit on the rig. It compiles two libraries without loading a model.
+2. Compile and inspect the plan before requesting hardware.
+
+```sh
+python3 scripts/integration/compile_experiment.py campaigns/examples/ple_store_build.schema3.json --output /tmp/ple-plan.json
+python3 scripts/integration/run_model_loading_sequence.py /tmp/ple-plan.json --run-id ple-check --check
+```
+
+3. Use the existing managed sequence launch procedure. A CPU-only build uses
+   `kind: build` and `load_path: build`. A GPU test uses the managed or
+   experimental path and the normal GPU admission rules. Add a separate
+   replay stage that names the produced binary as an input. A successful
+   compilation alone says nothing about speed, quality or usable capacity.
+4. For each case declare `provenance.inputs` and `provenance.products` as
+   name-to-file maps. Include launcher, engine, patch, fixture, linked library
+   and placement files where applicable. Record compiler version, immutable
+   image ID, model digest, seed and cache policy in `provenance.controls` when
+   held fixed. Prefer verified small manifests for very large multi-file
+   weights. Only declared files are hashed. A path string alone does not
+   establish file identity.
+5. Set `baseline` to an earlier case. Matched cases require equal declared
+   controls and input names. For a loader comparison set
+   `provenance.vary_inputs` to `["engine", "launcher"]` when those are the
+   two changing files. Other input drift blocks the trial. Keep deliberate
+   changes in case values. Record A/B/A or repeated trials when cache warmth,
+   temperature or measurement order can affect the answer.
+6. Inspect `comparison.json` for hashes, changed inputs, timing and trace
+   references. A failed baseline blocks dependent comparisons. Preserve old
+   attempts and use a fresh run ID after drift. Verify observed prompt depth,
+   answer correctness, memory limits and cleanup before drawing conclusions.
+   Existing recipes without provenance retain their previous evidence limits.
+
+Edit [compile_experiment.py](scripts/integration/compile_experiment.py) for
+template expansion, [experiment_identity.py](scripts/integration/experiment_identity.py)
+for file and baseline checks, and [run_model_loading_sequence.py](scripts/integration/run_model_loading_sequence.py)
+for physical execution, locks, leases and recovery. Use a single
+[completion waiter](scripts/integration/TASK_STATUS.md) per sequence.
+
 ## Why this guide exists
 
 From November 1 through November 15, 2026, `git log --diff-filter=A -- scripts`

@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import benchmark_session
+import experiment_identity
 
 ROOT = Path('/mnt/shared/plans/shoulders/benchmarking')
 LEASE = ROOT / 'scripts/integration/harness_lease.sh'
@@ -81,6 +82,8 @@ def write_comparison(folder, source, manifest, summary):
         cases.append({'id': name, 'kind': stage.get('kind'), 'load_path': stage.get('load_path'),
                       'experimental_reason': stage.get('experimental_reason'),
                       'case_values': stage.get('case_values'),
+                      'controls': record.get('controls'), 'inputs': record.get('inputs'),
+                      'products': record.get('products'), 'changed_inputs': record.get('changed_inputs'),
                       'label': stage.get('label'), 'hypothesis': stage.get('hypothesis'),
                       'baseline': stage.get('baseline'), 'status': summary['stages'].get(name, 'pending'),
                       'gpus': stage.get('gpus', []), 'placement': stage.get('placement'),
@@ -98,11 +101,16 @@ def write_comparison(folder, source, manifest, summary):
 def validate(manifest):
     if manifest.get('schema') != 1 or not isinstance(manifest.get('stages'), list):
         raise ValueError('expected schema 1 and stages list')
+    if not manifest["stages"]:
+        raise ValueError("empty experiment plan")
     seen = set()
+    previous = {}
     for stage in manifest['stages']:
         name = stage.get('id')
         if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9][a-z0-9_]*', name) or name in seen:
             raise ValueError(f'invalid or duplicate stage ID: {name}')
+        experiment_identity.validate_case(stage, previous)
+        previous[name] = stage
         seen.add(name)
         if stage.get('state') not in ('ready', 'blocked'):
             raise ValueError(f'{name}: state must be ready or blocked')
@@ -213,13 +221,18 @@ def expand_stage(stage, run_id):
     for key in ('command', 'outputs', 'absent'):
         if key in stage:
             expanded[key] = [value.replace('{run_id}', run_id) for value in stage[key]]
+    if 'provenance' in stage:
+        spec = dict(stage['provenance'])
+        for group in ('inputs', 'products'):
+            spec[group] = {k: v.replace('{run_id}', run_id) for k,v in spec.get(group, {}).items()}
+        expanded['provenance'] = spec
     return expanded
 
 
 def run_stage(stage, folder, run_id, claim=None, session_file=None):
     name = stage['id']
     floor = int(stage.get('mem_floor_gib', 4)) * 1048576
-    record = {'id': name, 'status': 'running', 'started_at': stamp(), 'command': stage['command'],
+    record = {'id': name, 'run_id': run_id, 'status': 'running', 'started_at': stamp(), 'command': stage['command'],
               'gpus': stage.get('gpus', []), 'timeout_s': stage['timeout_s'],
               'env_keys': sorted(stage.get('env', {})), 'claim': claim,
               'end_state_requested': 'freeze' if stage.get('freeze') else 'release',
@@ -230,6 +243,14 @@ def run_stage(stage, folder, run_id, claim=None, session_file=None):
     lease_id = ''
     proc = None
     try:
+        products = stage.get('provenance', {}).get('products', {})
+        prior_products = {k: (ROOT / v).stat() for k,v in products.items() if (ROOT / v).exists()}
+        record['inputs'] = experiment_identity.files(ROOT, stage, 'inputs')
+        record['controls'] = stage.get('provenance', {}).get('controls', {})
+        if stage.get('baseline') and stage.get('provenance'):
+            reference = json.loads((folder / (stage['baseline'] + '.json')).read_text())
+            record['changed_inputs'] = experiment_identity.compare_inputs(
+                stage, record['inputs'], reference.get('inputs', {}))
         host_before = mem_available_kib()
         record['host_before_available_kib'] = host_before
         record['host_min_available_kib'] = host_before
@@ -278,13 +299,20 @@ def run_stage(stage, folder, run_id, claim=None, session_file=None):
         record['exit_code'] = proc.returncode
         if proc.returncode:
             raise RuntimeError(f'exit {proc.returncode}; see {name}.log')
-        if stage.get('trace') and not (trace_dir / 'terminal.json').is_file():
-            raise RuntimeError('missing tier trace terminal receipt')
+        if stage.get('trace') and json.loads((trace_dir / 'terminal.json').read_text()).get('status') != 'passed':
+            raise RuntimeError('tier trace did not pass')
+        if experiment_identity.files(ROOT, stage, 'inputs') != record['inputs']:
+            raise RuntimeError('experiment input changed during execution')
+        record['products'] = experiment_identity.files(ROOT, stage, 'products')
+        for key, before in prior_products.items():
+            after = (ROOT / products[key]).stat()
+            if (before.st_ino, before.st_mtime_ns, before.st_size) == (after.st_ino, after.st_mtime_ns, after.st_size):
+                raise RuntimeError(f'product not refreshed: {key}')
         for output in stage.get('outputs', []):
-            if not Path(output).exists():
+            if not (ROOT / output).exists():
                 raise RuntimeError(f'missing required output: {output}')
         for output in stage.get('absent', []):
-            if Path(output).exists():
+            if (ROOT / output).exists():
                 raise RuntimeError(f'forbidden output exists: {output}')
         record['status'] = 'passed'
         if stage.get('freeze'):
@@ -317,6 +345,21 @@ def run_stage(stage, folder, run_id, claim=None, session_file=None):
         record['finished_at'] = stamp()
         atomic_json(receipt, record)
     return record
+
+
+def planned_stages(manifest, through, root):
+    """Do not require launchers or reserve cards beyond this invocation's boundary."""
+    selected = []
+    for stage in manifest["stages"]:
+        selected.append(stage)
+        if stage["state"] == "blocked":
+            break
+        missing = experiment_identity.missing_scripts(root, stage)
+        if missing:
+            raise ValueError(f"{stage['id']}: missing scripts {missing}")
+        if stage["id"] == through:
+            break
+    return selected
 
 
 def main():
@@ -356,11 +399,12 @@ def main():
         validate(manifest)
         if args.through and args.through not in {stage['id'] for stage in manifest['stages']}:
             ap.error(f'unknown --through stage: {args.through}')
+        selected = planned_stages(manifest, args.through, ROOT if ROOT.is_dir() else Path(__file__).resolve().parents[2])
         digest = hashlib.sha256(raw).hexdigest()
         print(json.dumps({'manifest_sha256': digest, 'hardware_roles': current_hardware['roles'] if roles else {},
                           'stages': [
             {'id': s['id'], 'state': s['state'], 'reason': s.get('reason'), 'gpus': s.get('gpus', [])}
-            for s in manifest['stages']]}, indent=2))
+            for s in selected]}, indent=2))
         return 0
     digest = hashlib.sha256(raw).hexdigest()
     def stop(_signum, _frame):
@@ -387,8 +431,9 @@ def main():
     validate(manifest)
     if args.through and args.through not in {stage['id'] for stage in manifest['stages']}:
         ap.error(f'unknown --through stage: {args.through}')
+    selected = planned_stages(manifest, args.through, ROOT)
     stage_requested = set(session_gpus or [])
-    for stage in manifest['stages']:
+    for stage in selected:
         if stage['state'] == 'ready':
             stage_requested.update(stage.get('gpus', []))
     requested = set(stage_requested)
@@ -407,11 +452,11 @@ def main():
     else:
         atomic_json(anchor, {'sha256': digest, 'manifest': str(args.manifest), 'created_at': stamp()})
     claim = args.claim or (args.run_id if session_gpus else None)
-    if any(stage['state'] == 'ready' and stage.get('freeze') and stage.get('gpus') for stage in manifest['stages']) and not claim:
+    if any(stage['state'] == 'ready' and stage.get('freeze') and stage.get('gpus') for stage in selected) and not claim:
         raise SystemExit('frozen GPU stages require --claim or --session-gpus before execution')
     if claim:
         held = session_claim(claim, session_gpus or [], args.session_purpose, bool(session_gpus))
-        for stage in manifest['stages']:
+        for stage in selected:
             if stage['state'] == 'ready' and not set(stage.get('gpus', [])).issubset(held['gpu_ids']):
                 raise SystemExit(f"stage {stage['id']} uses GPUs outside session claim {claim}")
     summary = {'run_id': args.run_id, 'manifest_sha256': digest, 'started_at': stamp(),
@@ -425,64 +470,86 @@ def main():
                                         daemon=True)
         claim_thread.start()
     terminal = folder / 'terminal.json'
-    failures = []
-    write_comparison(folder, source, manifest, summary)
-    for raw_stage in manifest['stages']:
-        stage = expand_stage(raw_stage, args.run_id)
-        name = stage['id']
-        existing = folder / f'{name}.json'
-        if (existing.exists() and json.loads(existing.read_text()).get('status') == 'passed'
-                and all(Path(p).exists() for p in stage.get('outputs', []))
-                and all(not Path(p).exists() for p in stage.get('absent', []))):
-            summary['stages'][name] = 'reused'
+    try:
+        failures = []
+        write_comparison(folder, source, manifest, summary)
+        for raw_stage in selected:
+            if claim_errors:
+                summary['status'] = 'failed'
+                break
+            stage = expand_stage(raw_stage, args.run_id)
+            name = stage['id']
+            if stage.get('baseline') and summary['stages'].get(stage['baseline']) not in ('passed', 'reused'):
+                summary['stages'][name] = 'blocked'
+                summary.update(status='blocked', reason='comparison baseline did not pass')
+                break
+            existing = folder / f'{name}.json'
+            if (existing.exists() and json.loads(existing.read_text()).get('status') == 'passed'
+                    and all((ROOT / p).exists() for p in stage.get('outputs', []))
+                    and all(not (ROOT / p).exists() for p in stage.get('absent', []))):
+                saved = json.loads(existing.read_text())
+                experiment_identity.verify_saved(ROOT, stage, saved, args.run_id)
+                if stage.get('baseline') and stage.get('provenance'):
+                    reference = json.loads((folder / (stage['baseline'] + '.json')).read_text())
+                    experiment_identity.compare_inputs(stage, saved['inputs'], reference.get('inputs', {}))
+                summary['stages'][name] = 'reused'
+                write_comparison(folder, source, manifest, summary)
+                if name == args.through:
+                    summary['status'] = 'completed_to_stage'
+                    break
+                continue
+            if stage['state'] == 'blocked':
+                summary['stages'][name] = 'blocked'
+                summary['status'] = 'blocked'
+                summary['reason'] = stage['reason']
+                write_comparison(folder, source, manifest, summary)
+                break
+            result = run_stage(stage, folder, args.run_id, claim, session_file)
+            summary['stages'][name] = result['status']
             write_comparison(folder, source, manifest, summary)
+            if result.get('interrupted'):
+                summary['status'] = 'interrupted'
+                summary['reason'] = result.get('error')
+                break
+            if result['status'] != 'passed':
+                failures.append(name)
+                summary['failures'] = failures
+                summary['status'] = 'failed'
+                summary['reason'] = result.get('error') or result.get('release_error')
+                if stage.get('continue_on_failure'):
+                    continue
+                break
             if name == args.through:
                 summary['status'] = 'completed_to_stage'
                 break
-            continue
-        if stage['state'] == 'blocked':
-            summary['stages'][name] = 'blocked'
-            summary['status'] = 'blocked'
-            summary['reason'] = stage['reason']
-            write_comparison(folder, source, manifest, summary)
-            break
-        result = run_stage(stage, folder, args.run_id, claim, session_file)
-        summary['stages'][name] = result['status']
-        write_comparison(folder, source, manifest, summary)
-        if result.get('interrupted'):
-            summary['status'] = 'interrupted'
-            summary['reason'] = result.get('error')
-            break
-        if result['status'] != 'passed':
-            failures.append(name)
-            summary['failures'] = failures
+        else:
+            summary['status'] = 'completed_with_failures' if failures else 'passed'
+        if failures and summary['status'] in ('passed', 'completed_to_stage'):
+            summary['status'] = 'completed_with_failures'
+    except (Exception, KeyboardInterrupt) as exc:
+        summary.update(status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed',
+                       reason=str(exc))
+    finally:
+        claim_stop.set()
+        if claim:
+            claim_thread.join(timeout=5)
+        if claim_errors:
             summary['status'] = 'failed'
-            summary['reason'] = result.get('error') or result.get('release_error')
-            if stage.get('continue_on_failure'):
-                continue
-            break
-        if name == args.through:
-            summary['status'] = 'completed_to_stage'
-            break
-    else:
-        summary['status'] = 'completed_with_failures' if failures else 'passed'
-    claim_stop.set()
-    if claim:
-        claim_thread.join(timeout=5)
-    if claim_errors:
-        summary['status'] = 'failed'
-        summary['reason'] = f'session claim renewal failed: {claim_errors[-1]}'
-    if (args.session_gpus == 'auto' and not args.claim and claim
-            and all(not stage.get('freeze') for stage in manifest['stages'])):
-        try:
-            manager('unclaim', claim)
-            summary['session_claim_released'] = True
-        except Exception as exc:
-            summary['status'] = 'failed'
-            summary['reason'] = f'failed to release session claim {claim}: {exc}'
+            summary['reason'] = f'session claim renewal failed: {claim_errors[-1]}'
+        if (args.session_gpus == 'auto' and not args.claim and claim
+                and all(not stage.get('freeze') for stage in selected)):
+            try:
+                manager('unclaim', claim)
+                summary['session_claim_released'] = True
+            except Exception as exc:
+                summary['status'] = 'failed'
+                summary['reason'] = f'failed to release session claim {claim}: {exc}'
     summary['finished_at'] = stamp()
+    try:
+        write_comparison(folder, source, manifest, summary)
+    except Exception as exc:
+        summary.update(status='failed', reason=f'comparison unavailable: {exc}')
     atomic_json(terminal, summary)
-    write_comparison(folder, source, manifest, summary)
     print(json.dumps(summary, indent=2), flush=True)
     return 0 if summary['status'] in ('passed', 'completed_to_stage') else 1
 

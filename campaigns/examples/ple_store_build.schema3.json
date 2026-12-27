@@ -1,0 +1,24 @@
+{
+  "schema": 3,
+  "name": "ple_store_build_ab",
+  "defaults": {"state": "ready", "timeout_s": 600, "freeze": false},
+  "parameters": {
+    "compiler": "/usr/local/cuda/bin/nvcc",
+    "source": "scripts/integration/ple_shard_store.cu",
+    "folder": "results/runtime_experiments/model_loading_sequences/{run_id}"
+  },
+  "template": {
+    "kind": "build",
+    "load_path": "build",
+    "command": ["${compiler}", "-std=c++17", "${opt}", "-shared", "-Xcompiler=-fPIC", "${source}", "-o", "${folder}/${case_id}.so"],
+    "provenance": {
+      "inputs": {"compiler": "${compiler}", "source": "${source}"},
+      "products": {"library": "${folder}/${case_id}.so"},
+      "controls": {"language": "c++17", "linkage": "shared", "source": "${source}"}
+    }
+  },
+  "cases": [
+    {"id": "reference", "values": {"opt": "-O2"}},
+    {"id": "candidate", "values": {"opt": "-O3"}, "stage": {"baseline": "reference"}}
+  ]
+}

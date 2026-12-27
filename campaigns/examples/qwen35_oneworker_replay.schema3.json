@@ -24,6 +24,15 @@
     "load_path": "experimental",
     "experimental_reason": "The saved-chat replay engine is not yet an orchestration load recipe",
     "gpus": ["{gpu:model}", "${worker_gpu}"],
+    "provenance": {
+      "inputs": {
+        "wrapper": "scripts/integration/run_qwen27_chat_latency.sh",
+        "engine": "/data/bench-staging/kvchat-q41-deep-build/bin/llama-simple"
+      },
+      "products": {"exit": "${output_prefix}_{run_id}_${case_id}.exit"},
+      "controls": {"model": "${model_path}", "context": 262144, "generation": 256,
+                   "kv": "q4_1", "fixture": "${state_dir}", "fixture_200k": "${state_200k_dir}"}
+    },
     "env": {
       "KV_BUILD_DIR": "/data/bench-staging/kvchat-q41-deep-build",
       "KV_K_TYPE": "q4_1",
@@ -37,9 +46,9 @@
     "command": [
       "/bin/bash", "scripts/integration/run_qwen27_chat_latency.sh",
       "moe_two_deep_replay", "${model_path}", "262144", "262144", "262144",
-      "256", "qwen35_oneworker_repeatable_${case_id}"
+      "256", "qwen35_oneworker_repeatable_{run_id}_${case_id}"
     ],
-    "outputs": ["${output_prefix}_${case_id}.exit", "${output_prefix}_${case_id}.log"]
+    "outputs": ["${output_prefix}_{run_id}_${case_id}.exit", "${output_prefix}_{run_id}_${case_id}.log"]
   },
   "cases": [
     {"id": "worker_1060_before", "values": {"worker_gpu": "{gpu:pascal6}"}},

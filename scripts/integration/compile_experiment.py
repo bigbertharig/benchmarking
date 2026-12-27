@@ -14,11 +14,16 @@ import os
 import re
 from pathlib import Path
 
+if __package__:
+    from .experiment_identity import validate_case
+else:
+    from experiment_identity import validate_case
+
 VARIABLE = re.compile(r"\$\{([a-z][a-z0-9_]*)\}")
 CASE_ID = re.compile(r"[a-z0-9][a-z0-9_]*\Z")
-KINDS = frozenset({"model_fit", "depth_replay", "paired_replay", "service_replay",
+KINDS = frozenset({"build", "model_fit", "depth_replay", "paired_replay", "service_replay",
                    "chat_sequence", "component_probe", "transfer_probe"})
-LOAD_PATHS = frozenset({"managed", "experimental"})
+LOAD_PATHS = frozenset({"managed", "experimental", "build"})
 
 
 def _expand(value, variables):
@@ -106,7 +111,7 @@ def compile_experiment(source, source_bytes):
             raise ValueError(f"{name}: unknown experiment kind: {kind}")
         load_path = stage.get("load_path")
         if load_path not in LOAD_PATHS:
-            raise ValueError(f"{name}: load_path must be managed or experimental")
+            raise ValueError(f"{name}: load_path must be managed, experimental or build")
         if load_path == "experimental":
             if not isinstance(stage.get("experimental_reason"), str) or not stage["experimental_reason"].strip():
                 raise ValueError(f"{name}: experimental load needs a reason")
@@ -118,6 +123,7 @@ def compile_experiment(source, source_bytes):
         if baseline is not None and baseline not in seen:
             raise ValueError(f"{name}: baseline must name an earlier case")
         stage["case_values"] = values
+        validate_case(stage, {row["id"]: row for row in stages})
         stages.append(stage)
         seen.add(name)
     return {"schema": 2, "name": source["name"], "hardware_roles": roles,
