@@ -62,6 +62,11 @@ def alert(path: Path, state: dict) -> int:
 
 def alert_capacity(path: Path, state: dict) -> int:
     ok = not state.get("error") and state.get("fits") is not False and bool(state.get("load")) and bool(state.get("short_probe"))
+    diagnosis = state.get("gate8_diagnosis") or {}
+    if diagnosis.get("mode") == "gate8":
+        ok = ok and diagnosis.get("outcome") == "passed" and diagnosis.get("promotion_allowed") is True
+    elif diagnosis.get("outcome") == "blocked":
+        ok = False
     result = {
         "event": "CAPACITY_COMPLETION_ALERT",
         "model": state.get("model"),
@@ -87,15 +92,58 @@ def alert_terminal(path: Path, state: dict) -> int:
     return 0 if ok else 1
 
 
-def main() -> int:
+def local_outcome(kind, state):
+    """Interpret only final producer data. A review is never a successful validation."""
+    status = state.get("status")
+    if kind == "sequence":
+        if status not in {"passed", "failed", "blocked", "interrupted", "completed_to_stage", "completed_with_failures"}:
+            return None
+        stages = state["stages"]
+        passed = sum(value in {"passed", "reused"} for value in stages.values())
+        ok = (status in {"passed", "completed_to_stage"} and stages and not state.get("failures")
+              and passed == len(stages))
+        return (0 if ok else 1), passed, len(stages)
+    if kind == "bounds":
+        total, passed = state["groups"], state["passed"]
+        if type(total) is not int or type(passed) is not int or not 0 <= passed <= total or not total:
+            raise ValueError("invalid group counts")
+        return (0 if passed == total and state["failed"] == [] else 1), passed, total
+    if kind == "lanes":
+        total, remaining = state["requested"], state["remaining"]
+        if type(total) is not int or type(remaining) is not int or not 0 <= remaining <= total or not total:
+            raise ValueError("invalid lane counts")
+        code = 1 if status not in {"passed", "review"} else (
+            2 if status == "review" or remaining or state.get("review") else 0)
+        return code, total - remaining, total
+    if kind == "runtime":
+        if state["schema"] != "benchmark-runtime-campaign-receipt/1":
+            raise ValueError("invalid experiment")
+        if state["state"] == "running":
+            return None
+        cases = state["config"]["cases"]
+        rows = state["cases"]
+        expected = sum(c.get("repeats", 3) for c in cases)
+        valid = sum(len(row["samples"]) for row in rows if row.get("state") == "complete")
+        ok = (state["state"] == "complete" and len(rows) == len(cases) and expected > 0
+              and all(c["id"] == r["id"] and len(r["samples"]) == c.get("repeats", 3)
+                      for c, r in zip(cases, rows)) and valid == expected
+              and all(req["state"] == "completed" for req in state["requests"]))
+        if ok and any(row.get("baseline") and row.get("matched_depth") is not True for row in rows):
+            return 2, valid, expected
+        return (0 if ok else 1), valid, expected
+    raise ValueError("unknown receipt kind")
+
+
+def main(argv=None, observe=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("status", type=Path, help="campaign history/<name>/<run-id>/status.json")
-    ap.add_argument("--kind", choices=("campaign", "capacity", "terminal", "flash"), default="campaign")
+    ap.add_argument("--kind", choices=("campaign", "capacity", "terminal", "flash", "sequence", "bounds", "lanes", "runtime"), default="campaign")
     ap.add_argument("--run-id", help="Require a matching receipt ID. Mandatory for flash.")
     ap.add_argument("--legacy-depth", action="store_true", help="Audit old Flash fixtures within 128 tokens")
     ap.add_argument("--timeout", type=int, default=86400, help="Wall seconds before exit 124")
     ap.add_argument("--fallback-seconds", type=int, default=60)
-    args = ap.parse_args()
+    ap.add_argument("--after", type=float, help="Ignore receipts last modified before this Unix timestamp")
+    args = ap.parse_args(argv)
     if min(args.fallback_seconds, args.timeout) < 1:
         ap.error("intervals must be positive")
     if args.kind == "flash" and not args.run_id:
@@ -114,11 +162,31 @@ def main() -> int:
                                                        IN_CLOSE_WRITE | IN_MOVED_TO | IN_CREATE) < 0:
                     os.close(fd)
                     fd = -1
+            if observe is not None:
+                observe()
             state = read_status(path)
+            if state is not None and args.after is not None:
+                try:
+                    if path.stat().st_mtime < args.after:
+                        state = None
+                except FileNotFoundError:
+                    state = None
             if state is not None:
                 try:
-                    if not isinstance(state, dict) or (args.run_id and state.get("run_id") != args.run_id):
+                    if not isinstance(state, dict) or (args.run_id and state.get("run_id", state.get("run")) != args.run_id):
                         raise ValueError("invalid run")
+                    if args.kind in {"sequence", "bounds", "lanes", "runtime"}:
+                        result = local_outcome(args.kind, state)
+                        if result is not None:
+                            code, count, total = result
+                            field = "dequeued" if args.kind == "lanes" else "completed"
+                            alert_data = {"event": "BENCHMARK_TERMINAL_ALERT", "kind": args.kind,
+                                          "status": ("passed", "failed", "review")[code],
+                                          field: count, "total": total}
+                            if args.kind == "sequence" and state.get("status") == "completed_to_stage":
+                                alert_data["scope"] = "prefix"
+                            print(json.dumps(alert_data), flush=True)
+                            return code
                     if args.kind == "campaign" and state.get("status") in TERMINAL:
                         return alert(path, state)
                     if args.kind == "capacity" and state.get("kind") == "capacity":

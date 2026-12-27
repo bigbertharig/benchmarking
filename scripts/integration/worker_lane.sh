@@ -21,7 +21,7 @@ set -uo pipefail
 GROUP=$1; QUEUE=$2
 GPUS=${GROUP//+/,}                 # 1,3
 TAG=${GROUP//+/-}                  # 1-3
-FIRST=${GROUP%%+*}
+FIRST=$(printf '%s\n' "${GROUP//+/ }" | tr ' ' '\n' | sort -n | head -1)
 PORT=$((11434 + FIRST))            # the manager's port rule: 11434 + the lowest GPU
 CLAIM="lane-$TAG"
 CLAIM_TTL=900                      # renewed every 300 s while the lane runs
@@ -30,7 +30,7 @@ export LANE_PHASE_SCHEME=whole
 RX=/mnt/shared/plans/shoulders/benchmarking/results/runtime_experiments
 L=/mnt/shared/logs/benchmarks
 STAMP=$(date +%Y%m%d)
-RUNTIME_IMAGE=$(python3 -c 'import json; print(json.load(open("/mnt/shared/plans/shoulders/benchmarking/model_registry.json"))["runtime_image"])')
+RUNTIME_IMAGE=$(python3 -c 'import json; print(json.load(open("/mnt/shared/plans/shoulders/benchmarking/model_registry.json"))["runtime_image"])') || exit 1
 HOST="${HARNESS_HOST:-pi}"
 RIGCTL="${HARNESS_RIGCTL:-~/llm-gateway/tools/rigctl.py}"
 say() { echo "$(date +%T) [gpu$TAG] $*"; }
@@ -44,12 +44,12 @@ PROFILE=""
 LOADED_ARGS=""
 unload() {
   [ -n "$PROFILE" ] || return 0
-  rigctl unload "$PROFILE" > /dev/null 2>&1 || say "unload of $PROFILE failed"
+  rigctl unload "$PROFILE" > /dev/null 2>&1 || { say "unload of $PROFILE failed"; return 1; }
   PROFILE=""
 }
 load() {  # extra-args-string -> sets PROFILE, CTX, LOAD_S; nonzero with the reason in LOAD_ERR
   if [ -n "$PROFILE" ] && [ "$LOADED_ARGS" = "$MODEL|$1" ]; then return 0; fi  # already loaded this way
-  unload
+  unload || exit 1
   local s out
   s=$(date +%s.%N)
   out=$(rigctl load-model "$MODEL" --gpus "$GPUS" --claim "$CLAIM" --use benchmark "--args=$1" \
@@ -69,9 +69,9 @@ prompt_tail() {
 }
 next_model() {  # pop the first line of the queue under a lock; empty output when done
   (
-    flock 8
-    head -n 1 "$QUEUE"
-    sed -i '1d' "$QUEUE"
+    flock 8 || exit 1
+    head -n 1 "$QUEUE" || exit 1
+    sed -i '1d' "$QUEUE" || exit 1
   ) 8>"$QUEUE.lock"
 }
 
@@ -81,12 +81,21 @@ if ! out=$(rigctl claim "$CLAIM" --gpus "$GPUS" --note "benchmark lane $RUN_ID" 
   say "LANE_REFUSED: the rig manager did not give cards $GPUS to this lane: $out"; exit 2
 fi
 say "claim $CLAIM on GPU $GPUS (ttl $CLAIM_TTL s, renewed while the lane runs)"
-( while sleep 300; do rigctl renew-claim "$CLAIM" --owner "$CLAIM" --ttl "$CLAIM_TTL" > /dev/null 2>&1; done ) &
+( while sleep 300; do
+    if ! rigctl renew-claim "$CLAIM" --owner "$CLAIM" --ttl "$CLAIM_TTL" > /dev/null 2>&1; then
+      say "Claim renewal failed. Stopping lane."
+      kill -TERM "$$"
+      break
+    fi
+  done ) &
 RENEWER=$!
 finish() {
+  local rc=$?
+  trap - EXIT
   kill "$RENEWER" 2>/dev/null
-  unload
-  rigctl unclaim "$CLAIM" > /dev/null 2>&1 || say "unclaim of $CLAIM failed"
+  unload || rc=1
+  rigctl unclaim "$CLAIM" > /dev/null 2>&1 || { say "unclaim of $CLAIM failed"; rc=1; }
+  exit "$rc"
 }
 trap finish EXIT
 trap 'exit 143' TERM INT   # stop_all / operator: still run finish (model unloaded, claim released)
@@ -96,7 +105,9 @@ case "${LANE_EXPERIMENT:-chat}" in
   chat|structured) ;;
   *) say "Choose LANE_EXPERIMENT=chat or structured"; exit 2 ;;
 esac
-while MODEL=$(next_model) && [ -n "$MODEL" ]; do
+while true; do
+  MODEL=$(next_model) || exit 1
+  [ -n "$MODEL" ] || break
   slug=$(echo "$MODEL" | tr ':.' '__' | tr -cd 'A-Za-z0-9_-')
   resolved=$(python3 "$HERE/resolve_model.py" "$MODEL") || { lane_status=1; continue; }
   eval "$resolved"
@@ -109,7 +120,7 @@ while MODEL=$(next_model) && [ -n "$MODEL" ]; do
     say "Phase 7 $experiment settings report: $report"
     python3 "${probe[@]}" --port "$PORT" --model "$MODEL" --profile "$PROFILE" \
       --out "$report" --repeats "${LANE_REPEATS:-1}" || lane_status=1
-    unload
+    unload || exit 1
     continue
   fi
   say "== $MODEL: Phase 3 (registry args: ${EXTRA:-none})"
@@ -128,7 +139,7 @@ while MODEL=$(next_model) && [ -n "$MODEL" ]; do
     lane_status=1
   fi
   if [ "${LANE_STOP_AFTER:-}" = "5" ] || [ "${LANE_STOP_AFTER:-}" = "3" ]; then
-    unload
+    unload || exit 1
     say "== $MODEL done (LANE_STOP_AFTER=${LANE_STOP_AFTER})"
     continue
   fi

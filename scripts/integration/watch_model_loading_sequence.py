@@ -1,84 +1,57 @@
 #!/usr/bin/env python3
-"""Emit one alert per completed model-loading stage, then the terminal result."""
+"""Wait for one verified sequence result. Stage updates are opt-in."""
 from __future__ import annotations
 
 import argparse
-import ctypes
-import json
-import os
-import select
-import struct
-from datetime import datetime, timezone
 from pathlib import Path
+import json
+import re
+
+if __package__:
+    from . import wait_for_campaign_completion as waiter
+else:
+    import wait_for_campaign_completion as waiter
 
 ROOT = Path('/mnt/shared/plans/shoulders/benchmarking/results/runtime_experiments/model_loading_sequences')
-IN_CLOSE_WRITE = 0x00000008
-IN_MOVED_TO = 0x00000080
-IN_CREATE = 0x00000100
-EVENT = struct.Struct('iIII')
-
-
-def load(path):
-    try:
-        return json.loads(path.read_text())
-    except (FileNotFoundError, json.JSONDecodeError):
-        return None
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('run_id')
+    ap.add_argument("run_id")
+    ap.add_argument("--stages", action="store_true", help="also print local per-stage progress")
+    ap.add_argument("--timeout", type=int, default=86400)
+    ap.add_argument("--after", type=float, help="resume launch time in Unix seconds")
+    ap.add_argument("--root", type=Path, default=ROOT)
     args = ap.parse_args()
-    folder = ROOT / args.run_id
-    if not folder.is_dir():
-        ap.error(f'run folder missing: {folder}')
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", args.run_id):
+        ap.error("invalid run ID")
+    folder = args.root / args.run_id
     seen = set()
 
-    def emit():
-        for path in sorted(folder.glob('*.json')):
-            if path.name in ('manifest.json', 'terminal.json'):
+    def progress():
+        for path in sorted(folder.glob("*.json")):
+            if path.name in {"manifest.json", "terminal.json", "comparison.json", "session_hardware.json"}:
                 continue
-            row = load(path)
-            if not row or row.get('status') not in ('passed', 'failed'):
+            try:
+                if args.after is not None and path.stat().st_mtime < args.after:
+                    continue
+            except FileNotFoundError:
                 continue
-            key = (path.name, row.get('finished_at'))
-            if key in seen:
+            row = waiter.read_status(path)
+            if not isinstance(row, dict) or row.get("status") not in ("passed", "failed"):
                 continue
-            seen.add(key)
-            print(json.dumps({'event': 'STAGE_FINISHED', 'run_id': args.run_id,
-                              'stage': row.get('id'), 'status': row['status'],
-                              'error': row.get('error'), 'receipt': str(path),
-                              'observed_at': datetime.now(timezone.utc).isoformat()}), flush=True)
-        terminal = load(folder / 'terminal.json')
-        if terminal:
-            print(json.dumps({'event': 'SEQUENCE_FINISHED', 'run_id': args.run_id,
-                              'status': terminal.get('status'), 'reason': terminal.get('reason'),
-                              'stages': terminal.get('stages'),
-                              'receipt': str(folder / 'terminal.json'),
-                              'observed_at': datetime.now(timezone.utc).isoformat()}), flush=True)
-            return True
-        return False
+            key = (path.name, row.get("finished_at"))
+            if key not in seen:
+                seen.add(key)
+                print(json.dumps(dict(event="STAGE_FINISHED", run_id=args.run_id,
+                                      stage=row.get("id"), status=row["status"])), flush=True)
 
-    libc = ctypes.CDLL(None, use_errno=True)
-    fd = libc.inotify_init1(os.O_CLOEXEC | os.O_NONBLOCK)
-    if fd < 0:
-        raise OSError(ctypes.get_errno(), 'inotify_init1')
-    try:
-        wd = libc.inotify_add_watch(fd, os.fsencode(folder), IN_CLOSE_WRITE | IN_MOVED_TO | IN_CREATE)
-        if wd < 0:
-            raise OSError(ctypes.get_errno(), f'inotify_add_watch {folder}')
-        while True:
-            if emit():
-                return 0
-            ready, _, _ = select.select([fd], [], [], 1800)
-            if ready:
-                try:
-                    os.read(fd, 65536)
-                except BlockingIOError:
-                    pass
-    finally:
-        os.close(fd)
+    command = [str(folder / "terminal.json"), "--kind", "sequence", "--run-id", args.run_id,
+               "--timeout", str(args.timeout)]
+    if args.after is not None:
+        command.extend(["--after", str(args.after)])
+    return waiter.main(command, observe=progress if args.stages else None)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

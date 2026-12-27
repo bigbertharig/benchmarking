@@ -601,8 +601,8 @@ records `blocked` at the 8K smoke gate. The Manager marked the job failed
 because the sequence deliberately exits nonzero at a blocked stage; the three
 preparation stages themselves passed. Use
 [`watch_model_loading_sequence.py`](scripts/integration/watch_model_loading_sequence.py)
-to receive one event for each completed stage and a terminal event from
-filesystem notifications:
+for a single terminal event. Add `--stages` for per-stage progress. For a
+resumed run, pass `--after` with the Unix timestamp from just before launch.
 
 ```bash
 python3 scripts/integration/watch_model_loading_sequence.py model-loading-q4-prep-20261108

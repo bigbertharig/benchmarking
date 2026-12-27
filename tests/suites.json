@@ -29,6 +29,9 @@
     "purpose": "Campaign compilation and execution, runtime matrices, lane suggestions, suite contracts, and lm-eval targets",
     "tests": [
       "tests/test_campaign_runner.py",
+      "tests/test_completion_waiter.py",
+      "tests/test_pipeline_controls.py",
+      "tests/test_task_status.py",
       "tests/test_compile_experiment.py",
       "tests/test_runtime_matrix.py",
       "tests/test_suggest_p45.py",

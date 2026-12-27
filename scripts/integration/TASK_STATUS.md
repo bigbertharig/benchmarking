@@ -41,6 +41,21 @@ qualification and the existing task-status wire contract. Campaign waiters
 also accept `--run-id` and `--timeout` (default 86400 seconds). Use a fresh
 ID to avoid a previous attempt's terminal file.
 
+## Other pipeline receipts
+
+Use `wait_for_campaign_completion.py PATH --kind KIND` for one local terminal
+decision. Use `bounds` for Phase 2 terminal files, `lanes` for the shared
+onboarding queue, `capacity` for Gate 8 and `runtime` for profile/power
+campaign receipts. A review exits 2. Expiry exits 124 and says nothing about
+whether the worker is alive. For a resumed path include `--after` with the
+Unix timestamp captured immediately before launch. A new path per attempt
+is preferable. Never watch a progress snapshot as a final receipt.
+
+For custom loading sequences, use `watch_model_loading_sequence.py RUN_ID`.
+It delegates to the same waiter, checks identity and returns a nonzero exit
+on failure, interruption or a blocked stage. `--stages` adds local progress.
+A successful `--through` is evidence only for the requested prefix.
+
 ## Campaign export
 
 Benchmarking runs independently. Install this adapter only when a client needs

@@ -12,6 +12,22 @@ This research decision screens candidates; it does not register, load, or promot
 models already in the registry keep their existing evidence and can receive retrospective research
 notes without repeating integration.
 
+## Shared execution and handoffs
+
+| Phase | Ownership and stop condition |
+| --- | --- |
+| 0?1 | Keep source checks, registry review and export verification with the model library. |
+| 2 | `run_model_context_bounds.py` locks its output directory and pins ordered GPU groups, physical UUIDs, default profile, GGUF reference and runtime image. Use a new directory and ID after changes or for an unsigned legacy checkpoint. |
+| 3?7 | `run_worker_lanes.sh` supervises one thermal monitor and disjoint lanes using Bash 5.1+. Review the remaining queue and Phase 6 answers before continuing. The intentional pause can leave a model loaded. Failed cleanup requires investigation. |
+| 8 | `capacity_run.py --gate8` records the depth and cleanup diagnosis. A blocked diagnosis fails the completion check even after successful load. |
+| 9 | Use the [workload audit](MODEL_QUALIFICATION.md) for evidence gaps and [runtime experiment guide](TEST_RUNNER_GUIDE.md#runtime-experiments-and-custom-builds) for custom engines and builds. |
+
+The lane supervisor writes `terminal.json` beside the queue. Exit 2 is a
+review pause. Dequeued models may still need review. A failed or interrupted
+run requires checking lane logs, live leases and the remaining queue before
+resubmitting. Setup failures can occur before a terminal file exists.
+See [shared completion behavior](scripts/integration/TASK_STATUS.md).
+
 ## Default path: onboarding, then suites
 
 For new workload measurements after the loading gate, choose [standard workload cases](REPEATABLE_RIG_EXPERIMENTS.md#standard-workload-cases) by

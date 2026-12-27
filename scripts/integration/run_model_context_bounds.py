@@ -9,6 +9,8 @@ or depth probe runs here; those are separate gates after the smoke tests.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import sys
 import json
 from pathlib import Path
 
@@ -82,11 +84,26 @@ def main() -> int:
     else:
         groups[0] = ("compact_and_ceiling", args.compact_gpus)
     args.output.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(ROOT / "scripts/active"))
+    from benchmark_file_lock import BenchmarkFileLock
+    with BenchmarkFileLock(args.output / "bounds.lock", timeout=0):
+        return run_groups(args, groups, registry, inventory, trained)
+
+
+def run_groups(args, groups, registry, inventory, trained):
     checkpoint = args.output / "checkpoint.json"
+    model = registry["models"][args.model]
+    plan = {"groups": groups, "hardware": {g: inventory[g]["uuid"] for g in args.ceiling_gpus},
+            "profile": model["profiles"]["default"], "gguf": model.get("gguf"),
+            "image": registry.get("runtime_image")}
+    pin = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
     state = json.loads(checkpoint.read_text(encoding="utf-8")) if checkpoint.exists() else {
-        "run": args.run_id, "model": args.model, "started_at": maximum.stamp(), "groups": {}}
+        "run": args.run_id, "model": args.model, "started_at": maximum.stamp(), "groups": {}, "plan_sha256": pin}
     if state["run"] != args.run_id or state["model"] != args.model:
         raise RuntimeError("checkpoint belongs to a different run or model")
+    if state.get("plan_sha256") != pin:
+        raise RuntimeError("unverified or changed bounds plan, use a new output directory and run ID")
+    maximum.write_json(checkpoint, state)
 
     for label, cards in groups:
         row = state["groups"].get(label, {})
@@ -95,12 +112,12 @@ def main() -> int:
             maximum.write_json(args.output / "receipts" / f"{label}.json", row)
             maximum.write_json(checkpoint, state)
             continue
-        check_planned_power(args.ceiling_gpus)
         row = {"status": "running", "gpus": cards, "started_at": maximum.stamp()}
         state["groups"][label] = row
         maximum.write_json(checkpoint, state)
         print(f"{label}: manager min/max fit on GPUs {cards}", flush=True)
         try:
+            check_planned_power(args.ceiling_gpus)
             min_plan = required_fit(args.model, cards, "min")
             max_plan = required_fit(args.model, cards, "max")
             min_ctx, max_ctx = int(min_plan["ctx"]), int(max_plan["ctx"])
@@ -140,7 +157,7 @@ def main() -> int:
     failed = [label for label, _ in groups if state["groups"].get(label, {}).get("status") != "passed"]
     terminal = {"run": args.run_id, "model": args.model, "finished_at": maximum.stamp(),
                 "groups": len(groups), "passed": len(groups) - len(failed), "failed": failed}
-    maximum.write_json(args.output / "terminal.json", terminal)
+    terminal.update(status="failed" if failed else "passed", plan_sha256=pin)
     lines = ["# New model context bounds", "", f"Model: `{args.model}`. Run: `{args.run_id}`.",
              "Manager min/max fits and real load/unload checks; no depth or quality probes.", "",
              "| Group | GPUs | Min ctx/load s | Max ctx/load s | Status |",
@@ -157,6 +174,7 @@ def main() -> int:
                      f"{row.get('max_ctx', '—')} / {(max_load.get('load') or {}).get('seconds', '—')} | "
                      f"{row.get('status', 'pending')} |")
     (args.output / "SUMMARY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    maximum.write_json(args.output / "terminal.json", terminal)
     print(json.dumps(terminal), flush=True)
     return 0 if not failed else 1
 
