@@ -1,5 +1,40 @@
 # Test runner guide for rig experiments
 
+## Send a successful runtime trial for review
+
+Keep raw data here. From the Benchmarking root run
+
+```sh
+python3 scripts/integration/runtime_evidence.py receipt.json manifest.json candidate.json
+```
+
+Send only the new candidate file to the reviewer. The command refuses to overwrite an
+existing file. Verify exit zero before copying it. Use one run per file.
+
+The manifest needs `run_id`, canonical `model`, `engine` (strata, magnitude or custom),
+and five lowercase SHA-256 hex strings. Use `receipt_sha256` for the exact receipt bytes,
+`model_sha256` for the weights or fixed shard manifest, `build_sha256` for the binary or
+pinned component manifest, `hardware_sha256` for the measured hardware inventory and
+`settings_sha256` for the resolved launch and test settings. Hash the exact saved bytes.
+Capture identities at run time and verify before export. Never reconstruct missing pins
+from a later install. Only the receipt digest is recomputed here. Keep the other files
+locally for independent review.
+
+Strata uses the single-engine Flash 9B or 9C receipt with the strict 16-token check.
+A legacy receipt without embedded identity depends on the operator's manifest.
+For Magnitude or custom builds, adapt the runner locally to emit `runtime-trial/1`.
+Include all manifest fields except receipt_sha256, plus schema, state (completed) and
+a nonempty cases list. Each case declares prompt_tokens, slots, expected, oom (false)
+and samples. Each sample needs measured prompt_tokens and passed (true only after
+the runner checks correctness and contamination). Check complete coverage and
+unique samples against the planned workload in the adapter. A process exit alone
+cannot establish success. Never substitute the Strata parser for another engine.
+
+The portable `runtime-evidence/1` file contains identity, phase and measured points
+in [target prompt tokens, concurrent slots, passing samples] order. A point supports
+only that combination. Orchestration reviews it with `tools/review_runtime.py`.
+No automatic promotion or running service changes occur.
+
 Use the [campaign scheduler](docker/CAMPAIGN_RUNNER.md#ownership-and-recovery)
 for deterministic blocks and the [shared completion helpers](scripts/integration/TASK_STATUS.md#where-to-change-behavior)
 for final counts. Keep one watch per run, including when moving between chats.

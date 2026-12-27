@@ -23,6 +23,34 @@ def curve():
                 strata=[dict(state="completed", valid_depth_samples=2, depth_curve=rows)])
 
 
+def test_review_export_binds_receipt_and_excludes_private_fields():
+    import hashlib
+    from scripts.integration.runtime_evidence import export
+    record = dict(curve(), private="sensitive")
+    raw = json.dumps(record).encode()
+    manifest = dict(run_id="r1", model="flash", engine="strata", build_sha256="a"*64,
+                    settings_sha256="b"*64, model_sha256="c"*64, hardware_sha256="d"*64,
+                    receipt_sha256=hashlib.sha256(raw).hexdigest())
+    bundle = export(raw, manifest)
+    assert bundle["points"] == [[4000, 1, 2]] and "sensitive" not in json.dumps(bundle)
+    with pytest.raises(ValueError):
+        export(raw + b" ", manifest)
+    manifest["engine"] = "magnitude"
+    manifest.pop("receipt_sha256")
+    case = dict(oom=False, prompt_tokens=4000, slots=1, expected=1,
+                samples=[dict(passed=True, prompt_tokens=4000)])
+    trial = dict(manifest, schema="runtime-trial/1", state="completed", cases=[case])
+    for passed in (True, False):
+        case["samples"][0]["passed"] = passed
+        raw = json.dumps(trial).encode()
+        bound = dict(manifest, receipt_sha256=hashlib.sha256(raw).hexdigest())
+        if passed:
+            assert export(raw, bound)["points"] == [[4000, 1, 1]]
+        else:
+            with pytest.raises(ValueError):
+                export(raw, bound)
+
+
 def test_inconsistent_completed_campaign_is_not_success(tmp_path):
     for blocks in ({}, {"a": {"status": "failed"}}):
         assert run(tmp_path, dict(status="completed", blocks=blocks)) == 1
