@@ -3,7 +3,7 @@ Description=Benchmarking task status interface
 
 [Socket]
 ListenStream=/run/benchmark-task-status.sock
-SocketUser=bryan
+SocketUser=benchmark
 SocketMode=0600
 Accept=yes
 MaxConnections=16

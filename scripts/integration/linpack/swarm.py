@@ -1,5 +1,7 @@
 """Run Netlib HPL 2.3 from the Pi, one guarded CPU rank per Orange Pi."""
 import argparse
+import os
+import ipaddress
 import concurrent.futures
 import datetime
 import fcntl
@@ -21,7 +23,7 @@ SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6',
 def stage(host, folder):
     check = f'cd {folder} && sha256sum --quiet -c SHA256SUMS'
     probe = ('set -e; test "$(uname -m)" = aarch64; command -v python3 >/dev/null; '
-             'ip -4 route get 10.0.0.2 | head -1; '
+             'ip -4 route get "${SSH_CONNECTION%% *}" | head -1; '
              f'if test -d {folder}; then {check}; echo ready; fi')
     info = sp.check_output(SSH + [host, probe], timeout=20, text=True)
     interface = re.search(r' dev ([\w.-]+)', info).group(1)
@@ -116,14 +118,18 @@ def main():
         parser.error('Use N=512..3072 and NB=16..256')
     if args.test != 'hpl' and len(ids) != (2 if args.test in ('latency','bandwidth') else 1):
         parser.error('OSU requires two boards. Other standalone checks use one.')
-    hosts = [f'10.0.0.{i}' for i in ids]
+    prefix = os.environ.get('CPU_WORKER_PREFIX', '10.0.0')
+    hosts = [str(ipaddress.IPv4Address(f'{prefix}.{i}')) for i in ids]
     rows = max(i for i in range(1, math.isqrt(len(ids))+1) if len(ids)%i == 0)
     lock = (ROOT/'run.lock').open('a')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     digest = hashlib.sha256(PACK.read_bytes()).hexdigest()
     if digest != (ROOT/'hpl-arm64.sha256').read_text().split()[0]:
         sys.exit('Bundle checksum mismatch')
-    d = '/home/bryan/.cache/hpl-'+digest[:16]
+    home = os.environ.get('CPU_WORKER_HOME', str(Path.home()))
+    if not re.fullmatch(r'/[a-zA-Z0-9_./-]+', home) or '..' in Path(home).parts:
+        parser.error('Invalid CPU_WORKER_HOME')
+    d = home+'/.cache/hpl-'+digest[:16]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         interfaces = list(pool.map(lambda host: stage(host, d), hosts))
     if args.stage_only:

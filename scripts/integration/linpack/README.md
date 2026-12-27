@@ -1,11 +1,16 @@
-# CPU swarm smoke tests
+# Site-specific CPU swarm smoke tests
 
-The Raspberry Pi controls the run. Orange Pi workers perform the calculations.
-Use the Pi checkout at `/home/bryan/benchmarking`. No GPU lease or system
-package installation is needed. Pick idle workers. This standalone test
-does not reserve Gateway worker slots.
+## Current thermal endurance test
 
-## Run from the Pi
+From the Pi Gateway checkout run `python3 tools/cpu_workers.py bench 10 15 --seconds 60`. See `~/llm-gateway/docs/CPU_WORKER_SETUP.md` for the shared adaptive policy. Both thermal entry points delegate to the installed worker service. The standalone functional checks below retain their short time limits and do not set clocks.
+
+This runner is retained for one measured Raspberry Pi/Orange Pi deployment. It
+contains fixed subnet, SSH-account, architecture, sensor and staging-path
+assumptions in `swarm.py`; it is evidence tooling, not portable worker
+onboarding. No GPU lease or system package installation is needed. Pick idle
+workers. This standalone test does not reserve Gateway worker slots.
+
+## Run from the controller
 
 ```sh
 cd ~/benchmarking/scripts/integration/linpack
@@ -24,13 +29,15 @@ use two. Other checks use one. The default HPL problem is N=1024, NB=64.
 The runner uses the most nearly square process grid with rows <= columns.
 It never drops an unavailable worker to obtain a result.
 
-To add a board, supply its last IP octet in `--workers` on the 10.0.0.0/24
-LAN. Use a compatible ARM64 Cortex-A53 Armbian Trixie worker with the usual
-bryan account, established noninteractive SSH from the Pi, Python 3,
+To add a board to this recorded deployment, supply its last IP octet in
+`--workers`. The runner currently constructs an address on its fixed private
+subnet and uses the configured SSH account. Use a compatible ARM64 Cortex-A53
+Armbian Trixie worker with established noninteractive SSH from the controller,
+Python 3,
 coreutils, tar, a CPU thermal sensor at zone 0 and a matching network
 interface name. Verify with `--stage-only` first. The tarball is cached under
-`/home/bryan/.cache/hpl-<digest>` on each selected board. The first worker
-coordinates MPI. The Pi uses SSH to launch the proxies, so worker-to-worker
+`$CPU_WORKER_HOME/.cache/hpl-<digest>` (defaults to the controller home, set CPU_WORKER_PREFIX for a different IPv4 /24) on each selected board. The first worker
+coordinates MPI. The controller uses SSH to launch the proxies, so worker-to-worker
 SSH and inbound MPI ports on the controller are unnecessary.
 
 ## Cooling and interpretation
@@ -52,7 +59,7 @@ is expected and the run cannot supply a valid score. 7-Zip compresses and
 extracts a 256 KiB fixture and compares the bytes. These checks establish
 functionality only. Keep application throughput and model inference separate.
 
-## Rebuild offline on this Pi
+## Rebuild offline on the controller
 
 The ready ARM64 package and checksum are `~/linpack/hpl-arm64.tgz` and
 `~/linpack/hpl-arm64.sha256`. The original Netlib HPL 2.3 archive, matching

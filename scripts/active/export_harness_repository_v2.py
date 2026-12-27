@@ -15,6 +15,7 @@ from pathlib import Path
 
 import research_review as review
 import score_research_review as score
+from harness_review_timing import timing_details
 
 
 POLICY_V2 = {
@@ -51,7 +52,7 @@ def main() -> int:
     parser.add_argument("model")
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--metrics", type=Path)
+    parser.add_argument("--metrics", type=Path, help="Export sanitized task and per-turn timing details")
     parser.add_argument("--profile", default="default")
     parser.add_argument("--fixture-root", type=Path, default=Path("/data/bench-staging/harness64-1217b"))
     parser.add_argument(
@@ -133,6 +134,8 @@ def main() -> int:
                     for key in "task domain calls searches seconds correct found grounded cutoffs peak_total accepted reason".split()
                 }
             )
+            if args.metrics:
+                details[-1].update(timing_details(record))
     finally:
         index.corpus.close()
     if set(grades) != expected:

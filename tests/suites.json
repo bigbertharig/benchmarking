@@ -62,6 +62,7 @@
     "tests": [
       "tests/test_agent_harness.py",
       "tests/test_harness_session_trial.py",
+      "tests/test_harness_review_timing.py",
       "tests/test_dataimport_suite.py",
       "tests/test_geoimport_suite.py",
       "tests/test_knowledge_suite.py",

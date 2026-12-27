@@ -2,47 +2,22 @@
 
 Start in this checkout. Benchmarking owns the recipes, reusable measurements, comparisons and reviewed results. Use the [runner guide](../TEST_RUNNER_GUIDE.md), [inference research brief](INFERENCE_RESEARCH.md) and [chat-pool measurements](../results/runtime_experiments/chat_pool_20261213/README.md).
 
-On the Pi, results/local is a local link to /mnt/shared/experiments/benchmarking on the external drive. Check the mount before writing. Store raw logs, models, host snapshots, private operator files and large receipts outside Git. For a new experiment, use a fresh dated run ID. Promote reproducible definitions and reviewed evidence to this repository. Never commit a live controller claim or copy an old machine's device ordinals into a new deployment.
-
-    cd ~/benchmarking
-    mountpoint -q /mnt/shared && readlink -e results/local
-    git status -sb
-    python3 -B results/runtime_experiments/chat_pool_20261213/verify.py
-
-## Hardware planning
-
-Use the [home infrastructure plan](hardware_upgrades.md) for the measured
-storage baseline, modular drive bank, network options and future EPYC server.
-The [implementation order](hardware_upgrades.md#implementation-order) puts
-storage and recovery first. The older GPU and Threadripper proposals are
-linked under the combined server design. Keep historical USD prices separate
-from the current CAD planning estimates.
-
-## Pi and desktop workflow
-
-Work in the four Pi checkouts. Run experiments and tests there, commit in
-the owning checkout, review the outgoing history and push to its GitHub
-origin. The desktop GPU Rig folder is a connection point and optional local
-mirror. Pull from GitHub only when a desktop copy is needed. Never publish
-a stale desktop worktree over current Pi history.
-
-From the desktop GPU Rig folder, use `git -C llm-harness status -sb` before
-`git -C llm-harness pull --ff-only`. Substitute the desired checkout.
-If local work is present or histories diverge, preserve it and compare
-first. Keep private profiles, keys, local results and archives out of Git.
-The archived Windows brief paths are historical. Use this map from the Pi.
+Keep hardware purchases, topology, rack designs and site procedures in a
+private operations repository. Confirm the destination is mounted before
+writing raw data. Keep operator files and receipts outside Git. Publish
+reproducible recipes and reviewed comparisons with anonymous node labels.
+Use a fresh run ID and verify that the target hardware matches the recipe.
 
 ## Five active projects
 
-Use this map for new sessions. The December 12 briefs in the archive preserve
-the original questions. Update the linked owner documents as evidence changes.
+Update the linked owner documents as evidence changes.
 
 | Project | Latest result | Next useful work |
 |---|---|---|
 | 1 ? [Chat memory](https://github.com/bigbertharig/llm_orchestration/blob/main/docs/CHAT_MEMORY.md) | Two warm models served eight workers. CUDA order is pinned and mixed CUDA/Vulkan placements check actual buffers with and without host layers. Both workers recovered after cancellation. | Repeat under memory pressure on another rig. Parking remains paused. |
 | 2 ? [Routing](https://github.com/bigbertharig/llm-gateway/blob/main/docs/NODE_ROUTING.md) | Live cloud-parent delegation reached a local child. Harness now supports structured results. | Exercise two nodes with the same model, expiry, retry and stable ownership. |
 | 3 ? [Desktop access](https://github.com/bigbertharig/llm-gateway/blob/main/docs/DESKTOP_ACCESS.md) | Per-user profiles and opt-in mobile routing are implemented. | Verify isolated desktop startup and recovery before enabling a second dashboard. |
-| 4 ? [CPU fleet](https://github.com/bigbertharig/llm-gateway/blob/main/docs/CPU_FLEET.md) | [CPU and GPU rankings](../results/runtime_experiments/cpu_decode_20261213/README.md) include sequential, paired and four-way inference. Six boards ran 14B at 0.206 tok/s and passed follow-up chat. Exclude 15 and 16. | Repeat under sustained cooling and compare a single host on identical histories. |
+| 4 ? [CPU fleet](https://github.com/bigbertharig/llm-gateway/blob/main/docs/CPU_FLEET.md) | [CPU and GPU rankings](../results/runtime_experiments/cpu_decode_20261213/README.md) include sequential, paired and four-way inference. Six boards ran 14B at 0.206 tok/s and passed follow-up chat. | Repeat under sustained cooling and compare a single host on identical histories. |
 | 5 ? [Inference research](INFERENCE_RESEARCH.md) | [Two model pairs compared](../results/runtime_experiments/dual_workers_20261213/README.md). Equal slot occupancy slowed both pairs at width eight. | [Selective dispatch](../results/runtime_experiments/mixed_workers_20261213/README.md) helped two of three matched mixes. [Source reviews](../results/runtime_experiments/worker_reviews_20261214/README.md) found a shared error. Measure retry cost and evidence quality on unseen claims. |
 
 For a new GPU host, start with [Orchestration alone](https://github.com/bigbertharig/llm_orchestration/blob/main/docs/NEW_GPU_RIG.md).

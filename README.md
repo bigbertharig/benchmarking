@@ -28,14 +28,6 @@ comparisons, 9B for concurrent chats, 9C for runtime tuning and placement,
 or 9D for application trials. List campaign choices with
 `python3 scripts/active/build_campaign_request.py --list-groups`.
 
-## Big Bertha hardware plans
-
-The [December 15 hardware upgrade plan](docs/hardware_upgrades.md) starts with
-a modular drive shelf on the Pi 5. Upgrade networking independently, then
-move storage to a combined EPYC storage and inference server. The Pi remains
-the gateway. The plan records measured transfer speeds, prototype dimensions
-and budget estimates. These are optional home-lab plans.
-
 ## Product boundary
 
 Benchmarking owns evaluation tasks, experiment definitions, comparative measurements and
@@ -105,11 +97,9 @@ The [model-library contract](MODEL_LIBRARY_CONTRACT.md) defines the optional exp
 | [results/RUNTIME_REFERENCE.md](results/RUNTIME_REFERENCE.md) | every speed, capacity and power measurement (generated from `results/runtime_experiments/`) |
 | [BENCHMARK_LESSONS_LEARNED.md](BENCHMARK_LESSONS_LEARNED.md) | lessons from prior runs |
 
-In the active Big Bertha deployment, ordinary model loads are requested through Gateway. Its current Manager still
-handles some admission and placement; the orchestration-owned rig layer enforces
-hardware rules and reports readiness. Complete-capacity reservations and placement
-are moving to that layer. Benchmarking never infers current availability from its
-static recipes.
+In a managed deployment, ordinary model loads are requested through Gateway.
+Orchestration enforces hardware rules, admission and readiness on the runtime
+host. Benchmarking never infers current availability from its static recipes.
 Experimental Strata and tensor probes may launch an unsupported engine directly
 under a Manager run and card claim; see [TEST_RUNNER_GUIDE.md](TEST_RUNNER_GUIDE.md).
 The suites run on the rig against a mounted copy of this repo; the mount path is deployment-specific.
@@ -191,8 +181,8 @@ For code changes, use the repository environment and the smallest relevant named
 .venv/bin/python -m pytest -q
 ```
 
-`rigctl` is llm-gateway's `tools/rigctl.py` and runs on the Pi; the commands it starts run on the rig,
-so their paths are the rig's (`/mnt/shared/...`).
+`rigctl` is llm-gateway's `tools/rigctl.py` and runs on the configured
+controller host; commands it starts use paths visible on the runtime host.
 
 ```bash
 # Phases 2-4 for one or more models on one card group, as a run in the rig's report

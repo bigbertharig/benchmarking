@@ -17,6 +17,7 @@ import uuid
 
 import research_review as review
 import score_research_review as score
+from harness_review_timing import timed_review
 
 
 CORPUS_SHA256 = "6acb597bd74fe2e61282ac12928e0884e4d4da430cf54ebe392ef88ba3ab4adb"
@@ -28,6 +29,7 @@ def main() -> int:
     parser.add_argument("gpu")
     parser.add_argument("output", type=Path)
     parser.add_argument("--profile", default="default")
+    parser.add_argument("--stream-timing", action="store_true", help="Use structured streaming and record turn timings")
     parser.add_argument("--fixture-root", type=Path, default=Path("/data/bench-staging/harness64-1217b"))
     args = parser.parse_args()
 
@@ -66,6 +68,13 @@ def main() -> int:
         port = int(load["port"])
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=15) as response:
             runtime_model = json.load(response)["data"][0]["id"]
+        def open_stream(body):
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{port}/v1/chat/completions",
+                data=json.dumps(body).encode(), headers={"Content-Type": "application/json"},
+            )
+            return urllib.request.urlopen(request, timeout=600)
+
         print(args.model, runtime_model, flush=True)
         for task in tasks:
             destination = args.output / f"{task['id']}.json"
@@ -73,8 +82,15 @@ def main() -> int:
                 record = json.loads(destination.read_text(encoding="utf-8"))
                 if record["model"] != args.model or record["task"] != task:
                     raise RuntimeError(f"stale receipt identity: {destination}")
+                if any(("benchmark_timing" in event["usage"]) != args.stream_timing
+                       for event in record["events"]):
+                    raise RuntimeError(f"timing mode mismatch: {destination}")
             else:
-                record = dict(model=args.model, **review.worker(index, task, port, runtime_model, args.model))
+                if args.stream_timing:
+                    result = timed_review(review, index, task, args.model, runtime_model, open_stream)
+                else:
+                    result = review.worker(index, task, port, runtime_model, args.model)
+                record = dict(model=args.model, **result)
                 review.base.save(destination, record)
             score.replay(index, task, args.model, record)
             print(args.model, task["id"], len(record["events"]), bool(record["final"]), flush=True)

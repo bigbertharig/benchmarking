@@ -10,25 +10,10 @@ clock=time.monotonic
 # Monitor both thermal zones independently of graph execution.
 worker=guard+"""
 import signal,subprocess,tempfile,hashlib
-# Keep the limit scoped to the lifetime of the parent pipe, including SSH loss.
-limit_script = """ + repr("""set -eu
-f=/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-old=$(cat "$f")
-if [ "$old" -le "$1" ]; then echo ready; cat >/dev/null; exit 0; fi
-restore() { if [ "$(cat "$f")" = "$1" ]; then echo "$old" > "$f"; fi; }
-trap 'restore "$1"' EXIT
-trap 'exit 1' HUP INT TERM
-echo "$1" > "$f"
-echo ready
-cat >/dev/null
-""") + """
-limiter=subprocess.Popen(['sudo','-n','sh','-c',limit_script,'chat14',str(cfg['mhz']*1000)],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
-if limiter.stdout.readline()!=b'ready\\n':raise RuntimeError('clock limit failed')
 import atexit
-def restore():
-    limiter.stdin.close()
-    limiter.wait(timeout=6)
-atexit.register(restore)
+limiter=thermal['lease'](cfg.get('mhz'))
+limiter.__enter__()
+atexit.register(limiter.__exit__,None,None,None)
 def health():
     mem={s.split(':')[0]:int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines()}
     if mem['MemAvailable']<192*1024: raise RuntimeError('low memory')
@@ -177,8 +162,8 @@ def geometry(info, specs, widths=(1,1)):
 
 
 class Session:
-    def __init__(self,folder,cap=4096,threads=2,mhz=816,decode_threads=None):
-        if mhz not in (648,816,960,1008):raise ValueError("invalid clock")
+    def __init__(self,folder,cap=4096,threads=2,mhz=0,decode_threads=None):
+        if mhz not in (0,648,816,960,1008,1104,1200,1296,1368):raise ValueError("invalid clock")
         self.wire=os.environ.get("TP_WIRE","fp32")
         if self.wire not in WIRE_MODES:raise ValueError("unknown wire mode")
         self.shared,self.ram=storage_modes(os.environ)
@@ -312,7 +297,7 @@ class Session:
                   elapsed=end-start,context=self.pos)
         return result
 
-def run(name,func,cap=4096,threads=2,mhz=816,decode_threads=None):
+def run(name,func,cap=4096,threads=2,mhz=0,decode_threads=None):
     folder=results/name
     folder.mkdir()
     sess=Session(folder,cap,threads,mhz,decode_threads)

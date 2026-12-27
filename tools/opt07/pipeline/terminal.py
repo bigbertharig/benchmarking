@@ -44,7 +44,7 @@ if __name__=='__main__':
     parser.add_argument('--context',type=int,default=4096)
     parser.add_argument('--threads',type=int,choices=[1,2,3,4],default=2)
     parser.add_argument('--decode-threads',type=int,choices=[1,2,3,4],default=4)
-    parser.add_argument('--mhz',type=int,choices=[648,816,960,1008],default=816)
+    parser.add_argument('--mhz',type=int,choices=(0,648,816,960,1008,1104,1200,1296,1368),default=0,help="0 uses adaptive control, otherwise set an upper bound")
     parser.add_argument('--batch',type=int,choices=range(1,33),default=2)
     args=parser.parse_args()
     if not 1<=args.tokens<=args.context<=8192:parser.error('invalid context or reply length')

@@ -27,14 +27,16 @@ if os.uname().nodename!=cfg['host']: raise RuntimeError('wrong worker')
 cache=Path.home()/'.cache'/'bertha-chat14'
 cache.mkdir(mode=0o700,parents=True,exist_ok=True)
 weights=cache/('%08x.bin'%cfg['crc'])
-zones={(p/'type').read_text().strip():p/'temp' for p in Path('/sys/class/thermal').glob('thermal_zone*')}
+import runpy
+thermal=runpy.run_path('/usr/local/sbin/bertha-thermal')
+thermal_read=thermal['monitor']()
 peak=0
 def sample():
     global peak
-    t=[int(zones[x].read_text())/1000 for x in ('cpu-thermal','gpu-thermal')]
-    peak=max(*t,peak)
-    if min(t)<10 or max(t)>=75 or abs(t[0]-t[1])>20: raise RuntimeError(t)
-    return max(t)
+    state=thermal_read()
+    hottest=max(state["cpu"],state["gpu"])
+    peak=max(hottest,peak)
+    return hottest
 def cool(limit):
     deadline=time.monotonic()+100
     while sample()>limit:

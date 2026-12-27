@@ -101,4 +101,4 @@ The four-board Carillon ring at 1,368 MHz on 10, 12, 14, 16 achieved 3.450 and 1
 
 For the ring, estimated speed relative to default is `1 / (1 + a × (1368 / MHz − 1))`. Use a = 0.427 for 0.6B and a provisional 0.510 for 1.7B. At 1,008 MHz they retained 87.5% and 84.8%, both peaking at 58 °C. At 1,104 MHz 0.6B retained 91.1% at 61.3 °C. These fits do not account for cooling pauses in the native tensor runner.
 
-The Pi archive under `~/benchmarking/results/local/20261213/Big-Bertha-20261212/results/fleet/` holds the raw runs. See `20261213-wide-ratio`, `20261213-gpu-ratio`, `20261213-clock-curve`, `20261213-chat14` and `20261213-tensor`. Keep model shards, IP addresses and raw traces out of Git.
+Raw runs are site-local. See `20261213-wide-ratio`, `20261213-gpu-ratio`, `20261213-clock-curve`, `20261213-chat14` and `20261213-tensor`. Keep model shards, IP addresses and raw traces out of Git.

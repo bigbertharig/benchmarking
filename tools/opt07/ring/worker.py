@@ -4,14 +4,15 @@ import hashlib, json, os, resource, shutil, subprocess, sys, tempfile, time
 
 cfg=json.loads(sys.argv[1])
 rank=cfg["rank"]
-zones={(z/"type").read_text().strip():z/"temp" for z in Path("/sys/class/thermal").glob("thermal_zone*")}
+import runpy
+thermal=runpy.run_path('/usr/local/sbin/bertha-thermal')
+thermal_read=thermal['monitor']()
 start=time.monotonic()
 trace=[]
 def sample():
-    cpu,gpu=[int(zones[t].read_text())/1000 for t in ("cpu-thermal","gpu-thermal")]
+    state=thermal_read()
+    cpu,gpu=state['cpu'],state['gpu']
     trace.append([round(time.monotonic()-start,3),cpu,gpu])
-    if min(cpu,gpu)<10 or max(cpu,gpu)>=75 or abs(cpu-gpu)>20:
-        raise RuntimeError(f"thermal stop {cpu} {gpu}")
     return max(cpu,gpu)
 
 def guarded(cmd,seconds):
@@ -35,38 +36,7 @@ from contextlib import contextmanager
 import select
 policy=Path('/sys/devices/system/cpu/cpufreq/policy0')
 
-@contextmanager
-def ceiling(mhz):
-    if not mhz:
-        yield
-        return
-    old=int((policy/'scaling_max_freq').read_text())
-    avail=list(map(int,(policy/'scaling_available_frequencies').read_text().split()))
-    if mhz*1000 not in avail or old!=1368000 or mhz*1000>old:
-        raise ValueError('unexpected frequency policy')
-    if (policy/'scaling_governor').read_text().strip()!='ondemand':
-        raise ValueError('unexpected governor')
-    helper="""set -eu
-f=/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-old=$(cat "$f")
-test "$old" = 1368000
-restore() { if [ "$(cat "$f")" = "$1" ]; then echo "$old" > "$f"; fi; }
-trap 'restore "$1"' EXIT
-trap 'exit 1' HUP INT TERM
-echo "$1" > "$f"
-echo ready
-cat >/dev/null
-"""
-    with subprocess.Popen(['sudo','-n','sh','-c',helper,'clock',str(mhz*1000)],
-                          stdin=subprocess.PIPE,stdout=subprocess.PIPE) as limit:
-        try:
-            if limit.stdout.readline().strip()!=b'ready' or int((policy/'scaling_max_freq').read_text())!=mhz*1000:
-                raise RuntimeError('clock setup failed')
-            yield
-        finally:
-            limit.stdin.close()
-            if limit.wait(timeout=6) or int((policy/'scaling_max_freq').read_text())!=old:
-                raise RuntimeError('clock restore failed')
+ceiling=thermal['lease']
 
 def residency():
     return dict(tuple(map(int,line.split())) for line in (policy/'stats/time_in_state').read_text().splitlines())

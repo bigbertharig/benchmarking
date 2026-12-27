@@ -59,3 +59,5 @@ Thumbs.db
 
 *.log.gz
 /archive/experiments/20261213/
+
+/docs/hardware_upgrades.md

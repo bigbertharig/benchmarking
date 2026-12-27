@@ -1,5 +1,7 @@
 # Carillon ARM dense Qwen3 experiments
 
+The worker uses the local thermal service for health checks and temporary frequency ceilings. Clock requests can only lower the allowed maximum. See `~/llm-gateway/docs/CPU_WORKER_SETUP.md` on the controller.
+
 Run one complete causal language model across 1, 2, 4 or 8 CPU ranks. The Rust binary uses the pinned Carillon mesh-engine butterfly reduction. A separate ARM implementation supplies the dense Qwen3 model path. It reads geometry, grouped attention, epsilon, vocabulary and RoPE settings from a validated bundle. The native upstream Qwen3.6 MoE application and large-model bundles are separate.
 
 The converter accepts dense Qwen3 GGUFs with tied output embeddings, Q/K normalization, standard RoPE, compatible GQA heads and 64-value block alignment. It rejects other architectures and extra tensors. Shard files contain little-endian FP32 norms and symmetric 8-bit weights with a float scale per 64 values. Requantization from GGUF can change logits. Each rank owns vocabulary rows, attention and KV heads, and intermediate SwiGLU neurons. Each attention and FFN projection reduces across ranks. Only the winning logit and token per rank are exchanged for greedy selection. No shared KV or full-vocabulary transfer. The runner uses one compute thread per rank and processes prefill one token at a time.

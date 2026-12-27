@@ -39,7 +39,7 @@ The first stage.py run writes just the assigned bytes under ~/.cache/bertha-chat
 
 ## Measured operating point
 
-Use two prompt threads with two-token microbatches, four threads for predicted single-token steps and 816 MHz. The launcher uses these defaults. The controller sets a transient maximum via the existing worker sudo permission. A helper holds the limit until the worker pipe closes and restores the old setting if it still owns that value. No voltage or boot changes. Confirm scaling_max_freq after interruptions. On this hardware the original is 1368000 kHz. The 4,096-token default is an allocation policy, not an experimentally established useful context. The 30-minute worker lifetime can expire before a very long prompt finishes.
+Use two prompt threads with two-token microbatches and four decode threads. The interactive and comparison commands use the installed Orange Pi thermal service by default. Use --mhz 0 for adaptive control or --mhz 816 to reproduce the earlier ceiling. A nonzero limit lasts until the worker closes the helper pipe. A lower thermal limit always wins. See `~/llm-gateway/docs/CPU_WORKER_SETUP.md` on the controller. The 4,096-token allocation policy is unchanged.
 
 To repeat the matched test, use a fresh folder name and the environment above.
 

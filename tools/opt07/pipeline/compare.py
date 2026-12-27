@@ -27,7 +27,7 @@ if __name__=='__main__':
     parser.add_argument('--threads',type=int,choices=[1,2,3,4],default=2)
     parser.add_argument('--decode-threads',type=int,choices=[1,2,3,4])
     parser.add_argument('--batch',type=int,choices=range(1,33),default=2)
-    parser.add_argument('--mhz',type=int,choices=(648,816,960,1008),default=816)
+    parser.add_argument('--mhz',type=int,choices=(0,648,816,960,1008,1104,1200,1296,1368),default=0,help="0 uses adaptive control, otherwise set an upper bound")
     parser.add_argument('--recall',type=int,default=0)
     args=parser.parse_args()
     run(args.name,compare,threads=args.threads,mhz=args.mhz,decode_threads=args.decode_threads)
