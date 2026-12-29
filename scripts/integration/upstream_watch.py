@@ -1,6 +1,6 @@
 """Check public GitHub source credits without changing any reference checkout.
 
-Reads the four sibling projects by default. Use explicit paths for a subset.
+Checks this repository by default. Explicit paths allow read-only comparisons.
 --offline checks coverage, default queries GitHub, --refresh updates only the
 observed head columns on successful lookups. A review pin never moves here.
 """
@@ -11,7 +11,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPOS = ('benchmarking', 'llm_orchestration', 'llm-harness', 'llm-gateway')
+ROOT = Path(__file__).resolve().parents[2]
 SLUG = r'[\w.-]+/[\w.-]+'
 SOURCE = re.compile(r'(?:https?://|git@)github\.com[/:](' + SLUG + ')', re.I | re.ASCII)
 ENTRY = re.compile(r'^\| \[(' + SLUG + r')\]\(https://github\.com/\1\) \| (.*?) \| (.*?) \| (.*?) \|$', re.ASCII)
@@ -62,13 +62,15 @@ def main():
     opts.add_argument('--offline', action='store_true')
     opts.add_argument('--refresh', action='store_true')
     args = parser.parse_args()
-    roots = args.roots or [Path(__file__).resolve().parents[3]/r for r in REPOS]
+    roots = args.roots or [ROOT]
+    if args.refresh and any(root.resolve() != ROOT for root in roots):
+        parser.error('--refresh only updates this repository')
     plans = {}
     names = set()
     status = 0
     for root in roots:
         path = root/'EXTERNAL_REPOS.md'
-        body = path.read_text()
+        body = path.read_text(encoding='utf-8')
         if body.count(MARKER) != 1:
             raise ValueError(f'expected one watch section in {path}')
         records = [m.groups() for line in body.partition(MARKER)[2].splitlines() if (m:=ENTRY.fullmatch(line))]
@@ -103,9 +105,9 @@ def main():
                 prefix = f'| [{name}](https://github.com/{name}) | {role} | '
                 body = body.replace(prefix+f'{previous} | {stamp} |', prefix+f'{latest} | {today} |')
         if body != original:
-            if path.read_text()!=original:
+            if path.read_text(encoding='utf-8')!=original:
                 raise RuntimeError(f'concurrent edit: {path}')
-            path.write_text(body)
+            path.write_text(body, encoding='utf-8')
     print(len(names),'distinct sources,',sum(v is None for v in heads.values()),'unresolved')
     return status
 

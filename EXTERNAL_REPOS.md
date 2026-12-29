@@ -68,9 +68,7 @@ Keep source notices and the license at the exact revision for copied work.
 Track model and dataset terms separately. For design-only references, review
 the relevant change before proposing local work. Never merge unrelated histories.
 
-From a sibling Benchmarking checkout run
-`python3 scripts/integration/upstream_watch.py` to compare all four repos,
-or pass one checkout path. Use `--offline` for citation coverage and
+From this checkout run `python scripts/integration/upstream_watch.py` to compare this repository's own watch list. Use `--offline` for citation coverage and
 `--refresh` to record new observations. Review the diff and record any
 adoption with a pin, local changes and regression evidence before committing.
 An unresolved lookup keeps the previous observation. Check moves or access
@@ -84,12 +82,15 @@ before changing its source. The UTC date is the last successful observation.
 | [axiopaladin/ButterflyRack](https://github.com/axiopaladin/ButterflyRack) | Physical rack design | [main c5260b13cc34](https://github.com/axiopaladin/ButterflyRack/commit/c5260b13cc34d19093a91ae60c0cd44c3ac95263) | 2026-12-14 |
 | [Chaussure-sous-tes-pieds/Strata](https://github.com/Chaussure-sous-tes-pieds/Strata) | Alternate Strata research lineage | [main f60fcb314f0e](https://github.com/Chaussure-sous-tes-pieds/Strata/commit/f60fcb314f0e6e58f0609fbcd1b1e83eb263e800) | 2026-12-14 |
 | [crgregersen/m10dis](https://github.com/crgregersen/m10dis) | Within-expert sharding, Pi review 71c69e3a2296 | [main cb5e8b777b32](https://github.com/crgregersen/m10dis/commit/cb5e8b777b3230d0880b8f81fe3f4c99d74040bb) | 2026-12-14 |
+| [eembc/coremark](https://github.com/eembc/coremark) | CoreMark CPU benchmark | [main 96a71e474305](https://github.com/eembc/coremark/commit/96a71e474305e2ba177bcc5427a46f5429582bc8) | 2026-12-29 |
 | [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | Evaluation task runner | [main f50cdef2834b](https://github.com/EleutherAI/lm-evaluation-harness/commit/f50cdef2834b9df0abc6cf3fdc1f52a5987aaad6) | 2026-12-14 |
 | [evalplus/evalplus](https://github.com/evalplus/evalplus) | Python coding suite | [master 26d6d00bb1fd](https://github.com/evalplus/evalplus/commit/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e) | 2026-12-14 |
+| [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | Frozen retrieval evaluation source | [main e60a35ab63f2](https://github.com/gary23w/f-ck_data_brokers/commit/e60a35ab63f2f92e23e7aca1fd8ec5cdf159da85) | 2026-12-29 |
 | [geerlingguy/mini-rack](https://github.com/geerlingguy/mini-rack) | Rack layout | [master f578f0e35561](https://github.com/geerlingguy/mini-rack/commit/f578f0e355618c68e73e8754ecef8671e64209ea) | 2026-12-14 |
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference runtime, Pi source 3376eb34e022 | [master 8d406b03ce1e](https://github.com/ggml-org/llama.cpp/commit/8d406b03ce1e887e2ddee934e00960143bfc9d69) | 2026-12-14 |
 | [gpustack/gpustack](https://github.com/gpustack/gpustack) | Scheduling and serving comparison | [main 26906d3ac4d1](https://github.com/gpustack/gpustack/commit/26906d3ac4d19e4ec2272f04c68c325c1bac81de) | 2026-12-14 |
 | [Helldez/BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) | Expert placement study 930b2c9 | [main 9d245d5407ed](https://github.com/Helldez/BigMoeOnEdge/commit/9d245d5407ed73d8616636af795c7f61689d807a) | 2026-12-14 |
+| [hpcg-benchmark/hpcg](https://github.com/hpcg-benchmark/hpcg) | HPCG reference benchmark | [master 114602d458d1](https://github.com/hpcg-benchmark/hpcg/commit/114602d458d1034faa52b71e4c15aba9b3a17698) | 2026-12-29 |
 | [huggingface/transformers](https://github.com/huggingface/transformers) | Model implementation reference | [main fe6b8483e5d7](https://github.com/huggingface/transformers/commit/fe6b8483e5d7d79b2711c94b095ebcb1acb38739) | 2026-12-14 |
 | [JaredC01/LabStack](https://github.com/JaredC01/LabStack) | Physical rack design | [main 88a9641ec396](https://github.com/JaredC01/LabStack/commit/88a9641ec396a5446389a9715ea52d8a123b325f) | 2026-12-14 |
 | [jazwa/rackstack](https://github.com/jazwa/rackstack) | Physical rack design | [main 8e296e935aad](https://github.com/jazwa/rackstack/commit/8e296e935aad89a6d1a5023da79becc634c10c2d) | 2026-12-14 |
