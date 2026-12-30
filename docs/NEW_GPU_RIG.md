@@ -15,12 +15,13 @@ and recheck fit before replay.
 
 ## Add the experiment tools
 
-Only for measurements, use a sibling checkout of Benchmarking. The Pi
-checkout may contain commits that have not reached distribution remotes.
-From the parent of llm_orchestration, set PI to the authorized SSH alias
-for the account holding those commits, and run
+For measurements, use a sibling checkout of Benchmarking. From the parent
+of `llm_orchestration`, clone the published repository or use a reviewed
+mirror. For an existing clone, check its upstream with `git branch -vv`.
+If it points to retired hardware, fetch the published branch under a new
+remote name and compare histories before merging. Keep local results private.
 
-    git clone --single-branch --branch master "${PI:?set PI}:benchmarking" benchmarking
+    git clone --single-branch --branch master https://github.com/bigbertharig/benchmarking.git benchmarking
     python3 -B benchmarking/scripts/integration/rig_preflight.py
 
 The experiment check validates a plan example without executing it.
@@ -52,10 +53,11 @@ No automatic scheduling policy is enabled by this procedure.
 
 The experimental chat probe uses a private modified llama.cpp source tree.
 The product repositories do not include this
-tree, model weights, the build image or compiled binaries. If authorized on
-the Pi, obtain the existing engine branch in a separate directory.
+tree, model weights, the build image or compiled binaries. Set `ENGINE_REPO`
+to an authorized repository with the tested branch and commit. Skip this
+optional replay if you lack that source.
 
-    git clone --single-branch --branch feature/independent-chat-bindings "${PI:?set PI}:llama.cpp" llama-native
+    git clone --single-branch --branch feature/independent-chat-bindings "${ENGINE_REPO:?set ENGINE_REPO}" llama-native
     git -C llama-native checkout --detach 3376eb34e022e5b695be1b1b632057ff2375d77c
     python3 -B benchmarking/scripts/integration/rig_preflight.py --native-source llama-native
 

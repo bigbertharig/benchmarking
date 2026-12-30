@@ -9,6 +9,15 @@ Benchmarking owns evaluation tasks, comparative experiments and reproducible evi
 
 `load_recipes.json` records evidence-linked configurations. Orchestration imports reviewed profiles and owns live offers. Gateway imports its own descriptive view. A research recipe ID alone never launches a runtime.
 
+## Changing the test machine
+
+Keep previous results with their original hardware description. On the new
+host, [check the hardware and prepare a fresh run](docs/NEW_GPU_RIG.md).
+Record the source revision, model digest, runtime build, device layout and
+test settings. Repeat a small baseline before comparing throughput or memory.
+When only the dashboard moves, the model host and its measurements can stay
+in place.
+
 ## Choose a model evaluation
 
 [Check what a model qualifies for](MODEL_QUALIFICATION.md) before running
