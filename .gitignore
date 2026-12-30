@@ -54,6 +54,7 @@ Thumbs.db
 
 # Private run workspace may be a directory or a symlink.
 /results/local
+/docker/bench-checkpoint/results/
 **/repos.local.json
 *.local.env
 
