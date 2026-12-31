@@ -1,0 +1,50 @@
+name: Collect published lessons
+on:
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: bigbertharig/llm-gateway
+          ref: main
+          path: references/llm-gateway
+          persist-credentials: false
+          sparse-checkout: lessons
+      - uses: actions/checkout@v4
+        with:
+          repository: bigbertharig/llm-harness
+          ref: main
+          path: references/llm-harness
+          persist-credentials: false
+          sparse-checkout: lessons
+      - uses: actions/checkout@v4
+        with:
+          repository: bigbertharig/llm_orchestration
+          ref: main
+          path: references/llm_orchestration
+          persist-credentials: false
+          sparse-checkout: lessons
+      - name: Collect data without running code from source repositories
+        env:
+          LESSONS_SOURCES: llm-gateway=references/llm-gateway/lessons,llm-harness=references/llm-harness/lessons,llm_orchestration=references/llm_orchestration/lessons
+        run: |
+          set -eu
+          for repo in llm-gateway llm-harness llm_orchestration; do
+            test -d "references/$repo/lessons"
+            test -z "$(find "references/$repo/lessons" -type l -print -quit)"
+          done
+          python3 scripts/active/collect_lessons.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-lessons
+          path: results/imported_lessons/
+          if-no-files-found: error
