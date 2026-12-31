@@ -71,3 +71,34 @@ def test_tool_contract_and_pi_source_authority_are_preserved(tmp_path):
     }))
     with pytest.raises(ValueError, match="tool variant"):
         sync.projection(source)
+
+
+def test_delegation_variants_are_scoped_and_checked(tmp_path):
+    import hashlib
+    import pytest
+
+    source = tmp_path / "catalog.json"
+    digest = hashlib.sha256(b"{}").hexdigest()
+    hashes = {f"{parent}/{mode}": digest for parent in ("cloud", "route")
+              for mode in ("chat", "coding")}
+    tool = {"name": "delegate_task", "approval": "automatic", "input_schema": {},
+            "input_schema_sha256": digest, "launcher_schemas": {"version": 1, "sha256": hashes}}
+
+    def project():
+        source.write_text(json.dumps({"schema_version": 1, "servers": {
+            "local_agents": {"purpose": "agents", "tools": [tool]}}}))
+        return sync.projection(source)["servers"]["local_agents"]["tools"][0]
+
+    assert project() == tool
+    for key, bad in [("cloud/chat", "0" * 64), ("route/coding", "invalid")]:
+        hashes[key] = bad
+        with pytest.raises(ValueError, match="launcher schemas"):
+            project()
+        hashes[key] = digest
+    tool["name"] = "another_tool"
+    with pytest.raises(ValueError, match="invalid tool entry"):
+        project()
+    tool["name"] = "delegate_task"
+    del hashes["cloud/coding"]
+    with pytest.raises(ValueError, match="launcher schemas"):
+        project()

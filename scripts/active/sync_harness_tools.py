@@ -70,6 +70,17 @@ def load_source(path: Path) -> dict:
             basic = {"name", "approval"}
             schema_fields = {"input_schema", "input_schema_sha256"}
             allowed = basic | schema_fields | {"contract"}
+            if server == 'local_agents' and isinstance(tool, dict) and tool.get('name') == 'delegate_task':
+                allowed.add('launcher_schemas')
+                variants = tool.get('launcher_schemas')
+                expected = {p + '/' + m for p in ('cloud', 'route') for m in ('chat', 'coding')}
+                if (not isinstance(variants, dict) or set(variants) != {'version', 'sha256'}
+                        or variants['version'] != 1 or not isinstance(variants['sha256'], dict)
+                        or set(variants['sha256']) != expected
+                        or variants['sha256']['cloud/chat'] != tool.get('input_schema_sha256')
+                        or any(not isinstance(v, str) or len(v) != 64 or set(v) - set('0123456789abcdef')
+                               for v in variants['sha256'].values())):
+                    raise ValueError('invalid delegation launcher schemas')
             if (not isinstance(tool, dict) or set(tool) - allowed or not basic <= set(tool) or
                     bool(set(tool) & schema_fields) != (schema_fields <= set(tool))):
                 raise ValueError(f"invalid tool entry for {server}")
@@ -135,7 +146,7 @@ def main() -> int:
         DESTINATION.parent.mkdir(parents=True, exist_ok=True)
         temp_name = None
         try:
-            with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=DESTINATION.parent,
+            with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=DESTINATION.parent,
                                              prefix=".tool_catalog.", suffix=".tmp", delete=False) as tmp:
                 json.dump(after, tmp, indent=2, sort_keys=True)
                 tmp.write("\n")
