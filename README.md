@@ -1,5 +1,7 @@
 # Benchmarking
 
+[Conversational tool awareness suite and overnight run instructions](docker/bench-agent/CONVERSATION.md)
+
 Start with the [model pipeline](NEW_MODEL_INTEGRATION.md#shared-execution-and-handoffs),
 [workload audit](MODEL_QUALIFICATION.md), or [custom runtime and build experiments](TEST_RUNNER_GUIDE.md#runtime-experiments-and-custom-builds).
 
